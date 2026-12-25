@@ -2,7 +2,7 @@
 
 Protótipo independente para feedback de jogadores. O projeto principal continua em Godot 4/GDScript; esta demonstração Canvas 2D não substitui a arquitetura nem a qualidade final do jogo.
 
-## Field Test 0.7 — arte original e contato com o terreno
+## Field Test 0.8 — estabilidade de renderização e progressão de ondas
 
 - Removidos os spritesheets e dependências visuais externas usados nas versões anteriores.
 - Jogador, esqueleto, goblin, orc e lobo são desenhados localmente pelo código da demo, com silhuetas, equipamento, paleta e animação próprias.
@@ -10,6 +10,8 @@ Protótipo independente para feedback de jogadores. O projeto principal continua
 - Refeito o ponto de apoio: sombras de contato ficam imediatamente sob os pés/patas, e os desenhos terminam na linha do solo.
 - Movimento com ciclo de passos e oscilação vertical mínima; ataques e telegráficos preservam a ancoragem no plano.
 - Créditos da interface agora descrevem somente a arte original de prototipagem, sem listar pacotes externos antigos.
+- Corrigido o isolamento da transformação de câmera durante o desenho para evitar deslocamento acumulado do Canvas entre quadros.
+- A próxima onda também é iniciada quando o último inimigo é derrotado por dano contínuo, como queimadura.
 
 ## Referências de design e licença
 
@@ -29,4 +31,4 @@ URL: https://rodriguesgalindo-dotcom.github.io/project-aether-web-demo/
 
 ## Limitações e validação
 
-Esta é uma prévia Canvas 2D, não uma exportação Godot nem a versão visual final. Personagens e monstros são vetores desenhados no Canvas em tempo real, não arquivos de spritesheets. A atualização foi preparada no GitHub, mas ainda não foi executada em navegador real nem validada no Galaxy A15 nesta etapa.
+Esta é uma prévia Canvas 2D, não uma exportação Godot nem a versão visual final. Personagens e monstros são vetores desenhados no Canvas em tempo real, não arquivos de spritesheets. A build 0.8 foi atualizada no GitHub. Ainda precisa de validação em navegador real e no Galaxy A15.
