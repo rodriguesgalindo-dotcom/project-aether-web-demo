@@ -2,7 +2,7 @@
 
 Protótipo independente para feedback de jogadores. O projeto principal continua em Godot 4/GDScript; esta demonstração Canvas 2D não substitui a arquitetura nem a qualidade final do jogo.
 
-## Field Test 0.8 — estabilidade de renderização e progressão de ondas
+## Field Test 0.9 — mundo vivo, arma inicial e saque
 
 - Removidos os spritesheets e dependências visuais externas usados nas versões anteriores.
 - Jogador, esqueleto, goblin, orc e lobo são desenhados localmente pelo código da demo, com silhuetas, equipamento, paleta e animação próprias.
@@ -11,6 +11,11 @@ Protótipo independente para feedback de jogadores. O projeto principal continua
 - Movimento com ciclo de passos e oscilação vertical mínima; ataques e telegráficos preservam a ancoragem no plano.
 - Créditos da interface agora descrevem somente a arte original de prototipagem, sem listar pacotes externos antigos.
 - Corrigido o isolamento da transformação de câmera durante o desenho para evitar deslocamento acumulado do Canvas entre quadros.
+- O personagem inicia automaticamente, sem seleção de Auras, equipado apenas com um graveto improvisado.
+- Monstros têm rotinas simples de patrulha, aproximação, caça a animais e confronto com criaturas de facções rivais.
+- Animais silvestres percorrem o mapa e fogem de predadores próximos.
+- Monstros derrotados deixam uma arma para recolha; o equipamento recolhido substitui o graveto.
+- Colisões básicas com obstáculos e separação entre criaturas da mesma facção foram adicionadas.
 - A próxima onda também é iniciada quando o último inimigo é derrotado por dano contínuo, como queimadura.
 
 ## Referências de design e licença
@@ -21,7 +26,7 @@ As formas das criaturas usam descrições de alto nível e categorias de monstro
 
 - **Desktop:** WASD ou setas para mover; Espaço para atacar.
 - **Celular:** joystick virtual inferior esquerdo; botão de ataque inferior direito.
-- Escolha a arma e até três Auras passivas antes de iniciar.
+- Comece com um graveto; aproxime-se de armas derrubadas para recolhê-las.
 
 ## Publicação
 
@@ -31,4 +36,4 @@ URL: https://rodriguesgalindo-dotcom.github.io/project-aether-web-demo/
 
 ## Limitações e validação
 
-Esta é uma prévia Canvas 2D, não uma exportação Godot nem a versão visual final. Personagens e monstros são vetores desenhados no Canvas em tempo real, não arquivos de spritesheets. A build 0.8 foi atualizada no GitHub. Ainda precisa de validação em navegador real e no Galaxy A15.
+Esta é uma prévia Canvas 2D, não uma exportação Godot nem a versão visual final. Personagens e monstros são desenhos procedurais no Canvas em tempo real, não arquivos de spritesheets. A IA, as colisões e as rotinas de caça são protótipos simplificados e ainda precisam de testes de equilíbrio. A build 0.8 foi atualizada no GitHub. Ainda precisa de validação em navegador real e no Galaxy A15.
