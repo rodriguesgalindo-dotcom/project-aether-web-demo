@@ -13,7 +13,8 @@
 (()=>{'use strict';
 const canvas=document.querySelector('#world'),c=canvas.getContext('2d');let W=0,H=0,D=1;function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*D;canvas.height=H*D;c.setTransform(D,0,0,D,0,0)}addEventListener('resize',resize);resize();
 const $=id=>document.getElementById(id),keys={},joy={x:0,y:0};
-const sprites={}; // Personagens e monstros são desenhados localmente: nenhum sprite externo é carregado.\nconst AURAS=[
+const sprites={}; // Personagens e monstros são desenhados localmente: nenhum sprite externo é carregado.
+const AURAS=[
 {id:'igneous',name:'Ígnea',icon:'♨',desc:'Calor: amplia dano e incendeia alvos atingidos.',color:'#f18a4e'},
 {id:'glacial',name:'Glacial',icon:'❄',desc:'Frio: reduz temporariamente a velocidade dos inimigos.',color:'#8bd8e8'},
 {id:'electric',name:'Elétrica',icon:'ϟ',desc:'Energia: salta para um segundo alvo próximo após acerto.',color:'#d7c5ff'}
