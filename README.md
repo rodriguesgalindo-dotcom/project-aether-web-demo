@@ -2,6 +2,13 @@
 
 Protótipo independente para feedback de jogadores. O projeto principal continua em Godot 4/GDScript; esta demonstração Canvas 2D não substitui a arquitetura nem a qualidade final do jogo.
 
+## Field Test 0.10 — identidade visual do patrulheiro
+
+- Revisada a silhueta do personagem jogável a partir da referência de Saelen mantida no repositório principal (`docs/referencias/saelen/1798218846104.jpg`).
+- A leitura visual agora enfatiza capuz, manto verde-musgo, roupas de viagem, peças de couro, aljava e arco.
+- Esta é uma interpretação vetorial temporária desenhada no Canvas; ainda não é um spritesheet artístico animado. Os monstros permanecem em arte procedural provisória.
+- Nenhum asset pago ou pacote externo foi adicionado nesta atualização.
+
 ## Field Test 0.9 — ecologia territorial, arma inicial e saque
 
 - Removidos os spritesheets e dependências visuais externas usados nas versões anteriores.
