@@ -1,31 +1,24 @@
 # Project Aether — Web Demo
 
-Protótipo independente e experimental, executado diretamente no navegador. O projeto principal continua sendo desenvolvido em Godot 4/GDScript para Android; esta demonstração web não substitui sua arquitetura.
+Protótipo independente e experimental, executado diretamente no navegador. O projeto principal continua em Godot 4/GDScript para Android; esta demonstração Canvas 2D não substitui a arquitetura nem a qualidade final do jogo.
 
-## Executar
-Abra `index.html` em um navegador moderno. Não há dependências externas, processo de build ou GitHub Actions.
+## Field Test 0.4
+- Antes do encontro, escolha uma arma inicial: **espada e escudo**, **cajado** ou **arco**. Cada opção altera dano, alcance e/ou defesa do protótipo.
+- Equipe até três Auras passivas. A seleção experimental agora apresenta **Ígnea**, **Glacial** e **Elétrica**, referências elementais documentadas para prototipagem — não representam o catálogo final nem têm balanceamento aprovado.
+- Ígnea aplica queimadura; Glacial reduz temporariamente a velocidade de inimigos; Elétrica encadeia parte do dano a um alvo próximo.
+- Golpes podem destruir árvores, rochas e pilares. Os impactos e a destruição geram fragmentos, folhas e partículas. O cenário não encerra as ondas: novos inimigos surgem após a limpeza da área.
+- Acertos efetivos desenvolvem domínio da arma/ataque; contribuições reais de Auras desenvolvem trilhas próprias. Os marcos usam os nomes Iniciado, Praticante, Adepto, Especialista e Mestre. A curva e as escolhas ainda são parâmetros experimentais, sem persistência nesta demo.
+- Ondas, inimigos, XP e nível continuam ativos.
 
 ## Controles
 - **Desktop:** WASD ou setas para mover; Espaço para atacar.
-- **Celular:** joystick virtual no canto inferior esquerdo; botão de ataque no canto inferior direito. Os três espaços de Aura ficam centralizados no rodapé, sem ocupar a área do joystick.
-- A direção do personagem fica mais evidente pela postura, lâmina e indicador de direção; o arco de ataque acompanha a orientação.
-- Antes da luta, escolha até três Auras passivas e inicie a expedição.
-- Derrotar inimigos concede XP; ondas sucessivas aumentam os encontros.
-
-## Auras experimentais
-- **Brasa:** aumenta o dano e aplica queimadura breve.
-- **Rocha:** reduz o dano recebido.
-- **Vendaval:** aumenta a velocidade e a chance de esquiva automática.
-- **Maré:** aumenta a vida máxima e cura ao derrotar inimigos.
-- **Tormenta:** parte do dano salta para outro inimigo próximo.
-- **Sombra:** chance de acerto crítico com dano dobrado.
-
-As Auras são protótipos funcionais de demonstração, com números provisórios; não são ainda o sistema final de Auras do jogo principal.
+- **Celular:** joystick virtual inferior esquerdo; botão de ataque inferior direito. Os três slots passivos ficam centralizados no rodapé.
+- A direção do personagem é indicada pela postura, lâmina e chevron; o arco do golpe acompanha a orientação.
 
 ## Publicação
-GitHub Pages deve apontar para **main** e **/(root)** em **Settings → Pages → Deploy from a branch**.
+GitHub Pages: **main** e **/(root)** em **Settings → Pages → Deploy from a branch**.
 
 URL: https://rodriguesgalindo-dotcom.github.io/project-aether-web-demo/
 
-## Escopo e limitações
-Esta é uma prévia experimental em Canvas 2D com cenário isométrico desenhado proceduralmente. Não é uma exportação do jogo Godot nem representa a qualidade final da arte 3D. Não há salvamento, multiplayer, inventário ou persistência da seleção. Valores de combate, XP e Auras são provisórios e precisam de testes e balanceamento.
+## Limitações e validação
+Esta é uma prévia Canvas 2D procedural, não uma exportação Godot nem a versão visual final 3D. Não há salvamento, persistência de domínio, inventário ou multiplayer. A documentação do jogo deixa curvas numéricas, fichas definitivas de armas e efeitos completos de Auras em aberto. A implementação foi publicada e inspecionada estruturalmente; não foi executada/validada em navegador real nem no Galaxy A15 nesta etapa.
