@@ -63,7 +63,7 @@ function limb(x1,y1,x2,y2,w,color){c.strokeStyle=color;c.lineWidth=w;c.lineCap='
 function joint(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
 function drawOriginalMonster(e){
  const t=e.monster, walk=e.state==='stalk', swing=e.state==='strike', step=walk?Math.sin(e.anim*1.35)*5:0, bob=walk?Math.abs(Math.sin(e.anim*1.35))*1.4:0;
- const base=t==='orc'?1.23:t==='goblin'?.76:t==='wolf'?.82:1;
+ const base=t==='orc'?1.23:t==='goblin' ? .76 : t==='wolf' ? .82 : 1;
  c.save();c.scale(base,base);c.translate(0,-bob);
  const armor='#343b35', leather='#60462f', bone='#c9c2a6', dark='#1a211d';
  if(t==='wolf'){
