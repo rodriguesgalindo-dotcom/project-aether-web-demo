@@ -1,0 +1,27 @@
+{
+  "version": "0.15",
+  "source": "assets/sprites/companions/cleric_nun_sheet.png",
+  "grid": {
+    "columns": 6,
+    "rows": 8,
+    "cell": "naturalWidth/6 by naturalHeight/8"
+  },
+  "rows": {
+    "idle": 0,
+    "walk": [
+      2,
+      3
+    ],
+    "run": [
+      4,
+      5
+    ]
+  },
+  "runtime": "The companion follows the player using idle/walk/run frames. Healing and Blessing actions trigger dedicated colored cast effects; combat and healing/casting sheets remain available for a later precise frame map.",
+  "other_assets": {
+    "combat": "assets/sprites/companions/cleric_nun_combat.png",
+    "healing_casting": "assets/sprites/companions/cleric_nun_healing_casting.png",
+    "portrait": "assets/sprites/companions/cleric_nun_portrait.png"
+  },
+  "validation": "The 6x8 main-sheet map is preliminary; inspect exact crop alignment in browser and on Galaxy A15."
+}
