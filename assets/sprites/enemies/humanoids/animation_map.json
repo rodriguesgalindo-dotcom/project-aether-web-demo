@@ -1,36 +1,45 @@
 {
-  "version": "0.15",
-  "source_dimensions": "756x1344 (expected from the 9:16 sheets; runtime uses naturalWidth/naturalHeight)",
+  "version": "0.16",
+  "source_dimensions": "756x1344",
   "frame_policy": "Crop only individual cells from the original sheets; never synthesize or duplicate frames.",
   "rows": [
     {
       "name": "idle",
+      "row": 0,
       "y": 0,
-      "height": 210,
-      "columns": 4
+      "height": 168,
+      "columns": 6,
+      "frames": 4
     },
     {
       "name": "walk",
-      "y": 210,
-      "height": 210,
-      "columns": 5
+      "row": 1,
+      "y": 168,
+      "height": 168,
+      "columns": 6,
+      "frames": 5
     },
     {
       "name": "run",
-      "y": 420,
-      "height": 190,
-      "columns": 6
+      "row": 2,
+      "y": 336,
+      "height": 168,
+      "columns": 6,
+      "frames": 6
     },
     {
       "name": "attack",
-      "y": 610,
-      "height": 205,
-      "columns": 6
+      "row": 3,
+      "y": 504,
+      "height": 168,
+      "columns": 6,
+      "frames": 6
     },
     {
       "name": "lower_reference_poses",
-      "y": 815,
-      "height": 529,
+      "row": 4,
+      "y": 672,
+      "height": 672,
       "used": false
     }
   ],
@@ -39,6 +48,7 @@
     "archer": "assets/sprites/enemies/humanoids/bandit_archer/bandit_archer_sheet.png",
     "mage": "assets/sprites/enemies/humanoids/bandit_mage/bandit_mage_sheet.png"
   },
-  "runtime": "Idle while stationary; run cycle while moving; attack row during windup/strike. Damage reaction remains an overlay, not a frame swap.",
-  "validation": "Frame row boundaries are a first visual mapping and still need browser/device review."
+  "runtime": "Mercenary, archer and mage sheets share the same 6-column cell grid, with 4/5/6/6 populated frames in rows 0/1/2/3. Source crop width always 126px; frame count limits populated cells. Idle, walk, run and attack are selected from AI state.",
+  "validation": "All three source sheets visually inspected. Lower rows not connected until their actions are explicitly mapped.",
+  "cell_dimensions": "126x168"
 }
