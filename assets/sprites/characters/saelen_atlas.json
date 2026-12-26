@@ -6,7 +6,7 @@
   },
   "format": "PNG RGBA8",
   "coordinate_system": "top-left; pixels",
-  "mapping_version": "0.13-initial",
+  "mapping_version": "0.14-stabilized",
   "rows": [
     {
       "name": "idle",
@@ -41,33 +41,35 @@
       "used": true
     },
     {
-      "name": "hit",
-      "y": 815,
-      "height": 190,
-      "columns": 5,
-      "frame_width": 151.2,
-      "used": true
-    },
-    {
       "name": "lower_reference_poses",
       "y": 1005,
       "height": 339,
       "columns": 4,
       "used": false,
       "note": "Poses below this line are not assigned to runtime animation yet."
+    },
+    {
+      "name": "lower_reference_poses",
+      "y": 815,
+      "height": 529,
+      "columns": null,
+      "used": false,
+      "note": "Faixas inferiores contêm poses de queda/solo e não são usadas como reação de dano; a reação é um efeito visual sobre a animação atual."
     }
   ],
   "runtime": {
     "idle": "idle",
     "movement": "walk",
     "attack": "attack",
-    "damage_reaction": "hit",
+    "damage_reaction": "overlay_flash_without_switching_to_unverified_pose",
     "direction": "horizontal_flip_for_opposite_facing",
-    "sprint": "hold Shift on desktop; uses run strip and 1.32x movement speed"
+    "sprint": "hold Shift on desktop; uses run strip and 1.32x movement speed",
+    "animation_timing": "cadence reduced and driven by player.anim; attack strip advances over its action window"
   },
   "limitations": [
     "Single main facing orientation; not a complete 8-direction set.",
     "Death/knockdown frames are not yet assigned.",
-    "Browser and Galaxy A15 visual validation remain pending."
+    "Browser and Galaxy A15 visual validation remain pending.",
+    "Frame boundaries and true alpha transparency still require visual browser/device validation."
   ]
 }
