@@ -54,3 +54,12 @@ Esta é uma prévia Canvas 2D, não uma exportação Godot nem a versão visual 
 - Os PNGs originais são mantidos intactos. A transparência indexada (tRNS) é preservada pelo navegador; não aplicar chroma key nem reprocessar os arquivos.
 - O desenho vetorial anterior permanece como fallback caso o atlas não carregue. Os quadros disponíveis não incluem uma pose de morte dedicada; a demo não inventa esse quadro.
 - A integração atual é para o protótipo Canvas 2D da demo web; não substitui a importação e configuração dos recursos no projeto Godot.
+
+
+## Mochila e organização de sprites
+
+- A mochila da demo possui 12 espaços e registra moedas, poções e pergaminhos coletados durante a expedição. O inventário é temporário por sessão de teste; persistência entre sessões ainda não está implementada.
+- Pastas de arte: `characters/`, `monsters/`, `weapons/`, `armor/`, `equipment/`, `ores/`, `animals/` e `companions/`.
+- A pasta `companions/` recebe a futura clériga/freira aliada, desbloqueada narrativamente após resgate em um covil de monstros de baixo nível.
+- Para melhorar a fluidez, a próxima folha de animação deve trazer mais quadros dedicados de locomoção (idealmente 8–12 por ciclo, com sequência contínua e pés/pivô consistentes). O atlas atual reserva quatro quadros para movimento e não deve ser artificialmente interpolado ou duplicado como se fossem novas poses.
+- Preferir PNG com transparência real, células uniformes, margens de segurança e alinhamento consistente entre ações. Manter originais intactos.
