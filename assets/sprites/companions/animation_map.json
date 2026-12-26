@@ -1,27 +1,42 @@
 {
-  "version": "0.15",
+  "version": "0.16",
   "source": "assets/sprites/companions/cleric_nun_sheet.png",
   "grid": {
     "columns": 6,
     "rows": 8,
-    "cell": "naturalWidth/6 by naturalHeight/8"
+    "cell": "126x168 px for 756x1344 source"
   },
   "rows": {
-    "idle": 0,
+    "idle": {
+      "row": 0,
+      "frames": 6
+    },
     "walk": [
-      2,
-      3
+      {
+        "row": 2,
+        "frames": 6
+      },
+      {
+        "row": 3,
+        "frames": 5
+      }
     ],
     "run": [
-      4,
-      5
+      {
+        "row": 4,
+        "frames": 5
+      },
+      {
+        "row": 5,
+        "frames": 4
+      }
     ]
   },
-  "runtime": "The companion follows the player using idle/walk/run frames. Healing and Blessing actions trigger dedicated colored cast effects; combat and healing/casting sheets remain available for a later precise frame map.",
+  "runtime": "Walk combines rows 2 and 3 into an 11-frame sequence; run combines rows 4 and 5 into a 9-frame sequence. Frame index is clamped by each row's actual populated count; no sampling beyond the populated cells.",
   "other_assets": {
     "combat": "assets/sprites/companions/cleric_nun_combat.png",
     "healing_casting": "assets/sprites/companions/cleric_nun_healing_casting.png",
     "portrait": "assets/sprites/companions/cleric_nun_portrait.png"
   },
-  "validation": "The 6x8 main-sheet map is preliminary; inspect exact crop alignment in browser and on Galaxy A15."
+  "validation": "Cell layout inspected from the source sheet. Runtime JavaScript syntax checked; browser and Galaxy A15 rendering still require user-side visual validation."
 }
