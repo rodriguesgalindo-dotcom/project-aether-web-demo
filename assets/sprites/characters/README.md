@@ -47,3 +47,11 @@ As faixas inferiores (a partir de Y=1005) não foram conectadas nesta etapa: inc
 - Cadência dos quadros de movimento e ataque dos inimigos reduzida para evitar cintilação.
 - Ancoragem vertical do atlas de inimigos ajustada para aproximar os pés do plano da sombra.
 - Ainda é necessária validação visual no navegador e no Galaxy A15; estes ajustes passaram apenas por verificação estática de sintaxe.
+
+
+## Build 0.15 — Saelen e inimigos
+- `saelen_sheet_v2.png` foi retirado da renderização em campo: a imagem apresenta fundo cinza opaco e faixas com limites irregulares, que causavam recortes inadequados. Saelen usa temporariamente o sprite vetorial animado, desenhado uma única vez por quadro, sem transformação isométrica duplicada.
+- Os inimigos humanoides agora carregam suas próprias folhas transparentes: mercenário, arqueiro e mago. O mapa inicial das faixas está em `../enemies/humanoids/animation_map.json`.
+- A ajudante clériga usa `cleric_nun_sheet.png` com ciclos de repouso, caminhada e corrida. Cura e Bênção recebem efeitos de conjuração; o mapeamento detalhado das folhas de cura/combate permanece pendente.
+- As passivas da árvore estão conectadas ao combate: dano, recarga de ataque, vida máxima, velocidade, eficácia de Aura e redução de dano recebido. A correção da eficácia Ígnea com Sintonização foi incluída.
+- As faixas dos humanoides e da clériga ainda precisam de validação visual no navegador e no Galaxy A15; não declarar alinhamento perfeito antes desse teste.
