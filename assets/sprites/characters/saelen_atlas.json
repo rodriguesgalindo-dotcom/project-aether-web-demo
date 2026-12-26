@@ -1,0 +1,73 @@
+{
+  "source": "saelen_sheet_v2.png",
+  "source_size": {
+    "width": 756,
+    "height": 1344
+  },
+  "format": "PNG RGBA8",
+  "coordinate_system": "top-left; pixels",
+  "mapping_version": "0.13-initial",
+  "rows": [
+    {
+      "name": "idle",
+      "y": 0,
+      "height": 210,
+      "columns": 4,
+      "frame_width": 189,
+      "used": true
+    },
+    {
+      "name": "walk",
+      "y": 210,
+      "height": 210,
+      "columns": 5,
+      "frame_width": 151.2,
+      "used": false
+    },
+    {
+      "name": "run",
+      "y": 420,
+      "height": 190,
+      "columns": 6,
+      "frame_width": 126,
+      "used": true
+    },
+    {
+      "name": "attack",
+      "y": 610,
+      "height": 205,
+      "columns": 6,
+      "frame_width": 126,
+      "used": true
+    },
+    {
+      "name": "hit",
+      "y": 815,
+      "height": 190,
+      "columns": 5,
+      "frame_width": 151.2,
+      "used": true
+    },
+    {
+      "name": "lower_reference_poses",
+      "y": 1005,
+      "height": 339,
+      "columns": 4,
+      "used": false,
+      "note": "Poses below this line are not assigned to runtime animation yet."
+    }
+  ],
+  "runtime": {
+    "idle": "idle",
+    "movement": "run",
+    "attack": "attack",
+    "damage_reaction": "hit",
+    "direction": "horizontal_flip_for_opposite_facing"
+  },
+  "limitations": [
+    "Single main facing orientation; not a complete 8-direction set.",
+    "Walk row is mapped but not yet selected by runtime movement.",
+    "Death/knockdown frames are not yet assigned.",
+    "Browser and Galaxy A15 visual validation remain pending."
+  ]
+}
