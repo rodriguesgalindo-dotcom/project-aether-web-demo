@@ -25,7 +25,7 @@ O desenho da folha é uma prancha com faixas de animação de larguras/quantidad
 | Attack | 610–815 | 6 | Ciclo de ataque |
 | Hit | 815–1005 | 5 | Reação ao dano |
 
-As colunas são divididas igualmente dentro de cada faixa. O campo usa Run durante deslocamento, Idle parado, Attack durante o golpe e Hit ao receber dano. O sprite é espelhado horizontalmente para a direção oposta; a arte original fornece uma orientação lateral principal.
+As colunas são divididas igualmente dentro de cada faixa. O campo usa Walk no deslocamento normal, Run ao segurar Shift no desktop (com velocidade 1,32×), Idle parado, Attack durante o golpe e Hit ao receber dano. O sprite é espelhado horizontalmente para a direção oposta; a arte original fornece uma orientação lateral principal.
 
 As faixas inferiores (a partir de Y=1005) não foram conectadas nesta etapa: incluem poses distintas que ainda precisam ser identificadas antes de atribuir ações como queda, nocaute ou morte. A prancha não fornece uma sequência direcional completa em oito direções.
 
