@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "status": "source_audit_complete_region_mapping_pending",
+  "policy": {
+    "preserve_originals": true,
+    "remove_background": false,
+    "chroma_key": false,
+    "preserve_alpha": true,
+    "render_integration_blocked_until": "all_regions_extracted_and_validated"
+  },
+  "sources": [
+    {
+      "id": "terrain",
+      "path": "assets/sprites/world/terrain/terrain_atlas_dark_forest_stone_sand_snow.png",
+      "width": 756,
+      "height": 1344,
+      "format": "PNG RGBA8",
+      "sha256_git_blob": "610020c6ec7ca1a49f96d100e57fecddeaea2ecd",
+      "categories": [
+        "forest_ground",
+        "stone_ground",
+        "sand_desert",
+        "snow_ice",
+        "rock_edges",
+        "terrain_transitions"
+      ],
+      "region_mode": "manual"
+    },
+    {
+      "id": "vegetation",
+      "path": "assets/sprites/world/vegetation/vegetation_atlas_trees_bushes_flora.png",
+      "width": 756,
+      "height": 1344,
+      "format": "PNG RGBA8",
+      "sha256_git_blob": "d703c20a181b3eb4b3326b745cc28831607d9135",
+      "categories": [
+        "trees",
+        "winter_trees",
+        "stumps",
+        "logs",
+        "bushes",
+        "ferns",
+        "flowers",
+        "mushrooms"
+      ],
+      "region_mode": "manual"
+    },
+    {
+      "id": "structures",
+      "path": "assets/sprites/world/structures/structures_atlas_houses_ruins_bridges_fortifications.png",
+      "width": 756,
+      "height": 1344,
+      "format": "PNG RGBA8",
+      "sha256_git_blob": "307fd42805f0b52d9d8b35794fc5b069d42dfef1",
+      "categories": [
+        "houses",
+        "ruins",
+        "bridges",
+        "walls",
+        "palisades",
+        "gates",
+        "towers",
+        "fortifications"
+      ],
+      "region_mode": "manual"
+    },
+    {
+      "id": "props",
+      "path": "assets/sprites/world/props/props_atlas_barrels_crates_rocks_camp_gear.png",
+      "width": 756,
+      "height": 1344,
+      "format": "PNG RGBA8",
+      "sha256_git_blob": "3ed4c5d1984beea905564c8fbc9ddcf20845b8e6",
+      "categories": [
+        "barrels",
+        "crates",
+        "sacks",
+        "camp_gear",
+        "campfires",
+        "targets",
+        "wagons",
+        "signs",
+        "ropes"
+      ],
+      "region_mode": "manual"
+    },
+    {
+      "id": "water",
+      "path": "assets/sprites/world/water/water_atlas_rivers_lakes_waterfalls_shoreline.png",
+      "width": 756,
+      "height": 1344,
+      "format": "PNG RGBA8",
+      "sha256_git_blob": "ee5964ce1518f734f5c8231a5b1690f59fb2e169",
+      "categories": [
+        "rivers",
+        "streams",
+        "lakes",
+        "waterfalls",
+        "shorelines",
+        "docks",
+        "boats",
+        "ripples",
+        "water_effects"
+      ],
+      "region_mode": "manual"
+    },
+    {
+      "id": "environment",
+      "path": "assets/sprites/world/environment/environment_atlas_fog_weather_lighting_biomes.png",
+      "width": 756,
+      "height": 1344,
+      "format": "PNG RGBA8",
+      "sha256_git_blob": "ab80f551e0e723a5e3a251d45ef2f0a145989956",
+      "categories": [
+        "fog",
+        "mist",
+        "rain",
+        "leaves",
+        "snow_particles",
+        "ambient_particles",
+        "light_overlays",
+        "shadow_overlays",
+        "biome_tilesets"
+      ],
+      "region_mode": "manual"
+    }
+  ],
+  "extraction": {
+    "output_root": "assets/sprites/world/extracted/",
+    "coordinate_format": "[left, top, right, bottom] in source pixels; right/bottom exclusive",
+    "regions": [],
+    "notes": [
+      "All six sources are 756x1344 PNG color type RGBA, 8-bit, with an alpha channel.",
+      "These are composed illustrated sheets with section labels and irregularly sized objects, not uniform sprite grids.",
+      "Do not infer cell dimensions from image dimensions. Each object or tile region must be measured individually.",
+      "Do not crop section headings, neighboring objects, or painted shadows into separate sprites unless the region is intentionally an environmental overlay.",
+      "Preserve the original alpha channel. No chroma key, background removal, recoloring, or resampling."
+    ]
+  }
+}
