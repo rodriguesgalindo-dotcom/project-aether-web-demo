@@ -33,5 +33,7 @@ Esta pasta está preparada para receber **quatro arquivos PNG** da clériga/frei
 - Não presumir grade uniforme ou quantidade fixa de colunas/linhas sem inspecionar cada PNG recebido.
 - Mapear os quadros reais de cada folha antes de implementar os ciclos.
 - Preservar o canal alpha durante carregamento, recorte e renderização.
-- A personagem só acompanha o jogador após ser resgatada no covil de monstros de baixo nível.
-- Ainda é necessário implementar a lógica funcional de resgate, acompanhamento e comportamento de companheira; a documentação e os arquivos visuais, por si só, não significam que esse sistema já esteja ativo.
+- A personagem só acompanha o jogador após ser resgatada no sinal de resgate das ruínas. A interação é feita por **E** no desktop ou pelo botão **INTERAGIR** no celular.
+- A mecânica inicial já está ativa na demo: acompanhamento do jogador, cura automática de até 12 pontos quando a vida cai abaixo de 78% (recarga de 14 s) e Bênção (+15% de dano por 8 s; recarga de 30 s).
+- O retrato é exibido no painel da companheira e no arquivo visual de personagens.
+- A renderização de campo ainda usa um placeholder vetorial. As folhas `cleric_nun_sheet.png`, `cleric_nun_healing_casting.png` e `cleric_nun_combat.png` continuam aguardando inspeção e mapeamento dos quadros reais; não presumir grade uniforme nem reaproveitar o retrato como animação.
