@@ -173,7 +173,7 @@ const actorAtlasReady=()=>actorAtlas.complete&&actorAtlas.naturalWidth===1536&&a
 function drawAtlasFrame(row,frame,x,y,w,h,flip=false){
  if(!actorAtlasReady())return false;
  c.save();
- if(flip){c.translate(x*2+w,0);c.scale(-1,1)}
+ if(flip){c.scale(-1,1)}
  c.drawImage(actorAtlas,Math.max(0,Math.min(5,frame))*256,row*256,256,256,x,y,w,h);
  c.restore();return true;
 }
