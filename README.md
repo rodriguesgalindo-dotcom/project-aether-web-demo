@@ -63,3 +63,10 @@ Esta é uma prévia Canvas 2D, não uma exportação Godot nem a versão visual 
 - A pasta `companions/` recebe a futura clériga/freira aliada, desbloqueada narrativamente após resgate em um covil de monstros de baixo nível.
 - Para melhorar a fluidez, a próxima folha de animação deve trazer mais quadros dedicados de locomoção (idealmente 8–12 por ciclo, com sequência contínua e pés/pivô consistentes). O atlas atual reserva quatro quadros para movimento e não deve ser artificialmente interpolado ou duplicado como se fossem novas poses.
 - Preferir PNG com transparência real, células uniformes, margens de segurança e alinhamento consistente entre ações. Manter originais intactos.
+
+
+## Convenção de envio dos próximos sprites
+
+Use `assets/sprites/` e escolha a subpasta por categoria. Envie cada PNG individualmente com estes nomes-base: `characters/saelen_sheet.png` (substitui a arte temporária do jogador quando trouxer animações completas), `monsters/goblin_sheet.png`, `monsters/skeleton_sheet.png`, `monsters/wolf_sheet.png`, `weapons/sword_iron.png`, `weapons/bow_hunter.png`, `weapons/arrows_basic.png`, `armor/armor_leather.png`, `armor/helmet_iron.png`, `equipment/backpack_leather.png`, `equipment/potion_health.png`, `ores/ore_iron.png`, `animals/deer_sheet.png`, `animals/rabbit_sheet.png` e `companions/cleric_nun_sheet.png`. Para o humanoide inimigo da primeira linha do atlas atual, use `characters/bandit_mercenary_sheet.png` em futuras substituições; ele é inimigo humanoide, não monstro e não é o jogador.
+
+Envie uma imagem por arquivo/commit, ou agrupe somente arquivos da mesma categoria. Não substitua os PNGs atuais até confirmar comigo se o novo arquivo é versão nova ou variação.
