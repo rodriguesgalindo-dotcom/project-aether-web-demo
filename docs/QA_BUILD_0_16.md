@@ -65,7 +65,7 @@ O atlas `saelen_sheet_v2.png` continua desativado no campo por ter fundo inadequ
 ## Revisão de logs e repositório
 
 - Consulta de Issues: nenhuma Issue aberta foi encontrada.
-- GitHub Pages: execuções 94 e 88 estavam concluídas com sucesso; execuções 95 e 87 foram canceladas por publicações subsequentes; execução 96 estava pendente durante a consulta.
+- GitHub Pages: execuções 94 e 88 tinham conclusão de sucesso antes desta série; 95, 96, 97, 98 e 99 foram canceladas por publicações mais recentes. Na última consulta, execução 100 estava em andamento e 101 na fila, ambas para commits desta atualização.
 - Esses registros são deploys do GitHub Pages, não logs de exceção do JavaScript em runtime.
 - A demo não envia telemetria de erros do navegador; não há console de jogo centralizado para inspecionar.
 
