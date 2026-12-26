@@ -22,7 +22,7 @@
       "height": 210,
       "columns": 5,
       "frame_width": 151.2,
-      "used": false
+      "used": true
     },
     {
       "name": "run",
@@ -59,14 +59,14 @@
   ],
   "runtime": {
     "idle": "idle",
-    "movement": "run",
+    "movement": "walk",
     "attack": "attack",
     "damage_reaction": "hit",
-    "direction": "horizontal_flip_for_opposite_facing"
+    "direction": "horizontal_flip_for_opposite_facing",
+    "sprint": "hold Shift on desktop; uses run strip and 1.32x movement speed"
   },
   "limitations": [
     "Single main facing orientation; not a complete 8-direction set.",
-    "Walk row is mapped but not yet selected by runtime movement.",
     "Death/knockdown frames are not yet assigned.",
     "Browser and Galaxy A15 visual validation remain pending."
   ]
