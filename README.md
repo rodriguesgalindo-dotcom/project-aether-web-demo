@@ -46,3 +46,20 @@ URL: https://rodriguesgalindo-dotcom.github.io/project-aether-web-demo/
 ## Limitações e validação
 
 Esta é uma prévia Canvas 2D, não uma exportação Godot nem a versão visual final. A organização das pastas e os arquivos de referência não comprovam, por si só, a integração funcional. A lógica, o equilíbrio e a renderização ainda precisam de validação em navegador real e no Galaxy A15.
+
+## Field Test 0.12 — humanoides e companheira resgatável
+
+- O arquivo visual **PERSONAGENS** reúne os retratos carregados de Saelen, Mercenário/Bandido, Arqueiro Bandido, Mago Bandido e Clériga.
+- Os nove arquivos dos três arquétipos humanoides estão no repositório em `assets/sprites/enemies/humanoids/`; a demo passa a distinguir os três papéis em combate:
+  - **Mercenário/Bandido:** aproximação e ataque corpo a corpo com aviso de golpe.
+  - **Arqueiro Bandido:** procura distância, recua quando pressionado e dispara flechas com telegraph.
+  - **Mago Bandido:** mantém maior distância e conjura projéteis arcanos com aviso visual.
+- A primeira leva de inimigos agora inclui os três arquétipos; goblins, esqueletos e lobos continuam presentes. Os humanoides ainda usam a linha legada de bandit do atlas de monstros como fallback de campo.
+- **Resgate da Clériga:** aproxime-se do sinal nas ruínas e pressione **E** (desktop) ou **INTERAGIR** (celular). Depois do resgate, ela acompanha o jogador e não pode ser atacada.
+- **Cura automática:** quando a vida do jogador cai abaixo de 78%, a clériga restaura até 12 pontos, com recarga de 14 segundos.
+- **Bênção:** pressione **Q** (desktop) ou o botão no painel da companheira para aumentar o dano em 15% por 8 segundos; recarga de 30 segundos.
+- A companheira volta ao estado não resgatado ao reiniciar a expedição; persistência de progresso ainda não foi implementada.
+
+### Mapeamento de animações — pendente de validação
+
+Os PNGs recebidos estão preservados e os retratos já aparecem no arquivo visual. **As folhas de animação não foram conectadas a ciclos de movimento ainda**: a documentação das próprias pastas proíbe presumir grade uniforme/quantidade de colunas sem inspecionar os quadros. O próximo passo é mapear as células reais de cada folha e só então substituir os placeholders de campo. Os arquivos de equipamentos também permanecem como referência visual, sem sistema de equipar esses itens.
