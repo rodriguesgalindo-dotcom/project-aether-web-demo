@@ -45,3 +45,12 @@ URL: https://rodriguesgalindo-dotcom.github.io/project-aether-web-demo/
 ## Limitações e validação
 
 Esta é uma prévia Canvas 2D, não uma exportação Godot nem a versão visual final. Personagens e monstros são desenhos procedurais no Canvas em tempo real, não arquivos de spritesheets. A IA, as colisões e as rotinas de caça são protótipos simplificados e ainda precisam de testes de equilíbrio. A build 0.9 recebeu uma atualização de ecologia territorial. A lógica ainda precisa de testes de equilíbrio e validação em navegador real e no Galaxy A15. Ainda precisa de validação em navegador real e no Galaxy A15.
+
+
+## Sprites artísticos — integração inicial
+
+- assets/sprites/monsters/monsters_sheet.png: atlas de 1536×1024, grade de 6 colunas × 4 linhas, células de 256×256. Linhas: patrulheiro/Saelen, goblin, esqueleto e lobo. A demo usa quadros de idle/movimento/ataque/reação conforme a disponibilidade da folha.
+- assets/sprites/characters/saelen_sheet.png: prancha de referência de personagem/equipamento/expressões (640×800); não é uma sequência uniforme de animação e por isso permanece como referência visual, sem recorte automático como atlas.
+- Os PNGs originais são mantidos intactos. A transparência indexada (tRNS) é preservada pelo navegador; não aplicar chroma key nem reprocessar os arquivos.
+- O desenho vetorial anterior permanece como fallback caso o atlas não carregue. Os quadros disponíveis não incluem uma pose de morte dedicada; a demo não inventa esse quadro.
+- A integração atual é para o protótipo Canvas 2D da demo web; não substitui a importação e configuração dos recursos no projeto Godot.
