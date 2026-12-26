@@ -27,9 +27,7 @@
 const canvas=document.querySelector('#world'),c=canvas.getContext('2d');let W=0,H=0,D=1;function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*D;canvas.height=H*D;c.setTransform(D,0,0,D,0,0)}addEventListener('resize',resize);resize();
 const $=id=>document.getElementById(id),keys={},joy={x:0,y:0};
 const sprites={}; // Atlas de Saelen carregado localmente, sem dependências externas.
-const saelenAtlas=new Image();saelenAtlas.src='assets/sprites/characters/saelen_sheet_v2.png';
-// Saelen_sheet_v2 possui fundo cinza opaco e faixas com limites irregulares; desativado até correção da arte-fonte.
-const SAELEN_ATLAS_RUNTIME_ENABLED=false;
+
 const AURAS=[
 {id:'igneous',name:'Ígnea',icon:'♨',desc:'Calor: amplia dano e incendeia alvos atingidos.',color:'#f18a4e'},
 {id:'glacial',name:'Glacial',icon:'❄',desc:'Frio: reduz temporariamente a velocidade dos inimigos.',color:'#8bd8e8'},
