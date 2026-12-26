@@ -1,6 +1,6 @@
 # Project Aether — Web Demo
 
-**Build atual: Field Test 0.12**
+**Build atual: Field Test 0.16**
 
 Protótipo independente para feedback de jogadores. O projeto principal continua em Godot 4/GDScript; esta demonstração Canvas 2D não substitui a arquitetura nem a qualidade final do jogo.
 
@@ -79,3 +79,51 @@ Os PNGs recebidos estão preservados e os retratos já aparecem no arquivo visua
 - O mapa do Atlas é uma visualização de progressão, não representa novas regiões jogáveis ainda.
 
 **Validação pendente:** JavaScript e estrutura da interface podem ser verificados no repositório; ainda não houve teste de renderização no navegador real nem no Galaxy A15. O mapeamento é inicial e requer ajuste visual de recortes/escala após teste no jogo.
+
+
+## Field Test 0.16 — revisão de sprites, habilidades e equipamento
+
+### Clériga — correção do ciclo de locomoção
+- A folha principal é uma grade de 6 colunas × 8 linhas, células de 126 × 168 px.
+- Idle usa 6 quadros da linha 0.
+- Walk concatena 6 quadros da linha 2 e 5 da linha 3 (11 quadros).
+- Run concatena 5 quadros da linha 4 e 4 da linha 5 (9 quadros).
+- O código agora respeita o número de células preenchidas em cada linha. O recorte não pode avançar para a linha seguinte.
+- Mapeamento atualizado em `assets/sprites/companions/animation_map.json`.
+
+### Humanoides — correção dos atlas
+- Inspecionadas visualmente as folhas de Mercenário, Arqueiro e Mago.
+- As três usam células de 126 × 168 px em uma grade de 6 colunas × 8 linhas.
+- Linhas de campo: Idle (linha 0, 4 quadros), Walk (linha 1, 5), Run (linha 2, 6), Attack (linha 3, 6).
+- A origem do recorte agora usa a largura fixa da célula (126 px), não divide a largura total pela quantidade de quadros preenchidos. Isso evita células maiores que invadiam quadros vizinhos.
+- Linhas inferiores continuam reservadas até mapeamento explícito de hit/queda/derrota.
+- Mapeamento atualizado em `assets/sprites/enemies/humanoids/animation_map.json`.
+
+### Habilidades — feedback visual
+- Lâmina Precisa: arco de corte dourado durante ataque.
+- Mãos Ligeiras: rastro curto de movimento durante ataque.
+- Vigor: pulso protetor quando a vida está baixa.
+- Passo do Batedor: poeira nos passos durante movimento.
+- Sintonização: anel de ressonância quando uma Aura está equipada.
+- Guarda Natural: selo/escudo durante esquiva ou aparagem.
+- A árvore permanece com seis passivas nesta etapa. A expansão da árvore maior fica para uma fase posterior; os efeitos visuais não substituem os modificadores numéricos já ligados ao combate.
+
+### Ficha e equipamento
+- A ficha agora mostra a arma equipada e uma lista de armas obtidas.
+- Armas encontradas passam a ser guardadas como opções; não substituem automaticamente a arma ativa.
+- É possível equipar/trocar a arma diretamente na ficha.
+- Reiniciar a expedição volta ao Graveto e limpa as armas obtidas.
+- Armaduras e acessórios ainda não possuem sistema funcional; são explicitamente identificados como desenvolvimento futuro.
+
+### Auditoria dos inimigos e registros
+- Corrigida a geração ecológica de novos animais/inimigos: goblins e lobos adicionais permanecem na facção de criaturas, sem serem classificados aleatoriamente como humanoides.
+- Mantidos os papéis de combate: mercenário corpo a corpo, arqueiro de distância e mago conjurador.
+- O repositório não possui Issues abertas no momento da consulta.
+- GitHub Pages: as execuções 94 e 88 constavam como sucesso; as execuções 95 e 87 foram canceladas por novas publicações subsequentes; a execução 96 estava pendente durante a auditoria. Isso é histórico de deploy, não log de erros JavaScript do jogo.
+- Não há telemetria/console de runtime enviada pela demo. Erros em navegador ou dispositivo precisam ser reproduzidos com console ou relato de teste.
+
+### Validação e limitações
+- JavaScript validado por compilação sintática com `new Function`; IDs HTML sem duplicação.
+- Atlas dos humanoides e clériga inspecionados visualmente e mapeamentos documentados.
+- Ainda não foi executado teste interativo real em navegador nem no Samsung Galaxy A15.
+- Saelen continua usando o fallback vetorial até a chegada das novas sprites do jogador. Ao recebê-las, mapear a folha real sem reutilizar coordenadas das folhas de NPCs.
