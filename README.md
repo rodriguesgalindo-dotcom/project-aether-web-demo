@@ -65,3 +65,17 @@ Esta é uma prévia Canvas 2D, não uma exportação Godot nem a versão visual 
 ### Mapeamento de animações — pendente de validação
 
 Os PNGs recebidos estão preservados e os retratos já aparecem no arquivo visual. **As folhas de animação não foram conectadas a ciclos de movimento ainda**: a documentação das próprias pastas proíbe presumir grade uniforme/quantidade de colunas sem inspecionar os quadros. O próximo passo é mapear as células reais de cada folha e só então substituir os placeholders de campo. Os arquivos de equipamentos também permanecem como referência visual, sem sistema de equipar esses itens.
+
+## Field Test 0.13 — Saelen jogável e progressão de personagem
+
+- `saelen_sheet_v2.png` agora é carregada no campo como atlas do jogador. O mapeamento inicial separa Idle (4 quadros), Walk (5), Run (6), Attack (6) e Hit (5); o jogador usa Walk ao se mover, Run ao segurar Shift no desktop, Attack ao atacar e Hit ao receber dano. A orientação é espelhada horizontalmente para o lado oposto.
+- A prancha de Saelen não oferece oito direções completas; a demo usa a orientação lateral e espelhamento.
+- O painel **SAELEN · FICHA** reúne três abas:
+  - **Ficha:** nível, vida, XP, arma, domínio e eliminações.
+  - **Atlas:** mapa de regiões conhecidas; apenas Ruínas do Crepúsculo está disponível nesta demo.
+  - **Árvore de Skills:** seis passivas em três ramos (Combate, Sobrevivência e Essência).
+- Cada nível concede 1 ponto de skill. As passivas alteram dano, cadência, vida máxima, movimento, efeitos de Aura e mitigação.
+- A árvore e pontos são temporários e reiniciam ao iniciar nova expedição.
+- O mapa do Atlas é uma visualização de progressão, não representa novas regiões jogáveis ainda.
+
+**Validação pendente:** JavaScript e estrutura da interface podem ser verificados no repositório; ainda não houve teste de renderização no navegador real nem no Galaxy A15. O mapeamento é inicial e requer ajuste visual de recortes/escala após teste no jogo.
