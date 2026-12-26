@@ -1,5 +1,7 @@
 # Project Aether — Web Demo
 
+**Build atual: Field Test 0.12**
+
 Protótipo independente para feedback de jogadores. O projeto principal continua em Godot 4/GDScript; esta demonstração Canvas 2D não substitui a arquitetura nem a qualidade final do jogo.
 
 ## Field Test 0.10 — identidade visual do patrulheiro
@@ -20,13 +22,13 @@ Protótipo independente para feedback de jogadores. O projeto principal continua
 - Cada variante de inimigo humanoide tem sua própria pasta e exatamente três recursos: folha de sprites, retrato e equipamentos.
 - Os PNGs originais devem ser mantidos intactos. Preservar transparência real; não aplicar chroma key.
 - Para locomoção fluida, preferir 8–12 quadros distintos por ciclo, com sequência contínua, escala e pivô dos pés consistentes. Não duplicar ou interpolar quadros como se fossem novas poses.
-- A organização dos arquivos não significa que as três variantes já estejam implementadas no combate. A integração e o mapeamento das animações serão feitos após o envio e a inspeção dos PNGs.
+- Os três arquétipos já participam do combate com IA e projéteis próprios. Os retratos estão no arquivo visual; as folhas de animação aguardam mapeamento dos quadros reais antes de substituir o atlas legado.
 
 ## Mochila e organização de sprites
 
 - A mochila da demo possui 12 espaços e registra moedas, poções e pergaminhos coletados durante a expedição. O inventário é temporário por sessão de teste; persistência entre sessões ainda não está implementada.
 - Pastas de arte: `characters/`, `monsters/`, `enemies/humanoids/`, `weapons/`, `armor/`, `equipment/`, `ores/`, `animals/` e `companions/`.
-- A pasta `companions/` recebe a futura clériga/freira aliada, desbloqueada narrativamente após resgate em um covil de monstros de baixo nível.
+- A pasta `companions/` contém a clériga/freira resgatável; após o resgate, ela acompanha o jogador, cura automaticamente e pode conceder uma bênção temporária.
 
 ## Referências de design e licença
 
@@ -34,8 +36,8 @@ As formas de criaturas podem usar descrições de alto nível e categorias do Sy
 
 ## Controles
 
-- **Desktop:** WASD ou setas para mover; Espaço para atacar.
-- **Celular:** joystick virtual inferior esquerdo; botão de ataque inferior direito.
+- **Desktop:** WASD ou setas para mover; Espaço para atacar; E para resgatar/interagir; Q para ativar a Bênção após o resgate.
+- **Celular:** joystick virtual inferior esquerdo; botões de ataque e interação; Bênção no painel da companheira após o resgate.
 
 ## Publicação
 
