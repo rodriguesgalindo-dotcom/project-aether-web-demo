@@ -236,18 +236,18 @@ function drawAtlasFrame(row,frame,x,y,w,h,flip=false){
  c.drawImage(actorAtlas,Math.max(0,Math.min(5,frame))*256,row*256,256,256,x,y,w,h);
  c.restore();return true;
 }
-const HUMANOID_ROWS={idle:{y:0,h:210,cols:4},walk:{y:210,h:210,cols:5},run:{y:420,h:190,cols:6},attack:{y:610,h:205,cols:6}};
+// As três folhas compartilham células de 126x168, mas as linhas têm quantidades distintas de quadros.
+const HUMANOID_ROWS={idle:{row:0,count:4},walk:{row:1,count:5},run:{row:2,count:6},attack:{row:3,count:6}};
 function drawHumanoidSprite(e){
  const img=humanoidAtlases[e.archetype];if(!img||!img.complete||!img.naturalWidth)return false;
  const moving=e.ai==='wander'||e.ai==='hunt'||e.ai==='engage'||e.state==='stalk';
- const row=e.state==='strike'||e.state==='windup'?HUMANOID_ROWS.attack:moving?HUMANOID_ROWS.run:HUMANOID_ROWS.idle;
- let frame=0;
- if(row===HUMANOID_ROWS.attack)frame=e.state==='windup'?1+(Math.floor(e.anim*.35)%2):3+(Math.floor(e.anim*.5)%3);
- else if(row===HUMANOID_ROWS.run)frame=Math.floor(e.anim*.42)%6;
- else frame=Math.floor(e.anim*.18)%4;
- const sw=img.naturalWidth/row.cols,sh=Math.min(row.h,img.naturalHeight-row.y),size=e.archetype==='archer'?112:e.archetype==='mage'?108:110;
+ const fast=e.ai==='hunt'||e.ai==='engage';
+ const seq=e.state==='strike'||e.state==='windup'?HUMANOID_ROWS.attack:!moving?HUMANOID_ROWS.idle:fast?HUMANOID_ROWS.run:HUMANOID_ROWS.walk;
+ const frame=Math.floor(e.anim*(seq===HUMANOID_ROWS.attack?.34:seq===HUMANOID_ROWS.run?.62:.48))%seq.count;
+ const cellW=img.naturalWidth/6,cellH=img.naturalHeight/8,sw=cellW,sh=cellH;
+ const size=e.archetype==='archer'?112:e.archetype==='mage'?108:110;
  c.save();c.imageSmoothingEnabled=true;if(e.x>player.x)c.scale(-1,1);
- c.drawImage(img,frame*sw,row.y,sw,sh,-size/2,-size,size,size);c.restore();return true;
+ c.drawImage(img,frame*sw,seq.row*cellH,sw,sh,-size/2,-size,size,size);c.restore();return true;
 }
 function drawOriginalMonster(e){
  if(e.faction==='raider'&&drawHumanoidSprite(e))return;
