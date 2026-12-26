@@ -73,8 +73,8 @@ Os PNGs recebidos estão preservados e os retratos já aparecem no arquivo visua
 - O painel **SAELEN · FICHA** reúne três abas:
   - **Ficha:** nível, vida, XP, arma, domínio e eliminações.
   - **Atlas:** mapa de regiões conhecidas; apenas Ruínas do Crepúsculo está disponível nesta demo.
-  - **Árvore de Skills:** seis passivas em três ramos (Combate, Sobrevivência e Essência).
-- Cada nível concede 1 ponto de skill. As passivas alteram dano, cadência, vida máxima, movimento, efeitos de Aura e mitigação.
+  - **Árvore de Skills:** seis passivas em três ramos (Combate, Sobrevivência e Essência), com pré-requisitos entre o primeiro e o segundo nó de cada ramo.
+- Cada nível concede 1 ponto de skill. As passivas alteram dano, cadência, vida máxima, movimento, efeitos de Aura e mitigação. Mãos Ligeiras exige Lâmina Precisa; Passo do Batedor exige Vigor; Guarda Natural exige Sintonização.
 - A árvore e pontos são temporários e reiniciam ao iniciar nova expedição.
 - O mapa do Atlas é uma visualização de progressão, não representa novas regiões jogáveis ainda.
 
