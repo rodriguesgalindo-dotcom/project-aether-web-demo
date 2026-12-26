@@ -259,7 +259,7 @@ function drawOriginalMonster(e){
 }
 function drawPassiveSkillEffects(q){
  const moving=player.moving,attacking=player.attack>0,low=player.hp/player.max<.4;c.save();
- if(hasSkill('aura_affinity')&&equipped.length){c.globalAlpha=.16+.05*Math.sin(performance.now()/170);c.strokeStyle='#d7c5ff';c.lineWidth=2;c.beginPath();c.ellipse(q.x,q.y+1,35,14,0,0,Math.PI*2);c.stroke()}
+ if(hasSkill('aura_affinity')&&equipped.length){equipped.forEach((a,i)=>{c.globalAlpha=.13+.05*Math.sin(performance.now()/170+i);c.strokeStyle=a.color;c.lineWidth=2;c.beginPath();c.ellipse(q.x,q.y+1,31+i*6,12+i*2,0,0,Math.PI*2);c.stroke();c.globalAlpha=.72;c.fillStyle=a.color;c.font='bold 10px system-ui';c.textAlign='center';c.fillText(a.icon,q.x+(i-1)*12,q.y-73-i*5)})}
  if(hasSkill('keen_edge')&&attacking){c.globalAlpha=.82;c.strokeStyle='#e8d39b';c.lineWidth=4;c.beginPath();c.arc(q.x,q.y-55,39,-.9,.8);c.stroke();c.globalAlpha=.35;c.lineWidth=9;c.stroke()}
  if(hasSkill('quick_hands')&&attacking){c.globalAlpha=.32;c.strokeStyle='#f0dfb7';c.lineWidth=2;c.beginPath();c.arc(q.x-13,q.y-43,25,-.8,.6);c.stroke()}
  if(hasSkill('vitality')&&low){c.globalAlpha=.22+.1*Math.sin(performance.now()/210);c.strokeStyle='#8ed6a1';c.lineWidth=3;c.beginPath();c.ellipse(q.x,q.y-35,29,43,0,0,Math.PI*2);c.stroke()}
