@@ -184,7 +184,8 @@ function drawAtlasFrame(row,frame,x,y,w,h,flip=false){
  c.restore();return true;
 }
 function drawOriginalMonster(e){
- const row=({goblin:1,skeleton:2,wolf:3,orc:1})[e.monster]??1;
+ // A primeira linha do atlas é o humanoide inimigo (bandit/mercenary), não um monstro.
+ const row=e.faction==='raider'?0:({goblin:1,skeleton:2,wolf:3,orc:1})[e.monster]??1;
  const moving=e.state==='stalk'||e.ai==='wander';
  const frame=e.flash>0?5:(e.state==='strike'||e.state==='windup'?4:(moving?Math.floor(e.anim*5)%4:0));
  const size=e.monster==='wolf'?116:e.monster==='goblin'?104:112;
@@ -198,7 +199,8 @@ function drawPlayer(){
  if(player.guard>0){c.strokeStyle='#c8e6d7';c.lineWidth=3;c.beginPath();c.ellipse(0,-35,39,31,0,0,Math.PI*2);c.stroke()}
  const frame=player.flash>0?5:(player.attack>0?4:(player.moving?Math.floor(player.anim*5)%4:0));
  const flip=Math.cos(player.face)<-.15;
- if(!drawAtlasFrame(0,frame,-58,-116,116,116,flip))drawPlayerFallback();
+ // Saelen usa a arte vetorial temporária até chegar sua folha própria de animação. A linha 0 é exclusiva dos bandits.
+drawPlayerFallback();
  if(player.attack>0){
   const vx=Math.cos(player.face)-Math.sin(player.face),vy=(Math.cos(player.face)+Math.sin(player.face))*.52,ang=Math.atan2(vy,vx);
   c.save();c.translate(0,-53);c.rotate(ang);c.strokeStyle=has('igneous')?'#ff985c':has('electric')?'#b9b5ff':has('glacial')?'#9be8fa':'#d8d0b4';c.lineWidth=3.5;c.globalAlpha=.82;c.beginPath();c.arc(27,0,39,-.95,.95);c.stroke();c.restore();
