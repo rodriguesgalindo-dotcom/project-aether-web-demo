@@ -38,3 +38,12 @@ As faixas inferiores (a partir de Y=1005) não foram conectadas nesta etapa: inc
 - A ficha de personagem, o atlas de mundo e a árvore passiva ficam no painel **SAELEN · FICHA**.
 - Cada nível concede 1 ponto de skill; passivas escolhidas são aplicadas imediatamente.
 - A progressão ainda é de sessão: uma nova expedição reinicia pontos e escolhas.
+
+
+## Ajustes de animação — Build 0.14
+- Reação a dano de Saelen não usa mais a faixa inferior não validada da folha; mantém a animação corrente e aplica um brilho discreto.
+- Cadência de caminhada/corrida ajustada para evitar troca excessiva de quadros.
+- Inimigos mantêm o mesmo quadro durante a reação a dano; o efeito é mostrado no círculo de contato, sem trocar para um quadro de ataque.
+- Cadência dos quadros de movimento e ataque dos inimigos reduzida para evitar cintilação.
+- Ancoragem vertical do atlas de inimigos ajustada para aproximar os pés do plano da sombra.
+- Ainda é necessária validação visual no navegador e no Galaxy A15; estes ajustes passaram apenas por verificação estática de sintaxe.
