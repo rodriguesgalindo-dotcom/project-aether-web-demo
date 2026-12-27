@@ -79,7 +79,7 @@ document.querySelectorAll('[data-gender]').forEach(b=>b.addEventListener('click'
 $('creatorSkin').addEventListener('change',e=>{playerProfile.skin=e.target.value});
 $('creatorHair').addEventListener('change',e=>{playerProfile.hair=e.target.value});
 $('creatorConfirm').addEventListener('click',confirmPlayerProfile);
-$('creatorCancel').addEventListener('click',()=>{if(creatorWasStarted){$('creatorModal').hidden=true;started=true}else{$('creatorModal').hidden=true;$('loadout').classList.remove('hidden');renderLoadout()}});
+$('creatorCancel').addEventListener('click',()=>{if(creatorWasStarted){$('creatorModal').hidden=true;started=true}else{toast('Defina nome e aparência para começar a aventura.')}});
 $('start').addEventListener('click',()=>{$('loadout').classList.add('hidden');$('activeAuras').style.display='flex';started=true;renderActive();toast('BEM-VINDO AO BASTIÃO, '+playerProfile.name.toUpperCase())});
 function renderActive(){const root=$('activeAuras');root.innerHTML='';for(let i=0;i<3;i++){const a=equipped[i];const b=document.createElement('div');b.className='aura-slot'+(a?'':' empty');b.innerHTML=(a?a.icon:'◇')+'<small>'+(a?a.name.toUpperCase():'VAZIO')+'</small>';if(a)b.style.color=a.color;root.appendChild(b)}}
 $('creditsOpen').onclick=()=>{$('creditsPanel').hidden=false};$('creditsClose').onclick=()=>{$('creditsPanel').hidden=true};$('creditsPanel').addEventListener('click',e=>{if(e.target===$('creditsPanel'))$('creditsPanel').hidden=true});$('loadout').classList.add('hidden');$('activeAuras').style.display='none';player.weapon=weapon;populateFrontier();applyPlayerProfile();openCreator();refresh();
