@@ -127,3 +127,10 @@ Os PNGs recebidos estão preservados e os retratos já aparecem no arquivo visua
 - Atlas dos humanoides e clériga inspecionados visualmente e mapeamentos documentados.
 - Ainda não foi executado teste interativo real em navegador nem no Samsung Galaxy A15.
 - Saelen continua usando o fallback vetorial até a chegada das novas sprites do jogador. Ao recebê-las, mapear a folha real sem reutilizar coordenadas das folhas de NPCs.
+
+
+## Padrão global de limpeza dos sprites
+
+O procedimento obrigatório para todas as folhas já carregadas e futuras está em [SPRITE_EXTRACTION_STANDARD.md](docs/art/SPRITE_EXTRACTION_STANDARD.md). Textos, títulos, números, setas, grades, molduras e fundos de apresentação são apenas guias e não podem aparecer nos recursos finais. Os originais devem permanecer intactos em `source/`; nenhum recorte ou ciclo deve ser considerado aprovado antes da conferência de transparência real, limites de quadros, pivôs e animação.
+
+**Estado desta etapa:** o padrão está documentado. A limpeza física e a integração das folhas antigas ainda dependem de extração e validação individual. Não houve substituição dos sprites atualmente usados pela demo.
