@@ -1,10 +1,22 @@
 # Project Aether — Web Demo
 
-**Build atual: Field Test 0.16**
+**Build atual: Cidade Inicial 0.17**
 
 Protótipo independente para feedback de jogadores. O projeto principal continua em Godot 4/GDScript; esta demonstração Canvas 2D não substitui a arquitetura nem a qualidade final do jogo.
 
-## Field Test 0.10 — identidade visual do patrulheiro
+## Cidade inicial 0.17 — remoção da arena
+
+- A arena e o campo de ruínas deixaram de ser o cenário inicial da demonstração.
+- A nova entrada é o **Bastião de Aether**, com praça central, árvore, caminhos de saída e construções identificadas: Forja, Peixaria, Loja de Armas e Equipamentos, Tenda dos Mercenários e Casa da Praça.
+- O jogador começa na cidade; construções têm colisão simplificada para evitar atravessá-las.
+- Os inimigos iniciais foram reduzidos e deslocados para a fronteira. Não há mais chamada de ondas de arena; a reposição ecológica é mais espaçada e só ocorre em pontos distantes do jogador.
+- O protagonista é identificado como **Adventurer**, não Saelen. Saelen, Ilyria e Celene são NPCs não jogáveis. A silhueta Canvas ainda é provisória e não substitui os sprites finais.
+- Esta atualização cria cenário e estrutura de exploração em Canvas 2D. Os sprites novos de Adventurer, NPCs, monstros, construções, armas e armaduras ainda exigem extração, validação de transparência, pivôs e animações antes da integração. Não declarar os sprites finais como implementados.
+- A publicação do GitHub Pages depende da configuração já existente do repositório (main / root); não foi criado workflow de Actions nem serviço pago.
+
+## Histórico anterior — Field Test 0.10
+
+
 
 - Revisada a silhueta do personagem jogável a partir da referência de Saelen mantida no repositório principal (`docs/referencias/saelen/1798218846104.jpg`).
 - A leitura visual enfatiza capuz, manto verde-musgo, roupas de viagem, peças de couro, aljava e arco.
