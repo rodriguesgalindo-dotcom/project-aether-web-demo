@@ -1,14 +1,15 @@
 # Project Aether — Web Demo
 
-## Criação do Adventurer — 0.18
+## Criação e progressão do Adventurer — 0.19
 
-- A demo agora abre com a tela de criação do personagem jogável, separada dos três NPCs fixos (Saelen, Ilyria e Celene).
-- Seleção de aparência masculina/feminina, nome, tom de pele, cabelo e classe inicial: Guardião, Explorador ou Arcanista.
-- A classe define vida máxima e equipamento inicial (espada/escudo, arco ou cajado). A ficha mostra nome, classe e nível; a escolha fica salva no navegador via armazenamento local.
-- A ficha permite reabrir a criação para editar o perfil. Reiniciar a expedição preserva a classe escolhida.
-- O renderer do protagonista agora diferencia as duas aparências, tons de pele/cabelo e paleta de vestimenta por classe, mas ainda é um desenho Canvas provisório.
-- **Limite importante:** os quatro PNGs originais do Adventurer continuam preservados no repositório principal e ainda não foram recortados em quadros validados. Portanto, esta entrega implementa a criação e a ligação de perfil/renderer provisório, não a integração dos sprites artísticos originais. Saelen, Ilyria e Celene também continuam com modelos Canvas provisórios até a extração/validação dos respectivos arquivos.
-- Não houve teste de execução em navegador real, Godot ou Galaxy A15 nesta alteração; foi feita apenas validação estática de sintaxe JavaScript.
+- O jogador cria o Adventurer por nome e aparência, mas começa **sem classe**. A classe não aparece como escolha durante a criação.
+- A primeira missão é aceita com Saelen, Ilyria ou Celene na cidade. Derrotar uma criatura na fronteira e retornar ao NPC libera a escolha entre Guardião, Patrulheiro ou Arcanista.
+- A ficha agora apresenta uma árvore passiva ampliada em três trilhas (Combate, Sobrevivência e Essência), com pré-requisitos, pontos por nível e progresso salvo no navegador.
+- O domínio de ataque é separado por estilo: corpo a corpo, à distância e arcano. Acertos válidos aumentam a maestria; ao alcançar Adepto, o jogador escolhe uma de duas evoluções funcionais por estilo.
+- Criaturas que derrotam o jogador registram uma evolução persistente, até três estágios por tipo. Ganham vida, dano e velocidade de forma limitada, recebem traço identificável e reaparecem com a adaptação.
+- A criação, a missão introdutória, as escolhas de classe, a árvore passiva, o domínio por estilo e a evolução dos monstros são persistidos localmente no navegador.
+- **Limite visual:** o protagonista e NPCs continuam com renderização Canvas provisória. Os sprites artísticos originais não foram integrados nesta atualização.
+- A demo recebeu validação estática de sintaxe JavaScript; não houve teste em navegador real, Godot ou Galaxy A15. O combate da demo continua separado do runtime Godot do projeto principal.
 
 
 **Build atual: Cidade Inicial 0.17**
