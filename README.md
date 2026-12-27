@@ -23,6 +23,22 @@ Protótipo independente para feedback de jogadores. O projeto principal continua
 - A arte vetorial é um fallback temporário; os novos sprites artísticos de Saelen estão organizados em `assets/sprites/characters/`.
 - Nenhum asset pago ou pacote externo foi adicionado nesta atualização.
 
+## Cidade segura — correção
+
+- A cidade contém somente os três NPCs nomeados: Saelen, Ilyria e Celene. A interação aproxima o jogador e apresenta a fala de cada um.
+- Não são criados monstros nem animais na praça ou nas ruas. A população hostil permanece na fronteira, com limite de segurança de 300 unidades em torno do centro; a renderização também oculta qualquer inimigo que tente entrar nessa área.
+- O antigo sinal de resgate e a companheira não aparecem na cidade.
+- Os três modelos visuais dos NPCs nesta build são representações provisórias em Canvas, não os sprites finais enviados. A integração artística está incompleta e não deve ser confundida com os arquivos-fonte existentes.
+
+## Auditoria dos visuais enviados
+
+Os recursos estão armazenados, mas nem todos estão ligados ao renderer:
+- No repositório principal, os quatro PNGs-fonte do Adventurer estão em `assets/sprites/characters/adventurer/source/`; ainda não há recortes aprovados para o personagem jogável.
+- Neste repositório da demo, os oito atlas de cenário estão em `assets/sprites/world/`; são pranchas compostas e ainda aguardam extração semântica, validação de transparência, pivôs e colisões. Não foram usados como textura de mapa porque recortes automáticos poderiam incluir títulos, fundos ou objetos vizinhos.
+- Os pacotes-fonte ZIP de Ilyria e Celene estão em `assets/sprites/characters/ilyria/source/` e `assets/sprites/characters/celene/source/`; ainda não foram extraídos e mapeados.
+- O atlas de Saelen e os sprites de monstros/humanoides existem no repositório. Os atlas de monstros e inimigos humanoides são usados na fronteira, não na cidade.
+- Os PNGs originais permanecem preservados. Não foi aplicado chroma key nem remoção automática de fundo.
+
 ## Sprites artísticos e organização
 
 - `assets/sprites/characters/`: arquivos de Saelen (`saelen_sheet_v2.png`, `saelen_portrait.png`, `saelen_equipment.png`), além dos arquivos anteriores preservados.
