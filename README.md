@@ -1,5 +1,16 @@
 # Project Aether — Web Demo
 
+## Criação do Adventurer — 0.18
+
+- A demo agora abre com a tela de criação do personagem jogável, separada dos três NPCs fixos (Saelen, Ilyria e Celene).
+- Seleção de aparência masculina/feminina, nome, tom de pele, cabelo e classe inicial: Guardião, Explorador ou Arcanista.
+- A classe define vida máxima e equipamento inicial (espada/escudo, arco ou cajado). A ficha mostra nome, classe e nível; a escolha fica salva no navegador via armazenamento local.
+- A ficha permite reabrir a criação para editar o perfil. Reiniciar a expedição preserva a classe escolhida.
+- O renderer do protagonista agora diferencia as duas aparências, tons de pele/cabelo e paleta de vestimenta por classe, mas ainda é um desenho Canvas provisório.
+- **Limite importante:** os quatro PNGs originais do Adventurer continuam preservados no repositório principal e ainda não foram recortados em quadros validados. Portanto, esta entrega implementa a criação e a ligação de perfil/renderer provisório, não a integração dos sprites artísticos originais. Saelen, Ilyria e Celene também continuam com modelos Canvas provisórios até a extração/validação dos respectivos arquivos.
+- Não houve teste de execução em navegador real, Godot ou Galaxy A15 nesta alteração; foi feita apenas validação estática de sintaxe JavaScript.
+
+
 **Build atual: Cidade Inicial 0.17**
 
 Protótipo independente para feedback de jogadores. O projeto principal continua em Godot 4/GDScript; esta demonstração Canvas 2D não substitui a arquitetura nem a qualidade final do jogo.
