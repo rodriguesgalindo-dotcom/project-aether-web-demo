@@ -124,7 +124,7 @@ function attack(){
  player.attack=.28;player.cd=(weapon.id==='bow'?.62:weapon.id==='staff'?.54:weapon.id==='stick'?.58:.43)*(hasSkill('quick_hands')?.92:1);
  if(ranged){
   const angle=player.face,speed=weapon.id==='bow'?520:360;
-  projectiles.push({x:player.x+Math.cos(angle)*28,y:player.y+Math.sin(angle)*28,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:1.15,style:attackStyle,damage:Math.round((weapon.damage+mastery.attack.rank*2)*(hasSkill('keen_edge')?1.08:1)*(attackStyle==='magic'&&hasSkill('ether_surge')?1.08:1)*(attackStyle==='ranged'&&mastery.styles.ranged.evolution==='pierce'?1.1:attackStyle==='magic'&&mastery.styles.magic.evolution==='channel'?1.1:1))+(companion.rescued&&companion.blessing>0?Math.round(weapon.damage*.15):0),kind:weapon.id==='bow'?'arrow':'arcane',hit:false});
+  projectiles.push({x:player.x+Math.cos(angle)*28,y:player.y+Math.sin(angle)*28,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:1.15,style:attackStyle,damage:Math.round((weapon.damage+mastery.attack.rank*2)*(attackStyle==='melee'&&(playerProfile.classId==='warrior'||playerProfile.classId==='vanguard')?1.08:1)*(attackStyle==='ranged'&&playerProfile.classId==='ranger'?1.08:1)*(attackStyle==='magic'&&(playerProfile.classId==='arcanist'||playerProfile.classId==='cleric')?1.08:1)*(hasSkill('keen_edge')?1.08:1)*(attackStyle==='magic'&&hasSkill('ether_surge')?1.08:1)*(attackStyle==='ranged'&&mastery.styles.ranged.evolution==='pierce'?1.1:attackStyle==='magic'&&mastery.styles.magic.evolution==='channel'?1.1:1))+(companion.rescued&&companion.blessing>0?Math.round(weapon.damage*.15):0),kind:weapon.id==='bow'?'arrow':'arcane',hit:false});
   return;
  }
  hitProps();
