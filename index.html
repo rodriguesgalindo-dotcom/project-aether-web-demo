@@ -75,7 +75,7 @@ function renderLoadout(){const wg=$('weaponChoices');wg.innerHTML='';for(const w
 const grid=$('auraChoices');grid.innerHTML='';for(const a of AURAS){const b=document.createElement('button');b.className='aura-card'+(has(a.id)?' selected':'');b.innerHTML='<i>'+a.icon+'</i><b>'+a.name+'</b><span>'+a.desc+'</span>';b.onclick=()=>{const old=equipped.findIndex(x=>x.id===a.id);if(old>=0){equipped.splice(old,1)}else if(equipped.length<3){equipped.push(a)}else{equipped[selectedSlot]=a}selectedSlot=Math.min(equipped.length,2);renderLoadout()};grid.appendChild(b)}}
 loadPlayerProfile();loadStyleMastery();loadSkillTree();loadCharacterProgression();
 document.querySelectorAll('[data-gender]').forEach(b=>b.addEventListener('click',()=>{playerProfile.appearance=b.dataset.gender;updateCreatorPreview()}));
-$('creatorClass').addEventListener('change',e=>{playerProfile.classId=e.target.value});
+
 $('creatorSkin').addEventListener('change',e=>{playerProfile.skin=e.target.value});
 $('creatorHair').addEventListener('change',e=>{playerProfile.hair=e.target.value});
 $('creatorConfirm').addEventListener('click',confirmPlayerProfile);
