@@ -255,8 +255,8 @@ function drawFortressWalls(){
 }
 function drawTownNPCs(){
  for(const n of townNpcs){const q=iso(n.x,n.y);c.save();c.translate(q.x,q.y);ell(0,3,20,7,'#070d0a99');let rendered=false;
-  if(n.id==='saelen'&&saelenAtlas.complete&&saelenAtlas.naturalWidth===756){const frame=Math.floor(performance.now()/420)%4;c.drawImage(saelenAtlas,frame*189,0,189,210,-34,-96,68,96);rendered=true}
-  else if(n.id==='celene'&&clericAtlas.complete&&clericAtlas.naturalWidth===756){const frame=Math.floor(performance.now()/460)%6;c.drawImage(clericAtlas,frame*126,0,126,168,-31,-88,62,88);rendered=true}
+  if(n.id==='saelen'&&saelenAtlas.complete&&saelenAtlas.naturalWidth===756){const frame=Math.floor(performance.now()/420)%4;const frameW=189,frameH=210,drawH=96,drawW=(frameW/frameH)*drawH;c.drawImage(saelenAtlas,frame*frameW,0,frameW,frameH,-drawW/2,-drawH,drawW,drawH);rendered=true}
+  else if(n.id==='celene'&&clericAtlas.complete&&clericAtlas.naturalWidth===756){const frame=Math.floor(performance.now()/460)%6;const frameW=126,frameH=168,drawH=88,drawW=(frameW/frameH)*drawH;c.drawImage(clericAtlas,frame*frameW,0,frameW,frameH,-drawW/2,-drawH,drawW,drawH);rendered=true}
   if(!rendered&&n.id==='ilyria'){poly([{x:-13,y:-47},{x:-12,y:-17},{x:12,y:-17},{x:13,y:-47},{x:0,y:-57}],n.color,'#c39a77');poly([{x:-12,y:-49},{x:-9,y:-63},{x:0,y:-68},{x:10,y:-61},{x:12,y:-48}],'#49352e','#c39a77');ell(0,-52,8,9,'#c69b7d');limb(-12,-42,-17,-19,7,'#9b8b70');limb(12,-42,17,-19,7,'#9b8b70');limb(-7,-17,-9,0,7,'#41352e');limb(7,-17,9,0,7,'#41352e');limb(15,-35,24,-11,4,'#9d9d91')}
   else if(!rendered){poly([{x:-12,y:-48},{x:-10,y:-16},{x:10,y:-16},{x:12,y:-48},{x:0,y:-58}],n.color,'#9caa7d');ell(0,-53,8,9,'#b58e6b');limb(-9,-42,-14,-21,6,n.color);limb(9,-42,14,-21,6,n.color);limb(-7,-16,-9,0,7,'#3b342a');limb(7,-16,9,0,7,'#3b342a')}
   c.fillStyle='#e6d5b1';c.font='bold 10px system-ui';c.textAlign='center';c.fillText(n.name,0,-105);c.fillStyle='#c5b895';c.font='8px system-ui';c.fillText(n.role.toUpperCase(),0,-94);c.restore();
@@ -305,7 +305,7 @@ function drawCompanion(){
   if(companion.running){const f=Math.floor(companion.anim*1.05)%9;row=f<5?4:5;frame=f<5?f:f-5}
   else if(companion.moving){const f=Math.floor(companion.anim*1.05)%11;row=f<6?2:3;frame=f<6?f:f-6}
   else{row=0;frame=Math.floor(companion.anim*.22)%6}
-  c.imageSmoothingEnabled=true;c.drawImage(img,frame*cw,row*ch,cw,ch,-45,-112,90,112);
+  c.imageSmoothingEnabled=true;const drawW=(cw/ch)*112;c.drawImage(img,frame*cw,row*ch,cw,ch,-drawW/2,-112,drawW,112);
  }else{poly([{x:-10,y:-43},{x:-17,y:-27},{x:-13,y:-3},{x:13,y:-3},{x:17,y:-27},{x:10,y:-43}],'#d7d0bd','#8d876f');ell(0,-49,8,9,'#c8a982');poly([{x:-10,y:-54},{x:0,y:-65},{x:10,y:-54}],'#e7dfca','#b4a88e')}
  if(companion.actionTime>0){c.globalAlpha=.72;c.strokeStyle=companion.action==='heal'?'#9be8c2':'#e7d08a';c.lineWidth=2.5;c.beginPath();c.ellipse(0,-52,37,49,0,0,Math.PI*2);c.stroke();c.globalAlpha=1}
  c.fillStyle='#e5d3a4';c.font='10px system-ui';c.textAlign='center';c.fillText('✚',0,-119);c.restore();
@@ -373,7 +373,7 @@ function drawHumanoidSprite(e){
  const cellW=img.naturalWidth/6,cellH=img.naturalHeight/8,sw=cellW,sh=cellH;
  const size=e.archetype==='archer'?112:e.archetype==='mage'?108:110;
  c.save();c.imageSmoothingEnabled=true;if(e.x>player.x)c.scale(-1,1);
- c.drawImage(img,frame*sw,seq.row*cellH,sw,sh,-size/2,-size,size,size);c.restore();return true;
+ const drawW=(sw/sh)*size;c.drawImage(img,frame*sw,seq.row*cellH,sw,sh,-drawW/2,-size,drawW,size);c.restore();return true;
 }
 function drawOriginalMonster(e){
  if(e.faction==='raider'&&drawHumanoidSprite(e))return;
