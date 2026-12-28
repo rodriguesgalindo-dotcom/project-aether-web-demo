@@ -1,3 +1,11 @@
+## Build 0.48 — bloqueio de prancha de apresentação no runtime
+
+- A revisão visual confirmou que `city_guard_base_idle.png` é uma prancha composta: contém numeração de quadros e fundo de apresentação incorporados. O recorte de uma célula não produz um sprite limpo.
+- A prancha foi retirada do carregamento e da renderização da cidade. O PNG original permanece preservado; nenhum chroma key, apagamento de fundo ou recorte destrutivo foi aplicado.
+- Foi adicionado `tools/asset_pipeline/audit-png-alpha.mjs`, que decodifica PNG RGBA8 e mede transparência real por pixel para as folhas-fonte prioritárias. A validação automática agora executa essa auditoria.
+- **Próximo bloqueio visual:** medir regiões reais das folhas, excluir títulos/numeração/fundos, validar alpha e pivôs e só então publicar frames individuais. Nenhuma prancha de apresentação deve ser tratada como sprite pronto.
+- Esta correção não declara a arte final integrada. A demo continua com elementos provisórios onde ainda não há frames artísticos limpos e aprovados.
+
 # Project Aether — Web Demo
 
 ## Build 0.47 — primeiro guarda artístico ligado ao runtime
