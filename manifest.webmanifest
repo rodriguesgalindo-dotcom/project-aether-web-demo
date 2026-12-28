@@ -1,0 +1,23 @@
+{
+  "name": "Project Aether — Bastião de Aether",
+  "short_name": "Project Aether",
+  "description": "Demo jogável de Project Aether",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "landscape",
+  "background_color": "#101613",
+  "theme_color": "#101613",
+  "icons": [
+    {
+      "src": "./assets/aether-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
