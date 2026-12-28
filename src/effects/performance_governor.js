@@ -1,0 +1,51 @@
+export class PerformanceGovernor {
+  constructor({ lighting, particles, onLightingResize }) {
+    this.lighting = lighting;
+    this.particles = particles;
+    this.onLightingResize = onLightingResize;
+
+    this.tier = 0;
+    this.samples = [];
+    this.lastTierChangeMs = 0;
+    this.fps = 60;
+    this.frameMs = 16.7;
+  }
+
+  recordFrame(realDtSec, nowMs) {
+    const dtMs = realDtSec * 1000;
+    this.samples.push(dtMs);
+    if (this.samples.length > 45) this.samples.shift();
+
+    const avgMs = this.samples.reduce((a, b) => a + b, 0) / this.samples.length;
+    this.frameMs = avgMs;
+    this.fps = avgMs > 0 ? Math.min(120, Math.round(1000 / avgMs)) : 60;
+
+    if (nowMs - this.lastTierChangeMs < 2500) return;
+
+    if (avgMs > 24 && this.tier < 2) {
+      this.applyTier(this.tier + 1, nowMs);
+    } else if (avgMs < 15.5 && this.tier > 0 && this.samples.length >= 45) {
+      this.applyTier(this.tier - 1, nowMs);
+    }
+  }
+
+  applyTier(nextTier, nowMs) {
+    this.tier = nextTier;
+    this.lastTierChangeMs = nowMs;
+
+    if (nextTier === 0) {
+      this.particles.budgetScale = 1.0;
+      this.lighting.maxLights = 14;
+      this.lighting.scale = 0.5;
+    } else if (nextTier === 1) {
+      this.particles.budgetScale = 0.6;
+      this.lighting.maxLights = 8;
+      this.lighting.scale = 0.38;
+    } else {
+      this.particles.budgetScale = 0.3;
+      this.lighting.maxLights = 4;
+      this.lighting.scale = 0.25;
+    }
+    this.onLightingResize?.();
+  }
+}
