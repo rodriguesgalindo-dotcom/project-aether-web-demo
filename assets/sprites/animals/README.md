@@ -27,4 +27,4 @@ Todos os spritesheets abaixo têm 756 × 1344 px. A descrição inicial indica t
 
 ## Estado
 
-**Assets encontrados no pacote original e identificados no catálogo técnico.** A presença no ZIP não significa que já estejam extraídos, carregados ou animados no jogo. Integração visual e validação continuam pendentes.
+**Assets encontrados no pacote original e identificados no catálogo técnico.** As sete folhas têm fundos/textos de apresentação visíveis; extração de quadros, remoção de fundo com preservação de contornos e validação de animações continuam pendentes. Não estão integradas como sprites transparentes reais.
