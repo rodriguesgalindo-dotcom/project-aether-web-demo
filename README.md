@@ -1,5 +1,13 @@
 # Project Aether — Web Demo
 
+## Correção de inicialização móvel — 0.20
+
+- A inicialização não depende mais do download do atlas de monstros para liberar a entrada no jogo.
+- Os atlas de criaturas, humanoides e Celene são carregados em segundo plano; se algum falhar, a demonstração continua com os desenhos de compatibilidade já existentes.
+- A apresentação foi simplificada para Canvas 2D direto, evitando falhas de criação de contexto WebGL e compilação de shaders em navegadores móveis/GPU de entrada.
+- O JavaScript inline foi validado por compilação sintática após a alteração.
+- **Validação pendente:** ainda é necessário abrir e jogar no Chrome real do Samsung Galaxy A15. O sucesso do deploy do GitHub Pages não equivale a teste de execução no aparelho.
+
 ## Criação e progressão do Adventurer — 0.19
 
 - O jogador cria o Adventurer por nome e aparência, mas começa **sem classe**. A classe não aparece como escolha durante a criação.
