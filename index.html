@@ -478,8 +478,8 @@ function draw(now=performance.now()){
  const ctx=c;
  ctx.save();ctx.setTransform(D,0,0,D,0,0);ctx.clearRect(0,0,W,H);
  // Terreno e base urbana usam o mesmo referencial da câmera.
- const camera=worldToScreen(player.x,player.y);
- ctx.save();ctx.translate(camera.x,camera.y);ground();drawTown();
+ const camera=iso(player.x,player.y);
+ ctx.save();ctx.translate(W*.5-camera.x+screenShake.offsetX,H*.53-camera.y+screenShake.offsetY);ground();drawTown();
  // Fila global: árvores/rochas, construções, NPCs, inimigos, fauna e jogador.
  const buckets=[];
  const add=(item,render)=>buckets.push([{...item,render}]);
