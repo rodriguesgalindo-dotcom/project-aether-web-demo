@@ -31,6 +31,25 @@
 <div class="toast" id="toast" hidden></div><div class="creator-modal" id="classModal" hidden><section class="creator-window"><div class="eyebrow">MISSÃO INTRODUTÓRIA CONCLUÍDA</div><h2>Escolha seu caminho</h2><p class="sub">A classe define ferramentas iniciais, não limita sua árvore passiva. Você poderá construir combinações híbridas.</p><div class="weapon-grid"><button class="weapon-card" data-class="vanguard"><b>⚔ Guardião</b><span>Resistência, bloqueio e combate próximo.</span></button><button class="weapon-card" data-class="warrior"><b>⚔ Guerreiro</b><span>Armas marciais, pressão corpo a corpo e resistência; desbloqueado pela missão de Ilyria.</span></button><button class="weapon-card" data-class="ranger"><b>➶ Patrulheiro</b><span>Precisão, mobilidade e ataques à distância.</span></button><button class="weapon-card" data-class="arcanist"><b>✧ Arcanista</b><span>Conjuração, controle e energia arcana.</span></button><button class="weapon-card" data-class="cleric"><b>✚ Clérigo</b><span>Fé, proteção e restauração; desbloqueado pela missão de Celene.</span></button></div><p class="note">A escolha pode ser revista futuramente por um sistema de redefinição. Ainda não está disponível nesta demo.</p></section></div>
 <script>
 (()=>{'use strict';
+window.addEventListener('error',event=>{
+ const screen=document.getElementById('boot-screen'),button=document.getElementById('boot-start'),progress=document.getElementById('boot-progress');
+ if(!screen||!button)return;
+ screen.hidden=false;if(progress)progress.hidden=false;
+ const status=document.getElementById('boot-status'),error=document.getElementById('boot-error');
+ if(status)status.textContent='Falha inesperada ao preparar o jogo.';
+ if(error)error.textContent=(event.message||'Erro de execução')+' — toque para recarregar.';
+ button.hidden=false;button.disabled=false;button.textContent='RECARREGAR PROJECT AETHER';
+ button.onclick=()=>location.reload();
+});
+window.addEventListener('unhandledrejection',event=>{
+ const screen=document.getElementById('boot-screen'),button=document.getElementById('boot-start'),progress=document.getElementById('boot-progress');
+ if(!screen||!button)return;
+ screen.hidden=false;if(progress)progress.hidden=false;
+ const status=document.getElementById('boot-status'),error=document.getElementById('boot-error');
+ if(status)status.textContent='Uma operação de inicialização falhou.';
+ if(error)error.textContent=String(event.reason&&event.reason.message||event.reason||'Falha desconhecida');
+ button.hidden=false;button.disabled=false;button.textContent='TENTAR NOVAMENTE';
+});
 const canvas=document.querySelector('#world'),sceneCanvas=document.createElement('canvas'),c=sceneCanvas.getContext('2d',{alpha:false});let gl=null,glProgram=null,glTexture=null,glBuffer=null,glLocations=null,webglReady=false,fallback2d=null,running=false,immersiveFullscreen=false;let W=0,H=0,D=1;
 const VERTEX_SHADER=`attribute vec2 a_position;varying vec2 v_uv;void main(){v_uv=a_position*0.5+0.5;gl_Position=vec4(a_position,0.0,1.0);}`;
 const FRAGMENT_SHADER=`precision mediump float;uniform sampler2D u_scene;uniform vec2 u_resolution;uniform float u_time;varying vec2 v_uv;void main(){vec2 uv=vec2(v_uv.x,1.0-v_uv.y);vec4 src=texture2D(u_scene,uv);vec3 col=src.rgb;col=(col-0.5)*1.035+0.5;col.r*=1.018;col.b*=0.985;float d=distance(v_uv,vec2(0.5));float vignette=1.0-smoothstep(0.28,0.78,d)*0.17;float grain=fract(sin(dot(gl_FragCoord.xy+u_time,vec2(12.9898,78.233)))*43758.5453)-0.5;col*=vignette;col+=grain*0.009;gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`;
@@ -407,7 +426,7 @@ async function loadImageWithByteProgress(asset){
  }finally{clearTimeout(timeout)}
 }
 let gamePrepared=false;
-async function boot(){if(bootStarted||gamePrepared)return;bootStarted=true;transferLoaded=0;transferTotal=0;transferUnknown=0;transferComplete=0;transferHeaderCount=0;$('boot-progress').hidden=false;$('boot-start').hidden=true;$('boot-error').textContent='';try{updateTransferProgress('Preparando o motor gráfico…');initWebGL();updateTransferProgress('Shaders prontos. Carregando texturas…');await Promise.all(bootAssets.map(loadImageWithByteProgress));if(transferUnknown===0&&transferTotal>0&&transferLoaded<transferTotal)throw new Error('A transferência das texturas não foi concluída.');if(!actorAtlasReady())throw new Error('A folha principal de sprites não tem as dimensões esperadas (1536 × 1024).');updateTransferProgress('Texturas decodificadas. Preparando a primeira imagem…');renderSkillTree();refresh();last=performance.now();draw();if(transferUnknown===0&&transferTotal>0){transferLoaded=transferTotal;updateTransferProgress('Carregamento concluído. Preparando entrada…')}const music=$('title-music');if(music){music.load();try{await Promise.race([new Promise(resolve=>{if(music.readyState>=2)return resolve();music.addEventListener('canplay',resolve,{once:true});music.addEventListener('error',resolve,{once:true})}),new Promise(resolve=>setTimeout(resolve,7000))])}catch(error){console.warn('[Aether] Pré-carregamento de áudio indisponível.',error)}}$('boot-progress').hidden=true;$('boot-status').textContent='';$('boot-start').hidden=false;gamePrepared=true;bootStarted=false}catch(error){console.error('[Aether WebGL boot]',error);showBootError(error&&error.message?error.message:String(error));bootStarted=false}}
+async function boot(){if(bootStarted||gamePrepared)return;bootStarted=true;transferLoaded=0;transferTotal=0;transferUnknown=0;transferComplete=0;transferHeaderCount=0;$('boot-progress').hidden=false;$('boot-start').hidden=true;$('boot-error').textContent='';try{updateTransferProgress('Preparando o motor gráfico…');initWebGL();updateTransferProgress('Shaders prontos. Carregando texturas…');const assetResults=await Promise.allSettled(bootAssets.map(loadImageWithByteProgress));const failedAssets=assetResults.map((r,i)=>r.status==='rejected'?bootAssets[i].name:null).filter(Boolean);if(!actorAtlasReady())throw new Error('A textura essencial do mundo não carregou. Verifique a conexão e tente novamente.');if(failedAssets.length)console.warn('[Aether] Recursos opcionais indisponíveis; seguindo com renderização de compatibilidade:',failedAssets);updateTransferProgress('Texturas decodificadas. Preparando a primeira imagem…');renderSkillTree();refresh();last=performance.now();draw();if(transferUnknown===0&&transferTotal>0){transferLoaded=transferTotal;updateTransferProgress('Carregamento concluído. Preparando entrada…')}const music=$('title-music');if(music){music.load();try{await Promise.race([new Promise(resolve=>{if(music.readyState>=2)return resolve();music.addEventListener('canplay',resolve,{once:true});music.addEventListener('error',resolve,{once:true})}),new Promise(resolve=>setTimeout(resolve,7000))])}catch(error){console.warn('[Aether] Pré-carregamento de áudio indisponível.',error)}}$('boot-progress').hidden=true;$('boot-status').textContent='';$('boot-start').hidden=false;gamePrepared=true;bootStarted=false}catch(error){console.error('[Aether WebGL boot]',error);showBootError(error&&error.message?error.message:String(error));bootStarted=false}}
 
 document.addEventListener('fullscreenchange',()=>{if(running&&immersiveFullscreen&&!isFullscreen()){running=false;showBootError('A tela cheia foi encerrada. Recarregue o atalho para reiniciar em tela cheia horizontal.')}});
 window.addEventListener('resize',()=>{if(running&&!isLandscape()){running=false;showBootError('A orientação mudou para vertical. Gire o aparelho para paisagem.')}});window.addEventListener('orientationchange',()=>{if(running&&!isLandscape()){running=false;showBootError('A orientação mudou para vertical. Gire o aparelho para paisagem.')}});
@@ -427,10 +446,26 @@ $('boot-start').addEventListener('click',async()=>{
  if(bootStarted)return;
  if(!gamePrepared){boot();return}
  button.disabled=true;button.textContent='INICIANDO…';
- // Iniciar áudio diretamente no gesto do usuário, após o carregamento completo.
- if(music){music.volume=.38;music.muted=false;try{music.currentTime=0;const playback=music.play();if(playback&&typeof playback.then==='function')await playback}catch(audioError){console.warn('[Aether] Reprodução de música bloqueada ou indisponível.',audioError);bootStatus('O navegador bloqueou o áudio. Toque novamente para ativar a música.');button.disabled=false;button.textContent='ATIVAR MÚSICA E INICIAR';return}}
- await requestGameDisplay();
- last=performance.now();running=true;$('boot-screen').hidden=true;requestAnimationFrame(frame);
+ // Solicitar tela cheia e iniciar áudio ainda dentro do gesto; nenhum deles pode bloquear o jogo.
+ const displayPromise=requestGameDisplay();
+ let audioFailed=false;
+ if(music){
+  music.volume=.38;music.muted=false;
+  try{
+   music.currentTime=0;
+   const playback=music.play();
+   if(playback&&typeof playback.then==='function'){
+    await Promise.race([playback,new Promise(resolve=>setTimeout(resolve,2500))]);
+   }
+  }catch(audioError){
+   audioFailed=true;
+   console.warn('[Aether] Áudio indisponível; entrada no jogo continuará normalmente.',audioError);
+  }
+ }
+ await displayPromise;
+ last=performance.now();running=true;$('boot-screen').hidden=true;
+ draw();requestAnimationFrame(frame);
+ if(audioFailed)toast('JOGO INICIADO · ÁUDIO BLOQUEADO PELO NAVEGADOR');
 });
 try{renderSkillTree();refresh()}catch(uiError){console.error("[Aether UI initialization]",uiError)}
 boot();
