@@ -1,0 +1,62 @@
+import fs from 'node:fs';
+import zlib from 'node:zlib';
+
+const files = [
+  'assets/sprites/characters/adventurer/source/1798334710551.png',
+  'assets/sprites/characters/adventurer/source/1798334714929.png',
+  'assets/sprites/characters/adventurer/source/1798334718085.png',
+  'assets/sprites/characters/adventurer/source/1798334722265.png',
+  'assets/sprites/characters/city_guards/city_guard_base_idle.png',
+  'assets/sprites/characters/saelen/animations/saelen_directional_movement_atlas.png',
+  'assets/sprites/companions/cleric_nun_sheet.png'
+];
+
+function paeth(a, b, c) {
+  const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+  return pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+}
+function inspect(file) {
+  const png = fs.readFileSync(file);
+  const signature = Buffer.from([137,80,78,71,13,10,26,10]);
+  if (!png.subarray(0,8).equals(signature)) throw new Error('PNG inválido: ' + file);
+  let width=0,height=0,bitDepth=0,colorType=0,interlace=0;
+  const idat=[];
+  for(let p=8;p<png.length;){
+    const length=png.readUInt32BE(p),type=png.toString('ascii',p+4,p+8),data=png.subarray(p+8,p+8+length);
+    if(type==='IHDR'){width=data.readUInt32BE(0);height=data.readUInt32BE(4);bitDepth=data[8];colorType=data[9];interlace=data[12]}
+    if(type==='IDAT')idat.push(data);
+    p+=12+length;
+    if(type==='IEND')break;
+  }
+  if(bitDepth!==8 || colorType!==6 || interlace!==0) {
+    return {file,width,height,bitDepth,colorType,alphaVerified:false,status:'unsupported_png_layout'};
+  }
+  const raw=zlib.inflateSync(Buffer.concat(idat)),stride=width*4;
+  let prev=Buffer.alloc(stride),pos=0,transparent=0,partial=0,opaque=0;
+  let minX=width,minY=height,maxX=-1,maxY=-1;
+  for(let y=0;y<height;y++){
+    const filter=raw[pos++],row=Buffer.allocUnsafe(stride);
+    for(let i=0;i<stride;i++){
+      const x=raw[pos++],a=i>=4?row[i-4]:0,b=prev[i],c=i>=4?prev[i-4]:0;
+      const pred=filter===0?0:filter===1?a:filter===2?b:filter===3?Math.floor((a+b)/2):filter===4?paeth(a,b,c):null;
+      if(pred===null)throw new Error('PNG filter desconhecido em '+file);
+      row[i]=(x+pred)&255;
+    }
+    for(let x=0;x<width;x++){
+      const alpha=row[x*4+3];
+      if(alpha===0)transparent++;
+      else {if(alpha<255)partial++;else opaque++;if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y}
+    }
+    prev=row;
+  }
+  const total=width*height,ratio=transparent/total;
+  return {file,width,height,bitDepth,colorType,alphaVerified:true,transparentPixels:transparent,partialAlphaPixels:partial,opaquePixels:opaque,transparentRatio:Number(ratio.toFixed(5)),visibleBounds:maxX<0?null:[minX,minY,maxX+1,maxY+1],status:transparent>0?'pixel_transparency_present':'alpha_channel_fully_opaque'};
+}
+let blocked=0;
+for(const file of files){
+  if(!fs.existsSync(file))throw new Error('Fonte PNG obrigatória ausente: '+file);
+  const result=inspect(file);
+  if(result.status==='alpha_channel_fully_opaque')blocked++;
+  console.log(JSON.stringify(result));
+}
+console.log('PNG alpha audit complete; opaque source sheets requiring manual review: '+blocked+'/'+files.length);
