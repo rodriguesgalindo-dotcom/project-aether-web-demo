@@ -1,5 +1,12 @@
 # Project Aether — Web Demo
 
+## Build 0.46 — auditoria de sprites e diagnóstico de carregamento
+
+- Os caminhos referenciados no runtime, no `sw.js` e nos manifestos foram comparados com a árvore versionada. Nenhuma referência local de sprite verificada apresenta divergência de caminho ou capitalização.
+- As seis folhas carregadas pelo runtime validam `naturalWidth` e `naturalHeight`; falhas informam nome, URL, dimensões e erro no console. A lista de recursos com `naturalWidth === 0` é separada.
+- Nenhum arquivo foi renomeado porque não foi encontrada divergência de nome. `assets/sprites/animals/` contém somente README, sem imagens de animais nesta branch.
+- Relatório completo: `docs/art/SPRITE_PATH_AUDIT_2026-12-28.md`.
+
 ## Plataforma principal de navegador — 0.21
 
 A versão web passa a ser a plataforma principal de desenvolvimento e execução do Project Aether. O jogo deve abrir e ser jogável diretamente nesta página, com controles de toque e sem exigir computador, editor Godot ou instalação de arquivos no celular.
