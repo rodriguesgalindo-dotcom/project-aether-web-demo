@@ -336,8 +336,8 @@ function drawTownNPC(n){const q=iso(n.x,n.y);c.save();c.translate(q.x,q.y);ell(0
 function drawCityGuard(n){
  const img=cityGuardAtlas;if(!img.complete||img.naturalWidth!==756||img.naturalHeight!==1344)return;
  const q=iso(n.x,n.y);c.save();c.translate(q.x,q.y);ell(0,3,20,7,'#070d0a99');
- // Folha 756x1344: célula inicial 126x168. Mantém pose estática até o mapa de quadros ser validado.
- c.imageSmoothingEnabled=true;c.drawImage(img,0,0,126,168,-31.5,-84,63,84);
+ // Inspeção visual confirmou uma grade 4x3: célula inicial 189x448. Mantém pose estática até mapear as sequências.
+ c.imageSmoothingEnabled=true;c.drawImage(img,0,0,189,448,-22,-96,44,96);
  c.fillStyle='#e6d5b1';c.font='bold 9px system-ui';c.textAlign='center';c.fillText(n.name,0,-91);c.restore();
 }
 function drawTown(){

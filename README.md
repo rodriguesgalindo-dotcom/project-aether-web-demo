@@ -7,7 +7,7 @@
 - O personagem de cabelo escuro permanece separado de Saelen. O guarda é identificado apenas pelo posto, pois as quatro variantes recoloridas ainda não existem.
 - A folha idle é a única deste pacote pré-carregada nesta build; as quatro folhas de ação permanecem fora do boot até o mapeamento de quadros e sua integração.
 - As quatro páginas-fonte originais do Adventurer (masculino e feminino) foram copiadas intactas para `assets/sprites/characters/adventurer/source/`, junto do manifesto e instruções de extração. Elas não são carregadas no boot nem usadas como sprites de jogo até que os quadros sejam recortados e validados.
-- O recorte usa a célula inicial 126×168 como contrato provisório do atlas; a inspeção visual de todos os quadros, alpha e pivôs ainda precisa ser feita antes de animar ou escalar o elenco.
+- A inspeção visual da folha idle confirmou uma grade aparente de 4×3 (células de 189×448); o runtime usa apenas a primeira célula em pose estática. A sequência das demais folhas, a transparência pixel a pixel e os pivôs ainda precisam ser validados antes de animar o elenco.
 
 
 ## Build 0.46 — auditoria de sprites e diagnóstico de carregamento
