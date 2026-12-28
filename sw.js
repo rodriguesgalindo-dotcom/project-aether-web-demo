@@ -1,5 +1,5 @@
-const CACHE_NAME='aether-web-v028';
-const APP_SHELL=['./','./index.html','./manifest.webmanifest','./assets/aether-icon.svg','./assets/sprites/title_screen/1798422238288.jpg'];
+const CACHE_NAME='aether-web-v029';
+const APP_SHELL=['./','./index.html','./manifest.webmanifest','./assets/aether-icon.svg','./assets/sprites/title_screen/1798422238288.jpg','./src/effects/hitstop.js'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE_NAME);
@@ -36,7 +36,7 @@ self.addEventListener('fetch',event=>{
   })());
   return;
  }
- if(!/\.(?:png|svg|webmanifest)$/i.test(url.pathname))return;
+ if(!/\.(?:png|svg|webmanifest|js)$/i.test(url.pathname))return;
  event.respondWith((async()=>{
   const cached=await caches.match(request);
   if(cached)return cached;
