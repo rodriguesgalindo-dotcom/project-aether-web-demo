@@ -1,0 +1,44 @@
+{
+  "asset_identity": "city_guard_base",
+  "source_files": [
+    "city_guard_base_idle.png",
+    "city_guard_base_check_idle.png",
+    "city_guard_base_bow_movement.png",
+    "city_guard_base_dagger_movement.png",
+    "city_guard_base_equipment.png"
+  ],
+  "source_identity_note": "Reaproveitamento do personagem masculino de cabelo escuro que veio nomeado incorretamente como saelen_*. Não é Saelen.",
+  "saelen_rule": "Saelen oficial permanece exclusivamente o personagem masculino de cabelo branco. Nenhum arquivo deste pacote deve ser usado como Saelen.",
+  "role": "Guarda da cidade",
+  "variants": [
+    {
+      "id": "guard_darian_voss",
+      "name": "Darian Voss",
+      "hair": "castanho-escuro",
+      "uniform": "azul-marinho e couro castanho",
+      "rank": "guarda veterano"
+    },
+    {
+      "id": "guard_tomas_avel",
+      "name": "Tomas Avel",
+      "hair": "castanho-avermelhado",
+      "uniform": "vinho escuro e couro grafite",
+      "rank": "guarda de patrulha"
+    },
+    {
+      "id": "guard_edrik_solan",
+      "name": "Edrik Solan",
+      "hair": "castanho-claro",
+      "uniform": "verde-petróleo e couro ocre",
+      "rank": "guarda do portão"
+    },
+    {
+      "id": "guard_marek_dorn",
+      "name": "Marek Dorn",
+      "hair": "loiro-escuro",
+      "uniform": "cinza-carvão e detalhes ferrugem",
+      "rank": "guarda da praça"
+    }
+  ],
+  "implementation_note": "As quatro identidades são variações planejadas do mesmo conjunto-base. Até serem produzidas folhas recoloridas e recortadas com validação de todos os quadros, não duplicar a folha original fingindo que as variações visuais já existem."
+}
