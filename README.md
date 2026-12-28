@@ -1,5 +1,15 @@
 # Project Aether — Web Demo
 
+## Plataforma principal de navegador — 0.21
+
+A versão web passa a ser a plataforma principal de desenvolvimento e execução do Project Aether. O jogo deve abrir e ser jogável diretamente nesta página, com controles de toque e sem exigir computador, editor Godot ou instalação de arquivos no celular.
+
+- A entrada no jogo não aguarda a resposta do áudio nem o pedido de tela cheia/orientação; permissões recusadas não bloqueiam a partida.
+- O site registra um Service Worker para oferecer abertura posterior mais resiliente e cache local de imagens/recursos estáticos já visitados.
+- A primeira visita ainda exige conexão para baixar a página e os recursos; a disponibilidade offline depende do que já foi armazenado pelo navegador.
+- A versão continua usando Canvas 2D e o ajuste móvel da build 0.20.
+- **Validação pendente:** abrir, iniciar e jogar no Chrome real do Samsung Galaxy A15. Deploy bem-sucedido e verificação sintática não substituem esse teste.
+
 ## Correção de inicialização móvel — 0.20
 
 - A inicialização não depende mais do download do atlas de monstros para liberar a entrada no jogo.
@@ -20,9 +30,9 @@
 - A demo recebeu validação estática de sintaxe JavaScript; não houve teste em navegador real, Godot ou Galaxy A15. O combate da demo continua separado do runtime Godot do projeto principal.
 
 
-**Build atual: Cidade Inicial 0.17**
+**Build atual: Cidade Inicial 0.21**
 
-Protótipo independente para feedback de jogadores. O projeto principal continua em Godot 4/GDScript; esta demonstração Canvas 2D não substitui a arquitetura nem a qualidade final do jogo.
+A versão web é a plataforma principal de execução e validação do Project Aether. O renderer atual é Canvas 2D; sistemas e recursos devem ser desenvolvidos e testados primeiro neste runtime, sem depender de PC ou do editor Godot.
 
 ## Cidade inicial 0.17 — remoção da arena
 
