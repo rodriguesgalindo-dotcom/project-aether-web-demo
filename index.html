@@ -474,7 +474,7 @@ $('boot-start').addEventListener('click',async()=>{
   }
  }
  await displayPromise;
- last=performance.now();running=true;$('boot-screen').hidden=true;$('music-toggle').hidden=false;
+ last=performance.now();running=true;$('boot-screen').hidden=true;$('music-toggle').hidden=false;$('saelen-talk').hidden=false;
  draw();requestAnimationFrame(frame);
  if(audioFailed)toast('JOGO INICIADO · TOQUE EM ♫ PARA ATIVAR A MÚSICA');
 });
