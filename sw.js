@@ -3,12 +3,18 @@ const APP_SHELL=['./','./index.html','./manifest.webmanifest','./assets/aether-i
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE_NAME);
-  await Promise.allSettled(APP_SHELL.map(async path=>{
+  const staged=await Promise.all(APP_SHELL.map(async path=>{
    const response=await fetch(path,{cache:'reload'});
-   if(response.ok)await cache.put(path,response);
+   if(!response.ok)throw new Error('Falha ao preparar recurso offline: '+path+' ('+response.status+')');
+   return [path,response];
   }));
+  for(const [path,response] of staged)await cache.put(path,response);
   await self.skipWaiting();
- })());
+ })().catch(async error=>{
+  await caches.delete(CACHE_NAME);
+  console.warn('[Aether SW] Atualização incompleta; mantendo o worker anterior.',error);
+  throw error;
+ }));
 });
 self.addEventListener('activate',event=>{
  event.waitUntil((async()=>{
