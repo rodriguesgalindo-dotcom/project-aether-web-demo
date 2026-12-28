@@ -10,6 +10,7 @@ export class PerformanceGovernor {
     this.lowLoadSinceMs = null;
     this.fps = 60;
     this.frameMs = 16.7;
+    this.applyTier(0, 0);
   }
 
   recordFrame(realDtSec, nowMs) {
