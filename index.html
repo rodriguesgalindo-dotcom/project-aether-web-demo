@@ -407,7 +407,7 @@ async function loadImageWithByteProgress(asset){
 async function boot(){if(bootStarted)return;bootStarted=true;transferLoaded=0;transferTotal=0;transferUnknown=0;transferComplete=0;transferHeaderCount=0;$('boot-progress').hidden=false;$('boot-error').textContent='';try{await requestGameDisplay();updateTransferProgress('Compilando e vinculando shaders WebGL…');initWebGL();updateTransferProgress('Shaders prontos. Iniciando transferência das texturas…');await Promise.all(bootAssets.map(loadImageWithByteProgress));if(transferUnknown===0&&transferTotal>0&&transferLoaded<transferTotal)throw new Error('A transferência das texturas não foi concluída.');if(!actorAtlasReady())throw new Error('A folha principal de sprites não tem as dimensões esperadas (1536 × 1024).');updateTransferProgress('Texturas recebidas e decodificadas. Preparando interface…');renderSkillTree();refresh();last=performance.now();if(immersiveFullscreen&&!isFullscreen())throw new Error('A tela cheia foi perdida durante a inicialização. Toque em TENTAR NOVAMENTE.');if(transferUnknown===0&&transferTotal>0){transferLoaded=transferTotal;updateTransferProgress('Carregamento concluído. Entrando no Bastião…')}running=true;$('boot-screen').hidden=true;const titleMusic=$('title-music');if(titleMusic){titleMusic.pause();titleMusic.currentTime=0}requestAnimationFrame(frame)}catch(error){console.error('[Aether WebGL boot]',error);showBootError(error&&error.message?error.message:String(error));bootStarted=false}}
 
 document.addEventListener('fullscreenchange',()=>{if(running&&immersiveFullscreen&&!isFullscreen()){running=false;showBootError('A tela cheia foi encerrada. Recarregue o atalho para reiniciar em tela cheia horizontal.')}});
-window.addEventListener('resize',()=>{if(running&&!isLandscape()){running=false;showBootError('A orientação mudou para vertical. Gire o aparelho para paisagem.')}else if(!running&&!bootStarted&&isLandscape())boot()});window.addEventListener('orientationchange',()=>{if(!running&&!bootStarted&&isLandscape())boot()});
+window.addEventListener('resize',()=>{if(running&&!isLandscape()){running=false;showBootError('A orientação mudou para vertical. Gire o aparelho para paisagem.')}});window.addEventListener('orientationchange',()=>{if(running&&!isLandscape()){running=false;showBootError('A orientação mudou para vertical. Gire o aparelho para paisagem.')}});
 canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();running=false;showBootError('O contexto WebGL foi perdido. Recarregue o atalho para tentar iniciar novamente.')},false);
 // Botão Voltar do Android/navegador: confirmar antes de sair.
 let exitPromptOpen=false;
@@ -419,10 +419,12 @@ window.addEventListener('popstate',()=>{showExitPrompt()});
 $('exit-cancel').addEventListener('click',hideExitPrompt);
 $('exit-confirm').addEventListener('click',()=>{exitPromptOpen=false;$('exit-dialog').hidden=true;try{window.close()}catch(error){};setTimeout(()=>{if(!document.hidden){$('exit-dialog').hidden=false;$('exit-title').textContent='COMO FECHAR O JOGO';$('exit-dialog').querySelector('p').textContent='O navegador não permitiu fechar a janela automaticamente. Use o botão Início ou a tela de aplicativos recentes do Android para fechar Project Aether.';$('exit-cancel').textContent='VOLTAR AO JOGO';$('exit-confirm').hidden=true;exitPromptOpen=true}},250)});
 window.addEventListener('keydown',event=>{if(event.key==='Escape'||event.key==='Backspace'){event.preventDefault();showExitPrompt()}});
-$('boot-start').addEventListener('click',async()=>{
+$('boot-start').addEventListener('click',()=>{
  const button=$('boot-start'),music=$('title-music');
+ if(bootStarted)return;
  button.disabled=true;button.textContent='INICIANDO…';
- if(music){music.volume=.32;try{await music.play()}catch(audioError){console.warn('[Aether] Reprodução de música bloqueada ou indisponível.',audioError)}}
+ // Áudio opcional: não aguardar rede/CDN para começar o jogo.
+ if(music){music.volume=.32;const playback=music.play();if(playback&&typeof playback.catch==='function')playback.catch(audioError=>console.warn('[Aether] Música indisponível; iniciando sem áudio.',audioError))}
  boot();
 });
 try{renderSkillTree();refresh()}catch(uiError){console.error("[Aether UI initialization]",uiError)}
