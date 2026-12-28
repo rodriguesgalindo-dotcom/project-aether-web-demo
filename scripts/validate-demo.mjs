@@ -21,7 +21,6 @@ for (const ref of refs) {
 }
 
 const required = [
-  'assets/sprites/characters/city_guards/city_guard_base_idle.png',
   'assets/sprites/characters/adventurer/asset_manifest.json',
   'assets/sprites/characters/adventurer/source/1798334710551.png',
   'assets/sprites/characters/adventurer/source/1798334714929.png',
@@ -31,13 +30,14 @@ const required = [
 for (const file of required) {
   if (!fs.existsSync(file)) throw new Error('Fonte obrigatória ausente: ' + file);
 }
-if (!html.includes('function drawCityGuard') || !html.includes('cityGuardAtlas')) {
-  throw new Error('Integração do guarda não está ligada ao renderer');
+if (html.includes('cityGuardAtlas') || html.includes('drawCityGuard')) {
+  throw new Error('Prancha de guarda com fundo/numeração não pode ser carregada como sprite de jogo');
 }
 if (!sw.includes('aether-web-v047')) throw new Error('Cache do service worker não corresponde à build 0.47');
 
 console.log('Project Aether validation OK');
 console.log('Inline JavaScript: syntax OK');
 console.log('Local image references checked: ' + refs.size);
-console.log('Guard runtime link: OK');
+console.log('Guard presentation sheet excluded from runtime pending clean extraction: OK');
 console.log('Adventurer source pages: 4/4');
+execFileSync(process.execPath, ['tools/asset_pipeline/audit-png-alpha.mjs'], { stdio: 'inherit' });
