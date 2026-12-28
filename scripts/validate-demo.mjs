@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 
 const html = fs.readFileSync('index.html', 'utf8');
 const sw = fs.readFileSync('sw.js', 'utf8');
-const inline = html.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
+const inline = html.match(/<script type="module">([\s\S]*?)<\/script>/);
 if (!inline) throw new Error('Módulo principal não encontrado em index.html');
 
 const temp = path.join(os.tmpdir(), 'project-aether-inline.mjs');
@@ -13,8 +13,8 @@ fs.writeFileSync(temp, inline[1], 'utf8');
 execFileSync(process.execPath, ['--check', temp], { stdio: 'inherit' });
 
 const refs = new Set();
-for (const match of html.matchAll(/(?:url|src|href)\\s*[:=]\\s*['"]((?:\\.\\/)?assets\\/[^'"]+)['"]/g)) {
-  refs.add(match[1].replace(/^\\.\\//, '').split(/[?#]/)[0]);
+for (const match of html.matchAll(/(?:url|src|href)\s*[:=]\s*['"]((?:\.\/)?assets\/[^'"]+)['"]/g)) {
+  refs.add(match[1].replace(/^\.\//, '').split(/[?#]/)[0]);
 }
 for (const ref of refs) {
   if (!fs.existsSync(ref)) throw new Error('Asset local referenciado ausente: ' + ref);
