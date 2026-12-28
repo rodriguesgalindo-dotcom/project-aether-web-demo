@@ -1,23 +1,19 @@
 {
+  "id": "./",
   "name": "Project Aether — Bastião de Aether",
   "short_name": "Project Aether",
-  "description": "Demo jogável de Project Aether",
-  "start_url": "./",
+  "description": "Project Aether: RPG de fantasia sombria, jogável diretamente no navegador.",
+  "start_url": "./?source=pwa",
   "scope": "./",
-  "display": "fullscreen",
-  "display_override": [
-    "fullscreen",
-    "standalone"
-  ],
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
   "orientation": "landscape",
   "background_color": "#101613",
   "theme_color": "#101613",
+  "categories": ["games", "entertainment"],
+  "prefer_related_applications": false,
   "icons": [
-    {
-      "src": "./assets/aether-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    {"src": "./assets/aether-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "./assets/aether-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
   ]
 }
