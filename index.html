@@ -472,24 +472,39 @@ function drawAtmosphere(){
  for(let i=0;i<26;i++){const x=((i*197.3+t*(5+(i%4)*2))%(W+30))-15;const y=((i*113.7-t*(8+(i%5)*2))%(H+30))-15;const a=.12+.12*(.5+.5*Math.sin(t*1.7+i));c.globalAlpha=a;c.fillStyle=i%5===0?'#d9c18a':'#b5c2a6';c.beginPath();c.arc(x,y, i%6===0?1.5:0.8,0,Math.PI*2);c.fill()}
  c.globalAlpha=1;
 }
-function draw(now=performance.now()){initProps();c.save();c.clearRect(0,0,W,H);const cam=iso(player.x,player.y);c.save();c.translate(W/2-cam.x+screenShake.offsetX,H*.53-cam.y+screenShake.offsetY);ground();drawTown();
+function worldToScreen(x,y){const p=iso(x-player.x,y-player.y);return{x:W*.5+p.x+screenShake.offsetX,y:H*.53+p.y+screenShake.offsetY}}
+function draw(now=performance.now()){
+ initProps();
+ const ctx=c;
+ ctx.save();ctx.setTransform(D,0,0,D,0,0);ctx.clearRect(0,0,W,H);
+ // Terreno e base urbana usam o mesmo referencial da câmera.
+ const camera=worldToScreen(player.x,player.y);
+ ctx.save();ctx.translate(camera.x,camera.y);ground();drawTown();
+ // Fila global: árvores/rochas, construções, NPCs, inimigos, fauna e jogador.
  const buckets=[];
- const add=(item,fn)=>buckets.push([{...item,render:fn}]);
- for(const p of props){if(p.dead||p.type==='building')continue;const foot=iso(p.x,p.y).y;add({x:p.x,y:p.y,footY:foot,renderOrder:p.type==='tree'?1:0},()=>{const q=iso(p.x,p.y);drawContactShadow(c,q.x,q.y+7,{radiusX:p.type==='tree'?29:23,radiusY:p.type==='tree'?9:10,heightZ:p.type==='tree'?42:0});if(p.type==='tree')tree(p.x,p.y);else{ell(q.x,q.y+7,23,10,'#090f0c');poly([{x:q.x-19,y:q.y+4},{x:q.x-12,y:q.y-17},{x:q.x+5,y:q.y-23},{x:q.x+22,y:q.y-5},{x:q.x+13,y:q.y+9}],'#68695b','#aaa080')}})}
+ const add=(item,render)=>buckets.push([{...item,render}]);
+ for(const p of props){if(p.dead||p.type==='building')continue;add({x:p.x,y:p.y,footY:iso(p.x,p.y).y,renderOrder:p.type==='tree'?1:0},()=>{const q=iso(p.x,p.y);drawContactShadow(ctx,q.x,q.y+7,{radiusX:p.type==='tree'?29:23,radiusY:p.type==='tree'?9:10,heightZ:p.type==='tree'?42:0});if(p.type==='tree')tree(p.x,p.y);else{ell(q.x,q.y+7,23,10,'#090f0c');poly([{x:q.x-19,y:q.y+4},{x:q.x-12,y:q.y-17},{x:q.x+5,y:q.y-23},{x:q.x+22,y:q.y-5},{x:q.x+13,y:q.y+9}],'#68695b','#aaa080')}})}
  const buildings=[[-175,-135,92,70,62,'#6e4936','FORJA','#d68c52'],[175,-135,92,70,62,'#38515a','PEIXARIA','#8bbac0'],[-175,155,96,72,66,'#554b3b','ARMAS E EQUIP.','#c5a66a'],[0,-165,112,82,78,'#4b5945','CASA DA PRAÇA','#c6b47f']];
  for(const b of buildings){const [x,y]=b;add({x,y,footY:iso(x,y).y+35,renderOrder:-2},()=>drawBuilding(...b))}
  add({x:175,y:155,footY:iso(175,155).y+20,renderOrder:-2},()=>drawMercenaryTent(175,155));
- for(const n of townNpcs){add({x:n.x,y:n.y,footY:iso(n.x,n.y).y,renderOrder:2},()=>{const q=iso(n.x,n.y);drawContactShadow(c,q.x,q.y+3,{radiusX:20,radiusY:7});drawTownNPC(n)})}
- for(const [x,y] of [[-105,-10],[105,-10],[-105,95],[105,95]])add({x,y,footY:iso(x,y).y+5,renderOrder:-1},()=>{const p=iso(x,y);drawContactShadow(c,p.x,p.y+5,{radiusX:8,radiusY:3});c.fillStyle='#514331';c.fillRect(p.x-2,p.y-23,4,25);c.fillStyle='#d8bd7e';c.fillRect(p.x-5,p.y-29,10,7);c.fillStyle='#f4d99b';c.globalAlpha=.35;c.beginPath();c.arc(p.x,p.y-26,13,0,Math.PI*2);c.fill();c.globalAlpha=1});
- for(const e of enemies){if(!e.dead&&Math.hypot(e.x,e.y)>=565)add({x:e.x,y:e.y,footY:iso(e.x,e.y).y,renderOrder:3},()=>{const q=iso(e.x,e.y);drawContactShadow(c,q.x,q.y+6,{radiusX:e.monster==='orc'?30:23,radiusY:8,heightZ:e.z||0});drawEnemy(e)})}
- for(const a of wildlife){if(!a.dead)add({x:a.x,y:a.y,footY:iso(a.x,a.y).y,renderOrder:2},()=>{const q=iso(a.x,a.y);drawContactShadow(c,q.x,q.y+3,{radiusX:18,radiusY:5,heightZ:a.z||0});drawWildlife(a)})}
- add({x:player.x,y:player.y,footY:iso(player.x,player.y).y,renderOrder:4},()=>{const q=iso(player.x,player.y);drawContactShadow(c,q.x,q.y+5,{radiusX:23,radiusY:8,heightZ:player.z||0});drawPlayer()});
+ for(const n of townNpcs)add({x:n.x,y:n.y,footY:iso(n.x,n.y).y,renderOrder:2},()=>{const q=iso(n.x,n.y);drawContactShadow(ctx,q.x,q.y+3,{radiusX:20,radiusY:7});drawTownNPC(n)});
+ for(const [x,y] of [[-105,-10],[105,-10],[-105,95],[105,95]])add({x,y,footY:iso(x,y).y+5,renderOrder:-1},()=>{const p=iso(x,y);drawContactShadow(ctx,p.x,p.y+5,{radiusX:8,radiusY:3});ctx.fillStyle='#514331';ctx.fillRect(p.x-2,p.y-23,4,25);ctx.fillStyle='#d8bd7e';ctx.fillRect(p.x-5,p.y-29,10,7);ctx.fillStyle='#f4d99b';ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(p.x,p.y-26,13,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1});
+ for(const e of enemies){if(!e.dead&&Math.hypot(e.x,e.y)>=565)add({x:e.x,y:e.y,footY:iso(e.x,e.y).y,renderOrder:3},()=>{const q=iso(e.x,e.y);drawContactShadow(ctx,q.x,q.y+6,{radiusX:e.monster==='orc'?30:23,radiusY:8,heightZ:e.z||0});drawEnemy(e)})}
+ for(const a of wildlife){if(!a.dead)add({x:a.x,y:a.y,footY:iso(a.x,a.y).y,renderOrder:2},()=>{const q=iso(a.x,a.y);drawContactShadow(ctx,q.x,q.y+3,{radiusX:18,radiusY:5,heightZ:a.z||0});drawWildlife(a)})}
+ add({x:player.x,y:player.y,footY:iso(player.x,player.y).y,renderOrder:4},()=>{const q=iso(player.x,player.y);drawContactShadow(ctx,q.x,q.y+5,{radiusX:23,radiusY:8,heightZ:player.z||0});drawPlayer()});
  for(const entry of buildRenderQueue(buckets))entry.item.render();
- drawProjectiles();drawDrops();drawParticles();damageNumbers.draw(c,iso);c.restore();
- c.save();c.setTransform(1,0,0,1,0,0);
- const townLights=[{x:-105,y:-10,radius:150*D,strength:.96,color:'rgba(255,190,112,0.24)',flicker:true,seed:1.2},{x:105,y:-10,radius:150*D,strength:.96,color:'rgba(255,190,112,0.24)',flicker:true,seed:2.4},{x:-105,y:95,radius:150*D,strength:.96,color:'rgba(255,190,112,0.24)',flicker:true,seed:3.6},{x:105,y:95,radius:150*D,strength:.96,color:'rgba(255,190,112,0.24)',flicker:true,seed:4.8}];
- lighting.render(c,sceneCanvas.width,sceneCanvas.height,townLights,(x,y)=>{const p=iso(x,y);return{x:(W/2-cam.x+screenShake.offsetX+p.x)*D,y:(H*.53-cam.y+screenShake.offsetY+p.y)*D}},now);
- c.restore();drawAtmosphere();}
+ drawProjectiles();drawDrops();drawParticles();
+ ctx.restore();
+ // Luzes são compostas em resolução física; o mapa de luz permanece em escala interna 0.5×.
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);
+ const townLights=[{x:player.x,y:player.y,radius:190*D,strength:.9,color:'rgba(255,178,92,0.22)',flicker:true,seed:1},{x:-105,y:-10,radius:140*D,strength:.96,color:'rgba(255,190,112,0.24)',flicker:true,seed:10},{x:105,y:-10,radius:140*D,strength:.96,color:'rgba(255,190,112,0.24)',flicker:true,seed:11},{x:-105,y:95,radius:140*D,strength:.96,color:'rgba(255,190,112,0.24)',flicker:true,seed:12},{x:105,y:95,radius:140*D,strength:.96,color:'rgba(255,190,112,0.24)',flicker:true,seed:13}];
+ lighting.render(ctx,sceneCanvas.width,sceneCanvas.height,townLights,(x,y)=>{const p=worldToScreen(x,y);return{x:p.x*D,y:p.y*D}},now);
+ ctx.restore();
+ drawAtmosphere();
+ // Coordenadas já incluem câmera e screen shake: números não recebem transformação duplicada.
+ damageNumbers.draw(ctx,worldToScreen);
+ ctx.restore();
+}
 function restart(){props.forEach(p=>{p.dead=false;p.hp=p.max});wildlife.length=0;companion.rescued=false;companion.x=rescuePoint.x;companion.y=rescuePoint.y;companion.healCd=0;companion.blessingCd=0;companion.blessing=0;$('companionHud').hidden=true;$('blessingBtn').disabled=true;weapon=WEAPONS[0];ownedWeapons.length=0;ownedWeapons.push(weapon);player.weapon=weapon;particles.length=0;damageNumbers.pool.forEach(p=>p.active=false);projectiles.length=0;drops.length=0;ecologyTimer=0;player.hp=player.max;player.x=0;player.y=55;player.cd=0;player.burns=[];enemies.length=0;kills=0;applyPlayerProfile();populateFrontier();spawnWildlife();renderSkillTree();refresh();toast('DE VOLTA AO BASTIÃO DE AETHER')}
 canvas.addEventListener('pointerdown',()=>{if(player.hp<=0)restart()});function frame(now){if(!running)return;const realDt=Math.min(0.04,Math.max(0,(now-lastFrameNow)/1000));lastFrameNow=now;screenShake.update(realDt);damageNumbers.update(realDt);if(started&&player.hp>0){const simDt=hitstop.update(realDt);if(simDt>0){update(simDt);updateParticles(simDt)}}draw(now);presentWebGL(now);requestAnimationFrame(frame)}
 let bootStarted=false,transferLoaded=0,transferTotal=0,transferUnknown=0,transferComplete=0,transferHeaderCount=0;
