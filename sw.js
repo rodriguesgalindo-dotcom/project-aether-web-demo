@@ -1,4 +1,4 @@
-const CACHE_NAME='aether-web-v021';
+const CACHE_NAME='aether-web-v022';
 const APP_SHELL=['./','./index.html','./manifest.webmanifest','./assets/aether-icon.svg','./assets/sprites/title_screen/1798422238288.jpg'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
