@@ -48,12 +48,14 @@ import { drawContactShadow } from './src/render/shadows.js';
 import { DynamicLighting } from './src/render/lighting.js';
 import { ParticlePool } from './src/effects/particles.js';
 import { PerformanceGovernor } from './src/effects/performance_governor.js';
+import { FrameProfiler } from './src/debug/frame_profiler.js';
 const lighting = new DynamicLighting(0.5, 14);
 const particles = new ParticlePool(320);
 let effectSceneW = 1, effectSceneH = 1;
 let lastFrameNow = performance.now();
 function syncEffectsResize(sceneW, sceneH) { effectSceneW = sceneW; effectSceneH = sceneH; lighting.resize(sceneW, sceneH); }
 const perfGov = new PerformanceGovernor({ lighting, particles, onLightingResize: () => syncEffectsResize(effectSceneW, effectSceneH) });
+const frameProfiler = new FrameProfiler(180);
 const DEBUG_PERF = new URLSearchParams(location.search).has('debugPerf');
 let lastPerfHudUpdate = 0;
 (()=>{'use strict';
@@ -513,7 +515,7 @@ function draw(now=performance.now()){
  ctx.restore();
 }
 function restart(){props.forEach(p=>{p.dead=false;p.hp=p.max});wildlife.length=0;companion.rescued=false;companion.x=rescuePoint.x;companion.y=rescuePoint.y;companion.healCd=0;companion.blessingCd=0;companion.blessing=0;$('companionHud').hidden=true;$('blessingBtn').disabled=true;weapon=WEAPONS[0];ownedWeapons.length=0;ownedWeapons.push(weapon);player.weapon=weapon;particles.length=0;damageNumbers.pool.forEach(p=>p.active=false);projectiles.length=0;drops.length=0;ecologyTimer=0;player.hp=player.max;player.x=0;player.y=55;player.cd=0;player.burns=[];enemies.length=0;kills=0;applyPlayerProfile();populateFrontier();spawnWildlife();renderSkillTree();refresh();toast('DE VOLTA AO BASTIÃO DE AETHER')}
-canvas.addEventListener('pointerdown',()=>{if(player.hp<=0)restart()});function frame(now){if(!running)return;const rawDt=Math.max(0,(now-lastFrameNow)/1000);const realDt=Math.min(0.04,rawDt);lastFrameNow=now;perfGov.recordFrame(rawDt,now);screenShake.update(realDt);damageNumbers.update(realDt);if(started&&player.hp>0){const simDt=hitstop.update(realDt);if(simDt>0){update(simDt);particles.update(simDt)}}if(DEBUG_PERF&&now-lastPerfHudUpdate>=500){const el=document.getElementById('perf-debug');if(el){el.hidden=false;el.textContent=`FPS ${perfGov.fps} · T${perfGov.tier} · P ${particles.activeCount}`;}lastPerfHudUpdate=now;}draw(now);presentWebGL(now);requestAnimationFrame(frame)}
+canvas.addEventListener('pointerdown',()=>{if(player.hp<=0)restart()});function frame(now){if(!running)return;const rawDt=Math.max(0,(now-lastFrameNow)/1000);const realDt=Math.min(0.04,rawDt);lastFrameNow=now;perfGov.recordFrame(rawDt,now);frameProfiler.record(rawDt,perfGov.tier,particles.activeCount,lighting.maxLights,now);screenShake.update(realDt);damageNumbers.update(realDt);if(started&&player.hp>0){const simDt=hitstop.update(realDt);if(simDt>0){update(simDt);particles.update(simDt)}}if(DEBUG_PERF&&now-lastPerfHudUpdate>=500){const el=document.getElementById('perf-debug');if(el){const m=frameProfiler.summary();el.hidden=false;el.textContent=`FPS ${perfGov.fps} · T${perfGov.tier} · P ${particles.activeCount} · L ${lighting.maxLights} | AVG ${m.avg} · P95 ${m.p95} · MAX ${m.max} ms · >33ms ${m.spikes} · TIERS ${m.tierChanges}`;}lastPerfHudUpdate=now;}draw(now);presentWebGL(now);requestAnimationFrame(frame)}
 let bootStarted=false,transferLoaded=0,transferTotal=0,transferUnknown=0,transferComplete=0,transferHeaderCount=0;
 function bootStatus(message){const el=$('boot-status');if(el)el.textContent=message}
 function formatBytes(value){return value<1048576?(value/1024).toFixed(0)+' KB':(value/1048576).toFixed(2)+' MB'}
