@@ -45,6 +45,8 @@ import { ScreenShake } from './src/effects/screen_shake.js';
 import { DamageNumbers } from './src/render/damage_numbers.js';
 import { buildRenderQueue } from './src/render/depth_sorter.js';
 import { drawContactShadow } from './src/render/shadows.js';
+import { DynamicLighting } from './src/render/lighting.js';
+const dynamicLighting = new DynamicLighting(0.5, 14);
 (()=>{'use strict';
 window.addEventListener('error',event=>{
  const screen=document.getElementById('boot-screen'),button=document.getElementById('boot-start'),progress=document.getElementById('boot-progress');
@@ -70,7 +72,7 @@ const VERTEX_SHADER=`attribute vec2 a_position;varying vec2 v_uv;void main(){v_u
 const FRAGMENT_SHADER=`precision mediump float;uniform sampler2D u_scene;uniform vec2 u_resolution;uniform float u_time;varying vec2 v_uv;void main(){vec2 uv=vec2(v_uv.x,1.0-v_uv.y);vec4 src=texture2D(u_scene,uv);vec3 col=src.rgb;col=(col-0.5)*1.035+0.5;col.r*=1.018;col.b*=0.985;float d=distance(v_uv,vec2(0.5));float vignette=1.0-smoothstep(0.28,0.78,d)*0.17;float grain=fract(sin(dot(gl_FragCoord.xy+u_time,vec2(12.9898,78.233)))*43758.5453)-0.5;col*=vignette;col+=grain*0.009;gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`;
 function compileShader(type,source){const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){const log=gl.getShaderInfoLog(sh)||'erro sem detalhes';gl.deleteShader(sh);throw new Error('Falha ao compilar shader: '+log)}return sh}
 function initWebGL(){/* Renderização 2D direta para máxima compatibilidade em navegadores móveis; evita falhas de criação de contexto/shader em GPUs de entrada. */gl=null;webglReady=false;fallback2d=canvas.getContext('2d',{alpha:false,desynchronized:true});if(!fallback2d)throw new Error('Este navegador não oferece Canvas 2D. Atualize o Chrome e tente novamente.');resize()}
-function resize(){D=Math.min(devicePixelRatio||1,1.15);W=innerWidth;H=innerHeight;const pw=Math.max(1,Math.floor(W*D)),ph=Math.max(1,Math.floor(H*D));canvas.width=pw;canvas.height=ph;sceneCanvas.width=pw;sceneCanvas.height=ph;c.setTransform(D,0,0,D,0,0);if(gl&&webglReady){gl.viewport(0,0,pw,ph);gl.bindTexture(gl.TEXTURE_2D,glTexture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,pw,ph,0,gl.RGBA,gl.UNSIGNED_BYTE,null)}}
+function resize(){D=Math.min(devicePixelRatio||1,1.15);W=innerWidth;H=innerHeight;const pw=Math.max(1,Math.floor(W*D)),ph=Math.max(1,Math.floor(H*D));canvas.width=pw;canvas.height=ph;sceneCanvas.width=pw;sceneCanvas.height=ph;dynamicLighting.resize(pw,ph);c.setTransform(D,0,0,D,0,0);if(gl&&webglReady){gl.viewport(0,0,pw,ph);gl.bindTexture(gl.TEXTURE_2D,glTexture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,pw,ph,0,gl.RGBA,gl.UNSIGNED_BYTE,null)}}
 function presentWebGL(now){if(!webglReady||!gl){if(fallback2d)fallback2d.drawImage(sceneCanvas,0,0,canvas.width,canvas.height);return}gl.viewport(0,0,canvas.width,canvas.height);gl.useProgram(glProgram);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,glTexture);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,sceneCanvas);gl.uniform2f(glLocations.resolution,canvas.width,canvas.height);gl.uniform1f(glLocations.time,now*.001);gl.drawArrays(gl.TRIANGLES,0,6)}
 addEventListener('resize',resize);
 const $=id=>document.getElementById(id),keys={},joy={x:0,y:0};
@@ -481,7 +483,11 @@ function draw(){initProps();c.save();c.clearRect(0,0,W,H);const cam=iso(player.x
  for(const a of wildlife){if(!a.dead)add({x:a.x,y:a.y,footY:iso(a.x,a.y).y,renderOrder:2},()=>{const q=iso(a.x,a.y);drawContactShadow(c,q.x,q.y+3,{radiusX:18,radiusY:5,heightZ:a.z||0});drawWildlife(a)})}
  add({x:player.x,y:player.y,footY:iso(player.x,player.y).y,renderOrder:4},()=>{const q=iso(player.x,player.y);drawContactShadow(c,q.x,q.y+5,{radiusX:23,radiusY:8,heightZ:player.z||0});drawPlayer()});
  for(const entry of buildRenderQueue(buckets))entry.item.render();
- drawProjectiles();drawDrops();drawParticles();damageNumbers.draw(c,iso);c.restore();drawAtmosphere();presentWebGL(performance.now());}
+ drawProjectiles();drawDrops();drawParticles();damageNumbers.draw(c,iso);c.restore();
+ c.save();c.setTransform(1,0,0,1,0,0);
+ const townLights=[{x:-105,y:-10,radius:150*D,strength:.96,color:'rgba(255,190,112,0.24)',flicker:true,seed:1.2},{x:105,y:-10,radius:150*D,strength:.96,color:'rgba(255,190,112,0.24)',flicker:true,seed:2.4},{x:-105,y:95,radius:150*D,strength:.96,color:'rgba(255,190,112,0.24)',flicker:true,seed:3.6},{x:105,y:95,radius:150*D,strength:.96,color:'rgba(255,190,112,0.24)',flicker:true,seed:4.8}];
+ dynamicLighting.render(c,sceneCanvas.width,sceneCanvas.height,townLights,(x,y)=>{const p=iso(x,y);return{x:(W/2-cam.x+screenShake.offsetX+p.x)*D,y:(H*.53-cam.y+screenShake.offsetY+p.y)*D}},performance.now());
+ c.restore();drawAtmosphere();presentWebGL(performance.now());}
 function restart(){props.forEach(p=>{p.dead=false;p.hp=p.max});wildlife.length=0;companion.rescued=false;companion.x=rescuePoint.x;companion.y=rescuePoint.y;companion.healCd=0;companion.blessingCd=0;companion.blessing=0;$('companionHud').hidden=true;$('blessingBtn').disabled=true;weapon=WEAPONS[0];ownedWeapons.length=0;ownedWeapons.push(weapon);player.weapon=weapon;particles.length=0;damageNumbers.pool.forEach(p=>p.active=false);projectiles.length=0;drops.length=0;ecologyTimer=0;player.hp=player.max;player.x=0;player.y=55;player.cd=0;player.burns=[];enemies.length=0;kills=0;applyPlayerProfile();populateFrontier();spawnWildlife();renderSkillTree();refresh();toast('DE VOLTA AO BASTIÃO DE AETHER')}
 canvas.addEventListener('pointerdown',()=>{if(player.hp<=0)restart()});function frame(now){if(!running)return;const realDt=Math.min((now-last)/1000,.04);last=now;screenShake.update(realDt);const simDt=hitstop.active?hitstop.update(realDt):realDt;if(started&&player.hp>0){if(simDt>0){update(simDt);updateParticles(simDt);damageNumbers.update(simDt)}}draw();requestAnimationFrame(frame)}
 let bootStarted=false,transferLoaded=0,transferTotal=0,transferUnknown=0,transferComplete=0,transferHeaderCount=0;
