@@ -43,6 +43,8 @@
 import { HitstopController } from './src/effects/hitstop.js';
 import { ScreenShake } from './src/effects/screen_shake.js';
 import { DamageNumbers } from './src/render/damage_numbers.js';
+import { buildRenderQueue } from './src/render/depth_sorter.js';
+import { drawContactShadow } from './src/render/shadows.js';
 (()=>{'use strict';
 window.addEventListener('error',event=>{
  const screen=document.getElementById('boot-screen'),button=document.getElementById('boot-start'),progress=document.getElementById('boot-progress');
@@ -308,22 +310,19 @@ function drawFortressWalls(){
   for(const p of offsets)drawWallTower(p[0],p[1]);
  }
 }
-function drawTownNPCs(){
- for(const n of townNpcs){const q=iso(n.x,n.y);c.save();c.translate(q.x,q.y);ell(0,3,20,7,'#070d0a99');let rendered=false;
+function drawTownNPC(n){const q=iso(n.x,n.y);c.save();c.translate(q.x,q.y);ell(0,3,20,7,'#070d0a99');let rendered=false;
   if(n.id==='saelen'&&saelenAtlas.complete&&saelenAtlas.naturalWidth===756){const frame=Math.floor(performance.now()/420)%4;const frameW=189,frameH=210,drawH=96,drawW=(frameW/frameH)*drawH;c.drawImage(saelenAtlas,frame*frameW,0,frameW,frameH,-drawW/2,-drawH,drawW,drawH);rendered=true}
   else if(n.id==='celene'&&clericAtlas.complete&&clericAtlas.naturalWidth===756){const frame=Math.floor(performance.now()/460)%6;const frameW=126,frameH=168,drawH=88,drawW=(frameW/frameH)*drawH;c.drawImage(clericAtlas,frame*frameW,0,frameW,frameH,-drawW/2,-drawH,drawW,drawH);rendered=true}
   if(!rendered&&n.id==='ilyria'){poly([{x:-13,y:-47},{x:-12,y:-17},{x:12,y:-17},{x:13,y:-47},{x:0,y:-57}],n.color,'#c39a77');poly([{x:-12,y:-49},{x:-9,y:-63},{x:0,y:-68},{x:10,y:-61},{x:12,y:-48}],'#49352e','#c39a77');ell(0,-52,8,9,'#c69b7d');limb(-12,-42,-17,-19,7,'#9b8b70');limb(12,-42,17,-19,7,'#9b8b70');limb(-7,-17,-9,0,7,'#41352e');limb(7,-17,9,0,7,'#41352e');limb(15,-35,24,-11,4,'#9d9d91')}
   else if(!rendered){poly([{x:-12,y:-48},{x:-10,y:-16},{x:10,y:-16},{x:12,y:-48},{x:0,y:-58}],n.color,'#9caa7d');ell(0,-53,8,9,'#b58e6b');limb(-9,-42,-14,-21,6,n.color);limb(9,-42,14,-21,6,n.color);limb(-7,-16,-9,0,7,'#3b342a');limb(7,-16,9,0,7,'#3b342a')}
   c.fillStyle='#e6d5b1';c.font='bold 10px system-ui';c.textAlign='center';c.fillText(n.name,0,-105);c.fillStyle='#c5b895';c.font='8px system-ui';c.fillText(n.role.toUpperCase(),0,-94);c.restore();
- }
 }
 function drawTown(){
  drawRoad(0,35,-175,-135,42);drawRoad(0,35,175,-135,42);drawRoad(0,35,-175,155,42);drawRoad(0,35,175,155,42);
  drawRoad(0,0,0,-210,34);drawRoad(0,0,210,0,34);drawRoad(0,0,-210,0,34);drawRoad(0,0,0,210,34);
  drawFortressWalls();
  const q=iso(0,0);c.save();c.translate(q.x,q.y);ell(0,0,112,54,'#aa956c');ell(0,0,99,47,'#776e58');ell(0,0,85,40,'#a59673');c.strokeStyle='#d7c79a';c.lineWidth=2;c.beginPath();c.ellipse(0,0,100,47,0,0,Math.PI*2);c.stroke();c.fillStyle='#d9c69b';c.font='bold 10px Georgia';c.textAlign='center';c.fillText('BASTIÃO DE AETHER',0,-5);c.fillStyle='#6a5337';c.fillRect(-4,-34,8,28);for(let i=0;i<5;i++){ell(Math.sin(i*2.2)*15,-48-i*6,20-i*2,13-i,'#38533a');ell(Math.sin(i*2.2)*15-5,-51-i*6,10,7,'#64734a')}c.restore();
- drawBuilding(-175,-135,92,70,62,'#6e4936','FORJA','#d68c52');drawBuilding(175,-135,92,70,62,'#38515a','PEIXARIA','#8bbac0');drawBuilding(-175,155,96,72,66,'#554b3b','ARMAS E EQUIP.','#c5a66a');drawMercenaryTent(175,155);drawTownNPCs();drawBuilding(0,-165,112,82,78,'#4b5945','CASA DA PRAÇA','#c6b47f');
- for(const [x,y] of [[-105,-10],[105,-10],[-105,95],[105,95]]){const p=iso(x,y);ell(p.x,p.y+5,8,3,'#080d0a');c.fillStyle='#514331';c.fillRect(p.x-2,p.y-23,4,25);c.fillStyle='#d8bd7e';c.fillRect(p.x-5,p.y-29,10,7);c.fillStyle='#f4d99b';c.globalAlpha=.35;c.beginPath();c.arc(p.x,p.y-26,13,0,Math.PI*2);c.fill();c.globalAlpha=1}
+
 }
 function lpcDirection(angle){return ((Math.round(angle/(Math.PI/2))%4)+4)%4}
 function limb(x1,y1,x2,y2,w,color){c.strokeStyle=color;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()}
@@ -469,7 +468,20 @@ function drawAtmosphere(){
  for(let i=0;i<26;i++){const x=((i*197.3+t*(5+(i%4)*2))%(W+30))-15;const y=((i*113.7-t*(8+(i%5)*2))%(H+30))-15;const a=.12+.12*(.5+.5*Math.sin(t*1.7+i));c.globalAlpha=a;c.fillStyle=i%5===0?'#d9c18a':'#b5c2a6';c.beginPath();c.arc(x,y, i%6===0?1.5:0.8,0,Math.PI*2);c.fill()}
  c.globalAlpha=1;
 }
-function draw(){initProps();c.save();c.clearRect(0,0,W,H);const cam=iso(player.x,player.y);c.save();c.translate(W/2-cam.x+screenShake.offsetX,H*.53-cam.y+screenShake.offsetY);ground();drawTown();for(const p of props){if(p.dead||p.type==='building')continue;if(p.type==='tree')tree(p.x,p.y);else{const q=iso(p.x,p.y);ell(q.x,q.y+7,23,10,'#090f0c');poly([{x:q.x-19,y:q.y+4},{x:q.x-12,y:q.y-17},{x:q.x+5,y:q.y-23},{x:q.x+22,y:q.y-5},{x:q.x+13,y:q.y+9}],'#68695b','#aaa080')}}const actors=enemies.filter(e=>!e.dead&&Math.hypot(e.x,e.y)>=565).map(e=>({y:e.y,fn:()=>drawEnemy(e)}));for(const animal of wildlife){if(!animal.dead)actors.push({y:animal.y,fn:()=>drawWildlife(animal)})}actors.push({y:player.y,fn:drawPlayer});actors.sort((a,b)=>a.y-b.y);for(const a of actors)a.fn();drawProjectiles();drawDrops();drawParticles();damageNumbers.draw(c,iso);c.restore();drawAtmosphere();presentWebGL(performance.now());}
+function draw(){initProps();c.save();c.clearRect(0,0,W,H);const cam=iso(player.x,player.y);c.save();c.translate(W/2-cam.x+screenShake.offsetX,H*.53-cam.y+screenShake.offsetY);ground();drawTown();
+ const buckets=[];
+ const add=(item,fn)=>buckets.push([{...item,render:fn}]);
+ for(const p of props){if(p.dead||p.type==='building')continue;const foot=iso(p.x,p.y).y;add({x:p.x,y:p.y,footY:foot,renderOrder:p.type==='tree'?1:0},()=>{const q=iso(p.x,p.y);drawContactShadow(c,q.x,q.y+7,{radiusX:p.type==='tree'?29:23,radiusY:p.type==='tree'?9:10,heightZ:p.type==='tree'?42:0});if(p.type==='tree')tree(p.x,p.y);else{ell(q.x,q.y+7,23,10,'#090f0c');poly([{x:q.x-19,y:q.y+4},{x:q.x-12,y:q.y-17},{x:q.x+5,y:q.y-23},{x:q.x+22,y:q.y-5},{x:q.x+13,y:q.y+9}],'#68695b','#aaa080')}})}
+ const buildings=[[-175,-135,92,70,62,'#6e4936','FORJA','#d68c52'],[175,-135,92,70,62,'#38515a','PEIXARIA','#8bbac0'],[-175,155,96,72,66,'#554b3b','ARMAS E EQUIP.','#c5a66a'],[0,-165,112,82,78,'#4b5945','CASA DA PRAÇA','#c6b47f']];
+ for(const b of buildings){const [x,y]=b;add({x,y,footY:iso(x,y).y+35,renderOrder:-2},()=>drawBuilding(...b))}
+ add({x:175,y:155,footY:iso(175,155).y+20,renderOrder:-2},()=>drawMercenaryTent(175,155));
+ for(const n of townNpcs){add({x:n.x,y:n.y,footY:iso(n.x,n.y).y,renderOrder:2},()=>{const q=iso(n.x,n.y);drawContactShadow(c,q.x,q.y+3,{radiusX:20,radiusY:7});drawTownNPC(n)})}
+ for(const [x,y] of [[-105,-10],[105,-10],[-105,95],[105,95]])add({x,y,footY:iso(x,y).y+5,renderOrder:-1},()=>{const p=iso(x,y);drawContactShadow(c,p.x,p.y+5,{radiusX:8,radiusY:3});c.fillStyle='#514331';c.fillRect(p.x-2,p.y-23,4,25);c.fillStyle='#d8bd7e';c.fillRect(p.x-5,p.y-29,10,7);c.fillStyle='#f4d99b';c.globalAlpha=.35;c.beginPath();c.arc(p.x,p.y-26,13,0,Math.PI*2);c.fill();c.globalAlpha=1});
+ for(const e of enemies){if(!e.dead&&Math.hypot(e.x,e.y)>=565)add({x:e.x,y:e.y,footY:iso(e.x,e.y).y,renderOrder:3},()=>{const q=iso(e.x,e.y);drawContactShadow(c,q.x,q.y+6,{radiusX:e.monster==='orc'?30:23,radiusY:8,heightZ:e.z||0});drawEnemy(e)})}
+ for(const a of wildlife){if(!a.dead)add({x:a.x,y:a.y,footY:iso(a.x,a.y).y,renderOrder:2},()=>{const q=iso(a.x,a.y);drawContactShadow(c,q.x,q.y+3,{radiusX:18,radiusY:5,heightZ:a.z||0});drawWildlife(a)})}
+ add({x:player.x,y:player.y,footY:iso(player.x,player.y).y,renderOrder:4},()=>{const q=iso(player.x,player.y);drawContactShadow(c,q.x,q.y+5,{radiusX:23,radiusY:8,heightZ:player.z||0});drawPlayer()});
+ for(const entry of buildRenderQueue(buckets))entry.item.render();
+ drawProjectiles();drawDrops();drawParticles();damageNumbers.draw(c,iso);c.restore();drawAtmosphere();presentWebGL(performance.now());}
 function restart(){props.forEach(p=>{p.dead=false;p.hp=p.max});wildlife.length=0;companion.rescued=false;companion.x=rescuePoint.x;companion.y=rescuePoint.y;companion.healCd=0;companion.blessingCd=0;companion.blessing=0;$('companionHud').hidden=true;$('blessingBtn').disabled=true;weapon=WEAPONS[0];ownedWeapons.length=0;ownedWeapons.push(weapon);player.weapon=weapon;particles.length=0;damageNumbers.pool.forEach(p=>p.active=false);projectiles.length=0;drops.length=0;ecologyTimer=0;player.hp=player.max;player.x=0;player.y=55;player.cd=0;player.burns=[];enemies.length=0;kills=0;applyPlayerProfile();populateFrontier();spawnWildlife();renderSkillTree();refresh();toast('DE VOLTA AO BASTIÃO DE AETHER')}
 canvas.addEventListener('pointerdown',()=>{if(player.hp<=0)restart()});function frame(now){if(!running)return;const realDt=Math.min((now-last)/1000,.04);last=now;screenShake.update(realDt);const simDt=hitstop.active?hitstop.update(realDt):realDt;if(started&&player.hp>0){if(simDt>0){update(simDt);updateParticles(simDt);damageNumbers.update(simDt)}}draw();requestAnimationFrame(frame)}
 let bootStarted=false,transferLoaded=0,transferTotal=0,transferUnknown=0,transferComplete=0,transferHeaderCount=0;
