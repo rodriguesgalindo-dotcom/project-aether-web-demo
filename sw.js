@@ -1,5 +1,5 @@
-const CACHE_NAME='aether-web-v031';
-const APP_SHELL=['./','./index.html','./manifest.webmanifest','./assets/aether-icon.svg','./assets/sprites/title_screen/1798422238288.jpg','./src/effects/hitstop.js','./src/effects/screen_shake.js','./src/render/damage_numbers.js'];
+const CACHE_NAME='aether-web-v032';
+const APP_SHELL=['./','./index.html','./manifest.webmanifest','./assets/aether-icon.svg','./assets/sprites/title_screen/1798422238288.jpg','./src/effects/hitstop.js','./src/effects/screen_shake.js','./src/render/damage_numbers.js','./src/render/depth_sorter.js','./src/render/shadows.js'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE_NAME);
