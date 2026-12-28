@@ -46,7 +46,7 @@ import { DamageNumbers } from './src/render/damage_numbers.js';
 import { buildRenderQueue } from './src/render/depth_sorter.js';
 import { drawContactShadow } from './src/render/shadows.js';
 import { DynamicLighting } from './src/render/lighting.js';
-const lighting = new DynamicLighting(0.5, 14);
+const lighting = new DynamicLighting(0.5, 8);
 let lastFrameNow = performance.now();
 function syncEffectsResize(sceneW, sceneH) { lighting.resize(sceneW, sceneH); }
 (()=>{'use strict';
@@ -483,15 +483,15 @@ function draw(now=performance.now()){
  // Fila global: árvores/rochas, construções, NPCs, inimigos, fauna e jogador.
  const buckets=[];
  const add=(item,render)=>buckets.push([{...item,render}]);
- for(const p of props){if(p.dead||p.type==='building')continue;add({x:p.x,y:p.y,footY:iso(p.x,p.y).y,renderOrder:p.type==='tree'?1:0},()=>{const q=iso(p.x,p.y);drawContactShadow(ctx,q.x,q.y+7,{radiusX:p.type==='tree'?29:23,radiusY:p.type==='tree'?9:10,heightZ:p.type==='tree'?42:0});if(p.type==='tree')tree(p.x,p.y);else{ell(q.x,q.y+7,23,10,'#090f0c');poly([{x:q.x-19,y:q.y+4},{x:q.x-12,y:q.y-17},{x:q.x+5,y:q.y-23},{x:q.x+22,y:q.y-5},{x:q.x+13,y:q.y+9}],'#68695b','#aaa080')}})}
+ for(const p of props){if(p.dead||p.type==='building')continue;add({kind:p.type==='tree'?'tree':'rock',x:p.x,y:p.y,footY:iso(p.x,p.y).y+(p.type==='tree'?7:7),renderOrder:p.type==='tree'?1:0},()=>{const q=iso(p.x,p.y);drawContactShadow(ctx,q.x,q.y+7,{radiusX:p.type==='tree'?29:23,radiusY:p.type==='tree'?9:10,heightZ:p.type==='tree'?42:0});if(p.type==='tree')tree(p.x,p.y);else{ell(q.x,q.y+7,23,10,'#090f0c');poly([{x:q.x-19,y:q.y+4},{x:q.x-12,y:q.y-17},{x:q.x+5,y:q.y-23},{x:q.x+22,y:q.y-5},{x:q.x+13,y:q.y+9}],'#68695b','#aaa080')}})}
  const buildings=[[-175,-135,92,70,62,'#6e4936','FORJA','#d68c52'],[175,-135,92,70,62,'#38515a','PEIXARIA','#8bbac0'],[-175,155,96,72,66,'#554b3b','ARMAS E EQUIP.','#c5a66a'],[0,-165,112,82,78,'#4b5945','CASA DA PRAÇA','#c6b47f']];
- for(const b of buildings){const [x,y]=b;add({x,y,footY:iso(x,y).y+35,renderOrder:-2},()=>drawBuilding(...b))}
- add({x:175,y:155,footY:iso(175,155).y+20,renderOrder:-2},()=>drawMercenaryTent(175,155));
- for(const n of townNpcs)add({x:n.x,y:n.y,footY:iso(n.x,n.y).y,renderOrder:2},()=>{const q=iso(n.x,n.y);drawContactShadow(ctx,q.x,q.y+3,{radiusX:20,radiusY:7});drawTownNPC(n)});
- for(const [x,y] of [[-105,-10],[105,-10],[-105,95],[105,95]])add({x,y,footY:iso(x,y).y+5,renderOrder:-1},()=>{const p=iso(x,y);drawContactShadow(ctx,p.x,p.y+5,{radiusX:8,radiusY:3});ctx.fillStyle='#514331';ctx.fillRect(p.x-2,p.y-23,4,25);ctx.fillStyle='#d8bd7e';ctx.fillRect(p.x-5,p.y-29,10,7);ctx.fillStyle='#f4d99b';ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(p.x,p.y-26,13,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1});
- for(const e of enemies){if(!e.dead&&Math.hypot(e.x,e.y)>=565)add({x:e.x,y:e.y,footY:iso(e.x,e.y).y,renderOrder:3},()=>{const q=iso(e.x,e.y);drawContactShadow(ctx,q.x,q.y+6,{radiusX:e.monster==='orc'?30:23,radiusY:8,heightZ:e.z||0});drawEnemy(e)})}
- for(const a of wildlife){if(!a.dead)add({x:a.x,y:a.y,footY:iso(a.x,a.y).y,renderOrder:2},()=>{const q=iso(a.x,a.y);drawContactShadow(ctx,q.x,q.y+3,{radiusX:18,radiusY:5,heightZ:a.z||0});drawWildlife(a)})}
- add({x:player.x,y:player.y,footY:iso(player.x,player.y).y,renderOrder:4},()=>{const q=iso(player.x,player.y);drawContactShadow(ctx,q.x,q.y+5,{radiusX:23,radiusY:8,heightZ:player.z||0});drawPlayer()});
+ for(const b of buildings){const [x,y]=b;add({kind:'building',x,y,footY:iso(x,y+62*.55).y+12,renderOrder:-2},()=>drawBuilding(...b))}
+ add({kind:'building',x:175,y:155,footY:iso(175,175).y+8,renderOrder:-2},()=>drawMercenaryTent(175,155));
+ for(const n of townNpcs)add({kind:'npc',x:n.x,y:n.y,footY:iso(n.x,n.y).y,renderOrder:2},()=>{const q=iso(n.x,n.y);drawContactShadow(ctx,q.x,q.y+3,{radiusX:20,radiusY:7});drawTownNPC(n)});
+ for(const [x,y] of [[-105,-10],[105,-10],[-105,95],[105,95]])add({kind:'torch',x,y,footY:iso(x,y).y+5,renderOrder:-1},()=>{const p=iso(x,y);drawContactShadow(ctx,p.x,p.y+5,{radiusX:8,radiusY:3});ctx.fillStyle='#514331';ctx.fillRect(p.x-2,p.y-23,4,25);ctx.fillStyle='#d8bd7e';ctx.fillRect(p.x-5,p.y-29,10,7);ctx.fillStyle='#f4d99b';ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(p.x,p.y-26,13,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1});
+ for(const e of enemies){if(!e.dead&&Math.hypot(e.x,e.y)>=565)add({kind:'enemy',x:e.x,y:e.y,footY:iso(e.x,e.y).y,renderOrder:3},()=>{const q=iso(e.x,e.y);drawContactShadow(ctx,q.x,q.y+6,{radiusX:e.monster==='orc'?30:23,radiusY:8,heightZ:e.z||0});drawEnemy(e)})}
+ for(const a of wildlife){if(!a.dead)add({kind:'wildlife',x:a.x,y:a.y,footY:iso(a.x,a.y).y,renderOrder:2},()=>{const q=iso(a.x,a.y);drawContactShadow(ctx,q.x,q.y+3,{radiusX:18,radiusY:5,heightZ:a.z||0});drawWildlife(a)})}
+ add({kind:'player',x:player.x,y:player.y,footY:iso(player.x,player.y).y,renderOrder:4},()=>{const q=iso(player.x,player.y);drawContactShadow(ctx,q.x,q.y+5,{radiusX:23,radiusY:8,heightZ:player.z||0});drawPlayer()});
  for(const entry of buildRenderQueue(buckets))entry.item.render();
  drawProjectiles();drawDrops();drawParticles();
  ctx.restore();
