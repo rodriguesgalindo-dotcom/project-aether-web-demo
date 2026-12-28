@@ -7,7 +7,7 @@ export class PerformanceGovernor {
     this.tier = 0;
     this.samples = [];
     this.lastTierChangeMs = 0;
-    this.lowLoadWindows = 0;
+    this.lowLoadSinceMs = null;
     this.fps = 60;
     this.frameMs = 16.7;
   }
@@ -24,16 +24,16 @@ export class PerformanceGovernor {
     if (nowMs - this.lastTierChangeMs < 5000) return;
 
     if (avgMs > 24 && this.tier < 2) {
-      this.lowLoadWindows = 0;
+      this.lowLoadSinceMs = null;
       this.applyTier(this.tier + 1, nowMs);
-    } else if (avgMs < 13.5 && this.tier > 0 && this.samples.length >= 90) {
-      this.lowLoadWindows++;
-      if (this.lowLoadWindows >= 2) {
-        this.lowLoadWindows = 0;
+    } else if (avgMs < 14 && this.tier > 0 && this.samples.length >= 45) {
+      if (this.lowLoadSinceMs === null) this.lowLoadSinceMs = nowMs;
+      if (nowMs - this.lowLoadSinceMs >= 6000) {
+        this.lowLoadSinceMs = null;
         this.applyTier(this.tier - 1, nowMs);
       }
     } else {
-      this.lowLoadWindows = 0;
+      this.lowLoadSinceMs = null;
     }
   }
 
