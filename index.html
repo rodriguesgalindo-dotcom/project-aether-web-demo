@@ -53,7 +53,7 @@ const particles = new ParticlePool(320);
 let effectSceneW = 1, effectSceneH = 1;
 let lastFrameNow = performance.now();
 function syncEffectsResize(sceneW, sceneH) { effectSceneW = sceneW; effectSceneH = sceneH; lighting.resize(sceneW, sceneH); }
-const perfGov = new PerformanceGovernor({ lighting, particles, onLightingResize: () => syncEffectsResize(sceneCanvas.width, sceneCanvas.height) });
+const perfGov = new PerformanceGovernor({ lighting, particles, onLightingResize: () => syncEffectsResize(effectSceneW, effectSceneH) });
 const DEBUG_PERF = new URLSearchParams(location.search).has('debugPerf');
 let lastPerfHudUpdate = 0;
 (()=>{'use strict';
