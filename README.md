@@ -1,5 +1,14 @@
 # Project Aether — Web Demo
 
+## Build 0.47 — primeiro guarda artístico ligado ao runtime
+
+- A folha `city_guard_base_idle.png` agora é carregada pelo boot com verificação de dimensão 756×1344.
+- Um guarda-base aparece na praça usando a primeira célula da folha, com sombra de contato e ordenação de profundidade isométrica.
+- O personagem de cabelo escuro permanece separado de Saelen. O guarda é identificado apenas pelo posto, pois as quatro variantes recoloridas ainda não existem.
+- A folha idle é a única deste pacote pré-carregada nesta build; as quatro folhas de ação permanecem fora do boot até o mapeamento de quadros e sua integração.
+- O recorte usa a célula inicial 126×168 como contrato provisório do atlas; a inspeção visual de todos os quadros, alpha e pivôs ainda precisa ser feita antes de animar ou escalar o elenco.
+
+
 ## Build 0.46 — auditoria de sprites e diagnóstico de carregamento
 
 - Os caminhos referenciados no runtime, no `sw.js` e nos manifestos foram comparados com a árvore versionada. Nenhuma referência local de sprite verificada apresenta divergência de caminho ou capitalização.
