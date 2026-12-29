@@ -24,6 +24,8 @@ jobs:
         run: node tools/asset_pipeline/audit-png-alpha.mjs
       - name: Audit Adventurer PNG integrity and atlas manifests
         run: python3 tools/asset_pipeline/validate_adventurer_sprites.py
+      - name: Audit NPC source sprite transparency without changing originals
+        run: python3 tools/asset_pipeline/audit_npc_source_art.py
       - name: Inventory source art archives without changing originals
         run: python3 tools/asset_pipeline/inspect_source_archives.py
       - name: Validate Bastion of Aether map layout and rules
