@@ -23,13 +23,40 @@
     "preserve_original_art": true,
     "no_canvas2d": true,
     "no_procedural_placeholder_geometry": true,
-    "art_status": "blocked_pending_measured_rgba_world_assets"
+    "art_status": "blocked_pending_measured_rgba_world_assets",
+    "reference_image": {
+      "source": "user_supplied_reference_2026-12-29",
+      "dimensions_px": [
+        1536,
+        1020
+      ],
+      "role": "authoritative_visual_composition_reference",
+      "preserve_composition": true,
+      "style": "hand_painted_isometric_2_5d_survival_frontier_camp",
+      "palette": [
+        "weathered_dark_timber",
+        "dusty_stone",
+        "muddy_earth",
+        "muted_canvas",
+        "warm_firelight"
+      ],
+      "ground": "uneven_dirt_and_sparse_grass_with_worn_cobblestone_paths",
+      "atmosphere": "desaturated_sepia_gray_with_small_warm_light_accents",
+      "constraints": [
+        "do_not_turn_into_a_clean_fortress_or_town",
+        "keep_improvised_irregular_survival_camp_character",
+        "preserve_open_central_yard_and_winding_gate_to_brazier_path",
+        "four_corner_watchtowers",
+        "continuous_wooden_palisade"
+      ]
+    }
   },
   "coordinate_system": {
     "unit": "legacy_world_unit",
     "x_axis": "east_west",
     "y_axis": "north_south",
-    "ground_z": 0
+    "ground_z": 0,
+    "image_orientation": "reference_top_is_north; gate_is_on_southwest_front_left_edge"
   },
   "bounds": {
     "min_x": -310,
@@ -42,10 +69,10 @@
     "closed": true,
     "gate": {
       "id": "main_gate",
-      "side": "north",
+      "side": "southwest",
       "center": [
-        0,
-        -252
+        -270,
+        75
       ],
       "width": 72,
       "interactable": true
@@ -90,20 +117,9 @@
     ],
     "wall_segments": [
       {
-        "id": "north_wall_west",
+        "id": "north_wall",
         "from": [
           -270,
-          -225
-        ],
-        "to": [
-          -36,
-          -225
-        ]
-      },
-      {
-        "id": "north_wall_east",
-        "from": [
-          36,
           -225
         ],
         "to": [
@@ -134,14 +150,25 @@
         ]
       },
       {
-        "id": "west_wall",
+        "id": "west_wall_north_of_gate",
         "from": [
           -270,
-          225
+          -225
         ],
         "to": [
           -270,
-          -225
+          45
+        ]
+      },
+      {
+        "id": "west_wall_south_of_gate",
+        "from": [
+          -270,
+          105
+        ],
+        "to": [
+          -270,
+          225
         ]
       }
     ]
@@ -153,10 +180,42 @@
       0
     ],
     "features": [
-      "communal_fire",
+      "communal_brazier",
+      "open_survivor_yard",
       "supply_crates",
       "notice_board",
-      "meeting_space"
+      "meeting_space",
+      "winding_cobblestone_path_from_southwest_gate"
+    ],
+    "path": [
+      [
+        -270,
+        75
+      ],
+      [
+        -220,
+        55
+      ],
+      [
+        -165,
+        30
+      ],
+      [
+        -105,
+        8
+      ],
+      [
+        -45,
+        -12
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        55,
+        -40
+      ]
     ]
   },
   "locations": [
@@ -165,70 +224,77 @@
       "name": "Baú Pessoal",
       "kind": "storage",
       "position": [
-        -160,
-        95
+        35,
+        -5
       ],
-      "interaction": "personal_storage"
+      "interaction": "personal_storage",
+      "visual_form": "reinforced_personal_storage_chest_near_supply_canopy"
     },
     {
       "id": "weapon_shop",
       "name": "Loja de Armas Simples",
       "kind": "shop",
       "position": [
-        160,
-        -105
+        205,
+        -35
       ],
-      "interaction": "basic_weapons"
+      "interaction": "basic_weapons",
+      "visual_form": "open_roofed_weapon_stall_with_canvas_awning_and_crates"
     },
     {
       "id": "forge",
       "name": "Forja Simples",
       "kind": "crafting",
       "position": [
-        170,
-        90
+        155,
+        65
       ],
-      "interaction": "repair_and_basic_crafting"
+      "interaction": "repair_and_basic_crafting",
+      "visual_form": "rough_timber_workshop_with_small_stone_forge_and_visible_warm_embers"
     },
     {
       "id": "stable",
       "name": "Estábulo Simples",
       "kind": "stable",
       "position": [
-        205,
-        160
+        220,
+        120
       ],
-      "interaction": "mount_registration"
+      "interaction": "mount_registration",
+      "visual_form": "open_palisade_stable_with_simple_shed_roof_and_feed_storage"
     },
     {
       "id": "inn",
       "name": "Hospedaria Simples",
       "kind": "inn",
       "position": [
-        -195,
-        -105
+        -145,
+        -135
       ],
-      "interaction": "rest_and_recovery"
+      "interaction": "rest_and_recovery",
+      "visual_form": "large_low_timber_longhouse_with_weathered_shingle_roof"
     },
     {
       "id": "infirmary",
       "name": "Barracão de Atendimento",
       "kind": "infirmary",
       "position": [
-        0,
-        140
+        -5,
+        165
       ],
-      "interaction": "healing_survivors_dialogue"
+      "interaction": "healing_survivors_dialogue",
+      "visual_form": "low_improvised_medical_barrack_with_canvas_extension_and_beds"
     },
     {
       "id": "arcane_tent",
       "name": "Tenda de Pesquisa Arcana",
       "kind": "arcane_research",
       "position": [
-        -145,
-        -110
+        155,
+        -145
       ],
-      "interaction": "camile_class_quest"
+      "interaction": "camile_class_quest",
+      "visual_form": "patched_canvas_research_tent_with_subtle_arcane_marks_no_large_magic_fx"
     }
   ],
   "npc_roster": [
@@ -258,8 +324,8 @@
       "id": "celene",
       "role": "cleriga",
       "position": [
-        0,
-        142
+        -5,
+        165
       ],
       "duty": "infirmary_healing_and_spiritual_care",
       "quest_id": "fragmentos_de_aether_puro",
@@ -269,8 +335,8 @@
       "id": "camile",
       "role": "maga",
       "position": [
-        -145,
-        -110
+        155,
+        -145
       ],
       "duty": "arcane_research_and_survivor_assessment",
       "quest_id": "vestigios_arcanos_do_bastiao",
@@ -322,22 +388,37 @@
   },
   "art_requirements": {
     "required_rgba_assets": [
-      "palisade_segments",
-      "timber_gate",
-      "four_watchtowers",
+      "palisade_straight_segments",
+      "palisade_corner_segments",
+      "reinforced_double_gate",
+      "four_watchtower_instances_from_one_approved_asset",
+      "large_inn_longhouse",
+      "small_weapon_stall",
+      "simple_forge_shed",
+      "open_stable",
       "infirmary_barrack",
-      "inn",
-      "weapon_stall",
-      "forge",
-      "stable",
-      "arcane_tent",
-      "campfire",
-      "supply_props",
+      "patched_arcane_research_tent",
+      "central_supply_canopy",
+      "camp_brazier",
+      "personal_chest",
+      "crates_barrels_benches",
+      "cobblestone_path_tiles",
+      "ground_vegetation_and_rocks",
       "survivor_npc_sprites"
     ],
     "existing_world_atlases_are_presentation_sheets": true,
     "extraction_requires_manually_measured_bounds_and_visual_review": true,
-    "source_files_must_remain_unchanged": true
+    "source_files_must_remain_unchanged": true,
+    "style_reference_rules": [
+      "match the supplied image's irregular rectangular wooden palisade and rough frontier-camp construction",
+      "keep exactly four elevated wooden watchtowers at the four perimeter corners",
+      "place the double-leaf main gate on the southwest/front-left side, not the north edge",
+      "retain the open central yard and winding worn cobblestone route from gate toward the central brazier",
+      "buildings must remain low, rough, patched and improvised; avoid polished stone castle architecture",
+      "use muted sepia-gray earth palette with restrained warm firelight",
+      "generate each structure and prop as an independent transparent RGBA asset with measured pivot and footprint",
+      "preserve source image and all existing original sprite sheets unchanged"
+    ]
   },
-  "status": "layout_specified_visual_scene_not_yet_integrated"
+  "status": "reference_composition_and_layout_specified_visual_scene_not_yet_integrated"
 }
