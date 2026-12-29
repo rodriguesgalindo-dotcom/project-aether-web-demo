@@ -33,7 +33,7 @@ for (const file of required) {
 if (html.includes('cityGuardAtlas') || html.includes('drawCityGuard')) {
   throw new Error('Prancha de guarda com fundo/numeração não pode ser carregada como sprite de jogo');
 }
-if (!sw.includes('aether-web-v050')) throw new Error('Cache do service worker não corresponde à build 0.49');
+if (!sw.includes('aether-web-v050')) throw new Error('Cache do service worker não corresponde à build 0.50');
 if (!sw.includes('three-adventurer-preview.html') || !sw.includes("cache:isModule?'no-cache':'default'")) throw new Error('Service worker não preserva a navegação específica da prévia Three.js');
 
 
