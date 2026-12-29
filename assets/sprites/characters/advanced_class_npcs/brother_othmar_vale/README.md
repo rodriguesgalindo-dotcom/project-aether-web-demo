@@ -1,23 +1,22 @@
 # Irmão Othmar Vale — Hierofante
 
-**Estado:** pasta preparada; aguardando criação e entrega das sprites.  
-**Classe:** evolução de Clérigo — Hierofante.  
-**Local narrativo proposto:** Mosteiro Sepultado.
+**Estado:** folha PNG recebida e registrada no repositório.  
+**Arquivo-fonte preservado:** `1798510042537.png`  
+**Dimensão conferida:** 864×1152 pixels, PNG RGBA.  
+**Organização visual conferida:** atlas 4×3, com células de 216×384 pixels.
 
-## Identidade visual
-Homem idoso, cerca de 1,75 m, magro e de postura firme. Cabelos brancos, barba longa, olhos azul-claros e rosto sereno marcado pela idade. Aparência de estudioso e cuidador.
+## Organização da folha
 
-## Vestuário e equipamento
-Túnica longa marfim e branca, detalhes dourados discretos, manto com símbolos religiosos antigos e cinto com pequenos símbolos sagrados. Cajado cerimonial com cristal luminoso e livro religioso carregado nas mãos ou preso à cintura.
+- Linha 1 (quadros 0–3): retratos e expressões.
+- Linha 2 (quadros 4–7): poses de corpo inteiro.
+- Linha 3 (quadros 8–11): poses de ação.
 
-## Paleta e silhueta
-Marfim, branco, dourado discreto e tons naturais. Silhueta clerical cerimonial, sem aparência de mago/arcanista.
+A folha original permanece preservada neste diretório. O runtime Three.js utiliza uma cópia de textura por instância e recorta as células por UV, sem modificar o PNG-fonte.
 
-## Animações desejadas
-Idle em oração; caminhada firme e corrida moderada; elevar o cajado; invocar proteção; curar; criar campo sagrado; ler livro e interagir.
+## Validação pendente
 
-## Organização sugerida
-- `source/`: originais e arquivos editáveis.
-- `portraits/`: retrato principal e expressões.
-- `animations/`: idle, walk, run, prayer, heal, ward e sacred_field.
-- `brother_othmar_vale_atlas.json`: manifesto a criar após inspeção.
+- Auditoria quantitativa dos valores alfa por pixel e dos limites visíveis.
+- Verificação final do pivô dos pés em renderização de cena.
+- Revisão individual dos quadros de ação antes de classificá-los como sequências animadas.
+
+Não tratar as quatro poses de corpo inteiro ou as quatro poses de ação como ciclos contínuos sem validação. A folha não implementa, por si só, classe, quest, spawn ou localização narrativa.
