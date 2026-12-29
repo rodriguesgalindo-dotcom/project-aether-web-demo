@@ -1,51 +1,52 @@
-# Three.js NPC runtime
+# Project Aether — Three.js NPC 2.5D
 
-This folder contains the first isolated Three.js runtime module for the 2.5D NPC layer.
+Módulos isolados para renderizar as seis folhas de NPCs avançados como entidades 2.5D com pivô nos pés. A demonstração não substitui nem modifica a cena legada do jogo.
 
-## Module
+## Arquivos
 
-- `npc-runtime.js`: per-instance texture clone/UV state, 12-frame animation accumulator, Y-only billboard, camera-relative eight-way direction selection, ground shadow, zone lifecycle and progression checks.
-- Three.js is loaded from the public jsDelivr CDN at version 0.180.0. No paid dependency or asset is used.
+- \`npcSprites.js\`: roster canônico, caminhos GitHub reais, aliases, carregamento de PNG e cache por URL/grade.
+- \`NpcBillboard.js\`: textura clonada por instância, recorte UV de quadro, geometria com base no chão, billboard somente no eixo Y, animação opcional e descarte.
+- \`main.js\`: cena de inspeção dos seis NPCs.
+- \`../../three-npc-preview.html\`: página independente para abrir a demonstração.
 
-## Integration contract
+## Assets conferidos no GitHub
 
-The caller supplies a `THREE.Texture` and a verified normalized `crop` rectangle:
+As seis folhas estão em \`assets/sprites/characters/advanced_class_npcs/\`:
 
-```js
-{
-  x: 0.0,      // left edge of the clean animation grid / source width
-  y: 0.0,      // top edge of the clean animation grid / source height
-  width: 1.0,  // grid width / source width
-  height: 1.0  // grid height / source height
-}
-```
+| NPC | Arquivo | Dimensão |
+|---|---|---:|
+| Rurik Vhal | \`rurik_vhal/1798510012419.png\` | 864×1152 |
+| Dame Ysoria Kest | \`dame_ysoria_kest/1798510019932.png\` | 864×1152 |
+| Nym Ardel | \`nym_ardel/1798510027428.png\` | 864×1152 |
+| Taren Voss | \`taren_voss/1798510035139.png\` | 864×1152 |
+| Irmão Othmar Vale | \`brother_othmar_vale/1798510042537.png\` | 864×1152 |
+| Maelis Dorn | \`maelis_dorn/1798510049414.png\` | 864×1152 |
 
-The crop must describe only the actual 12-column animation grid. Do not use the full image rectangle when the source contains a title, labels, background or margins. Direction rows default to N, NE, E, SE, S, SW, W, NW, but can be overridden after the sheet has been inspected.
+As seis imagens foram visualmente conferidas e possuem a mesma organização 4×3: quatro retratos na primeira linha, quatro poses de corpo inteiro na segunda e quatro poses de ação na terceira. Cada célula mede 216×384 pixels (9:16). Os PNGs são RGBA (tipo de cor 6); a auditoria quantitativa dos valores alfa por pixel permanece separada.
 
-Example construction:
+## Índices do atlas
 
-```js
-const texture = await loadNpcTexture(assetUrl);
-const npc = new DirectionalSpriteController({
-  texture,
-  crop: verifiedCrop,
-  framesPerRow: 12,
-  totalRows: 8,
-  heightMeters: 1.93 // Faelen; Camile uses 1.56
-});
-scene.add(npc.group);
-```
+- \`0–3\`: retratos/expressões.
+- \`4–7\`: poses de corpo inteiro.
+- \`8–11\`: poses de ação.
 
-Each controller clones its texture so UV animation is independent. Call `npc.update(deltaSeconds, camera)` from the render loop and `npc.dispose()` when removing it.
+Os quadros de uma mesma linha são poses distintas, não uma sequência contínua de animação. Por isso, a cena de inspeção seleciona o quadro \`4\` como pose de corpo inteiro e não cicla automaticamente entre \`4–7\`. \`playSequence()\` fica disponível para sequências produzidas e identificadas como animações.
 
-## Zone rules
+## Pivô e UV
 
-`WorldZoneManager` starts with `starter_city` enabled and `advanced_city` disabled. The starter zone spawns only Faelen Guardião and Camile Maga. The advanced zone spawns only Faelen Paladino and Camile Arquimaga; enable it only when that map exists. Paladin and Archmage unlock checks require level 13 and their respective quest flags.
+A raiz \`npc.root\` representa o ponto no chão, centralizado entre os pés. A geometria é deslocada verticalmente em metade da altura; a textura original do manager não é alterada. Cada instância clona a textura e recebe seus próprios \`repeat\`/\`offset\`.
 
-## Asset validation blocker
+O recorte usa meio pixel de margem em cada borda para reduzir amostragem da célula vizinha. O material preserva transparência, não escreve profundidade e não usa chroma key.
 
-The repository manifest describes the 756×1344 character sheets as RGBA, but the inspected Faelen Guardião movement sheet visibly contains a full-page textured presentation background, title, direction labels and margins around the character grid. The manifest alone does not establish that those background pixels are transparent. Therefore this module deliberately requires an explicit verified crop and does not guess atlas bounds or claim the source is ready for direct in-world rendering.
+## Abrir a demonstração
 
-Before activating these NPCs in the live scene, prepare clean transparent PNG strips from the original sheets, verify alpha and exact 12-frame cell bounds, then provide the measured crop/row map. Do not use the presentation board as a final in-world sprite and do not remove the textured background with a crude color key (it can damage gray armor, shadows and edge pixels).
+https://rodriguesgalindo-dotcom.github.io/project-aether-web-demo/three-npc-preview.html
 
-This module is intentionally not wired into the existing legacy renderer yet. It is an isolated Three.js integration layer; switching the live demo to it requires the prepared transparent sprite strips and a dedicated Three.js scene integration, not a silent Canvas 2D fallback.
+A página é uma vitrine técnica isolada: seis NPCs em duas colunas, câmera ortográfica responsiva, escala física relativa e billboard Y-only. Ela não os coloca na cidade/campanha nem altera \`index.html\`.
+
+## Limites
+
+- Three.js 0.180.0 via jsDelivr, sem dependência paga.
+- As alturas físicas são metadados visuais aproximados definidos no roster.
+- Grade e quadros foram conferidos; auditoria quantitativa do canal alfa e teste em aparelho físico ainda precisam ser executados.
+- A cena principal do jogo não foi migrada para Three.js: o runtime de campanha continua separado até a integração completa do mundo 2.5D.
