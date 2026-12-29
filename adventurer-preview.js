@@ -5,10 +5,7 @@ import { AdventurerBillboard } from './src/three/AdventurerBillboard.js';
 const $ = id => document.getElementById(id);
 const canvas = $('adventurerCanvas');
 const status = $('assetStatus');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'low-power' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.setClearColor(0x161d1b, 1);
+let renderer = null;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x161d1b);
 const camera = new THREE.OrthographicCamera(-1.8, 1.8, 2.2, -2.2, 0.1, 30);
@@ -46,6 +43,7 @@ function fitRenderer() {
   const rect = canvas.getBoundingClientRect();
   const width = Math.max(1, Math.round(rect.width));
   const height = Math.max(1, Math.round(rect.height));
+  if (!renderer) return;
   renderer.setSize(width, height, false);
   const aspect = width / height;
   const viewHeight = 4.4;
@@ -91,6 +89,11 @@ async function init() {
   $('outfit').value = palette.outfit;
   $('hairStyle').value = currentHairStyle;
   $('accessory').value = currentAccessory;
+  setStatus('Inicializando WebGL no dispositivo…');
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setClearColor(0x161d1b, 1);
   setStatus('Carregando manifesto e sprites RGBA…');
   await manager.loadManifest();
   player = await AdventurerBillboard.create(manager, {
@@ -123,13 +126,13 @@ $('resetPalette').addEventListener('click', () => {
   applyPalette();
 });
 window.addEventListener('pagehide', () => {
-  renderer.setAnimationLoop(null);
+  renderer?.setAnimationLoop(null);
   resizeObserver?.disconnect();
   player?.dispose();
   manager.dispose();
-  renderer.dispose();
+  renderer?.dispose();
 });
 init().catch(error => {
   console.error(error);
-  setStatus('Não foi possível carregar os sprites: ' + error.message, 'error');
+  setStatus('Falha ao iniciar a prévia: ' + (error?.message || String(error)) + '. Verifique WebGL e conexão com os assets.', 'error');
 });
