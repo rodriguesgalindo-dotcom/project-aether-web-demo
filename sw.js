@@ -1,14 +1,30 @@
-const CACHE_NAME='aether-web-v048';
-const APP_SHELL=['./','./index.html','./manifest.webmanifest','./assets/aether-icon.svg','./assets/sprites/title_screen/1798422238288.jpg','./src/effects/hitstop.js','./src/effects/particles.js','./src/effects/performance_governor.js','./src/debug/frame_profiler.js','./src/effects/screen_shake.js','./src/render/damage_numbers.js','./src/render/depth_sorter.js','./src/render/shadows.js','./src/render/lighting.js'];
+const CACHE_NAME='aether-web-v049';
+const APP_SHELL=[
+  './','./index.html','./manifest.webmanifest','./assets/aether-icon.svg',
+  './assets/sprites/title_screen/1798422238288.jpg',
+  './src/effects/hitstop.js','./src/effects/particles.js','./src/effects/performance_governor.js',
+  './src/debug/frame_profiler.js','./src/effects/screen_shake.js','./src/render/damage_numbers.js',
+  './src/render/depth_sorter.js','./src/render/shadows.js','./src/render/lighting.js',
+  './three-npc-preview.html','./src/three/main.js','./src/three/npc-runtime.js',
+  './src/three/npcSprites.js','./src/three/NpcBillboard.js',
+  './three-adventurer-preview.html','./adventurer-preview.js',
+  './src/three/adventurerSprites.js','./src/three/AdventurerBillboard.js',
+  './assets/sprites/characters/adventurer/adventurer_manifest.json',
+  './assets/sprites/characters/adventurer/male/idle/idle.png',
+  './assets/sprites/characters/adventurer/female/idle/idle.png',
+  './assets/sprites/characters/adventurer/male/portrait/neutral.png',
+  './assets/sprites/characters/adventurer/female/portrait/neutral.png'
+];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE_NAME);
   const staged=await Promise.all(APP_SHELL.map(async path=>{
-   const response=await fetch(path,{cache:'reload'});
+   const url=new URL(path,self.registration.scope).href;
+   const response=await fetch(url,{cache:'reload'});
    if(!response.ok)throw new Error('Falha ao preparar recurso offline: '+path+' ('+response.status+')');
-   return [path,response];
+   return [url,response];
   }));
-  for(const [path,response] of staged)await cache.put(path,response);
+  for(const [url,response] of staged)await cache.put(url,response);
   await self.skipWaiting();
  })().catch(async error=>{
   await caches.delete(CACHE_NAME);
@@ -30,12 +46,15 @@ self.addEventListener('fetch',event=>{
  if(url.origin!==self.location.origin)return;
  if(request.mode==='navigate'){
   event.respondWith((async()=>{
+   const cache=await caches.open(CACHE_NAME);
    try{
     const response=await fetch(request);
-    if(response.ok){const cache=await caches.open(CACHE_NAME);await cache.put(new URL('./index.html',self.location.href).href,response.clone())}
+    if(response.ok)await cache.put(request,response.clone());
     return response;
    }catch(error){
-    const cached=await caches.match(new URL('./index.html',self.location.href).href)||await caches.match('./');
+    const cached=await cache.match(request)
+      ||await cache.match(new URL('./index.html',self.registration.scope).href)
+      ||await cache.match(new URL('./',self.registration.scope).href);
     if(cached)return cached;
     return new Response('Project Aether está sem conexão e ainda não foi aberto neste aparelho. Conecte-se à internet e tente novamente.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
    }
