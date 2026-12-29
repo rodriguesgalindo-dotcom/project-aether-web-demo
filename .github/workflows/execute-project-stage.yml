@@ -1,0 +1,68 @@
+name: Executar etapa do Project Aether
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "Etapa autorizada do roteiro"
+        required: true
+        type: choice
+        options:
+          - "9"
+      authorization:
+        description: 'Digite AUTORIZO para confirmar a execução'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project-aether-stage-${{ inputs.stage }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validar autorização e etapa
+        env:
+          STAGE: ${{ inputs.stage }}
+          AUTHORIZATION: ${{ inputs.authorization }}
+        run: |
+          if [ "$STAGE" != "9" ]; then
+            echo "::error::Esta execução ainda não oferece suporte à etapa solicitada."
+            exit 1
+          fi
+          if [ "$AUTHORIZATION" != "AUTORIZO" ]; then
+            echo "::error::Confirmação administrativa inválida."
+            exit 1
+          fi
+          echo "Etapa 9 autorizada pelo fluxo autenticado do GitHub."
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Preparar revisão das folhas dos NPCs
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow
+          python3 tools/asset_pipeline/build_npc_frame_review.py
+
+      - name: Publicar material de revisão
+        uses: actions/upload-artifact@v4
+        with:
+          name: npc-frame-review-stage-9
+          path: artifacts/npc-frame-review/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Registrar resultado
+        run: |
+          {
+            echo "## Etapa 9 — preparação da revisão"
+            echo ""
+            echo "- Autorização: confirmada pelo workflow_dispatch autenticado."
+            echo "- Resultado: material de revisão gerado e publicado como artefato."
+            echo "- Atenção: a etapa não é marcada como concluída automaticamente."
+            echo "- A medição dos limites e pivôs ainda exige revisão visual e validação."
+          } >> "$GITHUB_STEP_SUMMARY"
