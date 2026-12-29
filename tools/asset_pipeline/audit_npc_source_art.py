@@ -26,7 +26,9 @@ def paeth(a: int, b: int, c: int) -> int:
 
 def inspect_png(data: bytes, label: str) -> dict:
     if data[:8] != b"\x89PNG\r\n\x1a\n":
-        raise ValueError(f"PNG signature inválida: {label}")
+        return {"source": label, "status": "not_png_payload",
+                "signature_hex": data[:12].hex(),
+                "note": "Arquivo com extensão PNG, mas conteúdo não é PNG; preservado e excluído da auditoria de pixels."}
     width = height = depth = color = interlace = 0
     chunks, transparency = [], False
     pos = 8
