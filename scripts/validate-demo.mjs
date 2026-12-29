@@ -35,6 +35,29 @@ if (html.includes('cityGuardAtlas') || html.includes('drawCityGuard')) {
 }
 if (!sw.includes('aether-web-v047')) throw new Error('Cache do service worker não corresponde à build 0.47');
 
+
+const npcRuntime = fs.readFileSync('src/three/npc-runtime.js', 'utf8');
+const npcRuntimeCheck = path.join(os.tmpdir(), 'project-aether-npc-runtime.mjs');
+fs.writeFileSync(npcRuntimeCheck, npcRuntime, 'utf8');
+execFileSync(process.execPath, ['--check', npcRuntimeCheck], { stdio: 'inherit' });
+
+const npcAssetRoot = 'assets/sprites/project_aether_sprites_completo';
+const npcManifest = JSON.parse(fs.readFileSync(path.join(npcAssetRoot, 'manifest.json'), 'utf8'));
+if (npcManifest.length !== 21) throw new Error('Manifesto de sprites: esperado 21 imagens, recebido ' + npcManifest.length);
+for (const entry of npcManifest) {
+  const assetPath = path.join(npcAssetRoot, entry.arquivo);
+  if (!fs.existsSync(assetPath)) throw new Error('Sprite do manifesto ausente: ' + assetPath);
+}
+for (const token of [
+  'texture.clone()', 'THREE.NearestFilter', 'generateMipmaps = false',
+  'advancedCityAvailable = false', 'prova_do_limiar', 'eco_da_cinza_antiga',
+  'vectorToCameraDirection8', 'this.activeScene?.remove'
+]) {
+  if (!npcRuntime.includes(token)) throw new Error('Requisito ausente no runtime NPC: ' + token);
+}
+console.log('Three.js NPC runtime: syntax and required integration contracts OK');
+console.log('NPC sprite manifest: ' + npcManifest.length + '/21 source images present');
+
 console.log('Project Aether validation OK');
 console.log('Inline JavaScript: syntax OK');
 console.log('Local image references checked: ' + refs.size);
