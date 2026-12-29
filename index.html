@@ -143,11 +143,14 @@ $('creatorHair').addEventListener('change',e=>{playerProfile.hair=e.target.value
 $('creatorSpritePreviewLink').addEventListener('click',e=>{
  e.preventDefault();
  const params=new URLSearchParams({
+  name:$('creatorName').value,
   appearance:playerProfile.appearance,
   skin:$('creatorSkin').value,
   hair:$('creatorHair').value,
+  hairStyle:$('creatorHairStyle').value,
   eye:$('creatorEye').value,
-  outfit:$('creatorOutfit').value
+  outfit:$('creatorOutfit').value,
+  accessory:$('creatorAccessory').value
  });
  window.open('./three-adventurer-preview.html?'+params.toString(),'_blank','noopener,noreferrer');
 });
