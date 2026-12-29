@@ -1,0 +1,476 @@
+{
+  "schema_version": 1,
+  "project": "Project Aether",
+  "series": "Three.js Demo 01",
+  "generated_from_branch": "main",
+  "source_tree_sha": "66d6caffa3728c27d9bcbcfc7fcfedc723e03c3b",
+  "inventory": {
+    "image_count": 65,
+    "asset_bytes": 128340240,
+    "preserve_originals": true,
+    "load_all_textures_at_once": false
+  },
+  "rules": [
+    "This catalog inventories repository paths; it does not certify visual readiness, pixel alpha, frame bounds, pivots, or in-game integration.",
+    "Preserve every original source file.",
+    "Do not use chroma key, inferred uniform grids, procedural stand-ins, or Canvas 2D visual fallback.",
+    "Load approved assets on demand by zone and release unused GPU textures."
+  ],
+  "assets": [
+    {
+      "path": "assets/sprites/characters/adventurer/source/1798334710551.png",
+      "bytes": 2006811,
+      "category": "characters",
+      "collection": "adventurer source",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/characters/adventurer/source/1798334714929.png",
+      "bytes": 1874846,
+      "category": "characters",
+      "collection": "adventurer source",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/characters/adventurer/source/1798334718085.png",
+      "bytes": 1960310,
+      "category": "characters",
+      "collection": "adventurer source",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/characters/adventurer/source/1798334722265.png",
+      "bytes": 2101220,
+      "category": "characters",
+      "collection": "adventurer source",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/characters/city_guards/city_guard_base_bow_movement.png",
+      "bytes": 1702061,
+      "category": "characters",
+      "collection": "city guards",
+      "integration_status": "frame mapping and roster review required"
+    },
+    {
+      "path": "assets/sprites/characters/city_guards/city_guard_base_check_idle.png",
+      "bytes": 1853216,
+      "category": "characters",
+      "collection": "city guards",
+      "integration_status": "frame mapping and roster review required"
+    },
+    {
+      "path": "assets/sprites/characters/city_guards/city_guard_base_dagger_movement.png",
+      "bytes": 1643878,
+      "category": "characters",
+      "collection": "city guards",
+      "integration_status": "frame mapping and roster review required"
+    },
+    {
+      "path": "assets/sprites/characters/city_guards/city_guard_base_equipment.png",
+      "bytes": 1549281,
+      "category": "characters",
+      "collection": "city guards",
+      "integration_status": "frame mapping and roster review required"
+    },
+    {
+      "path": "assets/sprites/characters/city_guards/city_guard_base_idle.png",
+      "bytes": 1829176,
+      "category": "characters",
+      "collection": "city guards",
+      "integration_status": "frame mapping and roster review required"
+    },
+    {
+      "path": "assets/sprites/characters/saelen/animations/saelen_combat_movement_atlas.png",
+      "bytes": 2133686,
+      "category": "characters",
+      "collection": "Saelen",
+      "integration_status": "canonical sheet and frame mapping review required"
+    },
+    {
+      "path": "assets/sprites/characters/saelen/animations/saelen_directional_movement_atlas.png",
+      "bytes": 1895567,
+      "category": "characters",
+      "collection": "Saelen",
+      "integration_status": "canonical sheet and frame mapping review required"
+    },
+    {
+      "path": "assets/sprites/characters/saelen/animations/saelen_idle_actions_atlas.png",
+      "bytes": 2054744,
+      "category": "characters",
+      "collection": "Saelen",
+      "integration_status": "canonical sheet and frame mapping review required"
+    },
+    {
+      "path": "assets/sprites/characters/saelen/reference/saelen_character_reference.png",
+      "bytes": 2035912,
+      "category": "characters",
+      "collection": "Saelen",
+      "integration_status": "canonical sheet and frame mapping review required"
+    },
+    {
+      "path": "assets/sprites/characters/saelen_bow_moviment.png",
+      "bytes": 1764544,
+      "category": "other",
+      "collection": "unclassified",
+      "integration_status": "manual review required"
+    },
+    {
+      "path": "assets/sprites/characters/saelen_check_idle.png",
+      "bytes": 1923466,
+      "category": "other",
+      "collection": "unclassified",
+      "integration_status": "manual review required"
+    },
+    {
+      "path": "assets/sprites/characters/saelen_dagger_moviment.png",
+      "bytes": 1707268,
+      "category": "other",
+      "collection": "unclassified",
+      "integration_status": "manual review required"
+    },
+    {
+      "path": "assets/sprites/characters/saelen_equipment.png",
+      "bytes": 1623552,
+      "category": "other",
+      "collection": "unclassified",
+      "integration_status": "manual review required"
+    },
+    {
+      "path": "assets/sprites/characters/saelen_idle.png",
+      "bytes": 1886002,
+      "category": "other",
+      "collection": "unclassified",
+      "integration_status": "manual review required"
+    },
+    {
+      "path": "assets/sprites/characters/saelen_portrait.png",
+      "bytes": 1619188,
+      "category": "other",
+      "collection": "unclassified",
+      "integration_status": "manual review required"
+    },
+    {
+      "path": "assets/sprites/characters/saelen_sheet.png",
+      "bytes": 187248,
+      "category": "other",
+      "collection": "unclassified",
+      "integration_status": "manual review required"
+    },
+    {
+      "path": "assets/sprites/characters/saelen_sheet_v2.png",
+      "bytes": 1961426,
+      "category": "other",
+      "collection": "unclassified",
+      "integration_status": "manual review required"
+    },
+    {
+      "path": "assets/sprites/companions/cleric_nun_combat.png",
+      "bytes": 2023313,
+      "category": "companions",
+      "collection": "cleric companion",
+      "integration_status": "map-guided integration; identity review required"
+    },
+    {
+      "path": "assets/sprites/companions/cleric_nun_healing_casting.png",
+      "bytes": 1992725,
+      "category": "companions",
+      "collection": "cleric companion",
+      "integration_status": "map-guided integration; identity review required"
+    },
+    {
+      "path": "assets/sprites/companions/cleric_nun_portrait.png",
+      "bytes": 1958976,
+      "category": "companions",
+      "collection": "cleric companion",
+      "integration_status": "map-guided integration; identity review required"
+    },
+    {
+      "path": "assets/sprites/companions/cleric_nun_sheet.png",
+      "bytes": 1969608,
+      "category": "companions",
+      "collection": "cleric companion",
+      "integration_status": "map-guided integration; identity review required"
+    },
+    {
+      "path": "assets/sprites/enemies/humanoids/bandit_archer/bandit_archer_equipment.png",
+      "bytes": 1714261,
+      "category": "enemies",
+      "collection": "humanoid enemy",
+      "integration_status": "frame mapping and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/enemies/humanoids/bandit_archer/bandit_archer_portrait.png",
+      "bytes": 1648531,
+      "category": "enemies",
+      "collection": "humanoid enemy",
+      "integration_status": "frame mapping and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/enemies/humanoids/bandit_archer/bandit_archer_sheet.png",
+      "bytes": 1908593,
+      "category": "enemies",
+      "collection": "humanoid enemy",
+      "integration_status": "frame mapping and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/enemies/humanoids/bandit_mage/bandit_mage_equipment.png",
+      "bytes": 1749061,
+      "category": "enemies",
+      "collection": "humanoid enemy",
+      "integration_status": "frame mapping and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/enemies/humanoids/bandit_mage/bandit_mage_portrait.png",
+      "bytes": 1698017,
+      "category": "enemies",
+      "collection": "humanoid enemy",
+      "integration_status": "frame mapping and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/enemies/humanoids/bandit_mage/bandit_mage_sheet.png",
+      "bytes": 1884030,
+      "category": "enemies",
+      "collection": "humanoid enemy",
+      "integration_status": "frame mapping and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/enemies/humanoids/bandit_mercenary/bandit_mercenary_equipment.png",
+      "bytes": 1739148,
+      "category": "enemies",
+      "collection": "humanoid enemy",
+      "integration_status": "frame mapping and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/enemies/humanoids/bandit_mercenary/bandit_mercenary_portrait.png",
+      "bytes": 1660620,
+      "category": "enemies",
+      "collection": "humanoid enemy",
+      "integration_status": "frame mapping and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/enemies/humanoids/bandit_mercenary/bandit_mercenary_sheet.png",
+      "bytes": 1870274,
+      "category": "enemies",
+      "collection": "humanoid enemy",
+      "integration_status": "frame mapping and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/monsters/monsters_sheet.png",
+      "bytes": 430502,
+      "category": "monsters",
+      "collection": "monster sheet",
+      "integration_status": "individual creature bounds required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/01_aventureiro/00_aventureiro_referencia_base.png",
+      "bytes": 12302,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/01_aventureiro/01_aventureiro_portraits_masculino_feminino.png",
+      "bytes": 2749643,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/01_aventureiro/02_aventureiro_idle_alongar_sentar_cabelo.png",
+      "bytes": 2510881,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/01_aventureiro/03_aventureiro_movimento_armado_desarmado_troca.png",
+      "bytes": 2572168,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/01_aventureiro/04_aventureiro_movimento_8_direcoes.png",
+      "bytes": 2736418,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/02_linha_arcana_arcanista_mago_arquimago/01_arcanista_mago_arquimago_portraits.png",
+      "bytes": 2701381,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/02_linha_arcana_arcanista_mago_arquimago/02_arcanista_mago_idle_alongar_meditar.png",
+      "bytes": 2577006,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/02_linha_arcana_arcanista_mago_arquimago/03_arcanista_mago_arquimago_troca_catalisador_combate.png",
+      "bytes": 2383877,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/02_linha_arcana_arcanista_mago_arquimago/04_arcanista_mago_movimento_8_direcoes.png",
+      "bytes": 2851189,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/03_npc_camile_maga/01_camile_maga_portraits_expressoes.png",
+      "bytes": 2048614,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/03_npc_camile_maga/02_camile_maga_idle_alongar_descanso.png",
+      "bytes": 2186152,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/03_npc_camile_maga/03_camile_maga_inspecao_troca_movimento.png",
+      "bytes": 2326578,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/03_npc_camile_maga/04_camile_maga_movimento_8_direcoes.png",
+      "bytes": 2328716,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/04_npc_faelen_guardiao/01_faelen_guardiao_portraits_expressoes.png",
+      "bytes": 2530073,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/04_npc_faelen_guardiao/02_faelen_guardiao_idle_alongar_descanso.png",
+      "bytes": 2592629,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/04_npc_faelen_guardiao/03_faelen_guardiao_inspecao_troca_movimento.png",
+      "bytes": 2578205,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/04_npc_faelen_guardiao/04_faelen_guardiao_movimento_8_direcoes.png",
+      "bytes": 2684792,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/05_npc_faelen_paladino/01_faelen_paladino_portraits_expressoes.png",
+      "bytes": 2226757,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/05_npc_faelen_paladino/02_faelen_paladino_idle_alongar_meditacao.png",
+      "bytes": 2207725,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/05_npc_faelen_paladino/03_faelen_paladino_inspecao_troca_combate.png",
+      "bytes": 2402745,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/project_aether_sprites_completo/05_npc_faelen_paladino/04_faelen_paladino_movimento_8_direcoes.png",
+      "bytes": 2378550,
+      "category": "characters",
+      "collection": "complete character collection",
+      "integration_status": "frame extraction and alpha inspection required"
+    },
+    {
+      "path": "assets/sprites/title_screen/1798422238288.jpg",
+      "bytes": 526526,
+      "category": "ui",
+      "collection": "title screen",
+      "integration_status": "UI-only; inspect separately"
+    },
+    {
+      "path": "assets/sprites/world/environment/environment_atlas_fog_weather_lighting_biomes.png",
+      "bytes": 1905611,
+      "category": "world",
+      "collection": "environment atlas",
+      "integration_status": "manual region mapping required"
+    },
+    {
+      "path": "assets/sprites/world/environment/scenery_atlas_camps_shrines_landscapes.png",
+      "bytes": 2092070,
+      "category": "world",
+      "collection": "environment atlas",
+      "integration_status": "manual region mapping required"
+    },
+    {
+      "path": "assets/sprites/world/props/props_atlas_barrels_crates_rocks_camp_gear.png",
+      "bytes": 2139835,
+      "category": "world",
+      "collection": "props atlas",
+      "integration_status": "manual region mapping required"
+    },
+    {
+      "path": "assets/sprites/world/props/props_atlas_traps_targets_and_forest_debris.png",
+      "bytes": 2104292,
+      "category": "world",
+      "collection": "props atlas",
+      "integration_status": "manual region mapping required"
+    },
+    {
+      "path": "assets/sprites/world/structures/structures_atlas_houses_ruins_bridges_fortifications.png",
+      "bytes": 2196549,
+      "category": "world",
+      "collection": "structures atlas",
+      "integration_status": "manual region mapping required"
+    },
+    {
+      "path": "assets/sprites/world/terrain/terrain_atlas_dark_forest_stone_sand_snow.png",
+      "bytes": 2012445,
+      "category": "world",
+      "collection": "terrain atlas",
+      "integration_status": "manual region mapping required"
+    },
+    {
+      "path": "assets/sprites/world/vegetation/vegetation_atlas_trees_bushes_flora.png",
+      "bytes": 2251940,
+      "category": "world",
+      "collection": "vegetation atlas",
+      "integration_status": "manual region mapping required"
+    },
+    {
+      "path": "assets/sprites/world/water/water_atlas_rivers_lakes_waterfalls_shoreline.png",
+      "bytes": 1963510,
+      "category": "world",
+      "collection": "water atlas",
+      "integration_status": "manual region mapping required"
+    }
+  ]
+}
