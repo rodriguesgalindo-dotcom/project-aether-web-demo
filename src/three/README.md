@@ -50,3 +50,16 @@ A página é uma vitrine técnica isolada: seis NPCs em duas colunas, câmera or
 - As alturas físicas são metadados visuais aproximados definidos no roster.
 - Grade, quadros e transparência alfa foram conferidos por inspeção visual e auditoria de pixels. O teste em aparelho físico ainda precisa ser executado.
 - A cena principal do jogo não foi migrada para Three.js: o runtime de campanha continua separado até a integração completa do mundo 2.5D.
+
+
+## Aventureiro jogável — sprites RGBA
+
+A extração das quatro pranchas e o renderer independente do aventureiro estão documentados em [adventurer-extraction-and-threejs-preview.md](../../docs/art/adventurer-extraction-and-threejs-preview.md).
+
+- `adventurerSprites.js`: manifesto, cache de atlas e shader de remapeamento de paleta.
+- `AdventurerBillboard.js`: sprite direcional com pivô nos pés, altura física uniforme, animação e billboard Y-only.
+- `../../three-adventurer-preview.html`: prévia isolada com aparência masculina/feminina, animações e cores salvas em `localStorage:aether.playerProfile`.
+
+Os grupos direcionais mantêm os rótulos originais das pranchas; não são tratados como oito ciclos independentes. Pele/cabelo/roupa/olhos usam máscaras heurísticas no shader e precisam de revisão visual. Corte de cabelo e acessórios não são oferecidos até existirem camadas artísticas próprias.
+
+A prévia do aventureiro também é independente da cena de campanha. O runtime principal não foi substituído e a integração no mundo Three.js jogável continua pendente.
