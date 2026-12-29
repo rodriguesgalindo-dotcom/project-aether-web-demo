@@ -44,6 +44,8 @@ export async function createMainCharacterLayer({ pixelScale = 50, onStatus = nul
   let actor = null;
   let currentAppearance = null;
   let currentSequence = null;
+  let pendingAppearance = null;
+  let pendingSequence = null;
   let requestedToken = 0;
   let disposed = false;
   let width = 0;
@@ -68,7 +70,14 @@ export async function createMainCharacterLayer({ pixelScale = 50, onStatus = nul
 
   async function replaceActor(appearance, sequence) {
     const token = ++requestedToken;
-    const record = await manager.loadSequence(appearance, sequence);
+    pendingAppearance = appearance;
+    pendingSequence = sequence;
+    let record;
+    try { record = await manager.loadSequence(appearance, sequence); }
+    catch (error) {
+      if (token === requestedToken) { pendingAppearance = null; pendingSequence = null; }
+      throw error;
+    }
     if (disposed || token !== requestedToken) return;
     const next = new AdventurerBillboard(manager, record, {
       heightMeters: 1.75,
@@ -85,6 +94,8 @@ export async function createMainCharacterLayer({ pixelScale = 50, onStatus = nul
     scene.add(actor.root);
     currentAppearance = appearance;
     currentSequence = sequence;
+    pendingAppearance = null;
+    pendingSequence = null;
     ready = true;
     onStatus?.({ state: 'ready', appearance, sequence });
   }
@@ -107,7 +118,8 @@ export async function createMainCharacterLayer({ pixelScale = 50, onStatus = nul
       const appearance = state.appearance === 'female' ? 'female' : 'male';
       const moving = Boolean(state.moving);
       const sequence = moving ? directionFor(Number(state.face) || 0) : 'idle';
-      if (appearance !== currentAppearance || sequence !== currentSequence) {
+      if ((appearance !== currentAppearance || sequence !== currentSequence) &&
+          (appearance !== pendingAppearance || sequence !== pendingSequence)) {
         replaceActor(appearance, sequence).catch(error => {
           onStatus?.({ state: 'error', error });
           console.error('[Aether Three.js character]', error);
