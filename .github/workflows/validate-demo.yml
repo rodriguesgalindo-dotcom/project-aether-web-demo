@@ -28,5 +28,16 @@ jobs:
         run: python3 tools/asset_pipeline/audit_npc_source_art.py
       - name: Inventory source art archives without changing originals
         run: python3 tools/asset_pipeline/inspect_source_archives.py
+      - name: Build NPC frame review contact sheets (read-only)
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow
+          python3 tools/asset_pipeline/build_npc_frame_review.py
+      - name: Upload NPC frame review artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: npc-frame-review
+          path: artifacts/npc-frame-review/
+          if-no-files-found: error
+          retention-days: 14
       - name: Validate Bastion of Aether map layout and rules
         run: node tools/asset_pipeline/validate_bastion_map.mjs
