@@ -22,7 +22,7 @@ As seis folhas estão em \`assets/sprites/characters/advanced_class_npcs/\`:
 | Irmão Othmar Vale | \`brother_othmar_vale/1798510042537.png\` | 864×1152 |
 | Maelis Dorn | \`maelis_dorn/1798510049414.png\` | 864×1152 |
 
-As seis imagens foram visualmente conferidas e possuem a mesma organização 4×3: quatro retratos na primeira linha, quatro poses de corpo inteiro na segunda e quatro poses de ação na terceira. Cada célula mede 216×384 pixels (9:16). Os PNGs são RGBA (tipo de cor 6); a auditoria quantitativa dos valores alfa por pixel permanece separada.
+As seis imagens foram visualmente conferidas e possuem a mesma organização 4×3: quatro retratos na primeira linha, quatro poses de corpo inteiro na segunda e quatro poses de ação na terceira. Cada célula mede 216×384 pixels (9:16). Os PNGs são RGBA (tipo de cor 6) e a auditoria quantitativa confirmou transparência real e pixels semitransparentes nas seis folhas; os detalhes constam no log do workflow de validação.
 
 ## Índices do atlas
 
@@ -48,5 +48,5 @@ A página é uma vitrine técnica isolada: seis NPCs em duas colunas, câmera or
 
 - Three.js 0.180.0 via jsDelivr, sem dependência paga.
 - As alturas físicas são metadados visuais aproximados definidos no roster.
-- Grade e quadros foram conferidos; auditoria quantitativa do canal alfa e teste em aparelho físico ainda precisam ser executados.
+- Grade, quadros e transparência alfa foram conferidos por inspeção visual e auditoria de pixels. O teste em aparelho físico ainda precisa ser executado.
 - A cena principal do jogo não foi migrada para Three.js: o runtime de campanha continua separado até a integração completa do mundo 2.5D.
