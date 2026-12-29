@@ -20,5 +20,7 @@ jobs:
         run: |
           node --version
           node scripts/validate-demo.mjs
+      - name: Audit RGBA alpha coverage for character and world PNG sources
+        run: node tools/asset_pipeline/audit-png-alpha.mjs
       - name: Audit Adventurer PNG integrity and atlas manifests
         run: python3 tools/asset_pipeline/validate_adventurer_sprites.py
