@@ -55,10 +55,28 @@ def main() -> None:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     grouped: dict[str, list[tuple[str, str, Image.Image]]] = {}
     reports = []
+    source_dir = OUT / "source-sheets"
+    grid_dir = OUT / "coordinate-overlays"
+    source_dir.mkdir(exist_ok=True)
+    grid_dir.mkdir(exist_ok=True)
     for character, sheet_id, source, payload in open_sources(manifest):
         import io
         image = Image.open(io.BytesIO(payload)).convert("RGBA")
         alpha = image.getchannel("A")
+        # Preserve a byte-identical copy of each source PNG for precise local measurement.
+        stem = f"{character}__{sheet_id}"
+        (source_dir / f"{stem}.png").write_bytes(payload)
+        # Coordinate grid is a review aid only; it never defines frame boundaries.
+        overlay = image.copy()
+        grid = ImageDraw.Draw(overlay, "RGBA")
+        step = 48
+        for gx in range(0, image.width, step):
+            grid.line((gx, 0, gx, image.height), fill=(255, 210, 40, 150), width=1)
+            grid.text((gx + 2, 2), str(gx), fill=(255, 245, 180, 255), stroke_width=1, stroke_fill=(20, 20, 20, 220))
+        for gy in range(0, image.height, step):
+            grid.line((0, gy, image.width, gy), fill=(40, 220, 255, 150), width=1)
+            grid.text((2, gy + 2), str(gy), fill=(180, 245, 255, 255), stroke_width=1, stroke_fill=(20, 20, 20, 220))
+        overlay.save(grid_dir / f"{stem}__grid.png", optimize=True)
         col_occupancy = [sum(1 for y in range(image.height) if alpha.getpixel((x, y)) > 0)
                          for x in range(image.width)]
         row_occupancy = [sum(1 for x in range(image.width) if alpha.getpixel((x, y)) > 0)
@@ -102,6 +120,8 @@ def main() -> None:
         encoding="utf-8")
     print(json.dumps({"status": "success", "characters": sorted(grouped),
                       "sheets": len(reports), "contact_sheets": len(grouped),
+                      "full_resolution_source_copies": len(reports),
+                      "coordinate_overlays": len(reports),
                       "output": str(OUT),
                       "runtime_frames_extracted": 0,
                       "original_sources_modified": False}))
