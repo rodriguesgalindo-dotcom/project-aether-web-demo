@@ -27,7 +27,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install image tools
-        run: python -m pip install --upgrade pip pillow numpy opencv-python-headless
+        run: python -m pip install --upgrade pip
+          python -m pip install -r tools/asset_pipeline/requirements-adventurer.txt
       - name: Extract and validate RGBA sprite atlases
         run: |
           python tools/asset_pipeline/extract_adventurer.py \
