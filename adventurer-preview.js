@@ -69,12 +69,14 @@ async function changeSequence() {
 }
 async function init() {
   const saved = readSavedProfile();
-  currentAppearance = saved.appearance === 'female' ? 'female' : 'male';
+  const query = new URLSearchParams(window.location.search);
+  const appearanceParam = query.get('appearance');
+  currentAppearance = appearanceParam === 'female' ? 'female' : (appearanceParam === 'male' ? 'male' : (saved.appearance === 'female' ? 'female' : 'male'));
   palette = {
-    skin: saved.skin || DEFAULT_ADVENTURER_PALETTE.skin,
-    hair: saved.hair || DEFAULT_ADVENTURER_PALETTE.hair,
-    eye: saved.eye || DEFAULT_ADVENTURER_PALETTE.eye,
-    outfit: saved.outfit || DEFAULT_ADVENTURER_PALETTE.outfit
+    skin: query.get('skin') || saved.skin || DEFAULT_ADVENTURER_PALETTE.skin,
+    hair: query.get('hair') || saved.hair || DEFAULT_ADVENTURER_PALETTE.hair,
+    eye: query.get('eye') || saved.eye || DEFAULT_ADVENTURER_PALETTE.eye,
+    outfit: query.get('outfit') || saved.outfit || DEFAULT_ADVENTURER_PALETTE.outfit
   };
   $('appearance').value = currentAppearance;
   $('skin').value = palette.skin;
