@@ -152,6 +152,181 @@ export class DirectionalSpriteController {
   }
 }
 
+
+/**
+ * Sprite controller for irregular source sheets.
+ *
+ * Each clip is authored with explicit source-pixel rectangles and a per-frame
+ * pivot (top-left pixel coordinates). No grid, equal-cell, or 12-frame
+ * assumptions are made. The frame map must come from reviewed source art.
+ *
+ * clips example:
+ * {
+ *   idle: { fps: 6, loop: true, directions: {
+ *     S: [{ x: 10, y: 20, width: 80, height: 120, pivotX: 40, pivotY: 118 }]
+ *   }}
+ * }
+ */
+export class FrameRegionSpriteController {
+  constructor({
+    texture,
+    clips,
+    heightMeters = 1.8,
+    worldUnitsPerMeter = 1,
+    alphaTest = 0.05,
+    shadowRadius = 0.24,
+  }) {
+    if (!texture?.isTexture || !texture.image?.width || !texture.image?.height) {
+      throw new Error('FrameRegionSpriteController requer textura carregada com dimensões.');
+    }
+    if (!clips || typeof clips !== 'object' || !Object.keys(clips).length) {
+      throw new Error('Mapa explícito de animações ausente.');
+    }
+    if (!Number.isFinite(heightMeters) || heightMeters <= 0 ||
+        !Number.isFinite(worldUnitsPerMeter) || worldUnitsPerMeter <= 0) {
+      throw new Error('Escala física inválida para NPC.');
+    }
+
+    this.baseTexture = texture;
+    this.imageWidth = texture.image.width;
+    this.imageHeight = texture.image.height;
+    this.clips = clips;
+    this.height = heightMeters * worldUnitsPerMeter;
+    this.group = new THREE.Group();
+    this.group.name = 'npc-frame-region';
+    this.disposed = false;
+    this.elapsed = 0;
+    this.frameIndex = 0;
+    this.currentClip = null;
+    this.currentDirection = 'S';
+    this.frames = [];
+    this.fps = 6;
+    this.loop = true;
+    this.playing = false;
+
+    this.texture = texture.clone();
+    this.texture.minFilter = THREE.NearestFilter;
+    this.texture.magFilter = THREE.NearestFilter;
+    this.texture.generateMipmaps = false;
+    this.texture.colorSpace = THREE.SRGBColorSpace;
+    this.texture.wrapS = THREE.ClampToEdgeWrapping;
+    this.texture.wrapT = THREE.ClampToEdgeWrapping;
+    this.material = new THREE.MeshBasicMaterial({
+      map: this.texture,
+      transparent: true,
+      alphaTest,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      toneMapped: false,
+    });
+    this.plane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), this.material);
+    this.group.add(this.plane);
+
+    const shadowGeometry = new THREE.CircleGeometry(shadowRadius * worldUnitsPerMeter, 24);
+    shadowGeometry.rotateX(-Math.PI / 2);
+    this.shadowMaterial = new THREE.MeshBasicMaterial({
+      color: 0x080b09, transparent: true, opacity: 0.3,
+      depthWrite: false, toneMapped: false,
+    });
+    this.shadow = new THREE.Mesh(shadowGeometry, this.shadowMaterial);
+    this.shadow.position.y = 0.012;
+    this.shadow.renderOrder = 1;
+    this.group.add(this.shadow);
+
+    this.setAnimation(Object.keys(clips)[0], 'S');
+  }
+
+  _resolveFrames(clipName, direction) {
+    const clip = this.clips[clipName];
+    if (!clip) throw new Error('Animação inexistente: ' + clipName);
+    const frames = clip.directions?.[direction] ?? clip.frames;
+    if (!Array.isArray(frames) || !frames.length) {
+      throw new Error('Quadros ausentes para ' + clipName + '/' + direction);
+    }
+    for (const frame of frames) {
+      const values = [frame?.x, frame?.y, frame?.width, frame?.height, frame?.pivotX, frame?.pivotY];
+      if (!values.every(Number.isFinite) || frame.width <= 0 || frame.height <= 0 ||
+          frame.x < 0 || frame.y < 0 || frame.x + frame.width > this.imageWidth ||
+          frame.y + frame.height > this.imageHeight ||
+          frame.pivotX < 0 || frame.pivotX > frame.width ||
+          frame.pivotY < 0 || frame.pivotY > frame.height) {
+        throw new Error('Retângulo/pivô inválido em ' + clipName + '/' + direction);
+      }
+    }
+    return frames;
+  }
+
+  setAnimation(clipName, direction = this.currentDirection, { restart = true } = {}) {
+    const clip = this.clips[clipName];
+    const frames = this._resolveFrames(clipName, direction);
+    if (!restart && this.currentClip === clipName && this.currentDirection === direction) return this;
+    this.currentClip = clipName;
+    this.currentDirection = direction;
+    this.frames = frames;
+    this.fps = Number.isFinite(clip.fps) && clip.fps > 0 ? clip.fps : 6;
+    this.loop = clip.loop !== false;
+    this.playing = frames.length > 1;
+    this.frameIndex = 0;
+    this.elapsed = 0;
+    this._applyFrame();
+    return this;
+  }
+
+  setDirection(direction) {
+    return this.setAnimation(this.currentClip, direction, { restart: false });
+  }
+
+  _applyFrame() {
+    const frame = this.frames[this.frameIndex];
+    const u = frame.x / this.imageWidth;
+    const top = frame.y / this.imageHeight;
+    const width = frame.width / this.imageWidth;
+    const height = frame.height / this.imageHeight;
+    this.texture.repeat.set(width, height);
+    this.texture.offset.set(u, 1 - top - height);
+    this.texture.needsUpdate = true;
+
+    const scale = this.height / frame.height;
+    this.plane.scale.set(frame.width * scale, frame.height * scale, 1);
+    this.plane.position.set(
+      (frame.width * 0.5 - frame.pivotX) * scale,
+      (frame.pivotY - frame.height * 0.5) * scale,
+      0
+    );
+  }
+
+  update(deltaSeconds, camera) {
+    if (this.disposed) return;
+    if (camera) {
+      const dx = camera.position.x - this.group.position.x;
+      const dz = camera.position.z - this.group.position.z;
+      if (Math.abs(dx) + Math.abs(dz) > 1e-6) this.plane.rotation.y = Math.atan2(dx, dz);
+    }
+    if (!this.playing) return;
+    this.elapsed += Math.max(0, Math.min(Number(deltaSeconds) || 0, 0.25));
+    const duration = 1 / this.fps;
+    while (this.elapsed >= duration && this.playing) {
+      this.elapsed -= duration;
+      if (this.frameIndex < this.frames.length - 1) this.frameIndex++;
+      else if (this.loop) this.frameIndex = 0;
+      else { this.playing = false; break; }
+      this._applyFrame();
+    }
+  }
+
+  dispose() {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.group.remove(this.plane, this.shadow);
+    this.plane.geometry.dispose();
+    this.material.dispose();
+    this.texture.dispose();
+    this.shadow.geometry.dispose();
+    this.shadowMaterial.dispose();
+    this.frames = [];
+  }
+}
+
 /**
  * Converts world movement to an 8-way direction in camera screen-space.
  * Camera right and camera screen-up are projected onto the ground plane.
