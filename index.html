@@ -235,6 +235,7 @@ const CLASS_QUESTS={
 };
 let classQuestData={activeNpc:null,states:{saelen:{status:'available',progress:0,compassDropped:false},ilyria:{status:'available',progress:0},celene:{status:'available',progress:0}}};
 try{const saved=JSON.parse(localStorage.getItem('aether.classQuests')||'null');if(saved&&saved.states){classQuestData={...classQuestData,...saved,states:{...classQuestData.states,...saved.states}}}}catch(e){}
+if(classQuestData.activeNpc==='saelen'&&classQuestData.states.saelen?.status==='active'&&classQuestData.states.saelen.progress===0){classQuestData.states.saelen.compassDropped=false;saveClassQuests();}
 function saveClassQuests(){try{localStorage.setItem('aether.classQuests',JSON.stringify(classQuestData))}catch(e){}}
 function currentClassQuest(){return classQuestData.activeNpc?CLASS_QUESTS[classQuestData.activeNpc]:null}
 function currentQuestState(){const q=currentClassQuest();return q?classQuestData.states[q.npc]:null}
