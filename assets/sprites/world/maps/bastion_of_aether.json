@@ -420,5 +420,5 @@
       "preserve source image and all existing original sprite sheets unchanged"
     ]
   },
-  "status": "reference_composition_and_layout_specified_visual_scene_not_yet_integrated"
+  "status": "layout_specified_visual_scene_not_yet_integrated"
 }
