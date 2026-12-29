@@ -54,6 +54,13 @@ if (!previewHtml.includes('./src/three/main.js')) {
   throw new Error('Página de preview não referencia o entrypoint Three.js');
 }
 
+if (!html.includes('creatorSpritePreviewLink') || !html.includes('three-adventurer-preview.html')) {
+  throw new Error('Criação de personagem não está ligada à prévia real do aventureiro');
+}
+const adventurerPreviewController = fs.readFileSync('adventurer-preview.js', 'utf8');
+if (!adventurerPreviewController.includes('new URLSearchParams(window.location.search)')) {
+  throw new Error('Prévia do aventureiro não recebe a paleta ainda não confirmada do criador');
+}
 const adventurerPreviewHtml = fs.readFileSync('three-adventurer-preview.html', 'utf8');
 if (!adventurerPreviewHtml.includes('./adventurer-preview.js')) {
   throw new Error('Prévia do aventureiro não referencia seu controlador Three.js');
