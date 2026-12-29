@@ -371,8 +371,8 @@ export class WorldZoneManager {
       if (seen.has(rule.npcId)) throw new Error('Regra duplicada para ' + rule.npcId + ' em ' + zoneId);
       seen.add(rule.npcId);
       const controller = factory(rule);
-      if (!(controller instanceof DirectionalSpriteController)) {
-        throw new Error('A factory deve retornar DirectionalSpriteController para ' + rule.npcId);
+      if (!controller?.group?.isObject3D || typeof controller.update !== 'function' || typeof controller.dispose !== 'function') {
+        throw new Error('A factory deve retornar um controlador Three.js válido para ' + rule.npcId);
       }
       controller.group.position.set(...rule.position);
       scene.add(controller.group);
