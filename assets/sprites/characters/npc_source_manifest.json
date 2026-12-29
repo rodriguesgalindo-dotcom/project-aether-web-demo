@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "purpose": "Validated source inventory for the four initial-camp NPCs. This is source metadata only; no frame extraction or runtime binding is implied.",
+  "source_policy": {
+    "preserve_original_archives": true,
+    "preserve_rgba_alpha": true,
+    "chroma_key": false,
+    "runtime_must_use_explicit_frame_regions": true,
+    "reference_assets_runtime_eligible": false
+  },
+  "characters": [
+    {
+      "id": "saelen",
+      "role": "ranger_quest_npc",
+      "source_archive": "saelen/source/patrulheiro_saelen_sprites.zip",
+      "sheets": [
+        {
+          "id": "movement_12",
+          "member": "Patrulheiro_Saelen_Folha_1_Movimento_12_Quadros.png",
+          "size": [
+            756,
+            1344
+          ],
+          "alpha_verified": true
+        },
+        {
+          "id": "idle_stretch_sit",
+          "member": "Patrulheiro_Saelen_Folha_2_Idle_Alongamento_Sentar.png",
+          "size": [
+            756,
+            1344
+          ],
+          "alpha_verified": true
+        },
+        {
+          "id": "movement_8_directions",
+          "member": "Patrulheiro_Saelen_Folha_3_Movimento_8_Direcoes.png",
+          "size": [
+            756,
+            1344
+          ],
+          "alpha_verified": true
+        },
+        {
+          "id": "portraits_expressions",
+          "member": "Patrulheiro_Saelen_Folha_4_Portraits_Expressoes.png",
+          "size": [
+            756,
+            1344
+          ],
+          "alpha_verified": true
+        }
+      ]
+    },
+    {
+      "id": "ilyria",
+      "role": "warrior_quest_npc",
+      "source_archive": "ilyria/source/sprites_guerreira_ilyria.zip",
+      "sheets": [
+        {
+          "id": "movement_unarmed_armed",
+          "member": "sheets/sheet_1_movement_unarmed_armed.png",
+          "size": [
+            756,
+            1344
+          ],
+          "alpha_verified": true
+        },
+        {
+          "id": "combat_sword_shield",
+          "member": "sheets/sheet_2_combat_attack_sword_shield.png",
+          "size": [
+            756,
+            1344
+          ],
+          "alpha_verified": true
+        },
+        {
+          "id": "idle_helmet_weapon",
+          "member": "sheets/sheet_3_idle_helmet_weapon_check.png",
+          "size": [
+            756,
+            1344
+          ],
+          "alpha_verified": true
+        },
+        {
+          "id": "movement_8_directions",
+          "member": "sheets/sheet_4_8_directional_movement.png",
+          "size": [
+            756,
+            1344
+          ],
+          "alpha_verified": true
+        }
+      ],
+      "excluded_assets": [
+        {
+          "member": "reference/ilyria_concept_art.png",
+          "kind": "concept_reference",
+          "runtime_eligible": false,
+          "reason": "Reference art is not an animation sheet and is explicitly excluded from the sprite pipeline."
+        }
+      ]
+    },
+    {
+      "id": "celene",
+      "role": "cleric_quest_npc",
+      "source_archive": "celene/source/sprites_cleriga_celene-v2.zip",
+      "sheets": [
+        {
+          "id": "movement_armed_unarmed",
+          "member": "01_folha_movimento_armada_e_desarmada_cleriga_celene.png",
+          "size": [
+            756,
+            1344
+          ],
+          "alpha_verified": true
+        },
+        {
+          "id": "combat_mace_shield",
+          "member": "02_folha_ataque_maca_e_escudo_cleriga_celene.png",
+          "size": [
+            756,
+            1344
+          ],
+          "alpha_verified": true
+        },
+        {
+          "id": "idle_prayer_weapon",
+          "member": "03_folha_idle_veu_oracao_troca_arma_cleriga_celene.png",
+          "size": [
+            756,
+            1344
+          ],
+          "alpha_verified": true
+        },
+        {
+          "id": "movement_8_directions",
+          "member": "04_folha_movimento_oito_direcoes_cleriga_celene.png",
+          "size": [
+            756,
+            1344
+          ],
+          "alpha_verified": true
+        }
+      ]
+    },
+    {
+      "id": "camile",
+      "role": "arcanist_quest_npc",
+      "source_directory": "project_aether_sprites_completo/03_npc_camile_maga",
+      "sheets": [
+        {
+          "id": "portraits_expressions",
+          "member": "01_camile_maga_portraits_expressoes.png",
+          "size": [
+            756,
+            1344
+          ],
+          "alpha_verified": true
+        },
+        {
+          "id": "idle_stretch_rest",
+          "member": "02_camile_maga_idle_alongar_descanso.png",
+          "size": [
+            756,
+            1344
+          ],
+          "alpha_verified": true
+        },
+        {
+          "id": "inspection_weapon_movement",
+          "member": "03_camile_maga_inspecao_troca_movimento.png",
+          "size": [
+            756,
+            1344
+          ],
+          "alpha_verified": true
+        },
+        {
+          "id": "movement_8_directions",
+          "member": "04_camile_maga_movimento_8_direcoes.png",
+          "size": [
+            756,
+            1344
+          ],
+          "alpha_verified": true
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "validated_commit": "1260830fc44ab075e61dacd740ddb1afb0706f90",
+    "workflow_run": 52631743933,
+    "result": "success",
+    "png_sheets": 16,
+    "excluded_reference_assets": 1
+  },
+  "next_required_step": "Generate source-sheet contact sheets and measure per-frame alpha bounds/pivots before extracting runtime textures."
+}
