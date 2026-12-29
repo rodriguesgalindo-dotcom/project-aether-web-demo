@@ -14,6 +14,7 @@ camera.lookAt(0, 0.95, 0);
 const clock = new THREE.Clock();
 let renderer = null;
 let adventurer = null;
+let createPromise = null;
 let resizeObserver = null;
 let appearanceRequest = 0;
 let disposed = false;
@@ -49,22 +50,23 @@ async function setAppearance(appearance) {
   const variant = appearance === 'female' ? 'female' : 'male';
   try {
     if (!adventurer) {
-      adventurer = await AdventurerBillboard.create(manager, {
-        appearance: variant,
-        sequence: 'idle',
-        heightMeters: 1.72,
-        billboardYOnly: false,
-        contactShadow: true
-      });
-      if (disposed || request !== appearanceRequest) {
-        adventurer.dispose();
-        adventurer = null;
-        return;
+      if (!createPromise) {
+        createPromise = AdventurerBillboard.create(manager, {
+          appearance: variant,
+          sequence: 'idle',
+          heightMeters: 1.72,
+          billboardYOnly: false,
+          contactShadow: true
+        }).then(instance => {
+          adventurer = instance;
+          scene.add(adventurer.root);
+          return adventurer;
+        }).finally(() => { createPromise = null; });
       }
-      scene.add(adventurer.root);
-    } else if (adventurer.appearance !== variant) {
-      await adventurer.setAppearance(variant);
+      await createPromise;
     }
+    if (request !== appearanceRequest || disposed) return;
+    if (adventurer.appearance !== variant) await adventurer.setAppearance(variant);
     if (request !== appearanceRequest || disposed) return;
     status.textContent = 'SPRITE ARTÍSTICO ORIGINAL · RGBA';
     status.dataset.state = 'ready';
