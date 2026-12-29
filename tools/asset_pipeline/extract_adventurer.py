@@ -80,10 +80,17 @@ def component_boxes(region: np.ndarray, min_area: int = 1400):
     return sorted(boxes,key=lambda b:(b[1],b[0]))
 
 def pack_sequence(frames, out_path: Path, fps: int = 8, loop: bool = True) -> dict:
-    left=max(p[0] for _,p in frames); right=max(im.shape[1]-p[0] for im,p in frames)
-    up=max(p[1] for _,p in frames); down=max(im.shape[0]-p[1] for im,p in frames)
-    cell_w=int(math.ceil(left+right+4)); cell_h=int(math.ceil(up+down+4))
-    pivot=(int(math.ceil(left))+2,int(math.ceil(up))+2)
+    left=max(p[0] for _,p in frames)
+    right=max(max(0,im.shape[1]-p[0]) for im,p in frames)
+    up=max(p[1] for _,p in frames)
+    down=max(max(0,im.shape[0]-p[1]) for im,p in frames)
+    half_width=max(left,right)
+    cell_w=int(math.ceil(2*half_width+4))
+    if cell_w % 2: cell_w += 1
+    cell_h=int(math.ceil(up+down+4))
+    pivot=(cell_w//2,int(math.ceil(up))+2)
+    visible_width=max(im.shape[1] for im,_ in frames)
+    visible_height=max(im.shape[0] for im,_ in frames)
     atlas=Image.new("RGBA",(cell_w*len(frames),cell_h),(0,0,0,0))
     records=[]
     for i,(frame,p) in enumerate(frames):
@@ -96,8 +103,9 @@ def pack_sequence(frames, out_path: Path, fps: int = 8, loop: bool = True) -> di
                         "pivot_px":list(pivot)})
     atlas.save(out_path,format="PNG",optimize=True)
     return {"file":out_path.name,"cols":len(frames),"rows":1,"frame_width":cell_w,
-            "frame_height":cell_h,"width":cell_w*len(frames),"height":cell_h,
-            "fps":fps,"loop":loop,"pivot":list(pivot),"frames":records}
+            "frame_height":cell_h,"visible_width":visible_width,"visible_height":visible_height,
+            "width":cell_w*len(frames),"height":cell_h,"fps":fps,"loop":loop,
+            "pivot":list(pivot),"frames":records}
 
 def variant_family(sequence: str) -> tuple[str,str]:
     variant="female" if sequence.startswith("female_") else "male"
