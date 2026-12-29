@@ -63,9 +63,16 @@ export class AdventurerBillboard {
   }
 
   _geometry() {
-    const width = this.height * (this.sheetRecord.frame_width / this.sheetRecord.frame_height);
-    const geometry = new THREE.PlaneGeometry(width, this.height);
-    geometry.translate(0, this.height * 0.5, 0);
+    const frameWidth = this.sheetRecord.frame_width;
+    const frameHeight = this.sheetRecord.frame_height;
+    const visibleHeight = this.sheetRecord.visible_height || frameHeight;
+    const geometryHeight = this.height * (frameHeight / visibleHeight);
+    const width = geometryHeight * (frameWidth / frameHeight);
+    const pivot = this.sheetRecord.pivot || [frameWidth / 2, frameHeight];
+    const pivotOffsetX = (pivot[0] / frameWidth - 0.5) * width;
+    const pivotOffsetY = (pivot[1] / frameHeight - 0.5) * geometryHeight;
+    const geometry = new THREE.PlaneGeometry(width, geometryHeight);
+    geometry.translate(-pivotOffsetX, pivotOffsetY, 0);
     return geometry;
   }
 
