@@ -15,7 +15,7 @@
 
 ## Padrão confirmado das folhas
 
-Todas as seis imagens foram conferidas: PNG RGBA, 864×1152 pixels, atlas 4×3 com células 216×384 (9:16).
+Todas as seis imagens foram conferidas: PNG RGBA, 864×1152 pixels, atlas 4×3 com células 216×384 (9:16). A auditoria de pixels confirmou transparência real e bordas semitransparentes em todas as folhas; nenhuma apresentou canal alfa totalmente opaco.
 
 - Linha superior, quadros 0–3: retratos/expressões.
 - Linha central, quadros 4–7: poses de corpo inteiro.
@@ -34,7 +34,7 @@ A demonstração não altera \`index.html\` nem posiciona os seis instrutores na
 
 ## Validação pendente
 
-- Auditoria quantitativa de transparência alfa e limites visíveis de cada PNG.
+- Revisão visual final dos pivôs e limites visíveis em cena; a auditoria quantitativa do canal alfa já foi concluída.
 - Revisão do recorte/pivô no navegador e no aparelho físico.
 - Identificação das sequências de animação reais, sem inferir ciclos a partir de poses estáticas.
 - Implementação futura de classes, quests e spawns somente após aprovação do conteúdo.
