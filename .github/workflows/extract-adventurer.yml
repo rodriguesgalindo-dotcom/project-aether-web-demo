@@ -41,7 +41,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main
           git add assets/sprites/characters/adventurer/asset_manifest.json
           git add assets/sprites/characters/adventurer/adventurer_manifest.json
           git add assets/sprites/characters/adventurer/male
@@ -50,5 +49,6 @@ jobs:
             echo "No generated sprite changes."
           else
             git commit -m "Generate Adventurer RGBA sprite atlases [skip ci]"
+            git pull --rebase origin main
             git push
           fi
