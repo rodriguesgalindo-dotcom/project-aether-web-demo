@@ -13,19 +13,25 @@
 </main><script>
 const OWNER='rodriguesgalindo-dotcom',REPO='project-aether-web-demo',API='https://api.github.com/repos/'+OWNER+'/'+REPO;
 const stages=[
-['Fundação WebGL e Three.js no runtime principal','done','WebGL habilitado, ciclo Three.js conectado e camada do aventureiro integrada.'],
-['Auditoria e inventário dos sprites dos NPCs','done','16 folhas auditadas; inventário registrado; referência conceitual da Ilyria excluída.'],
-['Controlador Three.js para quadros irregulares','done','Controlador explícito de retângulos, pivôs e sequências; gerenciador de zonas compatível.'],
-['Medição precisa dos quadros e pivôs dos quatro NPCs','active','Preparação de cópias em resolução integral e sobreposições de coordenadas para revisão.'],
-['Integração de Saelen, Ilyria, Celene e Camile no acampamento','pending','Sprites reais, posições, animações e presença no runtime principal.'],
-['Conexão com diálogos, interações e missões de classe','pending','Animações e estados ligados à lógica existente de cada NPC e missão.'],
-['Validação funcional e visual dos quatro NPCs','pending','Carregamento, alpha, pivôs, alinhamento, animações e console; sem declarar QA mobile antecipadamente.'],
-['Integração de criaturas, fauna e animações de combate','pending','Somente após a integração dos quatro NPCs ser validada.'],
-['Integração de terreno, vegetação, construções e objetos','pending','Mapeamento de regiões reais dos atlases irregulares e integração Three.js.'],
-['Migração da composição isométrica e sistemas visuais','pending','Profundidade, oclusão, colisões visuais, iluminação e efeitos.'],
+['WebGL habilitado no runtime principal','done','Caminho WebGL ativado no runtime.'],
+['Three.js conectado ao ciclo principal','done','Renderização Three.js ligada ao ciclo principal.'],
+['Sprite do aventureiro integrado à camada Three.js','done','Camada Three.js do personagem principal integrada.'],
+['Auditoria das 16 folhas dos quatro NPCs aprovada','done','Integridade e transparência das fontes verificadas; originais preservados.'],
+['Referência conceitual da Ilyria excluída do pipeline','done','Arte de referência mantida fora do pipeline de sprites de runtime.'],
+['Inventário dos NPCs registrado no repositório','done','Fontes dos quatro NPCs catalogadas.'],
+['Controlador Three.js para quadros irregulares criado','done','Suporte a retângulos, pivôs e sequências explícitas, sem grade uniforme presumida.'],
+['Gerenciador de zonas adaptado ao controlador explícito','done','Compatibilidade do gerenciador com controladores Three.js validada.'],
+['Medição precisa dos quadros e pivôs dos quatro NPCs','active','Preparação de cópias em resolução integral e sobreposições X/Y; limites e pivôs serão mapeados sem alterar as artes originais.'],
+['Integração de Saelen, Ilyria, Celene e Camile no acampamento','pending','Sprites reais no runtime principal, respeitando posições e identidade de cada NPC.'],
+['Conexão com diálogos, interações e missões de classe','pending','Animações e estados ligados à lógica existente: Patrulheiro, Guerreiro, Clérigo e Arcanista.'],
+['Validação funcional e visual dos quatro NPCs','pending','Carregamento, transparência, pivôs, alinhamento, animações e console.'],
+['Integração de criaturas, fauna e animações de combate','pending','Somente depois de validar os quatro NPCs; preservar a regra de inviolabilidade dos pets.'],
+['Integração de terreno, vegetação, construções e objetos','pending','Mapeamento de regiões reais dos atlases irregulares, sem cortes presumidos.'],
+['Migração da composição isométrica e sistemas visuais','pending','Profundidade, oclusão, colisões visuais, iluminação e efeitos em Three.js.'],
 ['Migração dos demais sistemas ainda ligados ao Canvas 2D','pending','Preservar diálogos, combate, inventário, missões, progressão, salvamento e controles.'],
-['Remoção do Canvas 2D após migração integral','pending','Remover somente quando nenhuma função visual ou dependência restante precisar dele.'],
-['Validação final do jogo e experiência mobile','pending','Teste completo no navegador e validação em dispositivo compatível, incluindo Galaxy A15.']
+['Remoção do Canvas 2D após migração integral','pending','Remover somente depois de migrar e validar todas as dependências visuais.'],
+['Validação final do jogo','pending','Testes completos de fluxos, regressões e console.'],
+['Validação mobile e publicação final','pending','Validar experiência em dispositivo, incluindo Samsung Galaxy A15, antes de declarar a build final.']
 ];
 let filter='all';
 function renderStages(){const root=document.querySelector('#stages');root.innerHTML='';stages.forEach((s,i)=>{if(filter!=='all'&&s[1]!==filter)return;const el=document.createElement('div');el.className='stage '+s[1];const names={done:'Concluída',active:'Em execução',pending:'Pendente'};el.innerHTML='<span class="status"><i class="dot"></i>'+names[s[1]]+'</span><strong>'+(i+1)+'. '+s[0]+'</strong><p>'+s[2]+'</p>';root.append(el)})}
