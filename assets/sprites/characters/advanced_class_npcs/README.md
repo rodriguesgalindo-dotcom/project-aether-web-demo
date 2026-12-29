@@ -1,39 +1,40 @@
 # NPCs instrutores — evoluções avançadas
 
-**Estado:** diretórios preparados para receber arte. Nenhum sprite novo foi criado ou incluído neste commit.
+**Estado:** seis folhas PNG recebidas, organizadas e registradas. As especializações e quests continuam sendo conteúdo proposto; a presença dos assets não implementa classes, missões ou spawns.
 
-Esta pasta reúne exclusivamente os seis novos instrutores propostos para as ramificações de Guerreiro, Patrulheiro e Clérigo. Os diretórios existentes de Saelen, Ilyria, Celene, Faelen e Camile permanecem separados e não devem ser reutilizados como substitutos.
+## Personagens e arquivos
 
-## Personagens
+| Diretório | NPC | Especialização | PNG |
+|---|---|---|---|
+| \`rurik_vhal/\` | Rurik Vhal | Berserker | \`1798510012419.png\` |
+| \`dame_ysoria_kest/\` | Dame Ysoria Kest | Cavaleira de Guerra | \`1798510019932.png\` |
+| \`nym_ardel/\` | Nym Ardel | Caçadora | \`1798510027428.png\` |
+| \`taren_voss/\` | Taren Voss | Sentinela | \`1798510035139.png\` |
+| \`brother_othmar_vale/\` | Irmão Othmar Vale | Hierofante | \`1798510042537.png\` |
+| \`maelis_dorn/\` | Maelis Dorn | Exorcista | \`1798510049414.png\` |
 
-| Diretório | NPC | Especialização |
-|---|---|---|
-| `rurik_vhal/` | Rurik Vhal | Berserker |
-| `dame_ysoria_kest/` | Dame Ysoria Kest | Cavaleira de Guerra |
-| `nym_ardel/` | Nym Ardel | Caçadora |
-| `taren_voss/` | Taren Voss | Sentinela |
-| `brother_othmar_vale/` | Irmão Othmar Vale | Hierofante |
-| `maelis_dorn/` | Maelis Dorn | Exorcista |
+## Padrão confirmado das folhas
 
-Cada subpasta contém um briefing individual com aparência, paleta, equipamentos e animações desejadas.
+Todas as seis imagens foram conferidas: PNG RGBA, 864×1152 pixels, atlas 4×3 com células 216×384 (9:16).
 
-## Entrega esperada por NPC
+- Linha superior, quadros 0–3: retratos/expressões.
+- Linha central, quadros 4–7: poses de corpo inteiro.
+- Linha inferior, quadros 8–11: poses de ação.
 
-- Arte-fonte original e folhas de sprites exportadas em PNG RGBA com transparência real.
-- Retratos e expressões separados quando possível.
-- Idle, caminhada, corrida, interação e animação temática.
-- Movimento em oito direções quando produzido pela plataforma.
-- Quadros sem sobreposição, pivô dos pés consistente e proporções preservadas.
-- Manifesto próprio documentando dimensões, limites dos quadros, ordem, FPS, direções e nomes das animações.
-- README atualizado com arquivos efetivamente recebidos e validações realizadas.
+As quatro poses de uma linha não devem ser tratadas automaticamente como animação contínua. O runtime mantém os arquivos originais intactos e cria uma cópia de textura por entidade.
 
-## Convenções
+## Integração Three.js
 
-- Preservar os arquivos originais recebidos; não sobrescrever fontes.
-- Preferir nomes em `snake_case`, com prefixo do NPC.
-- Separar `source/`, `portraits/` e `animations/` quando houver arquivos para essas categorias.
-- Não presumir grade uniforme, quantidade de quadros, FPS ou transparência sem inspecionar os PNGs.
-- Não aplicar chroma key grosseiro.
-- Não declarar assets integrados ao jogo até validar recorte, alfa, pivôs, atlas e renderização.
+- \`src/three/npcSprites.js\`: roster e carregador das seis folhas.
+- \`src/three/NpcBillboard.js\`: billboard 2.5D, pivô nos pés, UV por instância.
+- \`src/three/main.js\`: cena independente de inspeção.
+- \`three-npc-preview.html\`: página de demonstração.
 
-Os seis NPCs e suas especializações ainda são conteúdo proposto. Esta organização de arquivos não implementa quests, classes ou spawns no runtime.
+A demonstração não altera \`index.html\` nem posiciona os seis instrutores na cidade inicial. Os locais narrativos continuam associados às regiões avançadas propostas.
+
+## Validação pendente
+
+- Auditoria quantitativa de transparência alfa e limites visíveis de cada PNG.
+- Revisão do recorte/pivô no navegador e no aparelho físico.
+- Identificação das sequências de animação reais, sem inferir ciclos a partir de poses estáticas.
+- Implementação futura de classes, quests e spawns somente após aprovação do conteúdo.
