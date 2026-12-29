@@ -1,25 +1,22 @@
 # Rurik Vhal — Berserker
 
-**Estado:** pasta preparada; aguardando criação e entrega das sprites.  
-**Classe:** evolução de Guerreiro — Berserker.  
-**Local narrativo proposto:** Charneca dos Exilados.
+**Estado:** folha PNG recebida e registrada no repositório.  
+**Arquivo-fonte preservado:** `1798510012419.png`  
+**Dimensão conferida:** 864×1152 pixels, PNG RGBA.  
+**Organização visual conferida:** atlas 4×3, com células de 216×384 pixels.
 
-## Identidade visual
-Homem adulto, cerca de 1,90 m, muito robusto e musculoso, com cicatrizes de batalha. Cabelos longos castanho-avermelhados parcialmente presos, barba espessa, olhos âmbar e expressão severa, porém lúcida.
+## Organização da folha
 
-## Vestuário e equipamento
-Armadura de couro reforçado com placas metálicas gastas, manto curto de pele sobre um ombro, braçadeiras pesadas, cinturão de campanha, calças escuras e botas reforçadas. Arma principal: machado de guerra de duas mãos.
+- Linha 1 (quadros 0–3): retratos e expressões.
+- Linha 2 (quadros 4–7): poses de corpo inteiro.
+- Linha 3 (quadros 8–11): poses de ação.
 
-## Paleta e silhueta
-Ferrugem, vermelho escuro, couro marrom e aço gasto. Silhueta larga e pesada, claramente distinta de Faelen Guardião/Paladino.
+A folha original permanece preservada neste diretório. O runtime Three.js utiliza uma cópia de textura por instância e recorta as células por UV, sem modificar o PNG-fonte.
 
-## Animações desejadas
-Idle com respiração pesada e machado apoiado; caminhada pesada; corrida inclinada; ataque amplo; preparação de golpe poderoso; grito de batalha; defesa e recuperação. Oito direções de movimento, se disponíveis.
+## Validação pendente
 
-## Organização sugerida
-- `source/`: originais e arquivos editáveis recebidos.
-- `portraits/`: retrato principal e expressões.
-- `animations/`: idle, walk, run, attacks, defense e habilidade temática.
-- `rurik_vhal_atlas.json`: manifesto a criar após inspeção dos arquivos.
+- Auditoria quantitativa dos valores alfa por pixel e dos limites visíveis.
+- Verificação final do pivô dos pés em renderização de cena.
+- Revisão individual dos quadros de ação antes de classificá-los como sequências animadas.
 
-Não inventar dimensões, grade ou número de quadros antes de receber e medir as folhas.
+Não tratar as quatro poses de corpo inteiro ou as quatro poses de ação como ciclos contínuos sem validação. A folha não implementa, por si só, classe, quest, spawn ou localização narrativa.
