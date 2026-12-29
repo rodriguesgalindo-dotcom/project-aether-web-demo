@@ -20,3 +20,5 @@ jobs:
         run: |
           node --version
           node scripts/validate-demo.mjs
+      - name: Audit Adventurer PNG integrity and atlas manifests
+        run: python3 tools/asset_pipeline/validate_adventurer_sprites.py
