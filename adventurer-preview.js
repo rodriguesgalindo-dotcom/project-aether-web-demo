@@ -1,0 +1,125 @@
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+import { AdventurerSpriteSheetManager, DEFAULT_ADVENTURER_PALETTE } from './src/three/adventurerSprites.js';
+import { AdventurerBillboard } from './src/three/AdventurerBillboard.js';
+
+const $ = id => document.getElementById(id);
+const canvas = $('adventurerCanvas');
+const status = $('assetStatus');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'low-power' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.setClearColor(0x161d1b, 1);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x161d1b);
+const camera = new THREE.OrthographicCamera(-1.8, 1.8, 2.2, -2.2, 0.1, 30);
+camera.position.set(0, 2.0, 5.5);
+camera.lookAt(0, 0.95, 0);
+const clock = new THREE.Clock();
+const manager = new AdventurerSpriteSheetManager();
+let player = null;
+let currentAppearance = 'male';
+let currentSequence = 'idle';
+let palette = { ...DEFAULT_ADVENTURER_PALETTE };
+let resizeObserver = null;
+
+function readSavedProfile() {
+  try { return JSON.parse(localStorage.getItem('aether.playerProfile') || '{}') || {}; }
+  catch { return {}; }
+}
+function saveProfile() {
+  const old = readSavedProfile();
+  const next = { ...old, appearance: currentAppearance, skin: palette.skin, hair: palette.hair, eye: palette.eye, outfit: palette.outfit };
+  localStorage.setItem('aether.playerProfile', JSON.stringify(next));
+}
+function setStatus(message, kind = 'info') {
+  status.textContent = message;
+  status.dataset.kind = kind;
+}
+function applyPalette() {
+  player?.setPalette(palette);
+  saveProfile();
+}
+function fitRenderer() {
+  const rect = canvas.getBoundingClientRect();
+  const width = Math.max(1, Math.round(rect.width));
+  const height = Math.max(1, Math.round(rect.height));
+  renderer.setSize(width, height, false);
+  const aspect = width / height;
+  const viewHeight = 4.4;
+  camera.left = -viewHeight * aspect / 2;
+  camera.right = viewHeight * aspect / 2;
+  camera.top = viewHeight / 2;
+  camera.bottom = -viewHeight / 2;
+  camera.updateProjectionMatrix();
+}
+async function updatePortrait() {
+  const record = await manager.getPortrait(currentAppearance, 'neutral');
+  $('portraitPreview').src = record.url;
+}
+async function changeAppearance() {
+  currentAppearance = $('appearance').value;
+  if (player) await player.setAppearance(currentAppearance);
+  await updatePortrait();
+  saveProfile();
+}
+async function changeSequence() {
+  currentSequence = $('sequence').value;
+  if (player) await player.setSequence(currentSequence);
+  setStatus('Sprite carregado · ' + currentAppearance + ' · ' + currentSequence, 'success');
+}
+async function init() {
+  const saved = readSavedProfile();
+  currentAppearance = saved.appearance === 'female' ? 'female' : 'male';
+  palette = {
+    skin: saved.skin || DEFAULT_ADVENTURER_PALETTE.skin,
+    hair: saved.hair || DEFAULT_ADVENTURER_PALETTE.hair,
+    eye: saved.eye || DEFAULT_ADVENTURER_PALETTE.eye,
+    outfit: saved.outfit || DEFAULT_ADVENTURER_PALETTE.outfit
+  };
+  $('appearance').value = currentAppearance;
+  $('skin').value = palette.skin;
+  $('hair').value = palette.hair;
+  $('eye').value = palette.eye;
+  $('outfit').value = palette.outfit;
+  setStatus('Carregando manifesto e sprites RGBA…');
+  await manager.loadManifest();
+  player = await AdventurerBillboard.create(manager, {
+    appearance: currentAppearance, sequence: currentSequence,
+    heightMeters: 2.0, palette, contactShadow: true
+  });
+  scene.add(player.root);
+  await updatePortrait();
+  setStatus('Sprites RGBA carregados · pivô nos pés · animação real', 'success');
+  fitRenderer();
+  resizeObserver = new ResizeObserver(fitRenderer);
+  resizeObserver.observe(canvas);
+  renderer.setAnimationLoop(() => {
+    const delta = Math.min(clock.getDelta(), 0.05);
+    player?.update(delta, camera);
+    renderer.render(scene, camera);
+  });
+}
+$('appearance').addEventListener('change', () => changeAppearance().catch(e => setStatus(e.message, 'error')));
+$('sequence').addEventListener('change', () => changeSequence().catch(e => setStatus(e.message, 'error')));
+for (const key of ['skin', 'hair', 'eye', 'outfit']) {
+  $(key).addEventListener('input', () => {
+    palette[key] = $(key).value;
+    applyPalette();
+  });
+}
+$('resetPalette').addEventListener('click', () => {
+  palette = { ...DEFAULT_ADVENTURER_PALETTE };
+  for (const key of Object.keys(palette)) $(key).value = palette[key];
+  applyPalette();
+});
+window.addEventListener('pagehide', () => {
+  renderer.setAnimationLoop(null);
+  resizeObserver?.disconnect();
+  player?.dispose();
+  manager.dispose();
+  renderer.dispose();
+});
+init().catch(error => {
+  console.error(error);
+  setStatus('Não foi possível carregar os sprites: ' + error.message, 'error');
+});
