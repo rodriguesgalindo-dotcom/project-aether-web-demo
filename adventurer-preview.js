@@ -89,6 +89,8 @@ async function init() {
   $('hair').value = palette.hair;
   $('eye').value = palette.eye;
   $('outfit').value = palette.outfit;
+  $('hairStyle').value = currentHairStyle;
+  $('accessory').value = currentAccessory;
   setStatus('Carregando manifesto e sprites RGBA…');
   await manager.loadManifest();
   player = await AdventurerBillboard.create(manager, {
