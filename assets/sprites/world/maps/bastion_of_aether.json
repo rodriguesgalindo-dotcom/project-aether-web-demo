@@ -21,7 +21,7 @@
       "patched_fabric"
     ],
     "preserve_original_art": true,
-    "no_canvas2d": false,
+    "no_canvas2d": true,
     "no_procedural_placeholder_geometry": true,
     "art_status": "blocked_pending_measured_rgba_world_assets"
   },
