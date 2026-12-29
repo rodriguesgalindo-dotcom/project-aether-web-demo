@@ -100,13 +100,27 @@ def inspect_png(data: bytes, label: str) -> dict:
 
 def main() -> int:
     total = 0
+    excluded_references = 0
     for archive in ARCHIVES:
         path = Path(archive)
         if not path.is_file():
             raise FileNotFoundError(archive)
         with zipfile.ZipFile(path) as bundle:
             for item in bundle.infolist():
-                if item.is_dir() or not item.filename.lower().endswith(".png"):
+                if item.is_dir():
+                    continue
+                # Reference/concept art is source documentation, never a game sprite.
+                # Keep it inside the untouched source ZIP, but exclude it from the
+                # sprite audit and every downstream sprite-candidate count.
+                normalized_name = item.filename.replace("\\\\", "/").lower()
+                if normalized_name.startswith("reference/") or "/reference/" in normalized_name:
+                    excluded_references += 1
+                    print(json.dumps({"source": f"{archive}::{item.filename}",
+                                      "status": "excluded_reference_asset",
+                                      "runtime_eligible": False,
+                                      "note": "Concept/reference material; preserved in source archive and excluded from sprite pipeline."}, ensure_ascii=False))
+                    continue
+                if not item.filename.lower().endswith(".png"):
                     continue
                 total += 1
                 print(json.dumps(inspect_png(bundle.read(item), f"{archive}::{item.filename}"), ensure_ascii=False))
@@ -116,7 +130,8 @@ def main() -> int:
     if total == 0:
         raise RuntimeError("Nenhum PNG de NPC encontrado nos arquivos-fonte.")
     print(json.dumps({"summary": "NPC source art audit complete", "png_count": total,
-                      "policy": "Originals preserved; no chroma key or background removal."}))
+                      "excluded_reference_assets": excluded_references,
+                      "policy": "Originals preserved; reference art excluded from sprite pipeline; no chroma key or background removal."}))
     return 0
 
 if __name__ == "__main__":
