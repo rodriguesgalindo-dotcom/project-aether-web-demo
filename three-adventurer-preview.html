@@ -47,8 +47,8 @@ button{border:1px solid var(--line);border-radius:8px;background:#28352d;color:v
 <div class="color-field"><label for="outfit">ROUPA PRINCIPAL</label><input id="outfit" type="color" value="#b7a58a"></div>
 </div></div>
 <div><p class="section-title">VARIANTES AINDA SEM ARTE DE CAMADA</p><div class="grid">
-<div class="disabled-field"><label for="hairStyle">CORTE DE CABELO</label><select id="hairStyle" disabled><option>Original da prancha</option></select></div>
-<div class="disabled-field"><label for="accessory">ACESSÓRIO</label><select id="accessory" disabled><option>Sem camada adicional</option></select></div>
+<div class="disabled-field"><label for="hairStyle">CORTE DE CABELO</label><select id="hairStyle" disabled><option value="medium">Médio · arte original</option><option value="short">Curto · arte pendente</option><option value="long">Longo · arte pendente</option><option value="tied">Preso · arte pendente</option><option value="braid">Trançado · arte pendente</option></select></div>
+<div class="disabled-field"><label for="accessory">ACESSÓRIO</label><select id="accessory" disabled><option value="none">Nenhum</option><option value="headband">Faixa · arte pendente</option><option value="hood">Capuz · arte pendente</option></select></div>
 </div></div>
 <p class="note"><strong>Transparência:</strong> pele, cabelo, roupa e olhos usam remapeamento de paleta no material Three.js. As pranchas não trazem cortes de cabelo nem acessórios alternativos; esses dois campos ficam desativados para não fingir uma variação que a arte não contém. A ligação desta prévia ao mundo jogável será feita na migração da cena para Three.js, não no renderer Canvas legado.</p>
 <div class="actions"><button id="resetPalette" type="button">RESTAURAR CORES</button></div>
