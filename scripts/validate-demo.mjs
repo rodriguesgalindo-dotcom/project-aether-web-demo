@@ -33,7 +33,8 @@ for (const file of required) {
 if (html.includes('cityGuardAtlas') || html.includes('drawCityGuard')) {
   throw new Error('Prancha de guarda com fundo/numeração não pode ser carregada como sprite de jogo');
 }
-if (!sw.includes('aether-web-v048')) throw new Error('Cache do service worker não corresponde à build 0.47');
+if (!sw.includes('aether-web-v049')) throw new Error('Cache do service worker não corresponde à build 0.49');
+if (!sw.includes('three-adventurer-preview.html') || !sw.includes('cache.put(request,response.clone())')) throw new Error('Service worker não preserva a navegação específica da prévia Three.js');
 
 
 const npcRuntime = fs.readFileSync('src/three/npc-runtime.js', 'utf8');
@@ -52,6 +53,45 @@ const previewHtml = fs.readFileSync('three-npc-preview.html', 'utf8');
 if (!previewHtml.includes('./src/three/main.js')) {
   throw new Error('Página de preview não referencia o entrypoint Three.js');
 }
+
+const adventurerPreviewHtml = fs.readFileSync('three-adventurer-preview.html', 'utf8');
+if (!adventurerPreviewHtml.includes('./adventurer-preview.js')) {
+  throw new Error('Prévia do aventureiro não referencia seu controlador Three.js');
+}
+for (const modulePath of ['src/three/adventurerSprites.js', 'src/three/AdventurerBillboard.js', 'adventurer-preview.js']) {
+  const source = fs.readFileSync(modulePath, 'utf8');
+  const checkPath = path.join(os.tmpdir(), 'project-aether-' + path.basename(modulePath, '.js') + '.mjs');
+  fs.writeFileSync(checkPath, source, 'utf8');
+  execFileSync(process.execPath, ['--check', checkPath], { stdio: 'inherit' });
+}
+const adventurerRoot = 'assets/sprites/characters/adventurer';
+const adventurerManifest = JSON.parse(fs.readFileSync(path.join(adventurerRoot, 'adventurer_manifest.json'), 'utf8'));
+if (adventurerManifest.sequences.length !== 16 || adventurerManifest.portraits.length !== 12) {
+  throw new Error('Manifesto do aventureiro deve conter 16 sequências e 12 retratos');
+}
+const directionalGroups = new Set(['north', 'northeast_east', 'south_southeast', 'west_northwest']);
+let adventurerFrameCount = 0;
+for (const sequence of adventurerManifest.sequences) {
+  const suffix = sequence.sequence.slice(sequence.appearance.length + 1);
+  const family = directionalGroups.has(suffix) ? 'directional' : (suffix === 'idle' || suffix === 'stretch_rest' ? 'idle' : 'actions');
+  const file = path.join(adventurerRoot, sequence.appearance, family, sequence.file);
+  if (!fs.existsSync(file)) throw new Error('Atlas do aventureiro ausente: ' + file);
+  const png = fs.readFileSync(file);
+  if (png.toString('hex', 0, 8) !== '89504e470d0a1a0a' || png[25] !== 6) throw new Error('Atlas do aventureiro deve ser PNG RGBA: ' + file);
+  if (png.readUInt32BE(16) !== sequence.width || png.readUInt32BE(20) !== sequence.height) throw new Error('Dimensões do atlas divergentes: ' + file);
+  if (sequence.cols !== 12 || !sequence.visible_height || sequence.visible_height <= 0) throw new Error('Metadados de quadro/escala inválidos: ' + sequence.sequence);
+  if (sequence.pivot[0] < 0 || sequence.pivot[0] > sequence.frame_width || sequence.pivot[1] < 0 || sequence.pivot[1] > sequence.frame_height) throw new Error('Pivô fora do quadro: ' + sequence.sequence);
+  adventurerFrameCount += sequence.cols;
+}
+for (const portrait of adventurerManifest.portraits) {
+  const file = path.join(adventurerRoot, portrait.file);
+  if (!fs.existsSync(file)) throw new Error('Retrato do aventureiro ausente: ' + file);
+  const png = fs.readFileSync(file);
+  if (png.toString('hex', 0, 8) !== '89504e470d0a1a0a' || png[25] !== 6) throw new Error('Retrato deve ser PNG RGBA: ' + file);
+}
+if (adventurerFrameCount !== 192 || adventurerManifest.source_preserved !== true) throw new Error('Contagem de quadros ou preservação das fontes inválida');
+console.log('Adventurer sprites: 16 atlas / 192 quadros / 12 retratos RGBA; pivôs e dimensões OK');
+console.log('Three.js Adventurer preview modules: syntax OK');
 
 const advancedNpcSheets = [
   'assets/sprites/characters/advanced_class_npcs/rurik_vhal/1798510012419.png',
