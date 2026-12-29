@@ -63,11 +63,11 @@ A criação agora salva e aplica:
 - paleta da roupa principal;
 - acessório: nenhum, faixa ou capuz.
 
-Os controles atualizam a prévia do criador e a representação provisória do personagem em jogo. Esses parâmetros são cosméticos e não alteram classe, atributos ou progressão.
+Os controles atualizam a prévia de seleção (paleta/estilo) e salvam os parâmetros no perfil. A aplicação desses parâmetros ao sprite do aventureiro em mundo ainda depende da extração das pranchas originais e da integração do renderer 2.5D; não foi usado o renderizador Canvas 2D legado como solução visual nova. Esses parâmetros são cosméticos e não alteram classe, atributos ou progressão.
 
 ## Limites técnicos conhecidos
 
 - A implementação das quests está no cliente da demo e usa \`localStorage\`; não é ainda uma validação autoritativa multiplayer.
-- A prévia do criador e o personagem em mundo ainda usam o renderizador legado. As quatro pranchas originais do aventureiro estão preservadas, mas exigem recorte manual dos quadros, remoção de fundos/legendas, manifesto e integração do sprite real. Não marcar a substituição por arte final como concluída.
+- A prévia de seleção mostra a paleta e as opções escolhidas, não um sprite final. As quatro pranchas originais do aventureiro estão preservadas, mas exigem recorte manual dos quadros, remoção de fundos/legendas, manifesto e integração do sprite real. Não marcar a personalização visual em mundo nem a substituição por arte final como concluída.
 - O roteiro de Ilyria nesta versão implementa a defesa por eliminação de dois invasores; o evento narrativo separado de resgate do soldado ferido ainda precisa ser ligado a um ator/interação próprios.
 - A conclusão das quests deve ser testada no navegador e no aparelho móvel; Actions valida sintaxe e arquivos, não substitui teste de jogo.
