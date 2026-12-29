@@ -1,0 +1,149 @@
+[
+  {
+    "arquivo": "01_aventureiro/00_aventureiro_referencia_base.png",
+    "descricao": "Aventureiro - Imagem de Referência Base",
+    "resolucao": "236x419",
+    "formato_cor": "RGB",
+    "quadros_por_animacao": null
+  },
+  {
+    "arquivo": "01_aventureiro/01_aventureiro_portraits_masculino_feminino.png",
+    "descricao": "Aventureiro (Masc/Fem Adulto) - Portraits e Expressões",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": null
+  },
+  {
+    "arquivo": "01_aventureiro/02_aventureiro_idle_alongar_sentar_cabelo.png",
+    "descricao": "Aventureiro (Masc/Fem Adulto) - Idle, Cabelo, Alongar e Sentar (12 quadros)",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": 12
+  },
+  {
+    "arquivo": "01_aventureiro/03_aventureiro_movimento_armado_desarmado_troca.png",
+    "descricao": "Aventureiro (Masc/Fem Adulto) - Movimento Armado/Desarmado e Troca de Armas (12 quadros)",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": 12
+  },
+  {
+    "arquivo": "01_aventureiro/04_aventureiro_movimento_8_direcoes.png",
+    "descricao": "Aventureiro (Masc/Fem Adulto) - Movimento em 8 Direções (12 quadros)",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": 12
+  },
+  {
+    "arquivo": "02_linha_arcana_arcanista_mago_arquimago/01_arcanista_mago_arquimago_portraits.png",
+    "descricao": "Linha Arcana (Arcanista -> Mago -> Arquimago, Masc/Fem) - Portraits Evolutivos",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": null
+  },
+  {
+    "arquivo": "02_linha_arcana_arcanista_mago_arquimago/02_arcanista_mago_idle_alongar_meditar.png",
+    "descricao": "Linha Arcana (Masc/Fem) - Idle, Capuz/Cabelo, Alongar e Meditar (12 quadros)",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": 12
+  },
+  {
+    "arquivo": "02_linha_arcana_arcanista_mago_arquimago/03_arcanista_mago_arquimago_troca_catalisador_combate.png",
+    "descricao": "Linha Arcana (Masc/Fem) - Troca de Catalisador, Inspeção e Conjuração em Combate (12 quadros)",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": 12
+  },
+  {
+    "arquivo": "02_linha_arcana_arcanista_mago_arquimago/04_arcanista_mago_movimento_8_direcoes.png",
+    "descricao": "Linha Arcana (Masc/Fem) - Movimento em 8 Direções (12 quadros)",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": 12
+  },
+  {
+    "arquivo": "03_npc_camile_maga/01_camile_maga_portraits_expressoes.png",
+    "descricao": "NPC Camile (Maga, 1.56m) - Portraits e Expressões",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": null
+  },
+  {
+    "arquivo": "03_npc_camile_maga/02_camile_maga_idle_alongar_descanso.png",
+    "descricao": "NPC Camile (Maga, 1.56m) - Idle, Cabelo, Alongar e Descanso Sentada (12 quadros)",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": 12
+  },
+  {
+    "arquivo": "03_npc_camile_maga/03_camile_maga_inspecao_troca_movimento.png",
+    "descricao": "NPC Camile (Maga, 1.56m) - Inspeção de Grimório, Troca de Cajado e Movimento Armado (12 quadros)",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": 12
+  },
+  {
+    "arquivo": "03_npc_camile_maga/04_camile_maga_movimento_8_direcoes.png",
+    "descricao": "NPC Camile (Maga, 1.56m) - Movimento em 8 Direções (12 quadros)",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": 12
+  },
+  {
+    "arquivo": "04_npc_faelen_guardiao/01_faelen_guardiao_portraits_expressoes.png",
+    "descricao": "NPC Faelen (Guardião, 1.93m) - Portraits e Expressões",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": null
+  },
+  {
+    "arquivo": "04_npc_faelen_guardiao/02_faelen_guardiao_idle_alongar_descanso.png",
+    "descricao": "NPC Faelen (Guardião, 1.93m) - Idle, Cabelo, Alongar e Descanso/Oração (12 quadros)",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": 12
+  },
+  {
+    "arquivo": "04_npc_faelen_guardiao/03_faelen_guardiao_inspecao_troca_movimento.png",
+    "descricao": "NPC Faelen (Guardião, 1.93m) - Inspeção de Relicário, Saque de Maça e Movimento Armado (12 quadros)",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": 12
+  },
+  {
+    "arquivo": "04_npc_faelen_guardiao/04_faelen_guardiao_movimento_8_direcoes.png",
+    "descricao": "NPC Faelen (Guardião, 1.93m) - Movimento em 8 Direções (12 quadros)",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": 12
+  },
+  {
+    "arquivo": "05_npc_faelen_paladino/01_faelen_paladino_portraits_expressoes.png",
+    "descricao": "NPC Faelen (Paladino - Tier Avançado, 1.93m) - Portraits e Expressões",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": null
+  },
+  {
+    "arquivo": "05_npc_faelen_paladino/02_faelen_paladino_idle_alongar_meditacao.png",
+    "descricao": "NPC Faelen (Paladino - Tier Avançado, 1.93m) - Idle, Alongar, Descanso e Meditação Radiante (12 quadros)",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": 12
+  },
+  {
+    "arquivo": "05_npc_faelen_paladino/03_faelen_paladino_inspecao_troca_combate.png",
+    "descricao": "NPC Faelen (Paladino - Tier Avançado, 1.93m) - Inspeção de Relíquia, Saque da Maça Solar e Investida Sagrada (12 quadros)",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": 12
+  },
+  {
+    "arquivo": "05_npc_faelen_paladino/04_faelen_paladino_movimento_8_direcoes.png",
+    "descricao": "NPC Faelen (Paladino - Tier Avançado, 1.93m) - Movimento em 8 Direções (12 quadros)",
+    "resolucao": "756x1344",
+    "formato_cor": "RGBA",
+    "quadros_por_animacao": 12
+  }
+]

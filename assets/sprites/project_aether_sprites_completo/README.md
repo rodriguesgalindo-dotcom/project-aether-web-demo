@@ -1,17 +1,12 @@
-# Project Aether — pacote completo de sprites
+# Project Aether — Pacote Completo de Sprites (Classes & NPCs)
 
-Pasta de recebimento do pacote `project_aether_sprites_completo.zip` e dos PNGs extraídos.
+Este pacote contém todas as 21 imagens (1 referência base + 20 folhas de sprites em 9:16 com fundo transparente) organizadas por categoria e nomeadas sequencialmente para importação direta no motor de jogo (Godot Engine 4):
 
-## Conteúdo esperado
+## Estrutura de Pastas
+1. `01_aventureiro/` — Classe base Aventureiro (Masculino e Feminino adultos).
+2. `02_linha_arcana_arcanista_mago_arquimago/` — Linha evolutiva Arcanista -> Mago -> Arquimago (Masculino e Feminino adultos).
+3. `03_npc_camile_maga/` — NPC Camile (Maga adulta, 1,56 m, afinidade ígnea).
+4. `04_npc_faelen_guardiao/` — NPC Faelen (Guardião adulto, 1,93 m, guerreiro + clérigo).
+5. `05_npc_faelen_paladino/` — NPC Faelen em sua evolução de alto nível Paladino (1,93 m).
 
-- `project_aether_sprites_completo.zip` (arquivo original, se couber no limite de upload do GitHub)
-- `01_aventureiro/`
-- `02_linha_arcana_arcanista_mago_arquimago/`
-- `03_npc_camile_maga/`
-- `04_npc_faelen_guardiao/`
-- `05_npc_faelen_paladino/`
-- `README.md` e `manifest.json` originais do pacote
-
-Preservar nomes, hierarquia, proporções, resolução, canal alfa e conteúdo integral das folhas. Não recortar, redimensionar, recomprimir nem alterar os PNGs nesta etapa.
-
-**Importante:** este diretório recebe os assets para análise e integração no runtime web Three.js. O guia Godot que acompanha o pacote será mantido como referência, mas não significa que a demo web passará a usar Godot.
+Consulte `manifest.json` para metadados técnicos (resolução, canal alfa e contagem de quadros).
