@@ -95,3 +95,45 @@ O HTML também referencia os retratos de Saelen e Celene e a imagem de título. 
 - Inspecionar os PNGs originais em nível de pixels para alpha, bounds, contagem real de frames e pivôs antes de alterar os recortes.
 - Integrar os spritesheets animais reais quando estiverem versionados no repositório da demo; não há arquivos animais disponíveis nesta branch.
 - Integrar o Adventurer a partir dos arquivos do repositório principal, após copiar/extração validada para este runtime.
+
+
+## Inventário ampliado para a série Three.js — revisão posterior
+
+A árvore recursiva atual de `main` foi consultada novamente para preparar a Three.js Demo 01. Esta revisão substitui o inventário parcial de imagens acima para fins de planejamento da nova série:
+
+- **65 arquivos de imagem** em `assets/sprites/` (PNG/JPG).
+- **110 arquivos no conjunto de sprites**, contando imagens, README e manifestos.
+- Aproximadamente **128.340.240 bytes** de imagens versionadas (cerca de 122,4 MiB).
+- Além das folhas já citadas, existem coleções para aventureiro (fontes), guardas da cidade, Saelen, Celene/clériga, três humanoides inimigos, monstros, linha arcana, Camile, Faelen Guardião e Faelen Paladino.
+- O acervo de mundo contém atlas de ambiente/clima, paisagens e acampamentos, props e armadilhas, estruturas, terreno, vegetação e água.
+- A tela de título também está versionada.
+
+### Coleções que entram obrigatoriamente no inventário da Demo 01
+
+| Grupo | Conteúdo identificado | Estado para integração |
+|---|---|---|
+| Aventureiro | Quatro páginas-fonte 756×1344, variantes masculina e feminina | Extração manual por limites; alfa de pixels ainda precisa ser verificado |
+| Guardas da cidade | Idle, inspeção, arco, adaga e equipamento; roster JSON | Conferir roster e quadros antes de selecionar NPCs da cidade |
+| Saelen | Atlas direcional, combate, idle/ações, referências, folhas legadas e retrato | Há metadados; revisar sobreposições e escolher fonte canônica sem descartar originais |
+| Celene | Folha, combate, cura/conjuração e retrato | É clériga/freira; manter identidade e função corretas |
+| Inimigos humanoides | Bandido arqueiro, mago e mercenário; folha, retrato e equipamento de cada | Mapear animações e dimensões antes de povoar áreas |
+| Monstros | `monsters_sheet.png` | Identificar criaturas e limites individuais |
+| Pacote completo | Aventureiro, linha arcana, Camile, Faelen Guardião e Faelen Paladino | Não assumir grade uniforme; extrair cada prancha com bounds medidos |
+| Mundo | Terreno, vegetação, estruturas, props, água, ambiente e paisagens | Atlas compostos; manifesto ainda tem `regions: []`, então não usar como sprites isolados antes do mapeamento |
+| Companheiros | Clériga companheira, combate, cura/conjuração e retrato | Reutilizar o mapa de animação validado; não confundir com Celene sem conferir identidade |
+| Animais | Diretório `animals/` só tem README nesta branch | Sprites de fauna não estão presentes no repositório web; manter pendência explícita, não inventar nem substituir |
+
+### Limites desta revisão
+
+A varredura da árvore comprova presença e caminhos versionados, não qualidade visual nem prontidão de runtime. O tamanho total das imagens é relevante para o orçamento de memória do Galaxy A15: não carregar o acervo inteiro na GPU de uma vez. A Demo 01 deve carregar sob demanda por zona e animação, liberar texturas não utilizadas e medir memória/draw calls.
+
+Não foi feita extração de quadros nesta revisão. Os PNGs binários não foram inspecionados pixel a pixel aqui; portanto não se declara alpha transparente, pivôs, dimensões de células ou bounds aprovados. O manifesto de mundo continua bloqueando integração até que as regiões sejam mapeadas. Não usar chroma key, remoção automática de fundo ou corte por grade presumida.
+
+### Próxima sequência técnica
+
+1. Criar um catálogo único de assets com caminho, grupo, dimensão, papel, manifesto associado, estado de inspeção e status de integração.
+2. Obter e inspecionar os PNGs originais em lote para confirmar IHDR, canal alfa e distribuição dos pixels alfa.
+3. Priorizar extração não destrutiva dos personagens necessários à primeira cidade e do primeiro mapa, mantendo todas as outras coleções catalogadas.
+4. Mapear manualmente os atlas de mundo e exportar recortes transparentes apenas após revisão visual.
+5. Integrar os assets aprovados na cena Three.js por carregamento sob demanda; não ativar assets ainda não validados.
+6. Executar validações automatizadas e publicar a Three.js Demo 01 somente quando houver cena jogável real. A validação no Galaxy A15 continua separada e depende de teste efetivo no aparelho.
