@@ -99,17 +99,28 @@
     "Never duplicate source pages into male/ or female/ directories.",
     "RGBA color type confirms an alpha channel exists but does not prove pixel transparency.",
     "Do not assume uniform grid slicing; measure frame rectangles.",
-    "Instructional labels and numbers are guides only and must not appear in extracted game sprites."
+    "Instructional labels and numbers are guides only and must not appear in extracted game sprites.",
+    "Character creator now persists appearance options, but the four original presentation sheets still require manual frame extraction and transparent sprite integration."
   ],
   "integration": {
     "player_controller": "game/scripts/player_controller.gd",
     "player_scene": "game/scenes/player.tscn",
-    "character_creation_ui": "not_present_yet",
+    "character_creation_ui": "index.html#creatorModal",
     "selection_ids": {
       "male": "adventurer_male",
       "female": "adventurer_female"
     },
-    "persistence": "not_implemented",
-    "note": "Keep existing capsule placeholder until transparent frame assets are validated and Sprite3D animation integration is tested."
+    "persistence": "localStorage:aether.playerProfile",
+    "note": "Keep existing capsule placeholder until transparent frame assets are validated and Sprite3D animation integration is tested.",
+    "appearance_fields": [
+      "appearance",
+      "skin",
+      "hair",
+      "hairStyle",
+      "eye",
+      "outfit",
+      "accessory"
+    ],
+    "visual_preview": "legacy_fallback_renderer_pending_real_sprite_extraction"
   }
 }
