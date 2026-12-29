@@ -1,0 +1,49 @@
+name: Extract Adventurer Sprite Sheets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/asset_pipeline/extract_adventurer.py"
+      - "assets/sprites/characters/adventurer/source/**"
+      - ".github/workflows/extract-adventurer.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: adventurer-sprite-extraction
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image tools
+        run: python -m pip install --upgrade pip pillow numpy opencv-python-headless
+      - name: Extract and validate RGBA sprite atlases
+        run: |
+          python tools/asset_pipeline/extract_adventurer.py \
+            --source assets/sprites/characters/adventurer/source \
+            --output assets/sprites/characters/adventurer
+      - name: Commit generated assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/sprites/characters/adventurer/asset_manifest.json
+          git add assets/sprites/characters/adventurer/adventurer_manifest.json
+          git add assets/sprites/characters/adventurer/male
+          git add assets/sprites/characters/adventurer/female
+          if git diff --cached --quiet; then
+            echo "No generated sprite changes."
+          else
+            git commit -m "Generate Adventurer RGBA sprite atlases [skip ci]"
+            git push
+          fi
