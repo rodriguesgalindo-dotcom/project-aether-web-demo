@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "asset_set": "adventurer",
-  "status": "source_received_visual_reviewed_extraction_pending",
+  "status": "rgba_sequences_extracted_pending_threejs_runtime_qa",
   "variants": [
     "male",
     "female"
@@ -111,7 +111,7 @@
       "female": "adventurer_female"
     },
     "persistence": "localStorage:aether.playerProfile",
-    "note": "Keep existing capsule placeholder until transparent frame assets are validated and Sprite3D animation integration is tested.",
+    "note": "RGBA sprite atlases generated; connect to Three.js player billboard and validate appearance palette before replacing any legacy renderer.",
     "appearance_fields": [
       "appearance",
       "skin",
@@ -121,6 +121,7 @@
       "outfit",
       "accessory"
     ],
-    "visual_preview": "legacy_fallback_renderer_pending_real_sprite_extraction"
-  }
+    "visual_preview": "three-adventurer-preview.html"
+  },
+  "derived_manifest": "adventurer_manifest.json"
 }
