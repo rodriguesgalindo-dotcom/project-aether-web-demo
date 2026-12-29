@@ -17,6 +17,16 @@ const files = [
   'assets/sprites/characters/advanced_class_npcs/maelis_dorn/1798510049414.png'
 ];
 
+const adventurerRoot = 'assets/sprites/characters/adventurer';
+const adventurerManifest = JSON.parse(fs.readFileSync(adventurerRoot + '/adventurer_manifest.json', 'utf8'));
+const directionalGroups = new Set(['north','northeast_east','south_southeast','west_northwest']);
+for (const sequence of adventurerManifest.sequences) {
+  const suffix = sequence.sequence.slice(sequence.appearance.length + 1);
+  const family = directionalGroups.has(suffix) ? 'directional' : (suffix === 'idle' || suffix === 'stretch_rest' ? 'idle' : 'actions');
+  files.push(adventurerRoot + '/' + sequence.appearance + '/' + family + '/' + sequence.file);
+}
+for (const portrait of adventurerManifest.portraits) files.push(adventurerRoot + '/' + portrait.file);
+
 function paeth(a, b, c) {
   const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
   return pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
