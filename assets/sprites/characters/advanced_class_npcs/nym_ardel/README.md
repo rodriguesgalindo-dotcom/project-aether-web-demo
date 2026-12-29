@@ -1,26 +1,22 @@
 # Nym Ardel — Caçadora
 
-**Estado:** pasta preparada; aguardando criação e entrega das sprites.  
-**Classe:** evolução de Patrulheiro — Caçadora.  
-**Local narrativo proposto:** Bosque das Raízes Antigas.
+**Estado:** folha PNG recebida e registrada no repositório.  
+**Arquivo-fonte preservado:** `1798510027428.png`  
+**Dimensão conferida:** 864×1152 pixels, PNG RGBA.  
+**Organização visual conferida:** atlas 4×3, com células de 216×384 pixels.
 
-## Identidade visual
-Mulher adulta, cerca de 1,68 m, esguia e atlética. Cabelos castanho-escuros ou negros, longos e parcialmente trançados; olhos verdes; pequenas marcas de sol e cicatrizes discretas. Expressão atenta e paciente.
+## Organização da folha
 
-## Vestuário e equipamento
-Armadura leve de couro verde-musgo e marrom, capuz ou capa curta camuflada, botas de trilha, aljava, arco longo de madeira escura e bolsas pequenas para ervas e ferramentas de rastreamento.
+- Linha 1 (quadros 0–3): retratos e expressões.
+- Linha 2 (quadros 4–7): poses de corpo inteiro.
+- Linha 3 (quadros 8–11): poses de ação.
 
-## Paleta e silhueta
-Verde-musgo, verde seco, marrom e couro natural. Silhueta leve de arqueira rastreadora; não reutilizar Saelen como modelo ou substituto.
+A folha original permanece preservada neste diretório. O runtime Three.js utiliza uma cópia de textura por instância e recorta as células por UV, sem modificar o PNG-fonte.
 
-## Animações desejadas
-Idle observando o ambiente ou examinando uma flecha/mapa; caminhada furtiva; corrida baixa; mirar; disparar; agachar e rastrear; instalar armadilha não letal; gesto de marcar alvo.
+## Validação pendente
 
-## Nota de continuidade
-Nym respeita animais. Animais neutros e adotáveis nunca são alvos de suas provas e permanecem protegidos pelas regras invioláveis de pets/animais do projeto.
+- Auditoria quantitativa dos valores alfa por pixel e dos limites visíveis.
+- Verificação final do pivô dos pés em renderização de cena.
+- Revisão individual dos quadros de ação antes de classificá-los como sequências animadas.
 
-## Organização sugerida
-- `source/`: originais e arquivos editáveis.
-- `portraits/`: retrato principal e expressões.
-- `animations/`: idle, walk, run, aim, shoot, tracking e trap.
-- `nym_ardel_atlas.json`: manifesto a criar após inspeção.
+Não tratar as quatro poses de corpo inteiro ou as quatro poses de ação como ciclos contínuos sem validação. A folha não implementa, por si só, classe, quest, spawn ou localização narrativa.
