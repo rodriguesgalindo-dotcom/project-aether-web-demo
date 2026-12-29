@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "asset_set": "adventurer",
-  "status": "rgba_sequences_extracted_pending_browser_and_device_qa",
+  "status": "rgba_sequences_extracted_pending_threejs_runtime_qa",
   "variants": [
     "male",
     "female"
@@ -111,7 +111,7 @@
       "female": "adventurer_female"
     },
     "persistence": "localStorage:aether.playerProfile",
-    "note": "The real RGBA sprite and palette controls are connected in a standalone Three.js preview. The campaign world is not yet migrated; do not claim the live in-game renderer has been replaced.",
+    "note": "RGBA sprite atlases generated; connect to Three.js player billboard and validate appearance palette before replacing any legacy renderer.",
     "appearance_fields": [
       "appearance",
       "skin",
