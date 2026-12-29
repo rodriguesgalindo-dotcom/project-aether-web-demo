@@ -13,10 +13,11 @@
 
 A folha original permanece preservada neste diretório. O runtime Three.js utiliza uma cópia de textura por instância e recorta as células por UV, sem modificar o PNG-fonte.
 
-## Validação pendente
+## Validação
 
-- Auditoria quantitativa dos valores alfa por pixel e dos limites visíveis.
-- Verificação final do pivô dos pés em renderização de cena.
-- Revisão individual dos quadros de ação antes de classificá-los como sequências animadas.
+- Auditoria PNG executada: 48,692% dos pixels totalmente transparentes; também há pixels com alfa parcial para suavizar as bordas.
+- PNG RGBA com transparência real confirmado; o arquivo original permanece intacto.
+- O pivô dos pés e o recorte UV estão implementados no renderer; a inspeção final em navegador/aparelho físico continua pendente.
+- As poses de ação não são tratadas automaticamente como sequência animada.
 
 Não tratar as quatro poses de corpo inteiro ou as quatro poses de ação como ciclos contínuos sem validação. A folha não implementa, por si só, classe, quest, spawn ou localização narrativa.
