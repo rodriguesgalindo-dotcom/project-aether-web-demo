@@ -149,8 +149,11 @@ export class LayeredAdventurerSprite {
     this.root.userData.appearance = body.appearance || 'unspecified';
     this.root.userData.pivot = 'shared-feet-contact';
 
+    this.spriteGroup = new THREE.Group();
+    this.spriteGroup.name = 'adventurer-visual-layers';
+    this.root.add(this.spriteGroup);
     this.body = this._createMesh(body, 'body', 0);
-    this.root.add(this.body.mesh);
+    this.spriteGroup.add(this.body.mesh);
 
     let order = 1;
     for (const [name, config] of Object.entries(layers)) {
@@ -201,7 +204,7 @@ export class LayeredAdventurerSprite {
     const frameMap = validateLayerCompatibility(this.bodyRecord, record, `layer:${name}`, this.bodyFrames);
     const resources = this._createMesh(record, name, order);
     resources.mesh.visible = Boolean(visible);
-    this.root.add(resources.mesh);
+    this.spriteGroup.add(resources.mesh);
     this.layerEntries.set(name, { ...resources, record, frameMap, order, visible: Boolean(visible) });
     this._applyLayerFrame(this.layerEntries.get(name), this.cursor);
     return this;
@@ -283,8 +286,7 @@ export class LayeredAdventurerSprite {
   setContactOffset(x = 0, y = 0) {
     this._assertActive();
     if (!Number.isFinite(x) || !Number.isFinite(y)) throw new TypeError('Offset de contato inválido.');
-    this.root.position.x += x;
-    this.root.position.y += y;
+    this.spriteGroup.position.set(x, y, 0);
     return this;
   }
 
