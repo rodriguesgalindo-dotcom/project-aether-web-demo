@@ -1,25 +1,22 @@
 # Dame Ysoria Kest — Cavaleira de Guerra
 
-**Estado:** pasta preparada; aguardando criação e entrega das sprites.  
-**Classe:** evolução de Guerreiro — Cavaleira de Guerra.  
-**Local narrativo proposto:** Vale das Torres Partidas.
+**Estado:** folha PNG recebida e registrada no repositório.  
+**Arquivo-fonte preservado:** `1798510019932.png`  
+**Dimensão conferida:** 864×1152 pixels, PNG RGBA.  
+**Organização visual conferida:** atlas 4×3, com células de 216×384 pixels.
 
-## Identidade visual
-Mulher adulta, cerca de 1,78 m, atlética e de postura ereta. Cabelos loiro-acinzentados presos em trança ou coque, olhos cinzentos ou azul-claros e pequena cicatriz facial. Expressão séria, disciplinada e não hostil.
+## Organização da folha
 
-## Vestuário e equipamento
-Armadura de placas prateadas com detalhes azul-escuros, tabardo azul com símbolo de uma ordem militar antiga, ombreiras, luvas, botas e capa curta. Espada longa e escudo de batalha; lança pode ser alternativa visual, não substituir o conjunto sem registrar.
+- Linha 1 (quadros 0–3): retratos e expressões.
+- Linha 2 (quadros 4–7): poses de corpo inteiro.
+- Linha 3 (quadros 8–11): poses de ação.
 
-## Paleta e silhueta
-Azul-petróleo/azul-escuro, prata, aço e tecido marfim. Silhueta de comandante defensiva, distinta de Faelen Paladino.
+A folha original permanece preservada neste diretório. O runtime Three.js utiliza uma cópia de textura por instância e recorta as células por UV, sem modificar o PNG-fonte.
 
-## Animações desejadas
-Idle em postura de guarda; marcha disciplinada; corrida com escudo; ataques horizontais e verticais; bloqueio; contra-ataque; comando tático e interação.
+## Validação pendente
 
-## Organização sugerida
-- `source/`: originais e arquivos editáveis.
-- `portraits/`: retrato principal e expressões.
-- `animations/`: idle, walk, run, attacks, block, counter e command.
-- `dame_ysoria_kest_atlas.json`: manifesto a criar após inspeção.
+- Auditoria quantitativa dos valores alfa por pixel e dos limites visíveis.
+- Verificação final do pivô dos pés em renderização de cena.
+- Revisão individual dos quadros de ação antes de classificá-los como sequências animadas.
 
-Não inventar dimensões, grade ou número de quadros antes de receber e medir as folhas.
+Não tratar as quatro poses de corpo inteiro ou as quatro poses de ação como ciclos contínuos sem validação. A folha não implementa, por si só, classe, quest, spawn ou localização narrativa.
