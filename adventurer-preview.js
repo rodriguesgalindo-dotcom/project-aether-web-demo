@@ -19,6 +19,9 @@ const manager = new AdventurerSpriteSheetManager();
 let player = null;
 let currentAppearance = 'male';
 let currentSequence = 'idle';
+let currentName = 'Aventureiro';
+let currentHairStyle = 'medium';
+let currentAccessory = 'none';
 let palette = { ...DEFAULT_ADVENTURER_PALETTE };
 let resizeObserver = null;
 
@@ -28,7 +31,7 @@ function readSavedProfile() {
 }
 function saveProfile() {
   const old = readSavedProfile();
-  const next = { ...old, appearance: currentAppearance, skin: palette.skin, hair: palette.hair, eye: palette.eye, outfit: palette.outfit };
+  const next = { ...old, name: currentName, appearance: currentAppearance, skin: palette.skin, hair: palette.hair, hairStyle: currentHairStyle, eye: palette.eye, outfit: palette.outfit, accessory: currentAccessory };
   localStorage.setItem('aether.playerProfile', JSON.stringify(next));
 }
 function setStatus(message, kind = 'info') {
@@ -72,6 +75,9 @@ async function init() {
   const query = new URLSearchParams(window.location.search);
   const appearanceParam = query.get('appearance');
   currentAppearance = appearanceParam === 'female' ? 'female' : (appearanceParam === 'male' ? 'male' : (saved.appearance === 'female' ? 'female' : 'male'));
+  currentName = query.get('name') || saved.name || 'Aventureiro';
+  currentHairStyle = query.get('hairStyle') || saved.hairStyle || 'medium';
+  currentAccessory = query.get('accessory') || saved.accessory || 'none';
   palette = {
     skin: query.get('skin') || saved.skin || DEFAULT_ADVENTURER_PALETTE.skin,
     hair: query.get('hair') || saved.hair || DEFAULT_ADVENTURER_PALETTE.hair,
