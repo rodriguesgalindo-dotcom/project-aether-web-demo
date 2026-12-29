@@ -54,6 +54,19 @@ button{border:1px solid var(--line);border-radius:8px;background:#28352d;color:v
 <div class="actions"><button id="resetPalette" type="button">RESTAURAR CORES</button></div>
 </section>
 </main>
+<script>
+window.addEventListener('error',event=>{
+ const status=document.getElementById('assetStatus');
+ if(status && status.textContent==='Aguardando assets…'){
+  status.textContent='Falha ao carregar o módulo Three.js: '+(event.message||'verifique conexão e compatibilidade WebGL');
+  status.dataset.kind='error';
+ }
+});
+window.addEventListener('unhandledrejection',event=>{
+ const status=document.getElementById('assetStatus');
+ if(status){status.textContent='Falha de carregamento: '+(event.reason?.message||String(event.reason));status.dataset.kind='error';}
+});
+</script>
 <script type="module" src="./adventurer-preview.js"></script>
 </body>
 </html>
