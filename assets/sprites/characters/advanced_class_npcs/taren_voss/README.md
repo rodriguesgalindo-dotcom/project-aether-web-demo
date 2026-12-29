@@ -1,23 +1,22 @@
 # Taren Voss — Sentinela
 
-**Estado:** pasta preparada; aguardando criação e entrega das sprites.  
-**Classe:** evolução de Patrulheiro — Sentinela.  
-**Local narrativo proposto:** Cordilheira dos Ecos.
+**Estado:** folha PNG recebida e registrada no repositório.  
+**Arquivo-fonte preservado:** `1798510035139.png`  
+**Dimensão conferida:** 864×1152 pixels, PNG RGBA.  
+**Organização visual conferida:** atlas 4×3, com células de 216×384 pixels.
 
-## Identidade visual
-Homem adulto, cerca de 1,83 m, atlético e resistente. Cabelos curtos castanho-escuros, barba curta bem aparada e olhos cinzentos. Expressão concentrada, postura alerta e disciplinada.
+## Organização da folha
 
-## Vestuário e equipamento
-Armadura intermediária de couro reforçado, placas metálicas nos ombros e antebraços, manto cinza-escuro para o frio, botas altas de patrulha. Equipamento principal: lança curta ou espada de uma mão; besta leve e acessórios de sinalização.
+- Linha 1 (quadros 0–3): retratos e expressões.
+- Linha 2 (quadros 4–7): poses de corpo inteiro.
+- Linha 3 (quadros 8–11): poses de ação.
 
-## Paleta e silhueta
-Cinza, verde-escuro, aço e couro. Silhueta de vigia de fronteira, distinta de Saelen e dos guardas comuns.
+A folha original permanece preservada neste diretório. O runtime Three.js utiliza uma cópia de textura por instância e recorta as células por UV, sem modificar o PNG-fonte.
 
-## Animações desejadas
-Idle observando o horizonte; caminhada e corrida de patrulha; ataque com lança/espada; disparo de besta; postura de guarda; sinalização; interação com mecanismos e torres de vigia.
+## Validação pendente
 
-## Organização sugerida
-- `source/`: originais e arquivos editáveis.
-- `portraits/`: retrato principal e expressões.
-- `animations/`: idle, walk, run, melee, crossbow, guard e signal.
-- `taren_voss_atlas.json`: manifesto a criar após inspeção.
+- Auditoria quantitativa dos valores alfa por pixel e dos limites visíveis.
+- Verificação final do pivô dos pés em renderização de cena.
+- Revisão individual dos quadros de ação antes de classificá-los como sequências animadas.
+
+Não tratar as quatro poses de corpo inteiro ou as quatro poses de ação como ciclos contínuos sem validação. A folha não implementa, por si só, classe, quest, spawn ou localização narrativa.
