@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111815">
+<title>Project Aether · Aventureiro 2.5D</title>
+<style>
+:root{color-scheme:dark;--bg:#111815;--panel:#1b2520;--line:#455348;--text:#eee7d8;--muted:#b3b9a9;--gold:#d8bd82;--ok:#a6d4a5;--error:#f0a09a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100svh}
+main{width:min(100%,1080px);margin:0 auto;padding:14px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:14px}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 2px}
+h1{font-size:18px;letter-spacing:.08em;margin:0;color:var(--gold)}header p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.stage,.controls{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stage{min-height:540px;display:flex;flex-direction:column}.stage-head{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stage-head b{font-size:12px;letter-spacing:.1em;color:var(--gold)}#assetStatus{font-size:11px;color:var(--muted);text-align:right}#assetStatus[data-kind=success]{color:var(--ok)}#assetStatus[data-kind=error]{color:var(--error)}
+#adventurerCanvas{width:100%;height:480px;display:block;touch-action:pan-y}.stage-foot{padding:10px 14px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
+.controls{padding:14px;display:flex;flex-direction:column;gap:13px}.section-title{font-size:11px;letter-spacing:.12em;color:var(--gold);font-weight:700;margin:0 0 2px}
+label{display:block;color:var(--muted);font-size:11px;letter-spacing:.06em;margin-bottom:5px}select,input[type=color]{width:100%;height:40px;border:1px solid var(--line);border-radius:8px;background:#101713;color:var(--text);padding:0 10px;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.color-field{min-width:0}.color-field input{padding:4px}
+.portrait-row{display:flex;align-items:center;gap:12px;padding:10px;background:#141c18;border:1px solid var(--line);border-radius:10px}
+#portraitPreview{width:64px;height:88px;object-fit:contain;background:#202a24;border-radius:6px}.portrait-row small{display:block;color:var(--muted);font-size:11px}
+button{border:1px solid var(--line);border-radius:8px;background:#28352d;color:var(--text);padding:10px 12px;font-weight:700;cursor:pointer}
+.note{font-size:11px;color:var(--muted);line-height:1.5;margin:0}.note strong{color:var(--gold)}.disabled-field{opacity:.55}.actions{display:flex;gap:8px;align-items:center}.actions button{flex:1}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:10px;gap:10px}header{grid-column:auto}.stage{min-height:0}#adventurerCanvas{height:min(52svh,430px);min-height:280px}.controls{padding:12px}}
+@media(orientation:landscape) and (max-height:560px){main{grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);padding:8px}header{grid-column:1/-1}.stage{min-height:0}#adventurerCanvas{height:calc(100svh - 112px);min-height:220px}.controls{max-height:calc(100svh - 76px);overflow:auto}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>PROJECT AETHER · AVENTUREIRO</h1><p>Prévia Three.js 2.5D com sprites RGBA originais</p></div><div><a href="three-npc-preview.html" style="color:var(--gold);font-size:11px">Prévia dos NPCs</a></div></header>
+<section class="stage" aria-label="Prévia do personagem">
+<div class="stage-head"><b>SPRITE REAL · PIVÔ NOS PÉS</b><span id="assetStatus">Aguardando assets…</span></div>
+<canvas id="adventurerCanvas" aria-label="Aventureiro animado em Three.js"></canvas>
+<div class="stage-foot">A animação usa os quadros extraídos das quatro pranchas originais. O fundo é apenas o palco de prévia, não uma cena do jogo.</div>
+</section>
+<section class="controls" aria-label="Personalização visual">
+<div><p class="section-title">APARÊNCIA BASE</p><div class="grid">
+<div><label for="appearance">PERSONAGEM</label><select id="appearance"><option value="male">Masculino</option><option value="female">Feminino</option></select></div>
+<div><label for="sequence">ANIMAÇÃO</label><select id="sequence"><option value="idle">Parado / idle</option><option value="north">Movimento · norte</option><option value="northeast_east">Movimento · nordeste/leste</option><option value="south_southeast">Movimento · sul/sudeste</option><option value="west_northwest">Movimento · oeste/noroeste</option><option value="run">Corrida</option><option value="weapon_ready">Arma / equipamento</option><option value="stretch_rest">Alongar / descansar</option></select></div>
+</div></div>
+<div class="portrait-row"><img id="portraitPreview" alt="Retrato original do aventureiro"><div><strong>Retrato de referência</strong><small>Expressão neutra · arte original com transparência</small></div></div>
+<div><p class="section-title">CORES APLICADAS AO SPRITE</p><div class="grid">
+<div class="color-field"><label for="skin">TOM DE PELE</label><input id="skin" type="color" value="#b89570"></div>
+<div class="color-field"><label for="hair">COR DO CABELO</label><input id="hair" type="color" value="#302a24"></div>
+<div class="color-field"><label for="eye">COR DOS OLHOS</label><input id="eye" type="color" value="#493629"></div>
+<div class="color-field"><label for="outfit">ROUPA PRINCIPAL</label><input id="outfit" type="color" value="#b7a58a"></div>
+</div></div>
+<div><p class="section-title">VARIANTES AINDA SEM ARTE DE CAMADA</p><div class="grid">
+<div class="disabled-field"><label for="hairStyle">CORTE DE CABELO</label><select id="hairStyle" disabled><option>Original da prancha</option></select></div>
+<div class="disabled-field"><label for="accessory">ACESSÓRIO</label><select id="accessory" disabled><option>Sem camada adicional</option></select></div>
+</div></div>
+<p class="note"><strong>Transparência:</strong> pele, cabelo, roupa e olhos usam remapeamento de paleta no material Three.js. As pranchas não trazem cortes de cabelo nem acessórios alternativos; esses dois campos ficam desativados para não fingir uma variação que a arte não contém. A ligação desta prévia ao mundo jogável será feita na migração da cena para Three.js, não no renderer Canvas legado.</p>
+<div class="actions"><button id="resetPalette" type="button">RESTAURAR CORES</button></div>
+</section>
+</main>
+<script type="module" src="./adventurer-preview.js"></script>
+</body>
+</html>
