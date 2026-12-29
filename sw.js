@@ -1,4 +1,4 @@
-const CACHE_NAME='aether-web-v050';
+const CACHE_NAME='aether-web-v051';
 const APP_SHELL=[
   './','./index.html','./manifest.webmanifest','./assets/aether-icon.svg',
   './assets/sprites/title_screen/1798422238288.jpg',
@@ -7,7 +7,7 @@ const APP_SHELL=[
   './src/render/depth_sorter.js','./src/render/shadows.js','./src/render/lighting.js',
   './three-npc-preview.html','./src/three/main.js','./src/three/npc-runtime.js',
   './src/three/npcSprites.js','./src/three/NpcBillboard.js',
-  './three-adventurer-preview.html','./adventurer-preview.js',
+  './three-adventurer-preview.html','./adventurer-preview.js','./creator-adventurer-preview.js',
   './src/three/adventurerSprites.js','./src/three/AdventurerBillboard.js',
   './assets/sprites/characters/adventurer/adventurer_manifest.json',
   './assets/sprites/characters/adventurer/male/idle/idle.png',
