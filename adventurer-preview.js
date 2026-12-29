@@ -95,7 +95,7 @@ async function init() {
   await manager.loadManifest();
   player = await AdventurerBillboard.create(manager, {
     appearance: currentAppearance, sequence: currentSequence,
-    heightMeters: 2.0, palette, contactShadow: true
+    heightMeters: 1.75, palette, contactShadow: true
   });
   scene.add(player.root);
   await updatePortrait();
