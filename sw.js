@@ -1,4 +1,4 @@
-const CACHE_NAME='aether-web-v049';
+const CACHE_NAME='aether-web-v050';
 const APP_SHELL=[
   './','./index.html','./manifest.webmanifest','./assets/aether-icon.svg',
   './assets/sprites/title_screen/1798422238288.jpg',
@@ -64,15 +64,16 @@ self.addEventListener('fetch',event=>{
  if(!/\.(?:png|svg|webmanifest|js)$/i.test(url.pathname))return;
  event.respondWith((async()=>{
   const cached=await caches.match(request);
-  if(cached)return cached;
+  const isModule=url.pathname.endsWith('.js');
   try{
-   const response=await fetch(request);
+   const response=await fetch(request,{cache:isModule?'no-cache':'default'});
    if(response.ok){
     const length=Number(response.headers.get('content-length')||0);
     if(!length||length<=8*1024*1024){const cache=await caches.open(CACHE_NAME);await cache.put(request,response.clone())}
    }
    return response;
   }catch(error){
+   if(cached)return cached;
    return new Response('',{status:504,statusText:'Recurso ainda não armazenado neste aparelho'});
   }
  })());
