@@ -8,7 +8,13 @@ const files = [
   'assets/sprites/characters/adventurer/source/1798334722265.png',
   'assets/sprites/characters/city_guards/city_guard_base_idle.png',
   'assets/sprites/characters/saelen/animations/saelen_directional_movement_atlas.png',
-  'assets/sprites/companions/cleric_nun_sheet.png'
+  'assets/sprites/companions/cleric_nun_sheet.png',
+  'assets/sprites/characters/advanced_class_npcs/rurik_vhal/1798510012419.png',
+  'assets/sprites/characters/advanced_class_npcs/dame_ysoria_kest/1798510019932.png',
+  'assets/sprites/characters/advanced_class_npcs/nym_ardel/1798510027428.png',
+  'assets/sprites/characters/advanced_class_npcs/taren_voss/1798510035139.png',
+  'assets/sprites/characters/advanced_class_npcs/brother_othmar_vale/1798510042537.png',
+  'assets/sprites/characters/advanced_class_npcs/maelis_dorn/1798510049414.png'
 ];
 
 function paeth(a, b, c) {
