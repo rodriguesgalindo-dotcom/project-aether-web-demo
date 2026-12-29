@@ -78,7 +78,7 @@ window.addEventListener('unhandledrejection',event=>{
  if(error)error.textContent=String(event.reason&&event.reason.message||event.reason||'Falha desconhecida');
  button.hidden=false;button.disabled=false;button.textContent='TENTAR NOVAMENTE';
 });
-const canvas=document.querySelector('#world'),sceneCanvas=document.createElement('canvas'),c=sceneCanvas.getContext('2d',{alpha:false});let gl=null,glProgram=null,glTexture=null,glBuffer=null,glLocations=null,webglReady=false,fallback2d=null,running=false,immersiveFullscreen=false;let W=0,H=0,D=1;
+const canvas=document.querySelector('#world'),sceneCanvas=document.createElement('canvas'),c=sceneCanvas.getContext('2d',{alpha:false});let gl=null,glProgram=null,glTexture=null,glBuffer=null,glLocations=null,webglReady=false,running=false,immersiveFullscreen=false;let W=0,H=0,D=1;
 const VERTEX_SHADER=`attribute vec2 a_position;varying vec2 v_uv;void main(){v_uv=a_position*0.5+0.5;gl_Position=vec4(a_position,0.0,1.0);}`;
 const FRAGMENT_SHADER=`precision mediump float;uniform sampler2D u_scene;uniform vec2 u_resolution;uniform float u_time;varying vec2 v_uv;void main(){vec2 uv=vec2(v_uv.x,1.0-v_uv.y);vec4 src=texture2D(u_scene,uv);vec3 col=src.rgb;col=(col-0.5)*1.035+0.5;col.r*=1.018;col.b*=0.985;float d=distance(v_uv,vec2(0.5));float vignette=1.0-smoothstep(0.28,0.78,d)*0.17;float grain=fract(sin(dot(gl_FragCoord.xy+u_time,vec2(12.9898,78.233)))*43758.5453)-0.5;col*=vignette;col+=grain*0.009;gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`;
 function compileShader(type,source){
