@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "map_id": "bastion_of_aether",
+  "display_name": "Bastião de Aether",
+  "role": "starter_refuge",
+  "visual_direction": {
+    "projection": "isometric_2_5d",
+    "mood": [
+      "improvised_survival_camp",
+      "fragile_safety",
+      "recovery",
+      "hope",
+      "frontier_mystery"
+    ],
+    "materials": [
+      "rough_timber",
+      "rope",
+      "canvas",
+      "reused_stone",
+      "weathered_planks",
+      "patched_fabric"
+    ],
+    "preserve_original_art": true,
+    "no_canvas2d": false,
+    "no_procedural_placeholder_geometry": true,
+    "art_status": "blocked_pending_measured_rgba_world_assets"
+  },
+  "coordinate_system": {
+    "unit": "legacy_world_unit",
+    "x_axis": "east_west",
+    "y_axis": "north_south",
+    "ground_z": 0
+  },
+  "bounds": {
+    "min_x": -310,
+    "max_x": 310,
+    "min_y": -270,
+    "max_y": 270
+  },
+  "perimeter": {
+    "type": "timber_palisade",
+    "closed": true,
+    "gate": {
+      "id": "main_gate",
+      "side": "north",
+      "center": [
+        0,
+        -252
+      ],
+      "width": 72,
+      "interactable": true
+    },
+    "watchtowers": [
+      {
+        "id": "watchtower_nw",
+        "corner": "northwest",
+        "position": [
+          -270,
+          -225
+        ],
+        "facing": "northwest"
+      },
+      {
+        "id": "watchtower_ne",
+        "corner": "northeast",
+        "position": [
+          270,
+          -225
+        ],
+        "facing": "northeast"
+      },
+      {
+        "id": "watchtower_se",
+        "corner": "southeast",
+        "position": [
+          270,
+          225
+        ],
+        "facing": "southeast"
+      },
+      {
+        "id": "watchtower_sw",
+        "corner": "southwest",
+        "position": [
+          -270,
+          225
+        ],
+        "facing": "southwest"
+      }
+    ],
+    "wall_segments": [
+      {
+        "id": "north_wall_west",
+        "from": [
+          -270,
+          -225
+        ],
+        "to": [
+          -36,
+          -225
+        ]
+      },
+      {
+        "id": "north_wall_east",
+        "from": [
+          36,
+          -225
+        ],
+        "to": [
+          270,
+          -225
+        ]
+      },
+      {
+        "id": "east_wall",
+        "from": [
+          270,
+          -225
+        ],
+        "to": [
+          270,
+          225
+        ]
+      },
+      {
+        "id": "south_wall",
+        "from": [
+          270,
+          225
+        ],
+        "to": [
+          -270,
+          225
+        ]
+      },
+      {
+        "id": "west_wall",
+        "from": [
+          -270,
+          225
+        ],
+        "to": [
+          -270,
+          -225
+        ]
+      }
+    ]
+  },
+  "central_area": {
+    "id": "survivor_yard",
+    "position": [
+      0,
+      0
+    ],
+    "features": [
+      "communal_fire",
+      "supply_crates",
+      "notice_board",
+      "meeting_space"
+    ]
+  },
+  "locations": [
+    {
+      "id": "personal_chest",
+      "name": "Baú Pessoal",
+      "kind": "storage",
+      "position": [
+        -160,
+        95
+      ],
+      "interaction": "personal_storage"
+    },
+    {
+      "id": "weapon_shop",
+      "name": "Loja de Armas Simples",
+      "kind": "shop",
+      "position": [
+        160,
+        -105
+      ],
+      "interaction": "basic_weapons"
+    },
+    {
+      "id": "forge",
+      "name": "Forja Simples",
+      "kind": "crafting",
+      "position": [
+        170,
+        90
+      ],
+      "interaction": "repair_and_basic_crafting"
+    },
+    {
+      "id": "stable",
+      "name": "Estábulo Simples",
+      "kind": "stable",
+      "position": [
+        205,
+        160
+      ],
+      "interaction": "mount_registration"
+    },
+    {
+      "id": "inn",
+      "name": "Hospedaria Simples",
+      "kind": "inn",
+      "position": [
+        -195,
+        -105
+      ],
+      "interaction": "rest_and_recovery"
+    },
+    {
+      "id": "infirmary",
+      "name": "Barracão de Atendimento",
+      "kind": "infirmary",
+      "position": [
+        0,
+        140
+      ],
+      "interaction": "healing_survivors_dialogue"
+    },
+    {
+      "id": "arcane_tent",
+      "name": "Tenda de Pesquisa Arcana",
+      "kind": "arcane_research",
+      "position": [
+        -145,
+        -110
+      ],
+      "interaction": "camile_class_quest"
+    }
+  ],
+  "npc_roster": [
+    {
+      "id": "saelen",
+      "role": "batedor",
+      "position": [
+        -72,
+        -34
+      ],
+      "duty": "perimeter_scouting_and_rescue",
+      "quest_id": "prova_da_bussola_de_eter",
+      "unlocks": "ranger"
+    },
+    {
+      "id": "ilyria",
+      "role": "capita_da_guarda",
+      "position": [
+        72,
+        -34
+      ],
+      "duty": "defense_and_training",
+      "quest_id": "defesa_do_portao",
+      "unlocks": "warrior"
+    },
+    {
+      "id": "celene",
+      "role": "cleriga",
+      "position": [
+        0,
+        142
+      ],
+      "duty": "infirmary_healing_and_spiritual_care",
+      "quest_id": "fragmentos_de_aether_puro",
+      "unlocks": "cleric"
+    },
+    {
+      "id": "camile",
+      "role": "maga",
+      "position": [
+        -145,
+        -110
+      ],
+      "duty": "arcane_research_and_survivor_assessment",
+      "quest_id": "vestigios_arcanos_do_bastiao",
+      "unlocks": "arcanist",
+      "advanced_form": "camile_archmage",
+      "advanced_zone_only": true
+    }
+  ],
+  "infirmary": {
+    "care_location": "infirmary",
+    "npc_rotation": [
+      "celene",
+      "saelen",
+      "ilyria",
+      "camile"
+    ],
+    "wounded_survivors": {
+      "persistent_npcs": true,
+      "dialogue_topics": [
+        "rescue_memory",
+        "lost_expedition",
+        "frontier_routes",
+        "ruins_sightings",
+        "recovery_progress"
+      ],
+      "can_reveal_exploration_leads": true,
+      "never_targetable": true
+    }
+  },
+  "lore_intro": {
+    "player_arrival": "player_found_unconscious_outside_the_refuge_and_brought_to_the_infirmary",
+    "sequence": [
+      "rescue",
+      "wake_in_infirmary",
+      "meet_survivors",
+      "meet_four_class_mentors",
+      "prepare_at_camp",
+      "first_frontier_expedition"
+    ],
+    "player_is_not_saelen": true
+  },
+  "gameplay": {
+    "safe_zone": true,
+    "hostile_spawns_outside_perimeter": true,
+    "no_arena_or_wave_spawns": true,
+    "adoptable_animals_and_pets_invulnerable": true,
+    "services_are_improvised_and_upgradeable": true,
+    "camp_can_evolve_visually_later": true
+  },
+  "art_requirements": {
+    "required_rgba_assets": [
+      "palisade_segments",
+      "timber_gate",
+      "four_watchtowers",
+      "infirmary_barrack",
+      "inn",
+      "weapon_stall",
+      "forge",
+      "stable",
+      "arcane_tent",
+      "campfire",
+      "supply_props",
+      "survivor_npc_sprites"
+    ],
+    "existing_world_atlases_are_presentation_sheets": true,
+    "extraction_requires_manually_measured_bounds_and_visual_review": true,
+    "source_files_must_remain_unchanged": true
+  },
+  "status": "layout_specified_visual_scene_not_yet_integrated"
+}
