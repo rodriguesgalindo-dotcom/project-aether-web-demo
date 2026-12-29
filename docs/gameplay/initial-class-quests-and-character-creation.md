@@ -1,6 +1,6 @@
 # Quests iniciais de classe — Bastião de Aether
 
-**Estado:** implementadas no runtime legado da demo web, com persistência local por navegador. A autoridade multiplayer/server ainda não foi integrada.
+**Estado:** Saelen, Ilyria e Celene estão implementadas no runtime legado da demo web, com persistência local por navegador. A prova de Camile está especificada para integração no runtime Three.js e ainda não deve ser marcada como implementada. A autoridade multiplayer/server ainda não foi integrada.
 
 ## Relação NPC → quest → classe
 
@@ -42,6 +42,15 @@ A missão não usa o contador genérico da prova de Saelen.
 - Recompensa: desbloqueio da escolha Clérigo.
 
 Celene permanece freira/clériga. Esta quest não a transforma em arcanista nem reutiliza a linha arcana.
+
+### Camile — Arcanista (especificação; integração pendente)
+
+- Camile Maga permanece no Bastião inicial, junto à Tenda de Pesquisa Arcana.
+- A prova planejada chama-se **Vestígios Arcanos do Bastião**.
+- O jogador investiga três vestígios arcanos nas proximidades da fronteira e retorna a Camile para interpretar os registros.
+- Recompensa planejada: desbloqueio da escolha Arcanista.
+- Camile Arquimaga continua exclusiva da região avançada; não aparece no acampamento inicial.
+- Não reutilizar a folha do bandido mago como arte de Camile. A prancha-fonte de Camile possui títulos, numeração e fundo ilustrado; seus quadros precisam ser extraídos e validados antes de colocar a NPC no mapa.
 
 ## Persistência e proteção
 
