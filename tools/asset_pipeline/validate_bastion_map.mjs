@@ -7,7 +7,7 @@ if (map.map_id !== 'bastion_of_aether' || map.visual_direction?.projection !== '
 if (map.visual_direction?.no_canvas2d !== true || map.visual_direction?.no_procedural_placeholder_geometry !== true) fail('restrições visuais não estão preservadas');
 const towers = map.perimeter?.watchtowers ?? [];
 if (towers.length !== 4 || new Set(towers.map(t => t.corner)).size !== 4) fail('devem existir exatamente quatro torres, uma por canto');
-if (!map.perimeter?.gate?.interactable || map.perimeter?.gate?.side !== 'north') fail('portão norte interativo ausente');
+if (!map.perimeter?.gate?.interactable || map.perimeter?.gate?.side !== 'southwest') fail('portão sudoeste interativo ausente');
 const required = new Set(['personal_chest','weapon_shop','forge','stable','inn','infirmary','arcane_tent']);
 const locations = new Set((map.locations ?? []).map(x => x.id));
 for (const id of required) if (!locations.has(id)) fail('instalação obrigatória ausente: ' + id);
