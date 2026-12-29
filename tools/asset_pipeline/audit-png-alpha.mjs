@@ -15,6 +15,15 @@ const files = [
   'assets/sprites/characters/advanced_class_npcs/taren_voss/1798510035139.png',
   'assets/sprites/characters/advanced_class_npcs/brother_othmar_vale/1798510042537.png',
   'assets/sprites/characters/advanced_class_npcs/maelis_dorn/1798510049414.png'
+,
+  'assets/sprites/world/terrain/terrain_atlas_dark_forest_stone_sand_snow.png',
+  'assets/sprites/world/vegetation/vegetation_atlas_trees_bushes_flora.png',
+  'assets/sprites/world/structures/structures_atlas_houses_ruins_bridges_fortifications.png',
+  'assets/sprites/world/props/props_atlas_barrels_crates_rocks_camp_gear.png',
+  'assets/sprites/world/props/props_atlas_traps_targets_and_forest_debris.png',
+  'assets/sprites/world/water/water_atlas_rivers_lakes_waterfalls_shoreline.png',
+  'assets/sprites/world/environment/environment_atlas_fog_weather_lighting_biomes.png',
+  'assets/sprites/world/environment/scenery_atlas_camps_shrines_landscapes.png'
 ];
 
 const adventurerRoot = 'assets/sprites/characters/adventurer';
