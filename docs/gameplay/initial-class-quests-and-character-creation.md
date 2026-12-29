@@ -1,0 +1,73 @@
+# Quests iniciais de classe — Bastião de Aether
+
+**Estado:** implementadas no runtime legado da demo web, com persistência local por navegador. A autoridade multiplayer/server ainda não foi integrada.
+
+## Relação NPC → quest → classe
+
+| NPC | Quest | Classe concedida |
+|---|---|---|
+| Saelen | \`prova_da_bussola_de_eter\` — A Bússola de Éter | Patrulheiro |
+| Ilyria | \`defesa_do_portao\` — Defesa do Portão | Guerreiro |
+| Celene | \`fragmentos_de_aether_puro\` — Os Três Fragmentos Puros | Clérigo |
+
+As três quests são independentes. Só uma prova pode ficar ativa por vez. O jogador precisa aceitar a missão, cumprir seu objetivo e retornar ao mesmo instrutor. Não é possível concluir a missão de um NPC falando com outro.
+
+## Objetivos implementados
+
+### Saelen — Patrulheiro
+
+- Aceitar a prova de reconhecimento.
+- Derrotar uma ameaça da fronteira.
+- A Bússola de Éter aparece como item de missão no local da ameaça.
+- Recolher a bússola e retornar a Saelen.
+- Recompensa: desbloqueio da escolha Patrulheiro.
+
+O diálogo narrativo de Saelen continua separado e pode iniciar a mesma quest, sem duplicá-la.
+
+### Ilyria — Guerreiro
+
+- Aceitar a defesa do Portão.
+- Derrotar dois invasores.
+- Retornar a Ilyria.
+- Recompensa: desbloqueio da escolha Guerreiro.
+
+A missão não usa o contador genérico da prova de Saelen.
+
+### Celene — Clérigo
+
+- Aceitar a purificação dos fragmentos.
+- Derrotar manifestações corrompidas; elas deixam fragmentos de Aether Puro.
+- Recolher três fragmentos.
+- Retornar a Celene.
+- Recompensa: desbloqueio da escolha Clérigo.
+
+Celene permanece freira/clériga. Esta quest não a transforma em arcanista nem reutiliza a linha arcana.
+
+## Persistência e proteção
+
+- Estado salvo em \`aether.classQuests\`: \`available\`, \`active\`, \`ready\`, \`completed\`.
+- Progresso e item especial da bússola persistem localmente.
+- A recompensa de classe é concedida uma vez e vinculada ao instrutor correto.
+- A seleção da classe só apresenta a classe correspondente à prova concluída.
+- As quests usam apenas inimigos hostis; pets e animais adotáveis não são alvos nem recebem efeitos nocivos.
+- O perfil de personagem continua salvo em \`aether.playerProfile\`.
+
+## Personalização visual do aventureiro
+
+A criação agora salva e aplica:
+- aparência masculina/feminina;
+- tom de pele;
+- cor do cabelo;
+- comprimento/estilo: médio, curto, longo, preso ou trançado;
+- cor dos olhos;
+- paleta da roupa principal;
+- acessório: nenhum, faixa ou capuz.
+
+Os controles atualizam a prévia do criador e a representação provisória do personagem em jogo. Esses parâmetros são cosméticos e não alteram classe, atributos ou progressão.
+
+## Limites técnicos conhecidos
+
+- A implementação das quests está no cliente da demo e usa \`localStorage\`; não é ainda uma validação autoritativa multiplayer.
+- A prévia do criador e o personagem em mundo ainda usam o renderizador legado. As quatro pranchas originais do aventureiro estão preservadas, mas exigem recorte manual dos quadros, remoção de fundos/legendas, manifesto e integração do sprite real. Não marcar a substituição por arte final como concluída.
+- O roteiro de Ilyria nesta versão implementa a defesa por eliminação de dois invasores; o evento narrativo separado de resgate do soldado ferido ainda precisa ser ligado a um ator/interação próprios.
+- A conclusão das quests deve ser testada no navegador e no aparelho móvel; Actions valida sintaxe e arquivos, não substitui teste de jogo.
