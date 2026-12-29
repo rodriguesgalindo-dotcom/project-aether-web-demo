@@ -43,7 +43,7 @@ execFileSync(process.execPath, ['--check', npcRuntimeCheck], { stdio: 'inherit' 
 
 for (const modulePath of ['src/three/npcSprites.js', 'src/three/NpcBillboard.js', 'src/three/main.js']) {
   const source = fs.readFileSync(modulePath, 'utf8');
-  const checkPath = path.join(os.tmpdir(), 'project-aether-' + path.basename(modulePath));
+  const checkPath = path.join(os.tmpdir(), 'project-aether-' + path.basename(modulePath, '.js') + '.mjs');
   fs.writeFileSync(checkPath, source, 'utf8');
   execFileSync(process.execPath, ['--check', checkPath], { stdio: 'inherit' });
 }
