@@ -212,9 +212,9 @@ def main():
     source_manifest=out/"asset_manifest.json"
     if source_manifest.exists():
         data=json.loads(source_manifest.read_text(encoding="utf-8"))
-        data["status"]="rgba_sequences_extracted_pending_threejs_runtime_qa"
+        data["status"]="threejs_preview_integrated_pending_browser_and_device_qa"
         data["derived_manifest"]="adventurer_manifest.json"
-        data["integration"]["note"]="RGBA sprite atlases generated; connect to Three.js player billboard and validate appearance palette before replacing any legacy renderer."
+        data["integration"]["note"]="The RGBA sprite and palette controls are connected in a standalone Three.js preview. The campaign world is not yet migrated; do not claim the live in-game renderer has been replaced."
         data["integration"]["visual_preview"]="three-adventurer-preview.html"
         source_manifest.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     total=0
