@@ -33,7 +33,7 @@ for (const file of required) {
 if (html.includes('cityGuardAtlas') || html.includes('drawCityGuard')) {
   throw new Error('Prancha de guarda com fundo/numeração não pode ser carregada como sprite de jogo');
 }
-if (!sw.includes('aether-web-v047')) throw new Error('Cache do service worker não corresponde à build 0.47');
+if (!sw.includes('aether-web-v048')) throw new Error('Cache do service worker não corresponde à build 0.47');
 
 
 const npcRuntime = fs.readFileSync('src/three/npc-runtime.js', 'utf8');
