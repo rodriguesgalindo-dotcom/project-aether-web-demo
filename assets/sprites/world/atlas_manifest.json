@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "source_audit_complete_region_mapping_pending",
+  "status": "source_inventory_complete_visual_reviewed_alpha_audit_pending_region_mapping",
   "policy": {
     "preserve_originals": true,
     "remove_background": false,
@@ -123,6 +123,38 @@
         "biome_tilesets"
       ],
       "region_mode": "manual"
+    },
+    {
+      "id": "scenery",
+      "path": "assets/sprites/world/environment/scenery_atlas_camps_shrines_landscapes.png",
+      "width": 756,
+      "height": 1344,
+      "format": "PNG RGBA8",
+      "sha256_git_blob": "39e18d67b334d609dd03138283aa65705a616c55",
+      "categories": [
+        "watchtowers",
+        "camps",
+        "shrines",
+        "landscapes",
+        "paths",
+        "monuments"
+      ],
+      "region_mode": "manual"
+    },
+    {
+      "id": "props_traps",
+      "path": "assets/sprites/world/props/props_atlas_traps_targets_and_forest_debris.png",
+      "width": 756,
+      "height": 1344,
+      "format": "PNG RGBA8",
+      "sha256_git_blob": "2905ce214c25ae924e684a25348648ba056a9168",
+      "categories": [
+        "traps",
+        "targets",
+        "forest_debris",
+        "vegetation"
+      ],
+      "region_mode": "manual"
     }
   ],
   "extraction": {
@@ -130,7 +162,7 @@
     "coordinate_format": "[left, top, right, bottom] in source pixels; right/bottom exclusive",
     "regions": [],
     "notes": [
-      "All six sources are 756x1344 PNG color type RGBA, 8-bit, with an alpha channel.",
+      "All eight source PNGs are 756x1344 RGBA8 illustrated presentation sheets. Pixel-level alpha coverage must be confirmed by the automated audit.",
       "These are composed illustrated sheets with section labels and irregularly sized objects, not uniform sprite grids.",
       "Do not infer cell dimensions from image dimensions. Each object or tile region must be measured individually.",
       "Do not crop section headings, neighboring objects, or painted shadows into separate sprites unless the region is intentionally an environmental overlay.",
