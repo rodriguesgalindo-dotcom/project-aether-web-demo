@@ -5,8 +5,20 @@
 .campfire-page{width:100%;max-width:1100px;margin:0 auto;padding:16px}
 .campfire{position:relative;overflow:hidden;border:1px solid #5b6549;border-radius:20px;background:linear-gradient(180deg,#18241f,#111914);box-shadow:inset 0 0 70px #070b08aa,0 18px 48px #0007}
 .campfire-head{position:relative;padding:20px 20px 13px;text-align:center}.campfire-head .eyebrow{color:#e5c58d;letter-spacing:.16em;font-size:12px;font-weight:700}.campfire-head h2{font:700 clamp(21px,4vw,30px)/1.1 Georgia,serif;margin:7px 0;color:#f1dfbd}.campfire-head p{color:#c1c6b5;margin:0;font-size:13px}
-.campfire-stage{position:relative;width:100%;height:clamp(320px,58vw,570px);background:radial-gradient(ellipse at 50% 75%,#b86c3022,transparent 36%),linear-gradient(#1a2927,#1a241e);overflow:hidden}
-#aether-campfire-webgl{display:block;width:100%;height:100%;touch-action:pan-y}
+.campfire-stage{position:relative;width:100%;height:clamp(320px,58vw,570px);background:radial-gradient(ellipse at 50% 72%,#d879352e,transparent 38%),linear-gradient(180deg,#172726 0%,#1c2b24 58%,#101a14 100%);overflow:hidden;isolation:isolate}
+.campfire-fallback{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 74%,#f28b3a20,transparent 31%),linear-gradient(180deg,transparent 55%,#10170f99)}
+.fallback-moon{position:absolute;width:54px;height:54px;right:13%;top:12%;border-radius:50%;background:#d9d7b7;opacity:.55;box-shadow:0 0 38px #d9d7b744}
+.fallback-tree{position:absolute;bottom:16%;width:0;height:0;border-left:clamp(35px,6vw,72px) solid transparent;border-right:clamp(35px,6vw,72px) solid transparent;border-bottom:clamp(115px,24vw,230px) solid #14251d;filter:drop-shadow(0 10px 5px #080d0a88)}
+.fallback-tree:after{content:"";position:absolute;left:calc(clamp(35px,6vw,72px)*-.13);top:clamp(105px,21vw,200px);width:clamp(13px,2vw,20px);height:55px;background:#493a2a}
+.fallback-tree.one{left:5%;transform:scale(.82)}.fallback-tree.two{left:22%;transform:scale(.58);opacity:.8}.fallback-tree.three{right:7%;transform:scale(.9)}.fallback-tree.four{right:25%;transform:scale(.62);opacity:.8}
+.fallback-log{position:absolute;bottom:23%;width:18%;height:13px;border-radius:9px;background:linear-gradient(#98714a,#4e3827);box-shadow:0 8px 9px #080d0a99}
+.fallback-log.left{left:18%;transform:rotate(8deg)}.fallback-log.right{right:18%;transform:rotate(-8deg)}
+.fallback-fire{position:absolute;left:50%;bottom:20%;width:130px;height:150px;transform:translateX(-50%);filter:drop-shadow(0 0 24px #ff7b2c88)}
+.fallback-flame{position:absolute;bottom:12px;left:50%;width:48px;height:100px;transform-origin:50% 100%;border-radius:55% 45% 48% 52%/68% 68% 32% 32%;background:linear-gradient(0deg,#ffcf70 0%,#ff7a24 48%,#d83b16 100%);clip-path:polygon(50% 0,67% 30%,100% 55%,86% 83%,65% 100%,30% 100%,8% 78%,0 57%,34% 32%);animation:fire-flicker .85s ease-in-out infinite alternate}
+.fallback-flame:nth-child(1){margin-left:-44px;height:82px;width:39px;animation-delay:-.3s}.fallback-flame:nth-child(2){margin-left:-20px;height:124px;width:55px}.fallback-flame:nth-child(3){margin-left:12px;height:91px;width:42px;animation-delay:-.55s}
+.fallback-core{position:absolute;left:50%;bottom:12px;width:27px;height:70px;margin-left:-13px;border-radius:50% 50% 35% 35%;background:linear-gradient(#fff0a0,#ffb33d);filter:blur(2px);animation:fire-flicker .6s ease-in-out infinite alternate}
+@keyframes fire-flicker{from{transform:rotate(-5deg) scaleX(.9) scaleY(.92);opacity:.86}to{transform:rotate(5deg) scaleX(1.08) scaleY(1.08);opacity:1}}
+#aether-campfire-webgl{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:pan-y;z-index:2}
 .camp-dialogues{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:15px 16px 17px}
 .camp-talk{position:relative;background:#111a16ef;border:1px solid #52624b;border-radius:13px;padding:12px 13px 12px 15px;box-shadow:0 5px 16px #0004}.camp-talk:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--talk,#c9a76e)}
 .camp-talk b{display:block;color:var(--talk,#e4c68f);font:700 13px Georgia,serif;margin-bottom:4px}.camp-talk p{margin:0;color:#e2e6dc;font-size:13px;line-height:1.45}
@@ -14,7 +26,7 @@
 </style></head><body><main class="campfire-page">
 <section class="campfire" aria-label="Acampamento do Bastião de Aether">
  <div class="campfire-head"><div class="eyebrow">BASTIÃO DE AETHER</div><h2>Ao redor da fogueira</h2><p>O grupo compartilha histórias e conversa sobre a jornada.</p></div>
- <div id="aether-campfire-stage" class="campfire-stage"><canvas id="aether-campfire-webgl" aria-label="Cena tridimensional com os sprites do aventureiro e de Saelen ao redor de uma fogueira"></canvas></div>
+ <div id="aether-campfire-stage" class="campfire-stage"><div class="campfire-fallback" aria-hidden="true"><span class="fallback-moon"></span><i class="fallback-tree one"></i><i class="fallback-tree two"></i><i class="fallback-tree three"></i><i class="fallback-tree four"></i><span class="fallback-log left"></span><span class="fallback-log right"></span><div class="fallback-fire"><i class="fallback-flame"></i><i class="fallback-flame"></i><i class="fallback-flame"></i><i class="fallback-core"></i></div></div><canvas id="aether-campfire-webgl" aria-label="Cena tridimensional do acampamento com fogueira"></canvas></div>
  <div class="camp-dialogues" id="campfire-dialogues" aria-live="polite">
   <article class="camp-talk"><b>Saelen · Patrulheiro</b><p>Reunindo o grupo ao redor da fogueira…</p></article>
   <article class="camp-talk"><b>Aventureiro · Jogador</b><p>Temos muito a conversar sobre nossa jornada.</p></article>
