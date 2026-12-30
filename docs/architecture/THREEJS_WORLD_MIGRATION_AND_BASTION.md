@@ -82,3 +82,18 @@ A folha idle de Camile também foi inspecionada: os quadros estão em uma pranch
 ## Entrega desta etapa
 
 Foi criado o layout de mapa em JSON para estabelecer topologia, coordenadas, serviços, NPCs, funções narrativas e requisitos artísticos. Isso é dado de mapa, não um cenário visual jogável. O runtime principal permanece inalterado até os portões de arte serem cumpridos; isso evita publicar uma migração falsa baseada em blockout.
+
+
+## Atualização de expansão — 2026-12-30
+
+O Bastião foi ampliado em 20% no sistema de coordenadas, mantendo a planta irregular, a paliçada fechada, as quatro torres, o portão sudoeste e o pátio central. O mapa JSON agora lista os 11 NPCs residentes do acampamento, com posições próprias. Eryndor e Maerith continuam fora do Bastião, na região avançada.
+
+A expansão reserva três áreas de uso: alojamento adicional de sobreviventes, clareira de treinamento e extensão logística junto ao acesso sudoeste. Isso amplia a capacidade do acampamento sem convertê-lo em cidade pronta.
+
+A página da fogueira também recebeu enquadramento maior e falas dos sete residentes adicionados ao roster. **As falas não significam que os sete já estejam renderizados**: a cena mantém a regra de exibir somente sprites com animação e pivôs aprovados.
+
+## Auditoria de skins — 2026-12-30
+
+A auditoria inicial encontrou os 13 PNGs e confirmou cabeçalho RGBA8. Doze medem 1344×756; Othmar mede 1408×704. A revisão visual preliminar de sete arquivos identificou pontos que impedem aprovação automática: fundo texturizado aparente em algumas folhas, linhas/artefatos em Maerith e adereço separado em uma vista de Eryndor. A distribuição real do alfa, os recortes individuais e os pivôs ainda precisam ser medidos. Ver docs/art/NPC_SKIN_AUDIT_2026-12-30.md.
+
+O runtime principal não foi alterado. Canvas 2D não foi removido. A cena Three.js do Bastião continua bloqueada até os assets de cenário e personagens passarem pelos portões de validação.
