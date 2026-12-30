@@ -27,7 +27,7 @@ Todos os 13 arquivos possuem transparência real por pixel; o quadriculado visto
 | Faelen | `faelen_skin_humanoidrig.png` | 1344×756 | 78,83% | Oito vistas legíveis; armadura pesada preservada. |
 | Ilyria | `ilyria_skin_humanoidrig.png` | 1344×756 | 78,41% | Oito vistas legíveis; espada e escudo próximos dos limites de algumas células, mas visíveis no preview. |
 | Maelis | `maelis_dorn_skin_humanoidrig.png` | 1344×756 | 75,57% | Oito vistas legíveis; vestes e cabelo preservados. |
-| Maerith | `maerith_thalvyr_skin.png` | 1344×756 | 81,48% | Chifres claramente visíveis; cauda não identificável nas oito vistas. **Não aprovar como skin final até resolver/confirmar a cauda canônica.** |
+| Maerith | `maerith_thalvyr_skin.png` | 1344×756 | 81,48% | Chifres claramente visíveis. Maerith não possui cauda por definição canônica; ausência de cauda está correta e não é defeito. |
 | Nym | `nym_ardel_skin_humanoidrig.png` | 1344×756 | 80,51% | Oito vistas legíveis; capa e equipamento de caça preservados. |
 | Othmar | `othmar_vale_skin_humanoidrig.png` | 1408×704 | 80,93% | Oito vistas legíveis; grade própria de 352×352, não reutilizar dimensões das demais skins. |
 | Rurik | `rurik_vhal_skin_humanoidrig.png` | 1344×756 | 74,95% | Oito vistas legíveis; porte e equipamento preservados. |
@@ -37,7 +37,7 @@ Todos os 13 arquivos possuem transparência real por pixel; o quadriculado visto
 ## Pontos que continuam bloqueando a integração
 
 1. **Pivôs:** medir Bottom-Center no contato real dos pés em cada vista; não usar automaticamente o limite inferior do bounding box quando adereços ou efeitos tocarem a borda.
-2. **Maerith:** a cauda tiefling não aparece de forma identificável no conjunto atual. Confirmar se está ausente ou oculta e corrigir a arte-fonte antes da aprovação.
+2. **Maerith:** chifres presentes e sem cauda, conforme o cânone. Nenhuma correção de cauda é necessária.
 3. **Adereços:** validar profundidade, recorte e oclusão de cajado de Eryndor, espada/escudo de Ilyria e armas de Taren.
 4. **Escala:** normalizar altura visual sem modificar root, colisão ou plano do chão.
 5. **Runtime:** testar as oito vistas com HumanoidRig, alpha, textura, ordenação, pivô e sombra; estas pranchas são skins estáticas, não folhas de animação.
@@ -50,6 +50,6 @@ Todos os 13 arquivos possuem transparência real por pixel; o quadriculado visto
 - Candidatas de células 4×2: **identificadas — 13/13**.
 - Pivôs Bottom-Center: **pendentes — 0/13 aprovadas nesta auditoria**.
 - Compatibilidade/runtime HumanoidRig: **pendente**.
-- Maerith: **bloqueio de conteúdo visual (cauda não identificável)**.
+- Maerith: **característica visual confirmada — chifres, sem cauda; sem bloqueio de conteúdo**.
 
 Nenhum NPC novo deve ser introduzido na fogueira ou no runtime apenas com base nesta auditoria estática. Saelen continua sendo o único NPC autorizado na cena por possuir uma folha de animação com pivôs já validados.
