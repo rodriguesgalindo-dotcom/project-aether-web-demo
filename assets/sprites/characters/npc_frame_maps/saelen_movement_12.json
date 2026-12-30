@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "character": "saelen",
+  "source_sheet": "movement_12",
+  "source_member": "Patrulheiro_Saelen_Folha_1_Movimento_12_Quadros.png",
+  "source_archive": "assets/sprites/characters/saelen/source/patrulheiro_saelen_sprites.zip",
+  "source_dimensions": [756, 1344],
+  "measurement": {
+    "method": "8-connected components on alpha >= 16, filtered to frame-sized components and visually reviewed against the coordinate overlay",
+    "alpha_threshold": 16,
+    "frame_count": 48,
+    "layout": "8 visual rows x 6 columns; each pair of rows is one 12-frame sequence",
+    "rect_format": "[x, y, width, height] in source pixels",
+    "pivot_rule": "provisional bottom-center of each measured frame; foot contact and shadow alignment still require visual validation",
+    "pivot_validation": "pending"
+  },
+  "sequences": [
+    {"id": "unarmed_run", "label": "Movimento desarmado — corrida", "first_frame": 0, "frame_count": 12},
+    {"id": "unarmed_sneak_walk", "label": "Movimento desarmado — caminhada furtiva", "first_frame": 12, "frame_count": 12},
+    {"id": "dual_sword_run", "label": "Movimento armado — corrida com duas espadas", "first_frame": 24, "frame_count": 12},
+    {"id": "combat_advance", "label": "Movimento armado — avanço de combate / investida", "first_frame": 36, "frame_count": 12}
+  ],
+  "frames": [
+    [34,153,93,126],[152,154,92,125],[269,153,92,126],[388,154,93,125],[512,153,89,126],[626,153,93,126],
+    [34,291,93,125],[156,291,88,125],[272,292,86,124],[387,292,93,124],[511,291,88,125],[624,292,93,124],
+    [36,476,83,111],[155,476,83,111],[272,476,84,111],[391,475,82,112],[510,473,82,114],[629,473,81,114],
+    [35,598,80,112],[154,598,79,111],[272,598,80,112],[390,598,82,111],[510,598,79,111],[628,597,81,113],
+    [34,765,111,125],[152,766,112,124],[269,766,113,124],[388,765,113,125],[512,765,106,125],[628,765,109,125],
+    [34,899,112,123],[156,900,109,122],[272,901,110,121],[385,901,113,121],[509,900,106,122],[623,900,113,122],
+    [34,1077,110,120],[151,1078,111,119],[269,1078,111,119],[387,1077,112,121],[505,1078,111,120],[623,1078,113,119],
+    [34,1207,110,120],[151,1207,112,120],[268,1207,116,120],[386,1207,114,120],[504,1208,117,119],[623,1207,113,120]
+  ]
+}
