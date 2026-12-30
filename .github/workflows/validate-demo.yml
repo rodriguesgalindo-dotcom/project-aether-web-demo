@@ -20,6 +20,12 @@ jobs:
         run: |
           node --version
           node scripts/validate-demo.mjs
+      - name: Install isolated HumanoidRig test dependencies
+        run: npm install --no-save --no-package-lock three tsx typescript @types/three @types/node
+      - name: Type-check canonical HumanoidRig modules
+        run: npx tsc --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --skipLibCheck src/engine/humanoid/animationContract.ts src/engine/humanoid/HumanoidSkin.ts src/engine/humanoid/HumanoidRig.ts
+      - name: Run HumanoidRig unit tests without sprite assets
+        run: node --import tsx --test tests/humanoid/*.test.ts
       - name: Audit RGBA alpha coverage for character and world PNG sources
         run: node tools/asset_pipeline/audit-png-alpha.mjs
       - name: Audit Adventurer PNG integrity and atlas manifests
