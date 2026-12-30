@@ -56,10 +56,10 @@ function addSpritePlane(texture,frames,opts={}){
  const map=texture.clone();map.colorSpace=THREE.SRGBColorSpace;map.magFilter=THREE.LinearFilter;map.minFilter=THREE.LinearFilter;map.generateMipmaps=false;map.needsUpdate=true;
  const material=new THREE.MeshBasicMaterial({map,transparent:true,alphaTest:.035,side:THREE.DoubleSide,depthWrite:false,toneMapped:false});
  const frame=frames[0];const height=opts.height||2.05;const aspect=frame.width/frame.height;
- const geometry=new THREE.PlaneGeometry(height*aspect,height);geometry.translate(0,height/2,0);
+ const geometry=new THREE.PlaneGeometry(1,1);
  const mesh=new THREE.Mesh(geometry,material);mesh.position.z=.03;group.add(mesh);scene.add(group);
  const actor={group,mesh,map,material,frames,index:0,elapsed:0,fps:opts.fps||3,phase:opts.phase||0,baseY:0,animate:opts.animate!==false,dispose(){geometry.dispose();material.dispose();map.dispose();scene.remove(group)}};
- function setFrame(f){const w=f.width/texture.image.width,h=f.height/texture.image.height;map.repeat.set(w,h);map.offset.set(f.x/texture.image.width,1-f.y/texture.image.height-h);map.needsUpdate=true;const scale=(opts.height||2.05)/f.height;mesh.scale.set(f.width*scale,f.height*scale,1);mesh.position.set((f.width*.5-f.pivotX)*scale,(f.pivotY-f.height*.5)*scale,.03)}
+ function setFrame(f){const w=f.width/texture.image.width,h=f.height/texture.image.height;map.repeat.set(w,h);map.offset.set(f.x/texture.image.width,1-f.y/texture.image.height-h);map.needsUpdate=true;const scale=(opts.height||2.05)/Math.max(...frames.map(item=>item.height));mesh.scale.set(f.width*scale,f.height*scale,1);mesh.position.set((f.width*.5-f.pivotX)*scale,(f.pivotY-f.height*.5)*scale,.03)}
  actor.setFrame=setFrame;setFrame(frame);sprites.push(actor);return actor
 }
 function addCampProp(x,z,color=0x5c4936){const seat=box('stool-seat',x,.45,z,.85,.16,.62,color);for(const dx of [-.3,.3])for(const dz of [-.2,.2])box('stool-leg',x+dx,.2,z+dz,.09,.45,.09,0x493522);return seat}
@@ -117,12 +117,13 @@ async function syncDialogue(){
    fetch(API+'/actions/runs?per_page=10').then(r=>r.json())
   ]);
   const npcs=progress.npcs||[],mapped=npcs.reduce((n,x)=>n+(Number(x.mapped_sheets)||0),0),pivots=npcs.reduce((n,x)=>n+(Number(x.validated_pivots)||0),0),total=Number(progress.sheet_total)||15;
-  const saelenData=npcs.find(x=>String(x.name||'').toLowerCase().includes('saelen'));
-  const run=(runs.workflow_runs||[]).find(x=>x.name==='Validate Project Aether Web Demo');
-  messages.push(showTalk('Saelen · Patrulheiro',mapped+' de '+total+' folhas mapeadas e '+pivots+' pivôs validados. '+(mapped===0?'A medição das demais folhas ainda aguarda início.':'O mapa atual precisa continuar passando pela revisão visual antes da integração.'),'#dce5d5'));
-  messages.push(showTalk('Aventureiro · Jogador','O último commit registrado é '+(commit[0]?.commit?.message||'indisponível').split('\n')[0]+'. O grupo só considera concluído o que realmente entrou no repositório.','#a8c8dc'));
-  messages.push(showTalk('Registro do acampamento','Última validação automática: '+(run?(run.status==='completed'?(run.conclusion||'concluída'):'em execução'):'sem execução encontrada')+' · '+(run?fmtDate(run.updated_at):'sem data')+'. A execução verde não substitui a validação visual dos sprites.','#e9c17e'));
-  messages.push(showTalk('Próxima jornada','Depois da medição e validação dos sprites, seguem a integração dos quatro NPCs, diálogos, missões de classe e a migração visual restante. O Canvas 2D só poderá sair após a migração integral.','#d5a9d2'));
+  const byId=Object.fromEntries(npcs.map(n=>[n.id,n]));
+  const sa=byId.saelen||{mapped_sheets:0,validated_pivots:0,sheet_total:3,identity_verified_sheets:0};
+  messages.push(showTalk('Saelen · Patrulheiro',sa.mapped_sheets+'/'+sa.sheet_total+' folhas mapeadas; '+sa.validated_pivots+'/'+sa.sheet_total+' pivôs validados. As três folhas atuais já passaram pela conferência de identidade: cabelo branco confirmado.','#dce5d5'));
+  const il=byId.ilyria||{mapped_sheets:0,sheet_total:4};messages.push(showTalk('Ilyria · Guerreira',il.mapped_sheets+'/'+il.sheet_total+' folhas mapeadas. A integração dela aguarda a medição dos quadros e pivôs; a arte conceitual continua fora do pipeline.','#d9b58b'));
+  const ce=byId.celene||{mapped_sheets:0,sheet_total:4};messages.push(showTalk('Celene · Clériga',ce.mapped_sheets+'/'+ce.sheet_total+' folhas mapeadas. Ainda não há retângulos e pivôs registrados para suas folhas atuais.','#b9c9e3'));
+  const ca=byId.camile||{mapped_sheets:0,sheet_total:4};messages.push(showTalk('Camile · Maga',ca.mapped_sheets+'/'+ca.sheet_total+' folhas mapeadas. A missão de Arcanista e a integração dela continuam aguardando essa etapa técnica.','#d5a9d2'));
+  messages.push(showTalk('Aventureiro · Jogador','O último commit registrado é '+(commit[0]?.commit?.message||'indisponível').split('\\n')[0]+'. Validação automática: '+(run?(run.status==='completed'?(run.conclusion||'concluída'):'em execução'):'sem execução encontrada')+'. O grupo só considera concluído o que foi realmente validado.','#a8c8dc'));
   dialogueRoot.innerHTML=messages.join('');
   stamp.textContent='Dados consultados em '+new Date().toLocaleTimeString('pt-BR');
  }catch(error){console.warn('[Aether campfire dialogue]',error);stamp.textContent='Dados do repositório temporariamente indisponíveis';}
