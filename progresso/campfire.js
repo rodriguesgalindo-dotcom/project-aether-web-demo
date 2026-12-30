@@ -61,8 +61,8 @@ function addSpritePlane(texture,frames,opts={}){
  const material=new THREE.MeshStandardMaterial({map,transparent:true,alphaTest:.08,side:THREE.DoubleSide,depthWrite:false,roughness:.92,metalness:0,emissive:0x1b2020,emissiveIntensity:.42,toneMapped:false});
  const frame=frames[0];const height=opts.height||2.05;const aspect=frame.width/frame.height;
  const geometry=new THREE.PlaneGeometry(1,1);
- const mesh=new THREE.Mesh(geometry,material);mesh.position.z=.03;group.add(mesh);scene.add(group);
- const actor={group,mesh,map,material,frames,index:0,elapsed:0,fps:opts.fps||3,phase:opts.phase||0,baseY:0,animate:opts.animate!==false,dispose(){geometry.dispose();material.dispose();map.dispose();scene.remove(group)}};
+ const mesh=new THREE.Mesh(geometry,material);mesh.position.z=.03;group.add(mesh);const shadowGeo=new THREE.CircleGeometry(.52,24);const shadowMat=new THREE.MeshBasicMaterial({color:0x050806,transparent:true,opacity:.32,depthWrite:false,toneMapped:false});const contactShadow=new THREE.Mesh(shadowGeo,shadowMat);contactShadow.rotation.x=-Math.PI/2;contactShadow.position.y=.012;contactShadow.scale.set(.9,.34,1);group.add(contactShadow);scene.add(group);
+ const actor={group,mesh,map,material,frames,index:0,elapsed:0,fps:opts.fps||3,phase:opts.phase||0,baseY:0,animate:opts.animate!==false,dispose(){geometry.dispose();material.dispose();map.dispose();shadowGeo.dispose();shadowMat.dispose();scene.remove(group)}};
  function setFrame(f){const w=f.width/texture.image.width,h=f.height/texture.image.height;map.repeat.set(w,h);map.offset.set(f.x/texture.image.width,1-f.y/texture.image.height-h);map.needsUpdate=true;const scale=(opts.height||2.05)/Math.max(...frames.map(item=>item.height));mesh.scale.set(f.width*scale,f.height*scale,1);actor.baseScaleY=mesh.scale.y;mesh.position.set((f.width*.5-f.pivotX)*scale,(f.pivotY-f.height*.5)*scale,.03)}
  actor.setFrame=setFrame;setFrame(frame);sprites.push(actor);return actor
 }
