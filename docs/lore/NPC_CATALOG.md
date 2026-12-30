@@ -164,7 +164,7 @@ Este documento reúne os 13 NPCs conhecidos. Nomes completos e funções explici
 - **Progressão:** Arcanista → Mago → Elementalista.
 - **Especialidade:** fogo, gelo, raio, afinidades e combinações elementais.
 - **Personalidade proposta:** determinada, intuitiva e experimental.
-- **Identidade visual:** anatomia tiefling, chifres e cauda devem caber integralmente na composição, sem comprometer a âncora dos pés.
+- **Identidade visual canônica:** tiefling com chifres e sem cauda. A ausência de cauda é intencional; não criar nem solicitar cauda.
 - **Local narrativo:** região avançada.
 - **PNG:** `maerith_thalvyr_skin.png`.
 
