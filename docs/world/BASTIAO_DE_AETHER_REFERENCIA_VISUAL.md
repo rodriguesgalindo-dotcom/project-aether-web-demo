@@ -18,7 +18,7 @@ A imagem enviada pelo usuário em 29/12/2026 (1536 × 1020) é a referência vis
 
 ## Distribuição funcional proposta no mapa
 
-A composição da imagem é mantida; as funções de jogo são distribuídas dentro dos volumes compatíveis, sem aumentar a escala do acampamento:
+A composição da imagem é mantida; as funções de jogo são distribuídas dentro dos volumes compatíveis, com ampliação proporcional de 20% aprovada em 30/12/2026, preservando a composição e o caráter improvisado:
 
 - Longhouse de madeira na área noroeste: hospedaria simples e alojamento de sobreviventes.
 - Abrigo menor junto à paliçada oeste: armazenamento/apoio de expedições.
@@ -51,3 +51,8 @@ A composição da imagem é mantida; as funções de jogo são distribuídas den
 ## Estado
 
 A composição de referência e a distribuição funcional foram registradas em `assets/sprites/world/maps/bastion_of_aether.json`. Isto é uma especificação de produção, não uma alegação de que o mapa já esteja montado ou jogável em Three.js. A coleção de sprites individuais ainda precisa ser produzida e validada.
+
+
+## Revisão de escala — 2026-12-30
+
+A diretriz anterior de não aumentar a escala foi substituída pela solicitação de ampliação para acomodar os 11 NPCs residentes e a população sobrevivente. O mapa foi ampliado proporcionalmente em 20%; os quatro cantos de vigia, o portão sudoeste, o pátio central e o caminho sinuoso permanecem como elementos de composição obrigatórios. A expansão não autoriza transformar o acampamento em cidade organizada ou castelo.
