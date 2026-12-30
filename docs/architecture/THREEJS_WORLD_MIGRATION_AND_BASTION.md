@@ -2,6 +2,10 @@
 
 **Estado em 2026-12-29:** layout canônico do Bastião definido; migração do runtime de campanha ainda bloqueada pela preparação de arte de cenário e NPCs iniciais. Não declarar a migração concluída.
 
+## Direção visual de produção
+
+A diretriz ativa de qualidade visual está em `docs/architecture/VISUAL_QUALITY_STANDARD.md`. Low-poly permanece somente em arquivos históricos; novas cenas devem buscar materiais, silhuetas, iluminação, profundidade e movimento de alta qualidade, validados no Galaxy A15 real. A geometria simples atualmente presente na prévia da fogueira é provisória e não representa o padrão visual final.
+
 ## Decisão arquitetural
 
 A campanha web deve ter um único runtime jogável Three.js 0.180.0, com projeção isométrica ortográfica, personagens 2D em billboards com pivôs no chão, ordenação de profundidade por posição no mundo, colisões e navegação no plano X/Z, elevação em Y e controles por toque. As páginas de prévia existentes continuam sendo ferramentas de inspeção, não o jogo.
