@@ -1,18 +1,40 @@
 # Saelen — Patrulheiro das Sombras
 
-## Inventário das quatro folhas recebidas
+## Identidade visual canônica
 
-Os quatro PNGs enviados em 26/12/2026 foram identificados visualmente e organizados por finalidade. Os nomes originais do upload foram preservados como referência no histórico do Git; os mesmos blobs foram realocados sem recompressão.
+A referência oficial do Saelen atual é `reference/saelen_character_reference.png`. O traço obrigatório de identificação é o **cabelo branco**, além da aparência, vestimenta e equipamentos apresentados nessa referência. A referência visual prevalece sobre nomes de arquivos, pastas ou metadados antigos.
 
-- `reference/saelen_character_reference.png` — prancha de referência do personagem: retrato principal, retratos menores/expressões e vistas de corpo inteiro (frente, perfil e costas), incluindo apresentação visual de vestimenta/equipamento. **É uma prancha composta, não um retrato isolado pronto para UI.**
-- `animations/saelen_directional_movement_atlas.png` — atlas em grade com sequências de movimento e poses em múltiplas direções.
-- `animations/saelen_idle_actions_atlas.png` — atlas com sequências de poses/ações, incluindo posturas paradas e ações com arco.
-- `animations/saelen_combat_movement_atlas.png` — atlas de movimentos de combate com arco, deslocamentos e sequências de ataque.
+## Folhas atuais candidatas
 
-## Estado de integração
+- `animations/saelen_directional_movement_atlas.png`
+- `animations/saelen_idle_actions_atlas.png`
+- `animations/saelen_combat_movement_atlas.png`
 
-Estas imagens são pranchas compostas com títulos/legendas incorporados. Antes de usá-las como sprites diretamente no jogo, é necessário medir células, recortar os quadros, identificar a ordem real das animações, conferir pivôs/áreas transparentes e gerar um manifesto de animação. Não assumir grade uniforme nem mapear todas as linhas automaticamente.
+As três são candidatas de animação da organização atual, mas cada uma precisa passar por comparação visual com a referência canônica antes de ser mapeada ou contabilizada.
 
-Os PNGs existentes fora desta pasta e o ZIP-fonte em `source/` não foram alterados. Nenhum recurso foi substituído no renderer da demo.
+## Materiais antigos excluídos
 
-Função narrativa: batedor-chefe do Bastião de Aether. Sua linha de missão envolve atravessar/desarmar armadilhas e recuperar a Bússola de Éter com discernimento e furtividade.
+Os oito PNGs que permanecem na raiz de `assets/sprites/characters/` são materiais de versões anteriores e ficam fora do pipeline atual:
+
+- `saelen_bow_moviment.png`
+- `saelen_check_idle.png`
+- `saelen_dagger_moviment.png`
+- `saelen_equipment.png`
+- `saelen_idle.png`
+- `saelen_portrait.png`
+- `saelen_sheet.png`
+- `saelen_sheet_v2.png`
+
+Eles são preservados no repositório por compatibilidade/histórico, mas não podem ser mapeados, validados, integrados nem contabilizados como sprites do Saelen atual.
+
+O ZIP `source/patrulheiro_saelen_sprites.zip` também está em quarentena de identidade até que suas folhas sejam comparadas visualmente com a referência de cabelos brancos.
+
+## Regra de liberação
+
+1. Comparar visualmente cada folha com a referência canônica.
+2. Confirmar que o personagem é o Saelen de cabelos brancos.
+3. Só então medir limites de quadros, ordem de animação e pivôs.
+4. Validar visualmente contato dos pés, alinhamento e consistência entre quadros.
+5. Contabilizar a folha no painel somente depois do registro aprovado.
+
+Preservar os arquivos originais, dimensões, proporções, enquadramento e alpha RGBA. Não aplicar chroma key, não presumir grade uniforme e não substituir arte no renderer sem validação.
