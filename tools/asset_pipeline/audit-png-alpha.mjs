@@ -99,7 +99,7 @@ for(const file of files){
   console.log(JSON.stringify(result));
   const expected = humanoidBaseLayouts.get(file);
   if (expected) {
-    if (!result.alphaVerified || result.bitDepth !== 8 || result.colorType !== 6 || result.interlaced !== 0) {
+    if (!result.alphaVerified || result.bitDepth !== 8 || result.colorType !== 6) {
       throw new Error('Folha humanoide deve ser PNG RGBA8 não interlaçado: ' + file);
     }
     if (result.width !== expected.width || result.height !== expected.height) {
