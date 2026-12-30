@@ -2,61 +2,54 @@
 
 ## Escopo e método
 
-Auditoria inicial dos 13 PNGs atualmente presentes em `assets/sprites/skins/humanoids/npcs/`.
-A existência e os cabeçalhos PNG foram conferidos diretamente no branch `main`. As imagens foram abertas visualmente para revisão preliminar em sete arquivos; os demais aguardam revisão visual individual.
+Auditoria dos 13 PNGs existentes em `assets/sprites/skins/humanoids/npcs/`, realizada pelo workflow de CI com decodificação integral usando Pillow, contagem do canal alfa por pixel, análise de limites visíveis e geração de contact sheets 4×2. As imagens de revisão usam quadriculado composto apenas no preview; os arquivos originais não foram alterados.
 
-**Importante:** cabeçalho PNG com color type 6 confirma RGBA, mas não prova que os pixels de fundo tenham alfa zero. A distribuição dos valores do canal alfa ainda precisa ser medida por decodificação integral. Nenhum arquivo original foi alterado nesta auditoria.
+**Execução:** workflow `52850702091`, conclusão `success`, commit `649d476604159cee7359f4f2ed784f106c6b91df`. Artefato: `npc-frame-review` (inclui `humanoid-skins/npc-humanoid-skin-audit.json` e 13 contact sheets).
 
-## Inventário técnico
+## Resultado técnico
 
-| NPC | Arquivo | Dimensões | Profundidade | Tipo |
+- Inventário esperado: **13/13 encontrados**, nenhum ausente ou extra.
+- Decodificação PNG: **13/13**.
+- Modo RGBA com canal alfa: **13/13**.
+- Intervalo alfa: **0–255 em todos os arquivos**.
+- Quatro cantos totalmente transparentes: **13/13**.
+- Candidatas a grade uniforme 4×2: **13/13**.
+- Originais modificados: **não**.
+
+Todos os 13 arquivos possuem transparência real por pixel; o quadriculado visto nos contact sheets é apenas fundo de inspeção. A grade 4×2 é uma hipótese estrutural fortemente sustentada pelos recortes e previews, mas ainda não representa aprovação de pivôs ou integração no HumanoidRig.
+
+| NPC | Arquivo | Dimensões | Alfa transparente | Observação visual |
 |---|---|---:|---:|---|
-| Camile | `camile_skin_humanoidrig.png` | 1344×756 | 8 bit | RGBA |
-| Celene | `celene_skin_humanoidrig.png` | 1344×756 | 8 bit | RGBA |
-| Ysoria | `ysoria_kest_skin_humanoidrig.png` | 1344×756 | 8 bit | RGBA |
-| Eryndor | `eryndor_veylith_skin.png` | 1344×756 | 8 bit | RGBA |
-| Faelen | `faelen_skin_humanoidrig.png` | 1344×756 | 8 bit | RGBA |
-| Ilyria | `ilyria_skin_humanoidrig.png` | 1344×756 | 8 bit | RGBA |
-| Maelis | `maelis_dorn_skin_humanoidrig.png` | 1344×756 | 8 bit | RGBA |
-| Maerith | `maerith_thalvyr_skin.png` | 1344×756 | 8 bit | RGBA |
-| Nym | `nym_ardel_skin_humanoidrig.png` | 1344×756 | 8 bit | RGBA |
-| Othmar | `othmar_vale_skin_humanoidrig.png` | 1408×704 | 8 bit | RGBA |
-| Rurik | `rurik_vhal_skin_humanoidrig.png` | 1344×756 | 8 bit | RGBA |
-| Saelen | `saelen_skin_humanoidrig.png` | 1344×756 | 8 bit | RGBA |
-| Taren | `taren_voss_skin_humanoidrig.png` | 1344×756 | 8 bit | RGBA |
+| Camile | `camile_skin_humanoidrig.png` | 1344×756 | 75,06% | Oito vistas legíveis; roupa e capuz preservados. |
+| Celene | `celene_skin_humanoidrig.png` | 1344×756 | 77,98% | Oito vistas legíveis; vestimenta clerical preservada. |
+| Ysoria | `ysoria_kest_skin_humanoidrig.png` | 1344×756 | 81,90% | Oito vistas legíveis; armadura e silhueta consistentes. |
+| Eryndor | `eryndor_veylith_skin.png` | 1344×756 | 73,63% | Oito vistas legíveis; cajado tem extensão visual própria e exige atenção ao recorte/oclusão. |
+| Faelen | `faelen_skin_humanoidrig.png` | 1344×756 | 78,83% | Oito vistas legíveis; armadura pesada preservada. |
+| Ilyria | `ilyria_skin_humanoidrig.png` | 1344×756 | 78,41% | Oito vistas legíveis; espada e escudo próximos dos limites de algumas células, mas visíveis no preview. |
+| Maelis | `maelis_dorn_skin_humanoidrig.png` | 1344×756 | 75,57% | Oito vistas legíveis; vestes e cabelo preservados. |
+| Maerith | `maerith_thalvyr_skin.png` | 1344×756 | 81,48% | Chifres claramente visíveis; cauda não identificável nas oito vistas. **Não aprovar como skin final até resolver/confirmar a cauda canônica.** |
+| Nym | `nym_ardel_skin_humanoidrig.png` | 1344×756 | 80,51% | Oito vistas legíveis; capa e equipamento de caça preservados. |
+| Othmar | `othmar_vale_skin_humanoidrig.png` | 1408×704 | 80,93% | Oito vistas legíveis; grade própria de 352×352, não reutilizar dimensões das demais skins. |
+| Rurik | `rurik_vhal_skin_humanoidrig.png` | 1344×756 | 74,95% | Oito vistas legíveis; porte e equipamento preservados. |
+| Saelen | `saelen_skin_humanoidrig.png` | 1344×756 | 80,32% | Cabelo branco confirmado; corresponde ao Saelen canônico. Versões antigas de cabelo escuro continuam excluídas. |
+| Taren | `taren_voss_skin_humanoidrig.png` | 1344×756 | 79,50% | Oito vistas legíveis; arco e equipamento lateral exigem pivôs/oclusão próprios. |
 
-Doze arquivos usam 1344×756 (proporção 16:9); Othmar usa 1408×704 (2:1). As pranchas apresentam composição visual de oito vistas em arranjo aparente 4×2, mas não se deve inferir células de dimensões idênticas sem medir os limites reais de cada personagem.
+## Pontos que continuam bloqueando a integração
 
-## Revisão visual preliminar — sete arquivos
-
-- **Saelen:** cabelo branco confirmado; identidade corresponde ao cânone. Não usar versões antigas de cabelo escuro.
-- **Faelen:** armadura pesada e silhueta de Guardião legíveis; precisa validar escala e âncora.
-- **Camile:** vestimenta de maga com capuz; fundo texturizado visível na visualização.
-- **Celene:** vestimenta clerical/nun; fundo texturizado visível na visualização.
-- **Othmar:** vestimenta clerical masculina; dimensões diferentes do grupo principal e requer células medidas individualmente.
-- **Eryndor:** cajado aparece separado do corpo em uma das vistas; não tratar automaticamente como uma única célula corporal.
-- **Maerith:** chifres e cabelo estão dentro da prancha; linhas divisórias e artefato esverdeado visíveis na parte inferior. A cauda não está claramente identificável na revisão atual; confirmar na fonte antes de aprovar.
-
-**Revisão visual ainda pendente:** Ilyria, Ysoria, Rurik, Taren, Maelis e Nym.
-
-## Bloqueios para integração
-
-1. Decodificar cada PNG e medir a distribuição real do alfa (mínimo, máximo, contagem de pixels transparentes e bounding box por célula).
-2. Medir os oito recortes individualmente; não impor grade regular por suposição.
-3. Identificar fundo incorporado, linhas, textos, halos e artefatos; remover somente em cópias de trabalho, preservando originais.
-4. Confirmar oito direções e orientação consistente; a prancha estática não substitui animações.
-5. Medir o contato dos pés com o solo e definir pivô Bottom-Center por vista.
-6. Separar adereços independentes (ex.: cajado de Eryndor) quando necessário, com pivô e profundidade próprios.
-7. Validar altura relativa e contorno anatômico, incluindo chifres e cauda de Maerith.
-8. Gerar previews sobre fundo claro e escuro e executar testes do HumanoidRig antes de registrar qualquer skin como aprovada.
+1. **Pivôs:** medir Bottom-Center no contato real dos pés em cada vista; não usar automaticamente o limite inferior do bounding box quando adereços ou efeitos tocarem a borda.
+2. **Maerith:** a cauda tiefling não aparece de forma identificável no conjunto atual. Confirmar se está ausente ou oculta e corrigir a arte-fonte antes da aprovação.
+3. **Adereços:** validar profundidade, recorte e oclusão de cajado de Eryndor, espada/escudo de Ilyria e armas de Taren.
+4. **Escala:** normalizar altura visual sem modificar root, colisão ou plano do chão.
+5. **Runtime:** testar as oito vistas com HumanoidRig, alpha, textura, ordenação, pivô e sombra; estas pranchas são skins estáticas, não folhas de animação.
 
 ## Status
 
-- Existência no GitHub: **13/13 confirmada**.
-- Cabeçalho PNG RGBA8: **13/13 confirmado**.
-- Arranjo visual 4×2: **aparente**, ainda sem medição de células.
-- Revisão visual: **7/13 preliminar**.
-- Alfa por pixel, recortes e pivôs: **pendentes**.
-- Integração HumanoidRig/runtime: **bloqueada** até a validação acima.
+- Inventário e decodificação: **concluídos — 13/13**.
+- Alfa/transparência por pixel: **concluído — 13/13**.
+- Revisão visual dos contact sheets: **concluída — 13/13**.
+- Candidatas de células 4×2: **identificadas — 13/13**.
+- Pivôs Bottom-Center: **pendentes — 0/13 aprovadas nesta auditoria**.
+- Compatibilidade/runtime HumanoidRig: **pendente**.
+- Maerith: **bloqueio de conteúdo visual (cauda não identificável)**.
 
-Nenhum NPC além dos que já possuem animação e pivôs aprovados deve ser introduzido como personagem renderizado na fogueira ou no runtime jogável.
+Nenhum NPC novo deve ser introduzido na fogueira ou no runtime apenas com base nesta auditoria estática. Saelen continua sendo o único NPC autorizado na cena por possuir uma folha de animação com pivôs já validados.
