@@ -6,7 +6,7 @@ const canvas=document.querySelector('#aether-campfire-webgl');
 const status=document.querySelector('#campfire-render-status');
 const dialogueRoot=document.querySelector('#campfire-dialogues');
 const stamp=document.querySelector('#campfire-data-stamp');
-if(!stage||!canvas)return;
+if(!stage||!canvas)throw new Error('Elementos da cena da fogueira não encontrados no documento.');
 
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power'});
 renderer.outputColorSpace=THREE.SRGBColorSpace;
