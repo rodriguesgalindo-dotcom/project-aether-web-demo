@@ -26,6 +26,17 @@ if (map.art_requirements?.source_files_must_remain_unchanged !== true ||
     map.art_requirements?.extraction_requires_manually_measured_bounds_and_visual_review !== true) {
   fail('preservação e revisão manual de arte não estão declaradas');
 }
-if (map.status !== 'layout_specified_visual_scene_not_yet_integrated') fail('status não pode declarar cena visual integrada antes da implementação');
-console.log('Bastião de Aether: layout JSON válido; quatro torres, sete serviços, quatro NPCs, quests e regras de segurança conferidos.');
+if (!['layout_specified_visual_scene_not_yet_integrated','expanded_layout_specified_visual_scene_not_yet_integrated'].includes(map.status)) fail('status não pode declarar cena visual integrada antes da implementação');
+if (map.npc_roster?.length !== 11) fail('o Bastião deve listar os 11 NPCs residentes atuais');
+const npcIds = new Set(map.npc_roster.map(n => n.id));
+for (const id of ['faelen','rurik','ysoria','othmar','taren','maelis','nym']) if (!npcIds.has(id)) fail('NPC residente ausente: ' + id);
+if (!map.expansion || map.expansion.scale_factor !== 1.2) fail('expansão proporcional do Bastião ausente');
+for (const npc of map.npc_roster) {
+  if (!Array.isArray(npc.position) || npc.position.length !== 2 ||
+      npc.position[0] < map.bounds.min_x || npc.position[0] > map.bounds.max_x ||
+      npc.position[1] < map.bounds.min_y || npc.position[1] > map.bounds.max_y) {
+    fail('posição de NPC fora dos limites: ' + npc.id);
+  }
+}
+console.log('Bastião de Aether: layout JSON válido; quatro torres, sete serviços, 11 NPCs residentes, expansão e regras de segurança conferidos.');
 console.log('Bastião de Aether: arte visual e integração Three.js continuam bloqueadas até assets RGBA aprovados.');
