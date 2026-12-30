@@ -8,9 +8,9 @@ const dialogueRoot=document.querySelector('#campfire-dialogues');
 const stamp=document.querySelector('#campfire-data-stamp');
 if(!stage||!canvas)throw new Error('Elementos da cena da fogueira não encontrados no documento.');
 
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power'});
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
 renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
 renderer.setClearColor(0x000000,0);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -28,7 +28,7 @@ const moon=new THREE.DirectionalLight(0x8ba9c0,.48);moon.position.set(-5,9,5);mo
 const fireLight=new THREE.PointLight(0xff6b1a,3.2,14,1.5);
 fireLight.position.set(0,1.1,0);
 fireLight.castShadow=true;
-fireLight.shadow.mapSize.set(256,256);
+fireLight.shadow.mapSize.set(512,512);
 fireLight.shadow.bias=-0.002;
 fireLight.shadow.camera.near=.5;
 fireLight.shadow.camera.far=18;
@@ -52,18 +52,18 @@ function makeGroundTexture(){
 }
 const groundTexture=makeGroundTexture();
 const groundMaterial=new THREE.MeshStandardMaterial({color:0x777e69,map:groundTexture,roughness:.98});
-const ground=new THREE.Mesh(new THREE.CircleGeometry(11.5,64),groundMaterial);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(11.5,96),groundMaterial);
 ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;scene.add(ground);
-const clearing=new THREE.Mesh(new THREE.CircleGeometry(7.1,64),new THREE.MeshStandardMaterial({color:0x77765c,map:groundTexture,roughness:1}));
+const clearing=new THREE.Mesh(new THREE.CircleGeometry(7.1,96),new THREE.MeshStandardMaterial({color:0x77765c,map:groundTexture,roughness:1}));
 clearing.rotation.x=-Math.PI/2;clearing.position.y=-.065;clearing.receiveShadow=true;scene.add(clearing);
 function box(name,x,y,z,sx,sy,sz,color,rz=0){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(color));m.name=name;m.position.set(x,y,z);m.rotation.z=rz;m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
-function cylinder(name,x,y,z,r1,r2,h,color,segments=8){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),mat(color));m.name=name;m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
+function cylinder(name,x,y,z,r1,r2,h,color,segments=8){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,Math.max(segments,16),2),mat(color));m.name=name;m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
 // Silhuetas simples do cenário são geometria 3D, não arte rasterizada em canvas.
 const pineTops=[];
-for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const x=Math.cos(a)*9.4,z=Math.sin(a)*7.8;const h=1.8+(i%3)*.55;cylinder('pine-trunk',x,.35,z,.13,.18,.7,0x443b2b,6);const pine=new THREE.Group();pine.position.set(x,.55,z);const shade=i%2?0x1b3028:0x24392e;for(let tier=0;tier<3;tier++){const r=.72*(1-tier*.19),th=h*(.62-tier*.12);const crown=new THREE.Mesh(new THREE.ConeGeometry(r,th,7),mat(shade));crown.position.y=tier*.42;pine.add(crown)}scene.add(pine);pineTops.push({group:pine,phase:i*.83})}
+for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const x=Math.cos(a)*9.4,z=Math.sin(a)*7.8;const h=1.8+(i%3)*.55;cylinder('pine-trunk',x,.35,z,.13,.18,.7,0x443b2b,16);const pine=new THREE.Group();pine.position.set(x,.55,z);const shade=i%2?0x1b3028:0x24392e;for(let tier=0;tier<3;tier++){const r=.72*(1-tier*.19),th=h*(.62-tier*.12);const crown=new THREE.Mesh(new THREE.ConeGeometry(r,th,16,3),mat(shade));crown.position.y=tier*.42;pine.add(crown)}scene.add(pine);pineTops.push({group:pine,phase:i*.83})}
 // Troncos e pedras ao redor da clareira.
 for(const [x,z,rot] of [[-3.35,1.5,-.23],[3.35,1.5,.23],[-3.15,-1.9,.28],[3.15,-1.9,-.28]]){const log=cylinder('camp-log',x,.24,z,.22,.22,1.45,0x76543a,9);log.rotation.z=Math.PI/2;log.rotation.y=rot}
-for(let i=0;i<9;i++){const a=i/9*Math.PI*2;const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.19+(i%3)*.04,0),mat(0x59604a));rock.position.set(Math.cos(a)*1.1,.08,Math.sin(a)*.8);rock.scale.y=.55;rock.rotation.set((i%3)*.12, a*.2, (i%2?-.13:.1));rock.castShadow=true;rock.receiveShadow=true;scene.add(rock)}
+for(let i=0;i<9;i++){const a=i/9*Math.PI*2;const rock=new THREE.Mesh(new THREE.IcosahedronGeometry(.19+(i%3)*.04,1),mat(0x59604a));rock.position.set(Math.cos(a)*1.1,.08,Math.sin(a)*.8);rock.scale.y=.55;rock.rotation.set((i%3)*.12, a*.2, (i%2?-.13:.1));rock.castShadow=true;rock.receiveShadow=true;scene.add(rock)}
 // Fogueira 3D com lenha, chamas animadas e brasas em partículas.
 for(let i=0;i<3;i++){const log=cylinder('firewood',0,.18,0,.12,.12,1.15,0x553822,8);log.rotation.z=Math.PI/2;log.rotation.y=i*Math.PI/3}
 const flameShader=new THREE.ShaderMaterial({
