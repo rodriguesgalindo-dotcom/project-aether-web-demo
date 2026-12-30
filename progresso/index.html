@@ -107,7 +107,7 @@ async function refresh(){
  const errors=[];
  if(commitResult.status==='fulfilled'){
   const commits=commitResult.value;
-  document.querySelector('#commits').innerHTML=commits.map(c=>'<div class="event"><strong>'+esc((c.commit.message||'').split('\\n')[0])+'</strong><div class="small muted">'+esc(c.commit.author?.name||'Autor indisponível')+' · '+date(c.commit.author?.date)+'</div><a class="small" href="'+esc(c.html_url)+'" target="_blank" rel="noreferrer">'+esc(c.sha.slice(0,7))+'</a></div>').join('')||'Nenhum commit encontrado';
+  document.querySelector('#commits').innerHTML=commits.map(c=>'<div class="event"><strong>'+esc((c.commit.message||'').split('\n')[0])+'</strong><div class="small muted">'+esc(c.commit.author?.name||'Autor indisponível')+' · '+date(c.commit.author?.date)+'</div><a class="small" href="'+esc(c.html_url)+'" target="_blank" rel="noreferrer">'+esc(c.sha.slice(0,7))+'</a></div>').join('')||'Nenhum commit encontrado';
  }else{errors.push('atividade recente');document.querySelector('#commits').innerHTML='<span class="error">Não foi possível atualizar os commits.</span>'}
  if(runResult.status==='fulfilled'){
   const runs=runResult.value.workflow_runs||[];
