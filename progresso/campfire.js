@@ -63,7 +63,7 @@ function addSpritePlane(texture,frames,opts={}){
  const geometry=new THREE.PlaneGeometry(1,1);
  const mesh=new THREE.Mesh(geometry,material);mesh.position.z=.03;group.add(mesh);scene.add(group);
  const actor={group,mesh,map,material,frames,index:0,elapsed:0,fps:opts.fps||3,phase:opts.phase||0,baseY:0,animate:opts.animate!==false,dispose(){geometry.dispose();material.dispose();map.dispose();scene.remove(group)}};
- function setFrame(f){const w=f.width/texture.image.width,h=f.height/texture.image.height;map.repeat.set(w,h);map.offset.set(f.x/texture.image.width,1-f.y/texture.image.height-h);map.needsUpdate=true;const scale=(opts.height||2.05)/Math.max(...frames.map(item=>item.height));mesh.scale.set(f.width*scale,f.height*scale,1);mesh.position.set((f.width*.5-f.pivotX)*scale,(f.pivotY-f.height*.5)*scale,.03)}
+ function setFrame(f){const w=f.width/texture.image.width,h=f.height/texture.image.height;map.repeat.set(w,h);map.offset.set(f.x/texture.image.width,1-f.y/texture.image.height-h);map.needsUpdate=true;const scale=(opts.height||2.05)/Math.max(...frames.map(item=>item.height));mesh.scale.set(f.width*scale,f.height*scale,1);actor.baseScaleY=mesh.scale.y;mesh.position.set((f.width*.5-f.pivotX)*scale,(f.pivotY-f.height*.5)*scale,.03)}
  actor.setFrame=setFrame;setFrame(frame);sprites.push(actor);return actor
 }
 function addCampProp(x,z,color=0x5c4936){const seat=box('stool-seat',x,.45,z,.85,.16,.62,color);for(const dx of [-.3,.3])for(const dz of [-.2,.2])box('stool-leg',x+dx,.2,z+dz,.09,.45,.09,0x493522);return seat}
@@ -99,7 +99,7 @@ function animate(){if(disposed)return;raf=requestAnimationFrame(animate);const d
  for(const pine of pineTops){pine.group.rotation.z=Math.sin(t*.72+pine.phase)*.012;pine.group.rotation.x=Math.cos(t*.61+pine.phase)*.009}
  const p=emberGeo.attributes.position;for(let i=0;i<emberCount;i++){let y=p.getY(i)+velocities[i]*dt;if(y>2.8){y=.18+Math.random()*.25;p.setX(i,(Math.random()-.5)*.7);p.setZ(i,(Math.random()-.5)*.65)}p.setY(i,y)}p.needsUpdate=true;
  const sp=smokeGeo.attributes.position;for(let i=0;i<smokeCount;i++){const y=sp.getY(i)+smokeSpeeds[i]*dt;if(y>2.75){sp.setXYZ(i,(Math.random()-.5)*.28,.35,(Math.random()-.5)*.25)}else{sp.setY(i,y);sp.setX(i,sp.getX(i)+Math.sin(t*.8+smokePhases[i])*.0018);sp.setZ(i,sp.getZ(i)+Math.cos(t*.7+smokePhases[i])*.0015)}}sp.needsUpdate=true;
- if(saelen){saelen.elapsed+=dt;if(saelen.elapsed>1/saelen.fps){saelen.elapsed=0;saelen.index=(saelen.index+1)%saelen.frames.length;saelen.setFrame(saelen.frames[saelen.index])}saelen.group.position.y=Math.sin(t*1.2+saelen.phase)*.018;saelen.mesh.scale.y=(saelen.mesh.scale.y>0?1:1)*(1+Math.sin(t*2.2)*.008);saelen.group.rotation.z=Math.sin(t*.7+saelen.phase)*.012}
+ if(saelen){saelen.elapsed+=dt;if(saelen.elapsed>1/saelen.fps){saelen.elapsed=0;saelen.index=(saelen.index+1)%saelen.frames.length;saelen.setFrame(saelen.frames[saelen.index])}saelen.group.position.y=Math.sin(t*1.2+saelen.phase)*.018;saelen.mesh.scale.y=saelen.baseScaleY*(1+Math.sin(t*2.2)*.008);saelen.group.rotation.z=Math.sin(t*.7+saelen.phase)*.012}
  renderer.render(scene,camera)}
 window.addEventListener('resize',resize,{passive:true});window.addEventListener('pagehide',cleanup,{once:true});
 function cleanup(){if(disposed)return;disposed=true;if(dialogueTimer)window.clearInterval(dialogueTimer);if(dialogueRequest)dialogueRequest.abort();cancelAnimationFrame(raf);window.removeEventListener('resize',resize);for(const s of sprites)s.dispose();renderer.dispose()}
