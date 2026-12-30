@@ -101,7 +101,7 @@ function animate(){if(disposed)return;raf=requestAnimationFrame(animate);const d
  if(saelen){saelen.elapsed+=dt;if(saelen.elapsed>1/saelen.fps){saelen.elapsed=0;saelen.index=(saelen.index+1)%saelen.frames.length;saelen.setFrame(saelen.frames[saelen.index])}saelen.group.position.y=Math.sin(t*1.2+saelen.phase)*.018;saelen.group.rotation.z=Math.sin(t*.7+saelen.phase)*.012}
  renderer.render(scene,camera)}
 window.addEventListener('resize',resize,{passive:true});window.addEventListener('pagehide',cleanup,{once:true});
-function cleanup(){if(disposed)return;disposed=true;cancelAnimationFrame(raf);window.removeEventListener('resize',resize);for(const s of sprites)s.dispose();for(const actor of [playerMale,playerFemale])if(actor){scene.remove(actor.root);actor.dispose()}playerManager.dispose();renderer.dispose()}
+function cleanup(){if(disposed)return;disposed=true;if(dialogueTimer)window.clearInterval(dialogueTimer);if(dialogueRequest)dialogueRequest.abort();cancelAnimationFrame(raf);window.removeEventListener('resize',resize);for(const s of sprites)s.dispose();for(const actor of [playerMale,playerFemale])if(actor){scene.remove(actor.root);actor.dispose()}playerManager.dispose();renderer.dispose()}
 resize();initialize().catch(e=>{console.error('[Aether campfire WebGL]',e);if(status)status.textContent='Não foi possível carregar um sprite validado. Veja o console.'});animate();
 
 // Diálogo narrativo sincronizado com o progresso e as validações reais do repositório.
@@ -161,9 +161,3 @@ async function syncDialogue(){
 }
 syncDialogue();
 dialogueTimer=window.setInterval(syncDialogue,60000);
-const originalCleanup=cleanup;
-cleanup=function(){
- if(dialogueTimer)window.clearInterval(dialogueTimer);
- if(dialogueRequest)dialogueRequest.abort();
- originalCleanup();
-};
