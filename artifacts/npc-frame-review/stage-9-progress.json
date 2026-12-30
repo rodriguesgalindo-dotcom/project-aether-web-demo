@@ -1,6 +1,6 @@
 {
   "stage": 9,
-  "status": "not_started",
+  "status": "in_progress",
   "definition": "A medição só conta quando retângulos de frames e pivôs estiverem registrados e validados.",
   "sheet_total": 16,
   "npc_total": 4,
@@ -10,9 +10,9 @@
       "id": "saelen",
       "name": "Saelen",
       "sheet_total": 4,
-      "mapped_sheets": 0,
+      "mapped_sheets": 1,
       "validated_pivots": 0,
-      "status": "not_started"
+      "status": "frame_rectangles_mapped_pivots_pending"
     },
     {
       "id": "ilyria",
