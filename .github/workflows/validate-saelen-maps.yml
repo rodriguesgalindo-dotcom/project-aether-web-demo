@@ -1,0 +1,33 @@
+name: Validate Saelen frame maps
+
+on:
+  push:
+    paths:
+      - "assets/sprites/characters/saelen/animations/saelen_idle_actions_atlas.png"
+      - "assets/sprites/characters/saelen/animations/saelen_combat_movement_atlas.png"
+      - "assets/sprites/characters/npc_frame_maps/current/saelen_supplemental_maps.compact.json"
+      - "scripts/validate-saelen-maps.mjs"
+      - ".github/workflows/validate-saelen-maps.yml"
+  pull_request:
+    paths:
+      - "assets/sprites/characters/saelen/animations/saelen_idle_actions_atlas.png"
+      - "assets/sprites/characters/saelen/animations/saelen_combat_movement_atlas.png"
+      - "assets/sprites/characters/npc_frame_maps/current/saelen_supplemental_maps.compact.json"
+      - "scripts/validate-saelen-maps.mjs"
+      - ".github/workflows/validate-saelen-maps.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-saelen-maps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate Saelen source integrity, frame rectangles and pivots
+        run: node scripts/validate-saelen-maps.mjs
