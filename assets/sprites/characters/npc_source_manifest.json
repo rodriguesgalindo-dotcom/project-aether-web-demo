@@ -92,7 +92,8 @@
             "reference": "saelen/reference/saelen_character_reference.png",
             "verified_on": "2026-12-29",
             "result": "same white-haired ranger, pointed elf ears, green ranger clothing, leather armor and sword equipment",
-            "frame_mapping_status": "not_started"
+            "frame_mapping_status": "mapped_frame_rectangles_pivots_pending_validation",
+            "frame_map": "npc_frame_maps/current/saelen_directional_movement_atlas.json"
           }
         },
         {
