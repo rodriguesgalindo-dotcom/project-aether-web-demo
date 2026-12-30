@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inventory original Project Aether sprite archives without modifying them."""
+"""Inventory retained source archives; quarantined historical Saelen ZIP is intentionally excluded."""
 from __future__ import annotations
 import json
 import zipfile
@@ -10,7 +10,6 @@ ARCHIVES = [
     "assets/sprites/world/source_archives/sprites_traps_debris_scenery.zip",
     "assets/sprites/characters/ilyria/source/sprites_guerreira_ilyria.zip",
     "assets/sprites/characters/celene/source/sprites_cleriga_celene-v2.zip",
-    "assets/sprites/characters/saelen/source/patrulheiro_saelen_sprites.zip",
 ]
 
 def main() -> int:
