@@ -120,11 +120,13 @@ async function syncDialogue(){
   const npcs=progress.npcs||[],mapped=npcs.reduce((n,x)=>n+(Number(x.mapped_sheets)||0),0),pivots=npcs.reduce((n,x)=>n+(Number(x.validated_pivots)||0),0),total=Number(progress.sheet_total)||15;
   const byId=Object.fromEntries(npcs.map(n=>[n.id,n]));
   const sa=byId.saelen||{mapped_sheets:0,validated_pivots:0,sheet_total:3,identity_verified_sheets:0};
-  messages.push(showTalk('Saelen · Patrulheiro do Bastião de Aether',sa.mapped_sheets+'/'+sa.sheet_total+' folhas mapeadas; '+sa.validated_pivots+'/'+sa.sheet_total+' pivôs validados. As três folhas atuais já passaram pela conferência de identidade: cabelo branco confirmado.','#dce5d5'));
-  const il=byId.ilyria||{mapped_sheets:0,sheet_total:4};messages.push(showTalk('Ilyria · Guerreira',il.mapped_sheets+'/'+il.sheet_total+' folhas mapeadas. A integração dela aguarda a medição dos quadros e pivôs; a arte conceitual continua fora do pipeline.','#d9b58b'));
-  const ce=byId.celene||{mapped_sheets:0,sheet_total:4};messages.push(showTalk('Celene · Clériga',ce.mapped_sheets+'/'+ce.sheet_total+' folhas mapeadas. Ainda não há retângulos e pivôs registrados para suas folhas atuais.','#b9c9e3'));
-  const ca=byId.camile||{mapped_sheets:0,sheet_total:4};messages.push(showTalk('Camile · Maga',ca.mapped_sheets+'/'+ca.sheet_total+' folhas mapeadas. A missão de Arcanista e a integração dela continuam aguardando essa etapa técnica.','#d5a9d2'));
-  messages.push(showTalk('Aventureiro · Jogador','O último commit registrado é '+(commit[0]?.commit?.message||'indisponível').split('\\n')[0]+'. Validação automática: '+(run?(run.status==='completed'?(run.conclusion||'concluída'):'em execução'):'sem execução encontrada')+'. O grupo só considera concluído o que foi realmente validado.','#a8c8dc'));
+  messages.push(showTalk('Saelen · Patrulheiro do Bastião de Aether','As fontes das minhas animações já foram conferidas. Uma sequência teve seus movimentos e pontos de apoio medidos com cuidado. Ainda preciso que as outras sejam examinadas antes de entrar plenamente no acampamento.','#dce5d5'));
+  messages.push(showTalk('Ilyria · Guerreira','Minha arte de referência foi separada dos arquivos usados pelo jogo. Quando a medição das minhas animações estiver pronta, poderei me juntar a vocês nesta fogueira.','#d9b58b'));
+  messages.push(showTalk('Celene · Clériga','Também aguardo a revisão dos meus movimentos. Quero que cada gesto, postura e passo apareça alinhado, sem cortes ou deslocamentos estranhos.','#b9c9e3'));
+  messages.push(showTalk('Camile · Maga','E eu? Minha jornada para despertar o Arcanista continua à espera da integração correta. Não quero atalhos: prefiro chegar quando minhas animações estiverem prontas.','#d5a9d2'));
+  const latest=(commit[0]?.commit?.message||'').split('\\n')[0];
+  const runText=run?(run.status==='completed'?(run.conclusion==='success'?'Os testes automáticos mais recentes terminaram bem.':'Os últimos testes automáticos pedem uma nova revisão.'):'Há uma verificação automática acontecendo.'):'As verificações automáticas ainda não trouxeram novidades.';
+  messages.push(showTalk('Aventureiro · Jogador','Estamos construindo o Bastião passo a passo. '+runText+' O trabalho mais recente foi: “'+latest+'”. Só avançaremos quando cada personagem estiver pronto de verdade.','#a8c8dc'));
   dialogueRoot.innerHTML=messages.join('');
   stamp.textContent='Dados consultados em '+new Date().toLocaleTimeString('pt-BR');
  }catch(error){console.warn('[Aether campfire dialogue]',error);stamp.textContent='Dados do repositório temporariamente indisponíveis';}
