@@ -4,15 +4,15 @@
   "definition": "A medição só conta quando retângulos de frames e pivôs estiverem registrados e validados.",
   "sheet_total": 15,
   "npc_total": 4,
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "npcs": [
     {
       "id": "saelen",
       "name": "Saelen",
       "sheet_total": 3,
-      "mapped_sheets": 0,
+      "mapped_sheets": 1,
       "validated_pivots": 0,
-      "status": "identity_verified_ready_for_mapping",
+      "status": "mapping_in_progress",
       "identity_verified_sheets": 3
     },
     {
@@ -46,5 +46,14 @@
     "legacy_sheets_counted": 0,
     "archived_zip_released": false,
     "next": "measure frame rectangles, alpha bounds and pivots for the three approved current sheets"
+  },
+  "last_completed_mapping": {
+    "character": "saelen",
+    "sheet_id": "directional_movement_atlas",
+    "frame_count": 96,
+    "frame_rectangles": "mapped_and_visual_reviewed",
+    "pivots": "candidate_only_pending_foot_contact_validation",
+    "mapping_file": "assets/sprites/characters/npc_frame_maps/current/saelen_directional_movement_atlas.json",
+    "commit": "bee348a0b0d76db1b9ef51fe858c851ddf592480"
   }
 }
