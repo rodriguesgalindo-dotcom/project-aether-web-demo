@@ -22,8 +22,23 @@ const files = [
   'assets/sprites/world/props/props_atlas_traps_targets_and_forest_debris.png',
   'assets/sprites/world/water/water_atlas_rivers_lakes_waterfalls_shoreline.png',
   'assets/sprites/world/environment/environment_atlas_fog_weather_lighting_biomes.png',
-  'assets/sprites/world/environment/scenery_atlas_camps_shrines_landscapes.png'
+  'assets/sprites/world/environment/scenery_atlas_camps_shrines_landscapes.png',
+  'public/assets/humanoids/adult_base/male/sheet_locomotion_combat_male_base_8x6.png',
+  'public/assets/humanoids/adult_base/male/sheet_idle_rest_male_base_8x6.png',
+  'public/assets/humanoids/adult_base/male/portraits_male_base_3x2.png',
+  'public/assets/humanoids/adult_base/female/sheet_locomotion_combat_female_base_8x6.png',
+  'public/assets/humanoids/adult_base/female/sheet_idle_rest_female_base_8x6.png',
+  'public/assets/humanoids/adult_base/female/portraits_female_base_3x2.png'
 ];
+
+const humanoidBaseLayouts = new Map([
+  ['public/assets/humanoids/adult_base/male/sheet_locomotion_combat_male_base_8x6.png', { columns: 8, rows: 6, width: 1344, height: 756 }],
+  ['public/assets/humanoids/adult_base/male/sheet_idle_rest_male_base_8x6.png', { columns: 8, rows: 6, width: 1344, height: 756 }],
+  ['public/assets/humanoids/adult_base/male/portraits_male_base_3x2.png', { columns: 3, rows: 2, width: 1248, height: 832 }],
+  ['public/assets/humanoids/adult_base/female/sheet_locomotion_combat_female_base_8x6.png', { columns: 8, rows: 6, width: 1344, height: 756 }],
+  ['public/assets/humanoids/adult_base/female/sheet_idle_rest_female_base_8x6.png', { columns: 8, rows: 6, width: 1344, height: 756 }],
+  ['public/assets/humanoids/adult_base/female/portraits_female_base_3x2.png', { columns: 3, rows: 2, width: 1248, height: 832 }]
+]);
 
 const adventurerRoot = 'assets/sprites/characters/adventurer';
 const adventurerManifest = JSON.parse(fs.readFileSync(adventurerRoot + '/adventurer_manifest.json', 'utf8'));
@@ -82,5 +97,30 @@ for(const file of files){
   const result=inspect(file);
   if(result.status==='alpha_channel_fully_opaque')blocked++;
   console.log(JSON.stringify(result));
+  const expected = humanoidBaseLayouts.get(file);
+  if (expected) {
+    if (!result.alphaVerified || result.bitDepth !== 8 || result.colorType !== 6 || result.interlaced !== 0) {
+      throw new Error('Folha humanoide deve ser PNG RGBA8 não interlaçado: ' + file);
+    }
+    if (result.width !== expected.width || result.height !== expected.height) {
+      throw new Error('Dimensões divergentes na folha humanoide: ' + file +
+        ' (esperado ' + expected.width + '×' + expected.height + ', recebido ' + result.width + '×' + result.height + ').');
+    }
+    if (result.width % expected.columns !== 0 || result.height % expected.rows !== 0) {
+      throw new Error('Dimensões não divisíveis pela grade declarada: ' + file);
+    }
+    if (result.transparentPixels === 0) {
+      throw new Error('Folha humanoide sem pixels transparentes reais: ' + file);
+    }
+    console.log(JSON.stringify({
+      audit: 'humanoid_base_layout', file,
+      grid: expected.columns + '×' + expected.rows,
+      cellWidth: expected.width / expected.columns,
+      cellHeight: expected.height / expected.rows,
+      rgba8: true,
+      transparentPixels: result.transparentPixels,
+      status: 'structural_checks_passed'
+    }));
+  }
 }
 console.log('PNG alpha audit complete; opaque source sheets requiring manual review: '+blocked+'/'+files.length);
