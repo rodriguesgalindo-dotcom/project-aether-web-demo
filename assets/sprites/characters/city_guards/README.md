@@ -1,8 +1,18 @@
-# Guardas da cidade — Project Aether
+# Guardas do Bastião — Project Aether
 
-O conjunto `city_guard_base_*` reaproveita o personagem masculino de cabelo escuro que estava nomeado como `saelen_*`. Ele deixa de ser Saelen e passa a servir como base visual dos guardas da cidade.
+Esta coleção preserva a primeira concepção visual de cabelo escuro, originalmente associada por engano ao nome Saelen. A arte fica arquivada e classificada como **versão conceitual dos Guardas do Bastião**.
 
-**Saelen oficial:** exclusivamente o personagem masculino de cabelo branco. Não usar estes arquivos como Saelen.
+**Identidade:** personagem-base masculino de cabelo preto/escuro, com capa verde e equipamento de patrulha. Esta arte não representa o Saelen atual e não deve ser usada para substituí-lo.
+
+## Arquivos preservados
+
+- `city_guard_base_idle.png`
+- `city_guard_base_check_idle.png`
+- `city_guard_base_bow_movement.png`
+- `city_guard_base_dagger_movement.png`
+- `city_guard_base_equipment.png`
+
+Os nomes técnicos dos arquivos são mantidos para não quebrar referências existentes. O nome oficial da coleção passa a ser **Guardas do Bastião**.
 
 ## Identidades planejadas
 
@@ -13,4 +23,4 @@ O conjunto `city_guard_base_*` reaproveita o personagem masculino de cabelo escu
 | Edrik Solan | castanho-claro | verde-petróleo e couro ocre | guarda do portão |
 | Marek Dorn | loiro-escuro | cinza-carvão e detalhes ferrugem | guarda da praça |
 
-As variações de cor estão especificadas no manifesto, mas ainda precisam de folhas recoloridas/recortadas verificadas antes de serem usadas como sprites distintos.
+As variações de cor continuam planejadas; ainda precisam de folhas próprias recoloridas/recortadas e verificadas antes de serem usadas como sprites distintos. A arte-base preservada não deve ser duplicada para simular essas variações.
