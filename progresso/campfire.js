@@ -8,9 +8,10 @@ const dialogueRoot=document.querySelector('#campfire-dialogues');
 const stamp=document.querySelector('#campfire-data-stamp');
 if(!stage||!canvas)throw new Error('Elementos da cena da fogueira não encontrados no documento.');
 
+const MAX_PIXEL_RATIO=1.75;
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
 renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,MAX_PIXEL_RATIO));
 renderer.setClearColor(0x000000,0);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -60,7 +61,35 @@ function box(name,x,y,z,sx,sy,sz,color,rz=0){const m=new THREE.Mesh(new THREE.Bo
 function cylinder(name,x,y,z,r1,r2,h,color,segments=8){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,Math.max(segments,16),2),mat(color));m.name=name;m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
 // Silhuetas simples do cenário são geometria 3D, não arte rasterizada em canvas.
 const pineTops=[];
-for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const x=Math.cos(a)*9.4,z=Math.sin(a)*7.8;const h=1.8+(i%3)*.55;cylinder('pine-trunk',x,.35,z,.13,.18,.7,0x443b2b,16);const pine=new THREE.Group();pine.position.set(x,.55,z);const shade=i%2?0x1b3028:0x24392e;for(let tier=0;tier<3;tier++){const r=.72*(1-tier*.19),th=h*(.62-tier*.12);const crown=new THREE.Mesh(new THREE.ConeGeometry(r,th,16,3),mat(shade));crown.position.y=tier*.42;pine.add(crown)}scene.add(pine);pineTops.push({group:pine,phase:i*.83})}
+const pineBoughGeometry=new THREE.IcosahedronGeometry(.48,2);
+const pineBoughMaterials=[
+ new THREE.MeshStandardMaterial({color:0x1b3027,roughness:.97}),
+ new THREE.MeshStandardMaterial({color:0x24392e,roughness:.96}),
+ new THREE.MeshStandardMaterial({color:0x2b4032,roughness:.96})
+];
+const pineTrunkMaterial=new THREE.MeshStandardMaterial({color:0x493927,roughness:.99});
+const pineDummy=new THREE.Object3D();
+for(let i=0;i<12;i++){
+ const a=i/12*Math.PI*2,x=Math.cos(a)*9.4,z=Math.sin(a)*7.8,h=1.95+(i%4)*.32;
+ const pine=new THREE.Group();pine.position.set(x,0,z);
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.105,.19,h*.78,12,4),pineTrunkMaterial);
+ trunk.position.y=h*.39;trunk.castShadow=true;trunk.receiveShadow=true;pine.add(trunk);
+ const foliage=new THREE.InstancedMesh(pineBoughGeometry,pineBoughMaterials[i%pineBoughMaterials.length],30);
+ foliage.castShadow=true;foliage.receiveShadow=true;
+ let index=0;
+ for(let tier=0;tier<5;tier++){
+  const tierT=tier/4,ringRadius=.72*(1-tierT*.76),centerY=.48+tierT*h*.66;
+  const clumpScale=.74-tierT*.25;
+  for(let branch=0;branch<6;branch++){
+   const angle=branch/6*Math.PI*2+tier*.29+i*.41;
+   pineDummy.position.set(Math.cos(angle)*ringRadius*.57,centerY+Math.sin(angle*2+i)*.045,Math.sin(angle)*ringRadius*.57);
+   pineDummy.rotation.set(Math.sin(angle)*.08,angle,Math.cos(angle)*.08);
+   pineDummy.scale.set(clumpScale*(.92+(branch%3)*.08),clumpScale*.72,clumpScale*(.88+((branch+1)%3)*.07));
+   pineDummy.updateMatrix();foliage.setMatrixAt(index++,pineDummy.matrix);
+  }
+ }
+ foliage.instanceMatrix.needsUpdate=true;pine.add(foliage);scene.add(pine);pineTops.push({group:pine,phase:i*.83});
+}
 // Troncos e pedras ao redor da clareira.
 for(const [x,z,rot] of [[-3.35,1.5,-.23],[3.35,1.5,.23],[-3.15,-1.9,.28],[3.15,-1.9,-.28]]){const log=cylinder('camp-log',x,.24,z,.22,.22,1.45,0x76543a,9);log.rotation.z=Math.PI/2;log.rotation.y=rot}
 for(let i=0;i<9;i++){const a=i/9*Math.PI*2;const rock=new THREE.Mesh(new THREE.IcosahedronGeometry(.19+(i%3)*.04,1),mat(0x59604a));rock.position.set(Math.cos(a)*1.1,.08,Math.sin(a)*.8);rock.scale.y=.55;rock.rotation.set((i%3)*.12, a*.2, (i%2?-.13:.1));rock.castShadow=true;rock.receiveShadow=true;scene.add(rock)}
@@ -128,7 +157,7 @@ async function initialize(){
   if(status)status.textContent='Cena da fogueira ativa; Saelen aguarda a correção do carregamento.';
  }
 }
-function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight),aspect=w/h,viewH=11.3;camera.left=-viewH*aspect/2;camera.right=viewH*aspect/2;camera.top=viewH/2;camera.bottom=-viewH/2;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.setSize(w,h,false)}
+function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight),aspect=w/h,viewH=11.3;camera.left=-viewH*aspect/2;camera.right=viewH*aspect/2;camera.top=viewH/2;camera.bottom=-viewH/2;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,MAX_PIXEL_RATIO));renderer.setSize(w,h,false)}
 const clock=new THREE.Clock();
 function animate(){if(disposed)return;raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  for(const [i,f] of flames.entries()){f.material.uniforms.uTime.value=t;f.scale.set(1+Math.sin(t*8+i)*.07,1+Math.sin(t*9+i*1.7)*.1,1);f.rotation.z=Math.sin(t*2.4+i)*.045}
