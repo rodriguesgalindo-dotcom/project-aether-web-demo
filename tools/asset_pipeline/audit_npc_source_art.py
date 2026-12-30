@@ -12,10 +12,16 @@ import zipfile
 import zlib
 from pathlib import Path
 
+# Saelen's historical ZIP is deliberately absent: it is quarantined and must
+# not be audited, mapped, validated, or counted as current Saelen content.
 ARCHIVES = [
-    "assets/sprites/characters/saelen/source/patrulheiro_saelen_sprites.zip",
     "assets/sprites/characters/ilyria/source/sprites_guerreira_ilyria.zip",
     "assets/sprites/characters/celene/source/sprites_cleriga_celene-v2.zip",
+]
+CURRENT_SAELEN = [
+    "assets/sprites/characters/saelen/animations/saelen_directional_movement_atlas.png",
+    "assets/sprites/characters/saelen/animations/saelen_idle_actions_atlas.png",
+    "assets/sprites/characters/saelen/animations/saelen_combat_movement_atlas.png",
 ]
 LOOSE = sorted(Path("assets/sprites/project_aether_sprites_completo/03_npc_camile_maga").glob("*.png"))
 
@@ -101,6 +107,12 @@ def inspect_png(data: bytes, label: str) -> dict:
 def main() -> int:
     total = 0
     excluded_references = 0
+    for source in CURRENT_SAELEN:
+        path = Path(source)
+        if not path.is_file():
+            raise FileNotFoundError(source)
+        total += 1
+        print(json.dumps(inspect_png(path.read_bytes(), str(path)), ensure_ascii=False))
     for archive in ARCHIVES:
         path = Path(archive)
         if not path.is_file():
