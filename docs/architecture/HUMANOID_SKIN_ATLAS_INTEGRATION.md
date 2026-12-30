@@ -14,6 +14,22 @@ Esses contratos não são intercambiáveis. Passar uma prancha 4×2 diretamente 
 4. **Armas e adereços por etapa:** durante ajustes de aparência, limites de célula e pivôs, usar preferencialmente uma skin-base sem armas equipadas. Armas não devem contaminar o bounding box nem deslocar a âncora do corpo. Na versão animada final, integrar cada arma como adereço separado, com pivô, camada de profundidade e regra de oclusão próprios. Eryndor exige atenção especial ao cajado e sua oclusão; em Ilyria, espada e escudo ficam próximos aos limites de algumas células e devem ser separados da base.
 5. **Altura:** a altura visual do NPC deve ser aplicada no contêiner visual. Não alterar root, colisão ou plano do chão.
 
+## Manifesto estático v1 — preparado, não aprovado para runtime
+
+O manifesto `assets/sprites/skins/humanoids/npcs/atlas-manifests/static-skins.v1.json` registra as 13 fontes, suas dimensões auditadas e 104 retângulos candidatos de célula (4×2 por NPC). A origem das coordenadas é o canto superior esquerdo. A ordem row-major é apenas uma organização geométrica provisória: os oito sentidos ainda não foram atribuídos.
+
+Todos os campos `direction`, `footPivot` e `visibleBounds` permanecem nulos até revisão visual individual. O manifesto não aprova recortes, pivôs, escala ou integração no HumanoidRig.
+
+### Regra de skin-base desarmada
+
+O PNG original é imutável. Não remover armas por apagamento automático, preenchimento generativo ou corte de pixels. Quando uma arma estiver incorporada à prancha, obter a fonte desarmada ou a arte em camadas; até lá, a skin-base permanece bloqueada para aprovação final.
+
+- **Eryndor:** cajado separado do corpo-base; validar pivô próprio, ordem de profundidade e oclusão em todas as direções.
+- **Ilyria:** espada e escudo separados do corpo-base; revisar bounds de cada célula antes de criar os adereços animados.
+- **Demais NPCs:** não presumir que estejam desarmados; revisar acessórios individualmente antes da aprovação.
+
+O validador `tools/asset_pipeline/validate_npc_skin_manifests.py` verifica integridade estrutural dos 13 registros, dimensões, 104 retângulos e bloqueios de aprovação. Ele não substitui revisão visual nem declara pivôs/direções válidos.
+
 ## Próxima implementação permitida
 
 - Criar um manifesto explícito para as 8 células de cada prancha, preservando os arquivos originais.
