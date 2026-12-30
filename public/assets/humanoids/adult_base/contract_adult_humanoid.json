@@ -1,110 +1,20 @@
 {
-  "schemaVersion": 1,
-  "id": "adult_humanoid_base",
-  "ageRange": "20-30",
+  "project": "Project Aether",
   "pivot": {
-    "type": "bottom-center",
     "x": 0.5,
-    "y": 0
+    "y": 0.0
   },
-  "groundPlaneY": 0,
-  "baseDimensions": {
-    "width": 1,
-    "height": 1.8
-  },
-  "heightScale": {
-    "appliesTo": "visual-skin-only",
-    "default": 1
-  },
-  "formats": {
-    "image": "PNG",
-    "colorMode": "RGBA",
-    "background": "transparent"
-  },
-  "variants": {
+  "heightScaleDefault": 1.0,
+  "files": {
     "male": {
-      "locomotionCombat": "male/sheet_locomotion_combat_male_base_8x6.png",
-      "idleRest": "male/sheet_idle_rest_male_base_8x6.png",
-      "portraits": "male/portraits_male_base_3x2.png"
+      "locomotion_combat": "sheet_locomotion_combat_male_base_8x6.png",
+      "idle_rest": "sheet_idle_rest_male_base_8x6.png",
+      "portraits": "portraits_male_base_3x2.png"
     },
     "female": {
-      "locomotionCombat": "female/sheet_locomotion_combat_female_base_8x6.png",
-      "idleRest": "female/sheet_idle_rest_female_base_8x6.png",
-      "portraits": "female/portraits_female_base_3x2.png"
+      "locomotion_combat": "sheet_locomotion_combat_female_base_8x6.png",
+      "idle_rest": "sheet_idle_rest_female_base_8x6.png",
+      "portraits": "portraits_female_base_3x2.png"
     }
-  },
-  "clips": {
-    "idle": {
-      "sheet": "idleRest",
-      "row": 0,
-      "frames": 4,
-      "fps": 4,
-      "loop": true
-    },
-    "walk": {
-      "sheet": "locomotionCombat",
-      "row": 0,
-      "frames": 8,
-      "fps": 10,
-      "loop": true
-    },
-    "run": {
-      "sheet": "locomotionCombat",
-      "row": 1,
-      "frames": 8,
-      "fps": 14,
-      "loop": true
-    },
-    "attack": {
-      "sheet": "locomotionCombat",
-      "row": 2,
-      "frames": 6,
-      "fps": 12,
-      "loop": false
-    },
-    "hurt": {
-      "sheet": "locomotionCombat",
-      "row": 3,
-      "frames": 3,
-      "fps": 8,
-      "loop": false
-    },
-    "death": {
-      "sheet": "locomotionCombat",
-      "row": 4,
-      "frames": 8,
-      "fps": 8,
-      "loop": false
-    }
-  },
-  "offsets": {
-    "unit": "normalized-cell",
-    "default": {
-      "feet": [
-        0.5,
-        1
-      ],
-      "hips": [
-        0.5,
-        0.72
-      ],
-      "shoulders": [
-        0.5,
-        0.36
-      ],
-      "head": [
-        0.5,
-        0.12
-      ],
-      "weaponHand": [
-        0.78,
-        0.42
-      ]
-    },
-    "note": "Offsets provisórios; substituir por medidas validadas das folhas finais."
-  },
-  "notes": [
-    "A grade e FPS são dados de manifesto; o motor deverá receber AnimationManifest em etapa posterior.",
-    "A grade idle/rest 8x6 é provisória até definição final; portraits 3x2."
-  ]
+  }
 }
