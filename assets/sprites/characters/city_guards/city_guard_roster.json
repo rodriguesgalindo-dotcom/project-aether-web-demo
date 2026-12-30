@@ -7,9 +7,9 @@
     "city_guard_base_dagger_movement.png",
     "city_guard_base_equipment.png"
   ],
-  "source_identity_note": "Reaproveitamento do personagem masculino de cabelo escuro que veio nomeado incorretamente como saelen_*. Não é Saelen.",
-  "saelen_rule": "Saelen oficial permanece exclusivamente o personagem masculino de cabelo branco. Nenhum arquivo deste pacote deve ser usado como Saelen.",
-  "role": "Guarda da cidade",
+  "source_identity_note": "Primeira concepção visual de cabelo preto/escuro, originalmente nomeada incorretamente como Saelen. Preservada como arte conceitual dos Guardas do Bastião; não é o Saelen atual.",
+  "saelen_rule": "Saelen oficial permanece exclusivamente o personagem de cabelos brancos conforme referência visual canônica. Esta coleção de cabelo escuro pertence aos Guardas do Bastião e não pode ser usada como Saelen.",
+  "role": "Guarda do Bastião",
   "variants": [
     {
       "id": "guard_darian_voss",
@@ -40,5 +40,6 @@
       "rank": "guarda da praça"
     }
   ],
-  "implementation_note": "As quatro identidades são variações planejadas do mesmo conjunto-base. Até serem produzidas folhas recoloridas e recortadas com validação de todos os quadros, não duplicar a folha original fingindo que as variações visuais já existem."
+  "implementation_note": "As quatro identidades são variações planejadas do mesmo conjunto-base. Até serem produzidas folhas recoloridas e recortadas com validação de todos os quadros, não duplicar a folha original fingindo que as variações visuais já existem.",
+  "collection_name": "Guardas do Bastião"
 }
