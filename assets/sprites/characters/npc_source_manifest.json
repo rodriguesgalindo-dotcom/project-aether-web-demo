@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "purpose": "Validated source inventory for the four initial-camp NPCs. This is source metadata only; no frame extraction or runtime binding is implied.",
+  "purpose": "Current source inventory for the four initial-camp NPCs. Saelen current_animation_sheets are the only approved Saelen pipeline inputs; the historical ZIP is preserved but quarantined and excluded.",
   "source_policy": {
     "preserve_original_archives": true,
     "preserve_rgba_alpha": true,
@@ -68,8 +68,8 @@
             "saelen_sheet_v2.png"
           ]
         },
-        "archived_zip_status": "identity_unverified_quarantined",
-        "rule": "Nome de arquivo/pasta não comprova identidade. Só a comparação visual com a referência canônica libera uma folha para o pipeline.",
+        "archived_zip_status": "identity_unverified_quarantined_excluded_from_pipeline",
+        "rule": "Nome de arquivo/pasta não comprova identidade. As três folhas current_animation_sheets foram comparadas com a referência canônica e são as únicas fontes Saelen liberadas; o ZIP histórico permanece preservado em quarentena e não pode ser auditado, mapeado, validado nem contabilizado.",
         "last_visual_audit": {
           "verified_on": "2026-12-29",
           "verified_sheets": [
@@ -120,7 +120,7 @@
           }
         }
       ],
-      "source_archive_status": "quarantined_until_identity_comparison"
+      "source_archive_status": "preserved_quarantined_excluded_from_current_pipeline"
     },
     {
       "id": "ilyria",
