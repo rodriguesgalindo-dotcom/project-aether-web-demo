@@ -37,17 +37,32 @@ def alpha_runs(values: list[int], threshold: int = 0) -> list[list[int]]:
 
 
 def open_sources(data: dict):
+    """Yield only current, approved runtime candidates; quarantined archives are never opened."""
     for character in data["characters"]:
+        current_sheets = character.get("current_animation_sheets")
+        if current_sheets is not None:
+            base = ROOT / "assets/sprites/characters"
+            for sheet in current_sheets:
+                path = base / sheet["path"]
+                if not path.is_file():
+                    raise FileNotFoundError(f"Current approved sheet missing: {path}")
+                yield character["id"], sheet["id"], str(path), path.read_bytes()
+            continue
+
+        # Non-Saelen NPCs still use their explicitly inventoried source archives
+        # or loose source directory. Saelen's historical archive is quarantined.
         archive = character.get("source_archive")
-        if archive:
+        if archive and character.get("source_archive_status") != "preserved_quarantined_excluded_from_current_pipeline":
             with zipfile.ZipFile(ROOT / "assets/sprites/characters" / archive) as zf:
                 for sheet in character["sheets"]:
                     yield character["id"], sheet["id"], sheet["member"], zf.read(sheet["member"])
-        else:
+        elif character.get("source_directory"):
             folder = ROOT / "assets/sprites" / character["source_directory"]
             for sheet in character["sheets"]:
                 path = folder / sheet["member"]
                 yield character["id"], sheet["id"], str(path), path.read_bytes()
+        else:
+            raise RuntimeError(f"No current pipeline source defined for {character['id']}")
 
 
 def main() -> None:
@@ -55,11 +70,23 @@ def main() -> None:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     grouped: dict[str, list[tuple[str, str, Image.Image]]] = {}
     reports = []
+    progress_path = OUT / "stage-9-progress.json"
+    progress = json.loads(progress_path.read_text(encoding="utf-8"))
+    expected_total = progress["sheet_total"]
+    sources = list(open_sources(manifest))
+    source_keys = [(character, sheet_id) for character, sheet_id, _, _ in sources]
+    if len(source_keys) != expected_total:
+        raise RuntimeError(
+            f"Current pipeline source count mismatch: manifest={len(source_keys)}, "
+            f"stage-9-progress={expected_total}. Refusing to build misleading review artifacts."
+        )
+    if len(set(source_keys)) != len(source_keys):
+        raise RuntimeError("Duplicate current NPC sheet IDs found in source manifest.")
     source_dir = OUT / "source-sheets"
     grid_dir = OUT / "coordinate-overlays"
     source_dir.mkdir(exist_ok=True)
     grid_dir.mkdir(exist_ok=True)
-    for character, sheet_id, source, payload in open_sources(manifest):
+    for character, sheet_id, source, payload in sources:
         import io
         image = Image.open(io.BytesIO(payload)).convert("RGBA")
         alpha = image.getchannel("A")
