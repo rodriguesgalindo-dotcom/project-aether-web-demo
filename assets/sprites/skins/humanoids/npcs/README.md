@@ -18,3 +18,8 @@ Arquivos previstos para o elenco atual:
 - maerith_thalvyr/maerith_thalvyr_skin.png
 
 Os 13 PNGs já estão presentes no repositório. A auditoria integral de pixels e a revisão visual dos contact sheets 4×2 estão registradas em `docs/art/NPC_SKIN_AUDIT_2026-12-30.md`: RGBA e transparência real confirmados em 13/13; oito vistas legíveis identificadas em 13/13. Pivôs Bottom-Center e integração no HumanoidRig continuam pendentes. A skin de Maerith possui chifres e não possui cauda, conforme o cânone; não há pendência relacionada a cauda. Os nomes de arquivos reais podem diferir dos nomes originalmente previstos acima; não renomear os originais sem atualizar manifestos e referências.
+
+
+## Etapa de ajuste: corpo-base e armas separadas
+
+Durante ajustes de silhueta, células, bounds e pivôs, a preferência é usar skins-base sem armas equipadas. Cajados, espadas, escudos, arcos e demais armas devem ser tratados como adereços independentes, com pivôs e camadas de profundidade próprios, e integrados à versão animada final. Atenção especial: Eryndor Veylith (cajado e oclusão) e Ilyria Aethervale (espada e escudo próximos aos limites de algumas células). Não apagar nem sobrescrever os PNGs originais; se ainda não houver variante desarmada, manter a prancha original preservada e marcar a integração como pendente, sem forçar seu uso como skin-base final.
