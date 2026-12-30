@@ -20,7 +20,7 @@ Este documento reúne os 13 NPCs conhecidos. Nomes completos e funções explici
 - **Identidade:** proteção, defesa e combate sagrado.
 - **Equipamento/paleta:** definidos em referência do usuário; consultar a referência original antes de produzir a skin.
 - **Local narrativo:** Bastião de Aether.
-- **PNG:** `faelen_aegisvale_skin.png`.
+- **PNG:** `faelen_skin_humanoidrig.png`.
 
 ## 02 — Rurik Vhal
 
@@ -32,7 +32,7 @@ Este documento reúne os 13 NPCs conhecidos. Nomes completos e funções explici
 - **Paleta:** marrom, vermelho e ferro.
 - **Equipamento:** machado de duas mãos.
 - **Identidade:** força, fúria e combate físico agressivo.
-- **PNG:** `rurik_vhal_skin.png`.
+- **PNG:** `rurik_vhal_skin_humanoidrig.png`.
 
 ## 03 — Saelen Veyrath
 
@@ -45,7 +45,7 @@ Este documento reúne os 13 NPCs conhecidos. Nomes completos e funções explici
 - **Identidade:** exploração, rastreamento, mobilidade e combate à distância.
 - **Local narrativo:** Bastião de Aether.
 - **Regra crítica:** versões antigas de cabelos escuros estão excluídas do pipeline. Não mapear, validar nem integrar.
-- **PNG:** `saelen_veyrath_skin.png`.
+- **PNG:** `saelen_skin_humanoidrig.png`.
 
 ## 04 — Dame Ysoria Kest
 
@@ -57,7 +57,7 @@ Este documento reúne os 13 NPCs conhecidos. Nomes completos e funções explici
 - **Paleta:** azul, prata e aço.
 - **Equipamento:** espada e escudo.
 - **Identidade:** disciplina, técnica, defesa e combate armado.
-- **PNG:** `dame_ysoria_kest_skin.png`.
+- **PNG:** `ysoria_kest_skin_humanoidrig.png`.
 
 ## 05 — Othmar Vale
 
@@ -70,7 +70,7 @@ Este documento reúne os 13 NPCs conhecidos. Nomes completos e funções explici
 - **Equipamento:** cajado e livro.
 - **Identidade:** poder divino, bênçãos e proteção.
 - **Nome oficial:** Othmar Vale; nunca usar “Irmão Othmar Vale” como nome atual.
-- **PNG:** `othmar_vale_skin.png`.
+- **PNG:** `othmar_vale_skin_humanoidrig.png`.
 
 ## 06 — Taren Voss
 
@@ -82,7 +82,7 @@ Este documento reúne os 13 NPCs conhecidos. Nomes completos e funções explici
 - **Paleta:** cinza e verde-escuro.
 - **Equipamento:** lança ou besta.
 - **Identidade:** vigilância, defesa territorial e combate à distância.
-- **PNG:** `taren_voss_skin.png`.
+- **PNG:** `taren_voss_skin_humanoidrig.png`.
 
 ## 07 — Ilyria Aethervale
 
@@ -93,7 +93,7 @@ Este documento reúne os 13 NPCs conhecidos. Nomes completos e funções explici
 - **Progressão proposta:** Guerreiro → Combatente → especialização.
 - **Aparência/equipamento:** armadura pesada e escudo.
 - **Função narrativa:** orientar a missão de Guerreiro no Bastião.
-- **PNG:** `ilyria_aethervale_skin.png`.
+- **PNG:** `ilyria_skin_humanoidrig.png`.
 
 ## 08 — Maelis Dorn
 
@@ -105,7 +105,7 @@ Este documento reúne os 13 NPCs conhecidos. Nomes completos e funções explici
 - **Paleta:** preto, prata e marfim.
 - **Equipamento:** cajado ritualístico.
 - **Identidade:** purificação, combate à corrupção e enfrentamento de entidades hostis.
-- **PNG:** `maelis_dorn_skin.png`.
+- **PNG:** `maelis_dorn_skin_humanoidrig.png`.
 
 ## 09 — Nym Ardel
 
@@ -117,7 +117,7 @@ Este documento reúne os 13 NPCs conhecidos. Nomes completos e funções explici
 - **Paleta:** verde-musgo e marrom.
 - **Equipamento:** arco longo.
 - **Identidade:** caça, rastreamento e sobrevivência.
-- **PNG:** `nym_ardel_skin.png`.
+- **PNG:** `nym_ardel_skin_humanoidrig.png`.
 
 ## 10 — Celene Lumenvyr
 
@@ -129,7 +129,7 @@ Este documento reúne os 13 NPCs conhecidos. Nomes completos e funções explici
 - **Aparência:** roupas clericais e manto.
 - **Identidade:** cura, suporte, proteção e orientação espiritual.
 - **Regra:** Celene é clériga, nunca arcanista.
-- **PNG:** `celene_lumenvyr_skin.png`.
+- **PNG:** `celene_skin_humanoidrig.png`.
 
 ## 11 — Camile Pyraeth
 
@@ -141,7 +141,7 @@ Este documento reúne os 13 NPCs conhecidos. Nomes completos e funções explici
 - **Afinidade:** fogo.
 - **Identidade:** conhecimento mágico e orientação inicial para a classe Arcanista.
 - **Restrição:** Camile é Maga, não Arquimaga.
-- **PNG:** `camile_pyraeth_skin.png`.
+- **PNG:** `camile_skin_humanoidrig.png`.
 
 ## 12 — Eryndor Veylith
 
