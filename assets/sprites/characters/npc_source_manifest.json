@@ -69,26 +69,55 @@
           ]
         },
         "archived_zip_status": "identity_unverified_quarantined",
-        "rule": "Nome de arquivo/pasta não comprova identidade. Só a comparação visual com a referência canônica libera uma folha para o pipeline."
+        "rule": "Nome de arquivo/pasta não comprova identidade. Só a comparação visual com a referência canônica libera uma folha para o pipeline.",
+        "last_visual_audit": {
+          "verified_on": "2026-12-29",
+          "verified_sheets": [
+            "saelen/animations/saelen_directional_movement_atlas.png",
+            "saelen/animations/saelen_idle_actions_atlas.png",
+            "saelen/animations/saelen_combat_movement_atlas.png"
+          ],
+          "result": "all_three_current_animation_sheets_match_the_canonical_white_haired_saelen",
+          "legacy_assets_included": false,
+          "archived_zip_released": false
+        }
       },
       "current_animation_sheets": [
         {
           "id": "directional_movement_atlas",
           "path": "saelen/animations/saelen_directional_movement_atlas.png",
           "runtime_candidate": true,
-          "identity_status": "awaiting_visual_comparison"
+          "identity_status": "visually_verified_against_canonical_reference",
+          "identity_audit": {
+            "reference": "saelen/reference/saelen_character_reference.png",
+            "verified_on": "2026-12-29",
+            "result": "same white-haired ranger, pointed elf ears, green ranger clothing, leather armor and sword equipment",
+            "frame_mapping_status": "not_started"
+          }
         },
         {
           "id": "idle_actions_atlas",
           "path": "saelen/animations/saelen_idle_actions_atlas.png",
           "runtime_candidate": true,
-          "identity_status": "awaiting_visual_comparison"
+          "identity_status": "visually_verified_against_canonical_reference",
+          "identity_audit": {
+            "reference": "saelen/reference/saelen_character_reference.png",
+            "verified_on": "2026-12-29",
+            "result": "same white-haired ranger, pointed elf ears, green ranger clothing, leather armor and sword equipment",
+            "frame_mapping_status": "not_started"
+          }
         },
         {
           "id": "combat_movement_atlas",
           "path": "saelen/animations/saelen_combat_movement_atlas.png",
           "runtime_candidate": true,
-          "identity_status": "awaiting_visual_comparison"
+          "identity_status": "visually_verified_against_canonical_reference",
+          "identity_audit": {
+            "reference": "saelen/reference/saelen_character_reference.png",
+            "verified_on": "2026-12-29",
+            "result": "same white-haired ranger, pointed elf ears, green ranger clothing, leather armor and sword equipment",
+            "frame_mapping_status": "not_started"
+          }
         }
       ],
       "source_archive_status": "quarantined_until_identity_comparison"
