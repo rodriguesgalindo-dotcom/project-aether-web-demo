@@ -20,6 +20,10 @@ jobs:
         run: |
           node --version
           node scripts/validate-demo.mjs
+      - name: Validate campfire scene fallback and module syntax
+        run: |
+          node --input-type=module --check < progresso/campfire.js
+          node --input-type=module -e "import { readFileSync } from 'node:fs'; const html = readFileSync('progresso/index.html', 'utf8'); const js = readFileSync('progresso/campfire.js', 'utf8'); for (const token of ['campfire-fallback', 'fallback-fire', 'aether-campfire-webgl']) if (!html.includes(token)) throw new Error('Campfire fallback missing: ' + token); if (!js.includes('alpha:true') || !js.includes('Promise.allSettled')) throw new Error('Campfire renderer must remain transparent and isolate optional character loads'); console.log('Campfire fallback and resilient renderer verified.');"
       - name: Install isolated HumanoidRig test dependencies
         run: npm install --no-save --no-package-lock three tsx typescript @types/three @types/node
       - name: Type-check canonical HumanoidRig modules
