@@ -11,7 +11,7 @@ Esses contratos não são intercambiáveis. Passar uma prancha 4×2 diretamente 
 1. **Aparência direcional estática (4×2):** oito vistas neutras do NPC, uma por direção. Deve usar um atlas/layout próprio, com retângulos por célula, bounds visíveis, pivô de contato dos pés e metadados de adereços.
 2. **Animação (folhas específicas por estado/ação):** movimento e combate continuam vindo das folhas animadas mapeadas individualmente. Não presumir que uma prancha 4×2 contenha quadros de idle/walk/attack.
 3. **HumanoidRig:** mantém root no chão em y=0, Bottom-Center, estados centralizados, escala visual isolada e âncora da cabeça. A seleção de direção da aparência e a seleção temporal da animação precisam ser resolvidas por um adaptador explícito, não por reinterpretar as dimensões da textura.
-4. **Adereços:** cajados, espadas, escudos, arcos e peças que ultrapassem o corpo precisam de recorte/oclusão e pivôs coerentes; não usar o bounding box total como pivô quando o adereço toca o chão.
+4. **Armas e adereços por etapa:** durante ajustes de aparência, limites de célula e pivôs, usar preferencialmente uma skin-base sem armas equipadas. Armas não devem contaminar o bounding box nem deslocar a âncora do corpo. Na versão animada final, integrar cada arma como adereço separado, com pivô, camada de profundidade e regra de oclusão próprios. Eryndor exige atenção especial ao cajado e sua oclusão; em Ilyria, espada e escudo ficam próximos aos limites de algumas células e devem ser separados da base.
 5. **Altura:** a altura visual do NPC deve ser aplicada no contêiner visual. Não alterar root, colisão ou plano do chão.
 
 ## Próxima implementação permitida
@@ -24,7 +24,7 @@ Esses contratos não são intercambiáveis. Passar uma prancha 4×2 diretamente 
 ## Bloqueios atuais
 
 - Pivôs manuais: pendentes para as 13 skins.
-- Cauda canônica de Maerith: não identificável na prancha atual; confirmar/corrigir antes de aprovar.
+- Armas incorporadas às pranchas de ajuste: separar ou obter variantes-base desarmadas antes da aprovação final de integração. Prioridade de revisão: cajado de Eryndor; espada e escudo de Ilyria.
 - Adereços e profundidade: revisão individual pendente.
 - Integração no runtime: bloqueada até manifesto e adaptador testados.
 
