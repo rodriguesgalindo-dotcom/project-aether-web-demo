@@ -38,3 +38,9 @@ O ZIP `source/patrulheiro_saelen_sprites.zip` também está em quarentena de ide
 5. Contabilizar a folha no painel somente depois do registro aprovado.
 
 Preservar os arquivos originais, dimensões, proporções, enquadramento e alpha RGBA. Não aplicar chroma key, não presumir grade uniforme e não substituir arte no renderer sem validação.
+
+## Auditoria visual das folhas atuais — 2026-12-29
+
+As três folhas atuais em `animations/` foram comparadas individualmente com `reference/saelen_character_reference.png`. As três apresentam o mesmo Saelen de cabelos brancos, orelhas élficas pontudas, vestimenta verde de patrulheiro, armadura de couro e equipamento de espadas. **Identidade visual aprovada para as três folhas atuais.**
+
+Esta aprovação libera somente a próxima etapa de medição. Não significa que frames ou pivôs estejam mapeados/validados, nem libera os PNGs antigos ou o ZIP arquivado. A medição permanece em 0 até registrar retângulos de quadros e pivôs validados. A inspeção visual também não substitui a verificação técnica do canal alpha.
