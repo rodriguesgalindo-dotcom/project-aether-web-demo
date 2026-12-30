@@ -7,7 +7,7 @@
  * ser usados aqui como se fossem uma grade uniforme 8x6.
  */
 import * as THREE from 'three';
-import { HumanoidRig } from './entities/HumanoidRig';
+import { HumanoidRig } from './engine/humanoid/HumanoidRig';
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x18202a);
