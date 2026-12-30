@@ -116,10 +116,11 @@ async function syncDialogue(){
    fetch(API+'/commits?per_page=1').then(r=>r.json()),
    fetch(API+'/actions/runs?per_page=10').then(r=>r.json())
   ]);
+  const run=(runs.workflow_runs||[]).find(r=>r.name==='Validate Project Aether Web Demo')||(runs.workflow_runs||[])[0];
   const npcs=progress.npcs||[],mapped=npcs.reduce((n,x)=>n+(Number(x.mapped_sheets)||0),0),pivots=npcs.reduce((n,x)=>n+(Number(x.validated_pivots)||0),0),total=Number(progress.sheet_total)||15;
   const byId=Object.fromEntries(npcs.map(n=>[n.id,n]));
   const sa=byId.saelen||{mapped_sheets:0,validated_pivots:0,sheet_total:3,identity_verified_sheets:0};
-  messages.push(showTalk('Saelen · Patrulheiro',sa.mapped_sheets+'/'+sa.sheet_total+' folhas mapeadas; '+sa.validated_pivots+'/'+sa.sheet_total+' pivôs validados. As três folhas atuais já passaram pela conferência de identidade: cabelo branco confirmado.','#dce5d5'));
+  messages.push(showTalk('Saelen · Patrulheiro do Bastião de Aether',sa.mapped_sheets+'/'+sa.sheet_total+' folhas mapeadas; '+sa.validated_pivots+'/'+sa.sheet_total+' pivôs validados. As três folhas atuais já passaram pela conferência de identidade: cabelo branco confirmado.','#dce5d5'));
   const il=byId.ilyria||{mapped_sheets:0,sheet_total:4};messages.push(showTalk('Ilyria · Guerreira',il.mapped_sheets+'/'+il.sheet_total+' folhas mapeadas. A integração dela aguarda a medição dos quadros e pivôs; a arte conceitual continua fora do pipeline.','#d9b58b'));
   const ce=byId.celene||{mapped_sheets:0,sheet_total:4};messages.push(showTalk('Celene · Clériga',ce.mapped_sheets+'/'+ce.sheet_total+' folhas mapeadas. Ainda não há retângulos e pivôs registrados para suas folhas atuais.','#b9c9e3'));
   const ca=byId.camile||{mapped_sheets:0,sheet_total:4};messages.push(showTalk('Camile · Maga',ca.mapped_sheets+'/'+ca.sheet_total+' folhas mapeadas. A missão de Arcanista e a integração dela continuam aguardando essa etapa técnica.','#d5a9d2'));
