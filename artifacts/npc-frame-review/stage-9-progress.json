@@ -2,17 +2,17 @@
   "stage": 9,
   "status": "in_progress",
   "definition": "A medição só conta quando retângulos de frames e pivôs estiverem registrados e validados.",
-  "sheet_total": 16,
+  "sheet_total": 15,
   "npc_total": 4,
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-29",
   "npcs": [
     {
       "id": "saelen",
       "name": "Saelen",
-      "sheet_total": 4,
-      "mapped_sheets": 1,
+      "sheet_total": 3,
+      "mapped_sheets": 0,
       "validated_pivots": 0,
-      "status": "frame_rectangles_mapped_pivots_pending"
+      "status": "identity_audit_required"
     },
     {
       "id": "ilyria",
