@@ -102,7 +102,7 @@ function animate(){if(disposed)return;raf=requestAnimationFrame(animate);const d
  renderer.render(scene,camera)}
 window.addEventListener('resize',resize,{passive:true});window.addEventListener('pagehide',cleanup,{once:true});
 function cleanup(){if(disposed)return;disposed=true;cancelAnimationFrame(raf);window.removeEventListener('resize',resize);for(const s of sprites)s.dispose();for(const actor of [playerMale,playerFemale])if(actor){scene.remove(actor.root);actor.dispose()}playerManager.dispose();renderer.dispose()}
-resize();initialize().catch(e=>{console.error('[Aether campfire WebGL]',e);status.textContent='Não foi possível carregar um sprite validado. Veja o console.'});animate();
+resize();initialize().catch(e=>{console.error('[Aether campfire WebGL]',e);if(status)status.textContent='Não foi possível carregar um sprite validado. Veja o console.'});animate();
 
 // Diálogo narrativo sincronizado com o progresso e as validações reais do repositório.
 const API='https://api.github.com/repos/rodriguesgalindo-dotcom/project-aether-web-demo';
@@ -132,8 +132,6 @@ async function syncDialogue(){
   ]);
   if(disposed||signal.aborted)return;
   const npcs=Object.fromEntries((progress.npcs||[]).map(n=>[n.id,n]));
-  const sa=npcs.saelen||{};
-  const saMapped=Number(sa.mapped_sheets)||0,saTotal=Number(sa.sheet_total)||3;
   const messages=[
    makeTalk('Saelen · Patrulheiro do Bastião','Minha identidade visual já foi conferida nas três folhas atuais. Uma das minhas folhas de animação está mapeada, com os pontos de contato dos pés validados. As outras duas ainda aguardam medição.', '#dce5d5'),
    makeTalk('Ilyria · Guerreira',npcs.ilyria?.mapped_sheets?'Minhas folhas já começaram a ser mapeadas; a revisão dos pivôs ainda precisa ser concluída.':'Minha identidade está separada do material de referência, mas o mapeamento das minhas folhas ainda não começou.','#d9b58b'),
