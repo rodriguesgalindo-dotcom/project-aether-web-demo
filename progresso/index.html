@@ -1,157 +1,24 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101714"><title>Project Aether — Painel de evolução</title>
 <style>
-:root{color-scheme:dark;--bg:#0b100e;--panel:#141d19;--panel2:#1b2821;--line:#304238;--gold:#d9bf86;--muted:#a6b4aa;--green:#8bd4a1;--blue:#8dc8ed;--amber:#e7c27d}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2a21 0,#0b100e 55%);color:#edf3ed;font:15px/1.55 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:24px 16px 60px}header{padding:22px 0 18px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--gold);letter-spacing:.16em;font-size:12px;font-weight:700}h1{font-size:clamp(28px,6vw,46px);line-height:1.08;margin:8px 0}h2{font-size:20px;margin:0 0 14px}.muted,.meta{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}.card,.section{background:linear-gradient(145deg,#18231d,#111914);border:1px solid var(--line);border-radius:14px;padding:16px}.metric{font-size:26px;font-weight:750;color:var(--gold)}.section{margin:14px 0}.status{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}.done .dot{background:var(--green)}.active .dot{background:var(--blue)}.pending .dot{background:var(--amber)}.ready .dot{background:var(--amber)}.progress{height:9px;background:#26352c;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#8bd4a1,#d9bf86);width:0}.stage{padding:13px 0;border-bottom:1px solid #28372e}.stage:last-child{border:0}.stage strong{display:block;margin:5px 0}.stage p{margin:4px 0;color:var(--muted)}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button,a.btn{background:#24352b;border:1px solid #49604f;color:#f2f6ef;border-radius:9px;padding:9px 13px;text-decoration:none;font:inherit;cursor:pointer}button:hover,a.btn:hover{border-color:var(--gold)}button[aria-pressed=true]{background:#344b3a;border-color:var(--gold)}.timeline{display:grid;gap:10px}.event{border-left:2px solid #607b62;padding:5px 0 8px 13px}.event a{color:var(--gold)}.small{font-size:12px}.error{color:#e7a6a6}.rowline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.execbar{height:14px;background:#26352c;border-radius:20px;overflow:hidden;margin:10px 0}.execbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8dc8ed,#d9bf86);transition:width .35s}.execmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:12px 0}.execmeta>div{background:#101813;border:1px solid var(--line);border-radius:9px;padding:9px}.execmeta b{display:block;color:var(--gold);font-size:13px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}footer{color:var(--muted);font-size:12px;padding-top:20px}#updated{color:var(--muted);font-size:12px}
-
-
-/* Acampamento: personagens e ambiente renderizados em Three.js/WebGL */
-.campfire{position:relative;overflow:hidden;margin:22px 0 18px;border:1px solid #5b6549;border-radius:20px;background:linear-gradient(180deg,#18241f,#111914);box-shadow:inset 0 0 70px #070b08aa,0 18px 48px #0007}
-.campfire-head{position:relative;padding:20px 20px 13px;text-align:center}.campfire-head .eyebrow{color:#e5c58d}.campfire-head h2{font:700 clamp(21px,4vw,30px)/1.1 Georgia,serif;margin:7px 0;color:#f1dfbd}.campfire-head p{color:#c1c6b5;margin:0;font-size:13px}
-.campfire-stage{position:relative;width:100%;height:clamp(290px,48vw,470px);background:radial-gradient(ellipse at 50% 75%,#b86c3022,transparent 36%),linear-gradient(#1a2927,#1a241e);overflow:hidden}
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0b100e;color:#edf3ed;font:15px/1.55 system-ui,sans-serif}
+.campfire-page{width:100%;max-width:1100px;margin:0 auto;padding:16px}
+.campfire{position:relative;overflow:hidden;border:1px solid #5b6549;border-radius:20px;background:linear-gradient(180deg,#18241f,#111914);box-shadow:inset 0 0 70px #070b08aa,0 18px 48px #0007}
+.campfire-head{position:relative;padding:20px 20px 13px;text-align:center}.campfire-head .eyebrow{color:#e5c58d;letter-spacing:.16em;font-size:12px;font-weight:700}.campfire-head h2{font:700 clamp(21px,4vw,30px)/1.1 Georgia,serif;margin:7px 0;color:#f1dfbd}.campfire-head p{color:#c1c6b5;margin:0;font-size:13px}
+.campfire-stage{position:relative;width:100%;height:clamp(320px,58vw,570px);background:radial-gradient(ellipse at 50% 75%,#b86c3022,transparent 36%),linear-gradient(#1a2927,#1a241e);overflow:hidden}
 #aether-campfire-webgl{display:block;width:100%;height:100%;touch-action:pan-y}
-.campfire-overlay{position:absolute;left:10px;top:10px;pointer-events:none}.campfire-overlay span{display:inline-block;padding:5px 9px;border-radius:7px;background:#0c130fd9;border:1px solid #4a5948;color:#d9d2bd;font-size:10px}
 .camp-dialogues{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:15px 16px 17px}
 .camp-talk{position:relative;background:#111a16ef;border:1px solid #52624b;border-radius:13px;padding:12px 13px 12px 15px;box-shadow:0 5px 16px #0004}.camp-talk:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--talk,#c9a76e)}
 .camp-talk b{display:block;color:var(--talk,#e4c68f);font:700 13px Georgia,serif;margin-bottom:4px}.camp-talk p{margin:0;color:#e2e6dc;font-size:13px;line-height:1.45}
-.campfire-foot{position:relative;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 18px 15px;color:#aeb9a9;font-size:11px}
-@media(max-width:620px){.camp-dialogues{grid-template-columns:1fr}.campfire-head{padding:17px 14px 10px}.campfire-stage{height:340px}.camp-talk p{font-size:12px}}
-</style></head><body><main>
-<header><div class="eyebrow">PROJECT AETHER · CENTRAL DE ACOMPANHAMENTO</div><h1>Evolução do projeto</h1><p class="muted">Uma crônica visual do desenvolvimento: personagens reunidos à fogueira comentam entregas, validações e próximos passos.</p><div class="toolbar"><button id="refresh">Atualizar agora</button><a class="btn" href="https://github.com/rodriguesgalindo-dotcom/project-aether-web-demo/actions" target="_blank" rel="noreferrer">Ver validações no GitHub</a><a class="btn" href="https://rodriguesgalindo-dotcom.github.io/project-aether-web-demo/" target="_blank" rel="noreferrer">Abrir jogo</a></div><div id="updated" role="status" aria-live="polite">Carregando dados do repositório…</div></header>
-
-<section class="campfire" aria-label="Acampamento do Project Aether renderizado em Three.js WebGL">
- <div class="campfire-head"><div class="eyebrow">BASTIÃO DE AETHER · ACAMPAMENTO</div><h2>Ao redor da fogueira</h2><p>Sprites originais do jogo em cena WebGL · animação sutil · conversas atualizadas com o andamento real</p></div>
- <div id="aether-campfire-stage" class="campfire-stage"><canvas id="aether-campfire-webgl" aria-label="Cena tridimensional com os sprites do aventureiro e de Saelen ao redor de uma fogueira"></canvas><div class="campfire-overlay"><span id="campfire-render-status" role="status" aria-live="polite">Carregando sprites originais e cena WebGL…</span></div></div>
+@media(max-width:620px){.camp-dialogues{grid-template-columns:1fr}.campfire-page{padding:8px}.campfire-head{padding:17px 14px 10px}.campfire-stage{height:360px}.camp-talk p{font-size:13px}}
+</style></head><body><main class="campfire-page">
+<section class="campfire" aria-label="Acampamento do Bastião de Aether">
+ <div class="campfire-head"><div class="eyebrow">BASTIÃO DE AETHER</div><h2>Ao redor da fogueira</h2><p>O grupo compartilha histórias e conversa sobre a jornada.</p></div>
+ <div id="aether-campfire-stage" class="campfire-stage"><canvas id="aether-campfire-webgl" aria-label="Cena tridimensional com os sprites do aventureiro e de Saelen ao redor de uma fogueira"></canvas></div>
  <div class="camp-dialogues" id="campfire-dialogues" aria-live="polite">
-  <article class="camp-talk"><b>Saelen · Patrulheiro</b><p>Carregando o estado da medição das folhas…</p></article>
-  <article class="camp-talk"><b>Aventureiro · Jogador</b><p>Carregando o progresso registrado no repositório…</p></article>
+  <article class="camp-talk"><b>Saelen · Patrulheiro</b><p>Reunindo o grupo ao redor da fogueira…</p></article>
+  <article class="camp-talk"><b>Aventureiro · Jogador</b><p>Temos muito a conversar sobre nossa jornada.</p></article>
  </div>
- <div class="campfire-foot"><span>Renderização Three.js/WebGL · sem desenho de personagens em Canvas 2D</span><span id="campfire-data-stamp">Diálogos sincronizados com o repositório</span></div>
 </section>
-
-<div class="grid"><div class="card"><div class="muted">Etapas concluídas</div><div class="metric" id="doneCount">—</div></div><div class="card"><div class="muted">Etapa atual</div><div class="metric" id="currentNumber">—</div><div id="currentName" class="small">Carregando…</div></div><div class="card"><div class="muted">Etapas restantes</div><div class="metric" id="leftCount">—</div></div><div class="card"><div class="muted">Última validação automática</div><div class="metric" id="ciState">—</div><div id="ciDetail" class="small muted">Consultando GitHub Actions</div></div></div>
-<section class="section"><h2>Progresso geral</h2><div id="progressLabel" class="muted small"></div><div class="progress"><span id="bar"></span></div><p class="small muted">A porcentagem representa etapas de desenvolvimento concluídas; não equivale a percentual de funcionalidades ou de qualidade final.</p></section>
-<section class="section" id="current-stage-progress"><h2>Progresso da etapa atual · etapa 9</h2><p class="muted">Estado real: aguardando início da medição. A preparação das fontes e pranchas já terminou; ainda não há mapas de frames ou pivôs entregues.</p><div class="rowline"><strong id="stageProgressValue">0% validado · medição não iniciada</strong><span class="small muted" id="stageProgressCount">0/15 folhas de animação mapeadas</span></div><div class="progress" role="progressbar" aria-label="Progresso validado da etapa atual" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="stageProgressBar"></span></div><div id="stageMilestones"><div class="stage done"><span class="status done"><i class="dot"></i>Preparação concluída</span><strong>Inventário das 15 folhas de animação atuais e identificação das fontes</strong><p>15 folhas de animação atuais catalogadas; referência visual do Saelen separada e arquivos antigos excluídos do pipeline.</p></div><div class="stage done"><span class="status done"><i class="dot"></i>Preparação concluída</span><strong>Pranchas de revisão em resolução integral</strong><p>Contact sheets geradas e inspecionadas; bandas de ocupação são apenas referências.</p></div><div class="stage ready"><span class="status ready"><i class="dot"></i>Aguardando início</span><strong>Mapeamento dos retângulos de frames</strong><p>Entregável: limites individuais das sequências, sem presumir grade uniforme.</p></div><div class="stage ready"><span class="status ready"><i class="dot"></i>Aguardando início</span><strong>Medição de pivôs e alinhamento</strong><p>Entregável: pivôs em coordenadas de origem e validação visual das sequências.</p></div><div id="npcProgress"><div class="stage ready"><strong>Saelen</strong><p>Carregando estado de medição…</p></div><div class="stage ready"><strong>Ilyria</strong><p>Carregando estado de medição…</p></div><div class="stage ready"><strong>Celene</strong><p>Carregando estado de medição…</p></div><div class="stage ready"><strong>Camile</strong><p>Carregando estado de medição…</p></div></div></div><p class="small muted">O percentual só aumenta quando um mapa real de NPC é registrado no repositório e passa pela validação. Não há progresso fictício por tempo decorrido, execução do workflow de preparação ou geração repetida de pranchas.</p></section><section class="section" id="admin"><h2>Acompanhamento técnico · somente leitura</h2><p class="muted">O painel distingue execução real do workflow e trabalho de medição. A etapa 9 ainda não tem execução de mapeamento registrada. O workflow atualmente disponível apenas gera novamente as pranchas de preparação.</p><div id="executionState" class="status" role="status" aria-live="polite">Consultando execuções…</div><div class="execbar" role="progressbar" aria-label="Progresso da execução" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="executionBar"></span></div><div id="executionMessage" class="small muted">Aguardando dados do GitHub Actions.</div><div class="execmeta"><div><span class="small muted">Início</span><b id="executionStarted">—</b></div><div><span class="small muted" id="executionElapsedLabel">Duração / tempo decorrido</span><b id="executionElapsed">—</b></div><div><span class="small muted">Duração esperada</span><b id="executionEta">—</b></div><div><span class="small muted">Etapas do workflow</span><b id="executionSteps">—</b></div></div><div class="toolbar"><a class="btn" id="reviewExecution" href="#" target="_blank" rel="noreferrer" hidden>Consultar logs da execução</a></div><p class="small muted">Este painel é somente informativo: não autoriza, dispara, valida nem avança workflows. Ele exibe o andamento e os resultados registrados. A validação de cada entrega e a decisão de prosseguir são feitas no ChatGPT, em conversa com você. A barra mostra passos concluídos do workflow, não substitui a validação técnica dos sprites.</p><div id="adminStatus" class="small muted">Atualização automática a cada 15 segundos.</div></section>
-<section class="section"><h2>Roteiro de desenvolvimento</h2><div class="toolbar"><button data-filter="all" aria-pressed="true">Todas</button><button data-filter="done">Concluídas</button><button data-filter="active">Em execução</button><button data-filter="ready">Aguardando início</button><button data-filter="pending">Pendentes</button></div><div id="stages"></div></section>
-<div class="two"><section class="section"><h2>Atividade recente no GitHub</h2><div id="commits" class="timeline">Carregando commits…</div></section><section class="section"><h2>Validação automática</h2><div id="runs" class="timeline">Consultando Actions…</div></section></div>
-<section class="section"><h2>Como este painel se mantém atualizado</h2><p>O painel mostra o estado de desenvolvimento registrado e acompanha as execuções reais do GitHub em modo somente leitura. Ele não autoriza nem valida etapas. A revisão das entregas, a validação técnica e a autorização para avançar acontecem no ChatGPT, com o usuário. O workflow disponível não mede frames nem pivôs; ele apenas regenera as pranchas de revisão. Por isso, não é contado como avanço da etapa 9. As consultas são independentes: se uma área falhar, as demais continuam tentando atualizar.</p><p class="muted small">Uma execução verde do GitHub Actions confirma apenas os testes automatizados configurados. Não significa, por si só, teste visual no navegador ou validação no Samsung Galaxy A15.</p></section>
-<footer>Project Aether · painel de acompanhamento · Dados de atividade obtidos do repositório público.</footer>
-</main><script>
-const OWNER='rodriguesgalindo-dotcom',REPO='project-aether-web-demo',API='https://api.github.com/repos/'+OWNER+'/'+REPO;
-const stages=[
-['WebGL habilitado no runtime principal','done','Caminho WebGL ativado no runtime.'],
-['Three.js conectado ao ciclo principal','done','Renderização Three.js ligada ao ciclo principal.'],
-['Sprite do aventureiro integrado à camada Three.js','done','Camada Three.js do personagem principal integrada.'],
-['Auditoria das 16 folhas dos quatro NPCs aprovada','done','Integridade e transparência das fontes verificadas; originais preservados.'],
-['Referência conceitual da Ilyria excluída do pipeline','done','Arte de referência mantida fora do pipeline de sprites de runtime.'],
-['Inventário dos NPCs registrado no repositório','done','Fontes dos quatro NPCs catalogadas.'],
-['Controlador Three.js para quadros irregulares criado','done','Suporte a retângulos, pivôs e sequências explícitas, sem grade uniforme presumida.'],
-['Gerenciador de zonas adaptado ao controlador explícito','done','Compatibilidade do gerenciador com controladores Three.js validada.'],
-['Medição precisa dos quadros e pivôs dos quatro NPCs','active','Auditoria de identidade das folhas atuais do Saelen em andamento; a medição de frames e pivôs ainda não começou e permanece em 0%.'],
-['Integração de Saelen, Ilyria, Celene e Camile no acampamento','pending','Sprites reais no runtime principal, respeitando posições e identidade de cada NPC.'],
-['Conexão com diálogos, interações e missões de classe','pending','Animações e estados ligados à lógica existente: Patrulheiro, Guerreiro, Clérigo e Arcanista.'],
-['Validação funcional e visual dos quatro NPCs','pending','Carregamento, transparência, pivôs, alinhamento, animações e console.'],
-['Integração de criaturas, fauna e animações de combate','pending','Somente depois de validar os quatro NPCs; preservar a regra de inviolabilidade dos pets.'],
-['Integração de terreno, vegetação, construções e objetos','pending','Mapeamento de regiões reais dos atlases irregulares, sem cortes presumidos.'],
-['Migração da composição isométrica e sistemas visuais','pending','Profundidade, oclusão, colisões visuais, iluminação e efeitos em Three.js.'],
-['Migração dos demais sistemas ainda ligados ao Canvas 2D','pending','Preservar diálogos, combate, inventário, missões, progressão, salvamento e controles.'],
-['Remoção do Canvas 2D após migração integral','pending','Remover somente depois de migrar e validar todas as dependências visuais.'],
-['Validação final do jogo','pending','Testes completos de fluxos, regressões e console.'],
-['Validação mobile e publicação final','pending','Validar experiência em dispositivo, incluindo Samsung Galaxy A15, antes de declarar a build final.']
-];
-let filter='all';
-function renderStages(){const root=document.querySelector('#stages');root.innerHTML='';stages.forEach((s,i)=>{if(filter!=='all'&&s[1]!==filter)return;const el=document.createElement('div');el.className='stage '+s[1];const names={done:'Concluída',active:'Em execução',ready:'Aguardando início',pending:'Pendente'};el.innerHTML='<span class="status"><i class="dot"></i>'+names[s[1]]+'</span><strong>'+(i+1)+'. '+s[0]+'</strong><p>'+s[2]+'</p>';root.append(el)})}
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function get(url){const r=await fetch(url,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw Error('GitHub API '+r.status);return r.json()}
-function date(v){return v?new Date(v).toLocaleString('pt-BR'):'Data indisponível'}
-function fmtDuration(ms){if(!Number.isFinite(ms)||ms<0)return '—';const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;return h? h+'h '+m+'min':m?m+'min '+sec+'s':sec+'s'}
-async function updateStageProgress(){
- const url='https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/artifacts/npc-frame-review/stage-9-progress.json';
- const data=await fetch(url+'?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
- const npcs=data.npcs||[],mapped=npcs.reduce((n,x)=>n+(x.mapped_sheets||0),0),pivots=npcs.reduce((n,x)=>n+(x.validated_pivots||0),0),totalSheets=Number(data.sheet_total)||15,totalUnits=Math.max(1,totalSheets*2);
- const pct=Math.min(100,Math.round((mapped+pivots)/totalUnits*100));
- const complete=pct===100,started=pct>0;
- const label=complete?'Validada':started?'Em execução':'Aguardando início';
- document.querySelector('#stageProgressValue').textContent=pct+'% validado · '+label;
- document.querySelector('#stageProgressCount').textContent=mapped+'/'+totalSheets+' folhas mapeadas · '+pivots+'/'+totalSheets+' pivôs validados';
- document.querySelector('#stageProgressBar').style.width=pct+'%';
- document.querySelector('#current-stage-progress [role="progressbar"]').setAttribute('aria-valuenow',String(pct));
- const host=document.querySelector('#npcProgress');
- host.innerHTML=npcs.map(n=>{
-  const m=Number(n.mapped_sheets)||0,p=Number(n.validated_pivots)||0,den=Math.max(1,(Number(n.sheet_total)||0)*2),pc=Math.min(100,Math.round((m+p)/den*100)),st=pc===100?'Concluído':pc>0?'Em execução':(n.status==='identity_audit_required'?'Auditoria de identidade pendente':'Aguardando início');
-  return '<div class="stage '+(pc===100?'done':pc>0?'active':'ready')+'"><span class="status"><i class="dot"></i>'+esc(st)+'</span><strong>'+esc(n.name)+'</strong><p>'+m+'/'+n.sheet_total+' folhas mapeadas · '+p+'/'+n.sheet_total+' pivôs validados · '+pc+'%</p></div>'
- }).join('');
- stages[8][1]=complete?'done':started?'active':'ready';
- stages[8][2]=mapped+'/'+totalSheets+' folhas mapeadas; '+pivots+'/'+totalSheets+' pivôs validados. A preparação está concluída, mas a medição ainda não começou para as folhas sem mapeamento.';
- if(complete&&stages[9][1]==='pending')stages[9][1]='ready';
- renderStages();
- const done=stages.filter(x=>x[1]==='done').length,left=stages.filter(x=>x[1]!=='done').length,current=stages.findIndex(x=>x[1]==='active'||x[1]==='ready');
- document.querySelector('#doneCount').textContent=done;
- document.querySelector('#currentNumber').textContent=(current+1)+'/'+stages.length;
- document.querySelector('#currentName').textContent=(stages[current][1]==='ready'?'Aguardando início · ':'Em execução · ')+stages[current][0];
- document.querySelector('#leftCount').textContent=left;
- document.querySelector('#progressLabel').textContent=done+' de '+stages.length+' etapas concluídas ('+Math.round(done/stages.length*100)+'%)';
- document.querySelector('#bar').style.width=(done/stages.length*100)+'%';
- document.querySelector('#adminStatus').textContent='Progresso técnico lido do manifesto stage-9-progress.json · atualização '+date(data.updated_at);
-}
-function setExecutionUI(run,jobs,history){
- const state=document.querySelector('#executionState'),bar=document.querySelector('#executionBar'),msg=document.querySelector('#executionMessage'),review=document.querySelector('#reviewExecution'),started=document.querySelector('#executionStarted'),elapsed=document.querySelector('#executionElapsed'),eta=document.querySelector('#executionEta'),steps=document.querySelector('#executionSteps');
- const active=run&&['queued','in_progress','waiting','pending','requested'].includes(run.status);
- const failed=run&&run.status==='completed'&&run.conclusion!=='success';
- review.hidden=!failed;review.href=failed?run.html_url:'#';
- if(!run){state.textContent='Nenhuma execução registrada';bar.style.width='0%';msg.textContent='Nenhuma execução da etapa foi encontrada.';started.textContent=elapsed.textContent=eta.textContent=steps.textContent='—';return}
- state.textContent=active?'Execução em andamento':(run.conclusion==='success'?'Última execução concluída com sucesso':failed?'Execução terminou com falha':'Execução encerrada');
- state.className='status '+(active?'active':failed?'pending':'done');
- started.textContent=date(run.run_started_at||run.created_at);
- const ended=run.status==='completed',elapsedMs=(ended?new Date(run.updated_at).getTime():Date.now())-new Date(run.run_started_at||run.created_at).getTime();document.querySelector('#executionElapsedLabel').textContent=ended?'Duração da execução':'Tempo decorrido';elapsed.textContent=fmtDuration(elapsedMs);
- const allSteps=(jobs||[]).flatMap(j=>(j.steps||[]).filter(s=>s.name!=='Set up job'&&s.name!=='Complete job'));
- const finished=allSteps.filter(s=>s.status==='completed').length,total=allSteps.length;
- const pct=total?Math.round(finished/total*100):(run.status==='completed'?100:0);
- bar.style.width=pct+'%';document.querySelector('.execbar').setAttribute('aria-valuenow',String(pct));
- steps.textContent=total?finished+'/'+total+' ('+pct+'%)':'Aguardando passos';
- const durations=history.filter(r=>r.status==='completed'&&r.conclusion==='success'&&r.run_started_at&&r.updated_at).map(r=>new Date(r.updated_at)-new Date(r.run_started_at)).filter(n=>n>0);
- const expected=durations.length?durations.reduce((a,b)=>a+b,0)/durations.length:null;
- eta.textContent=expected?fmtDuration(expected):'Histórico insuficiente';
- if(active){msg.textContent=(run.display_title||run.name)+' · '+(run.status==='queued'?'Na fila': 'Executando')+'. A barra reflete passos concluídos no workflow.';if(expected)eta.textContent=fmtDuration(Math.max(0,expected-elapsedMs))+' restantes (estimado)'}
- else {msg.textContent=(run.display_title||run.name)+' · '+(run.conclusion||run.status)+' · atualizado '+date(run.updated_at);if(run.conclusion==='success'&&expected)eta.textContent='Duração média: '+fmtDuration(expected)}
-}
-let refreshing=false;
-async function refresh(){
- if(refreshing)return;
- refreshing=true;
- const refreshButton=document.querySelector('#refresh');
- refreshButton.disabled=true;
- const tasks=await Promise.allSettled([
-  get(API+'/commits?per_page=7'),
-  get(API+'/actions/runs?per_page=100'),
-  get(API+'/actions/workflows/execute-project-stage.yml/runs?per_page=20'),
-  updateStageProgress()
- ]);
- const [commitResult,runResult,stageResult,progressResult]=tasks;
- const errors=[];
- if(commitResult.status==='fulfilled'){
-  const commits=commitResult.value;
-  document.querySelector('#commits').innerHTML=commits.map(c=>'<div class="event"><strong>'+esc((c.commit.message||'').split('\n')[0])+'</strong><div class="small muted">'+esc(c.commit.author?.name||'Autor indisponível')+' · '+date(c.commit.author?.date)+'</div><a class="small" href="'+esc(c.html_url)+'" target="_blank" rel="noreferrer">'+esc(c.sha.slice(0,7))+'</a></div>').join('')||'Nenhum commit encontrado';
- }else{errors.push('atividade recente');document.querySelector('#commits').innerHTML='<span class="error">Não foi possível atualizar os commits.</span>'}
- if(runResult.status==='fulfilled'){
-  const runs=runResult.value.workflow_runs||[];
-  document.querySelector('#runs').innerHTML=runs.slice(0,12).map(r=>'<div class="event"><strong>'+esc(r.name)+'</strong><div class="small muted">'+esc(r.display_title||'Execução')+' · '+date(r.updated_at)+'</div><span class="status">'+esc(r.status==='completed'?(r.conclusion||'completed'):r.status)+'</span> <a class="small" href="'+esc(r.html_url)+'" target="_blank" rel="noreferrer">Detalhes</a></div>').join('')||'Nenhuma execução encontrada';
-  const latest=runs.find(r=>r.name==='Validate Project Aether Web Demo');
-  document.querySelector('#ciState').textContent=latest?(latest.status==='completed'?(latest.conclusion==='success'?'OK':latest.conclusion==='failure'?'Falhou':latest.conclusion):'Em curso'):'—';
-  document.querySelector('#ciDetail').textContent=latest?date(latest.updated_at):'Sem execução encontrada';
- }else{errors.push('validações automáticas');document.querySelector('#ciState').textContent='Indisponível';document.querySelector('#ciDetail').textContent='Falha ao consultar GitHub Actions';document.querySelector('#runs').innerHTML='<span class="error">Não foi possível atualizar as validações.</span>'}
- if(progressResult.status==='rejected'){errors.push('progresso técnico');document.querySelector('#adminStatus').textContent='Não foi possível ler o manifesto de progresso técnico.'}
- if(stageResult.status==='fulfilled'){
-  const stageRuns=(stageResult.value.workflow_runs||[]).filter(r=>r.event==='workflow_dispatch'&&r.head_branch==='main').sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
-  const active=stageRuns.find(r=>['queued','in_progress','waiting','pending','requested'].includes(r.status));
-  const selected=active||stageRuns[0]||null;
-  let jobs=[];
-  if(selected)try{const jr=await get(API+'/actions/runs/'+selected.id+'/jobs?per_page=100');jobs=jr.jobs||[]}catch(e){errors.push('passos da execução');console.warn('Não foi possível ler os passos da execução',e)}
-  setExecutionUI(selected,jobs,stageRuns);
- }else{errors.push('execução administrativa');document.querySelector('#executionState').textContent='Estado indisponível';document.querySelector('#executionMessage').textContent='Falha ao consultar as execuções deste workflow.';}
- document.querySelector('#updated').textContent='Última tentativa de atualização: '+date(new Date().toISOString())+(errors.length?' · áreas com falha: '+errors.join(', '):' · todas as áreas atualizadas');
- refreshButton.disabled=false;
- refreshing=false;
-}
-const done=stages.filter(s=>s[1]==='done').length,left=stages.filter(s=>s[1]!=='done').length,current=stages.findIndex(s=>s[1]==='active'||s[1]==='ready');document.querySelector('#doneCount').textContent=done;document.querySelector('#currentNumber').textContent=(current+1)+'/'+stages.length;document.querySelector('#currentName').textContent=(stages[current][1]==='ready'?'Aguardando início · ':'Em execução · ')+stages[current][0];document.querySelector('#leftCount').textContent=left;document.querySelector('#progressLabel').textContent=done+' de '+stages.length+' etapas concluídas ('+Math.round(done/stages.length*100)+'%)';document.querySelector('#bar').style.width=(done/stages.length*100)+'%';renderStages();document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderStages()}));document.querySelector('#refresh').addEventListener('click',refresh);refresh();setInterval(refresh,15000);
-</script><script type="module" src="./campfire.js"></script>
+</main><script type="module" src="./campfire.js"></script>
 </body></html>
