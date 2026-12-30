@@ -1,6 +1,4 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
-import { AdventurerSpriteSheetManager } from '../src/three/adventurerSprites.js';
-import { AdventurerBillboard } from '../src/three/AdventurerBillboard.js';
 
 const ROOT='https://raw.githubusercontent.com/rodriguesgalindo-dotcom/project-aether-web-demo/main/';
 const stage=document.querySelector('#aether-campfire-stage');
@@ -10,16 +8,16 @@ const dialogueRoot=document.querySelector('#campfire-dialogues');
 const stamp=document.querySelector('#campfire-data-stamp');
 if(!stage||!canvas)return;
 
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power'});
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));
-renderer.setClearColor(0x17241f,1);
+renderer.setClearColor(0x000000,0);
 renderer.shadowMap.enabled=false;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.12;
 
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x1b2927);
+scene.background=null;
 scene.fog=new THREE.Fog(0x1b2927,13,28);
 const camera=new THREE.OrthographicCamera(-7,7,4.4,-4.4,.1,60);
 camera.position.set(0,7.2,12);
@@ -63,33 +61,54 @@ function addSpritePlane(texture,frames,opts={}){
  actor.setFrame=setFrame;setFrame(frame);sprites.push(actor);return actor
 }
 function addCampProp(x,z,color=0x5c4936){const seat=box('stool-seat',x,.45,z,.85,.16,.62,color);for(const dx of [-.3,.3])for(const dz of [-.2,.2])box('stool-leg',x+dx,.2,z+dz,.09,.45,.09,0x493522);return seat}
+addCampProp(-2.5,1.6,0x654a34);addCampProp(2.45,1.6,0x654a34);
 
-let playerMale=null,playerFemale=null,saelen=null,disposed=false,raf=0;
-const playerManager=new AdventurerSpriteSheetManager();
-const saelenTexturePromise=spriteLoader.loadAsync(ROOT+'assets/sprites/characters/saelen/animations/saelen_directional_movement_atlas.png');
-const saelenMapPromise=fetch(ROOT+'assets/sprites/characters/npc_frame_maps/current/saelen_directional_movement_atlas.json').then(r=>{if(!r.ok)throw Error('Mapa do Saelen indisponível');return r.json()});
+let playerMale=null,playerFemale=null,saelen=null,disposed=false,raf=0,playerManager=null,AdventurerBillboardClass=null;
 function frameFor(map,state,direction){return map.frames.filter(f=>f.state===state&&f.direction===direction).sort((a,b)=>a.frame_index-b.frame_index).map(f=>({x:f.rect[0],y:f.rect[1],width:f.rect[2],height:f.rect[3],pivotX:f.pivot[0]-f.rect[0],pivotY:f.pivot[1]-f.rect[1]}))}
 async function createSeatedPlayer(appearance,x,z,phase){
  const record=await playerManager.loadSequence(appearance,'stretch_rest');
- const actor=new AdventurerBillboard(playerManager,record,{heightMeters:1.45,billboardYOnly:false,contactShadow:false});
+ if(!AdventurerBillboardClass)throw Error('Classe visual do aventureiro indisponível.');
+ const actor=new AdventurerBillboardClass(playerManager,record,{heightMeters:1.45,billboardYOnly:false,contactShadow:false});
  actor.root.position.set(x,0,z);actor.root.rotation.y=x<0?.16:-.16;
  actor.playSequence([5,6,7,8,9,10,11],{fps:2.2,loop:true});
  actor.root.userData.campfirePhase=phase;scene.add(actor.root);return actor
 }
 async function initialize(){
- if(status)status.textContent='Carregando os sprites aprovados…';
- const [male, female, tex, map]=await Promise.all([
-  createSeatedPlayer('male',-2.5,1.45,.3),
-  createSeatedPlayer('female',2.45,1.45,2.1),
-  saelenTexturePromise,saelenMapPromise
- ]);
- playerMale=male;playerFemale=female;
- const saelenFrames=frameFor(map,'unarmed','S');
- if(!saelenFrames.length||map.validation?.pivots!=='validated_by_visual_foot_contact_review')throw Error('O mapa do Saelen não possui pivôs aprovados para esta cena.');
- saelen=addSpritePlane(tex,saelenFrames,{x:0,z:-2.25,height:2.25,fps:3.1,phase:1.4});
- saelen.group.rotation.y=Math.PI;
- addCampProp(-2.5,1.6,0x654a34);addCampProp(2.45,1.6,0x654a34);
- if(status)status.textContent='WebGL ativo · 2 aventureiros sentados · Saelen renderizado do atlas validado';
+ if(status)status.textContent='Cena da fogueira ativa; carregando personagens…';
+ // O cenário 3D já está em execução. Personagens são complementos opcionais:
+ // qualquer falha de rede, atlas ou importação não apaga a fogueira.
+ try{
+  const [spritesModule,billboardModule]=await Promise.all([
+   import('../src/three/adventurerSprites.js'),
+   import('../src/three/AdventurerBillboard.js')
+  ]);
+  if(disposed)return;
+  AdventurerBillboardClass=billboardModule.AdventurerBillboard;
+  playerManager=new spritesModule.AdventurerSpriteSheetManager();
+  const loadSaelen=async()=>{
+   const [tex,map]=await Promise.all([
+    spriteLoader.loadAsync(ROOT+'assets/sprites/characters/saelen/animations/saelen_directional_movement_atlas.png'),
+    fetch(ROOT+'assets/sprites/characters/npc_frame_maps/current/saelen_directional_movement_atlas.json').then(r=>{if(!r.ok)throw Error('Mapa do Saelen indisponível');return r.json()})
+   ]);
+   const frames=frameFor(map,'unarmed','S');
+   if(!frames.length||map.validation?.pivots!=='validated_by_visual_foot_contact_review')throw Error('O mapa do Saelen não possui pivôs aprovados para esta cena.');
+   saelen=addSpritePlane(tex,frames,{x:0,z:-2.25,height:2.25,fps:3.1,phase:1.4});
+   saelen.group.rotation.y=Math.PI;
+  };
+  const results=await Promise.allSettled([
+   createSeatedPlayer('male',-2.5,1.45,.3),
+   createSeatedPlayer('female',2.45,1.45,2.1),
+   loadSaelen()
+  ]);
+  if(disposed)return;
+  if(results[0].status==='fulfilled')playerMale=results[0].value;else console.warn('[Aether] Aventureiro masculino não carregado:',results[0].reason);
+  if(results[1].status==='fulfilled')playerFemale=results[1].value;else console.warn('[Aether] Aventureira não carregada:',results[1].reason);
+  if(results[2].status==='rejected')console.warn('[Aether] Saelen não carregado:',results[2].reason);
+  if(status)status.textContent='Cena 3D ativa; personagens carregados conforme disponibilidade dos assets.';
+ }catch(error){
+  console.warn('[Aether] Personagens opcionais indisponíveis; a fogueira permanece ativa.',error);
+  if(status)status.textContent='Cena da fogueira ativa; personagens aguardam os assets.';
+ }
 }
 function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight),aspect=w/h,viewH=8.8;camera.left=-viewH*aspect/2;camera.right=viewH*aspect/2;camera.top=viewH/2;camera.bottom=-viewH/2;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.setSize(w,h,false)}
 const clock=new THREE.Clock();
@@ -101,7 +120,7 @@ function animate(){if(disposed)return;raf=requestAnimationFrame(animate);const d
  if(saelen){saelen.elapsed+=dt;if(saelen.elapsed>1/saelen.fps){saelen.elapsed=0;saelen.index=(saelen.index+1)%saelen.frames.length;saelen.setFrame(saelen.frames[saelen.index])}saelen.group.position.y=Math.sin(t*1.2+saelen.phase)*.018;saelen.group.rotation.z=Math.sin(t*.7+saelen.phase)*.012}
  renderer.render(scene,camera)}
 window.addEventListener('resize',resize,{passive:true});window.addEventListener('pagehide',cleanup,{once:true});
-function cleanup(){if(disposed)return;disposed=true;if(dialogueTimer)window.clearInterval(dialogueTimer);if(dialogueRequest)dialogueRequest.abort();cancelAnimationFrame(raf);window.removeEventListener('resize',resize);for(const s of sprites)s.dispose();for(const actor of [playerMale,playerFemale])if(actor){scene.remove(actor.root);actor.dispose()}playerManager.dispose();renderer.dispose()}
+function cleanup(){if(disposed)return;disposed=true;if(dialogueTimer)window.clearInterval(dialogueTimer);if(dialogueRequest)dialogueRequest.abort();cancelAnimationFrame(raf);window.removeEventListener('resize',resize);for(const s of sprites)s.dispose();for(const actor of [playerMale,playerFemale])if(actor){scene.remove(actor.root);actor.dispose()}if(playerManager)playerManager.dispose();renderer.dispose()}
 resize();initialize().catch(e=>{console.error('[Aether campfire WebGL]',e);if(status)status.textContent='Não foi possível carregar um sprite validado. Veja o console.'});animate();
 
 // Diálogo narrativo sincronizado com o progresso e as validações reais do repositório.
