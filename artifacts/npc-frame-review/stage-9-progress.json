@@ -12,7 +12,8 @@
       "sheet_total": 3,
       "mapped_sheets": 0,
       "validated_pivots": 0,
-      "status": "identity_audit_required"
+      "status": "identity_verified_ready_for_mapping",
+      "identity_verified_sheets": 3
     },
     {
       "id": "ilyria",
@@ -38,5 +39,12 @@
       "validated_pivots": 0,
       "status": "not_started"
     }
-  ]
+  ],
+  "identity_audit": {
+    "status": "complete",
+    "result": "3 current Saelen animation sheets visually match the canonical white-haired reference",
+    "legacy_sheets_counted": 0,
+    "archived_zip_released": false,
+    "next": "measure frame rectangles, alpha bounds and pivots for the three approved current sheets"
+  }
 }
