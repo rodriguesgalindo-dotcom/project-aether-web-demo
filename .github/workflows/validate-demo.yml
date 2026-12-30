@@ -22,7 +22,7 @@ jobs:
           node scripts/validate-demo.mjs
       - name: Validate campfire scene fallback and module syntax
         run: |
-          node --check progresso/campfire.js
+          node --input-type=module --check < progresso/campfire.js
           node scripts/validate-campfire.mjs
       - name: Install isolated HumanoidRig test dependencies
         run: npm install --no-save --no-package-lock three tsx typescript @types/three @types/node
