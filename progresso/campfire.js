@@ -77,7 +77,7 @@ async function createSeatedPlayer(appearance,x,z,phase){
  actor.root.userData.campfirePhase=phase;scene.add(actor.root);return actor
 }
 async function initialize(){
- status.textContent='Carregando os sprites aprovados…';
+ if(status)status.textContent='Carregando os sprites aprovados…';
  const [male, female, tex, map]=await Promise.all([
   createSeatedPlayer('male',-2.5,1.45,.3),
   createSeatedPlayer('female',2.45,1.45,2.1),
@@ -89,7 +89,7 @@ async function initialize(){
  saelen=addSpritePlane(tex,saelenFrames,{x:0,z:-2.25,height:2.25,fps:3.1,phase:1.4});
  saelen.group.rotation.y=Math.PI;
  addCampProp(-2.5,1.6,0x654a34);addCampProp(2.45,1.6,0x654a34);
- status.textContent='WebGL ativo · 2 aventureiros sentados · Saelen renderizado do atlas validado';
+ if(status)status.textContent='WebGL ativo · 2 aventureiros sentados · Saelen renderizado do atlas validado';
 }
 function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight),aspect=w/h,viewH=8.8;camera.left=-viewH*aspect/2;camera.right=viewH*aspect/2;camera.top=viewH/2;camera.bottom=-viewH/2;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.setSize(w,h,false)}
 const clock=new THREE.Clock();
