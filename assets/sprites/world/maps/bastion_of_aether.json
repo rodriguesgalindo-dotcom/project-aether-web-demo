@@ -59,10 +59,10 @@
     "image_orientation": "reference_top_is_north; gate_is_on_southwest_front_left_edge"
   },
   "bounds": {
-    "min_x": -310,
-    "max_x": 310,
-    "min_y": -270,
-    "max_y": 270
+    "min_x": -372,
+    "max_x": 372,
+    "min_y": -324,
+    "max_y": 324
   },
   "perimeter": {
     "type": "timber_palisade",
@@ -71,10 +71,10 @@
       "id": "main_gate",
       "side": "southwest",
       "center": [
-        -270,
-        75
+        -324,
+        90
       ],
-      "width": 72,
+      "width": 86,
       "interactable": true
     },
     "watchtowers": [
@@ -82,8 +82,8 @@
         "id": "watchtower_nw",
         "corner": "northwest",
         "position": [
-          -270,
-          -225
+          -324,
+          -270
         ],
         "facing": "northwest"
       },
@@ -91,8 +91,8 @@
         "id": "watchtower_ne",
         "corner": "northeast",
         "position": [
-          270,
-          -225
+          324,
+          -270
         ],
         "facing": "northeast"
       },
@@ -100,8 +100,8 @@
         "id": "watchtower_se",
         "corner": "southeast",
         "position": [
-          270,
-          225
+          324,
+          270
         ],
         "facing": "southeast"
       },
@@ -109,8 +109,8 @@
         "id": "watchtower_sw",
         "corner": "southwest",
         "position": [
-          -270,
-          225
+          -324,
+          270
         ],
         "facing": "southwest"
       }
@@ -119,56 +119,56 @@
       {
         "id": "north_wall",
         "from": [
-          -270,
-          -225
+          -324,
+          -270
         ],
         "to": [
-          270,
-          -225
+          324,
+          -270
         ]
       },
       {
         "id": "east_wall",
         "from": [
-          270,
-          -225
+          324,
+          -270
         ],
         "to": [
-          270,
-          225
+          324,
+          270
         ]
       },
       {
         "id": "south_wall",
         "from": [
-          270,
-          225
+          324,
+          270
         ],
         "to": [
-          -270,
-          225
+          -324,
+          270
         ]
       },
       {
         "id": "west_wall_north_of_gate",
         "from": [
-          -270,
-          -225
+          -324,
+          -270
         ],
         "to": [
-          -270,
-          45
+          -324,
+          54
         ]
       },
       {
         "id": "west_wall_south_of_gate",
         "from": [
-          -270,
-          105
+          -324,
+          126
         ],
         "to": [
-          -270,
-          225
+          -324,
+          270
         ]
       }
     ]
@@ -189,32 +189,32 @@
     ],
     "path": [
       [
-        -270,
-        75
+        -324,
+        90
       ],
       [
-        -220,
-        55
+        -264,
+        66
       ],
       [
-        -165,
-        30
+        -198,
+        36
       ],
       [
-        -105,
-        8
+        -126,
+        9.6
       ],
       [
-        -45,
-        -12
+        -54,
+        -14.4
       ],
       [
-        10,
-        -25
+        12,
+        -30
       ],
       [
-        55,
-        -40
+        66,
+        -48
       ]
     ]
   },
@@ -224,8 +224,8 @@
       "name": "Baú Pessoal",
       "kind": "storage",
       "position": [
-        35,
-        -5
+        42,
+        -6
       ],
       "interaction": "personal_storage",
       "visual_form": "reinforced_personal_storage_chest_near_supply_canopy"
@@ -235,8 +235,8 @@
       "name": "Loja de Armas Simples",
       "kind": "shop",
       "position": [
-        205,
-        -35
+        246,
+        -42
       ],
       "interaction": "basic_weapons",
       "visual_form": "open_roofed_weapon_stall_with_canvas_awning_and_crates"
@@ -246,8 +246,8 @@
       "name": "Forja Simples",
       "kind": "crafting",
       "position": [
-        155,
-        65
+        186,
+        78
       ],
       "interaction": "repair_and_basic_crafting",
       "visual_form": "rough_timber_workshop_with_small_stone_forge_and_visible_warm_embers"
@@ -257,8 +257,8 @@
       "name": "Estábulo Simples",
       "kind": "stable",
       "position": [
-        220,
-        120
+        264,
+        144
       ],
       "interaction": "mount_registration",
       "visual_form": "open_palisade_stable_with_simple_shed_roof_and_feed_storage"
@@ -268,8 +268,8 @@
       "name": "Hospedaria Simples",
       "kind": "inn",
       "position": [
-        -145,
-        -135
+        -174,
+        -162
       ],
       "interaction": "rest_and_recovery",
       "visual_form": "large_low_timber_longhouse_with_weathered_shingle_roof"
@@ -279,8 +279,8 @@
       "name": "Barracão de Atendimento",
       "kind": "infirmary",
       "position": [
-        -5,
-        165
+        -6,
+        198
       ],
       "interaction": "healing_survivors_dialogue",
       "visual_form": "low_improvised_medical_barrack_with_canvas_extension_and_beds"
@@ -290,8 +290,8 @@
       "name": "Tenda de Pesquisa Arcana",
       "kind": "arcane_research",
       "position": [
-        155,
-        -145
+        186,
+        -174
       ],
       "interaction": "camile_class_quest",
       "visual_form": "patched_canvas_research_tent_with_subtle_arcane_marks_no_large_magic_fx"
@@ -302,8 +302,8 @@
       "id": "saelen",
       "role": "batedor",
       "position": [
-        -72,
-        -34
+        -86.4,
+        -40.8
       ],
       "duty": "perimeter_scouting_and_rescue",
       "quest_id": "prova_da_bussola_de_eter",
@@ -313,8 +313,8 @@
       "id": "ilyria",
       "role": "capita_da_guarda",
       "position": [
-        72,
-        -34
+        86.4,
+        -40.8
       ],
       "duty": "defense_and_training",
       "quest_id": "defesa_do_portao",
@@ -324,8 +324,8 @@
       "id": "celene",
       "role": "cleriga",
       "position": [
-        -5,
-        165
+        -6,
+        198
       ],
       "duty": "infirmary_healing_and_spiritual_care",
       "quest_id": "fragmentos_de_aether_puro",
@@ -335,14 +335,84 @@
       "id": "camile",
       "role": "maga",
       "position": [
-        155,
-        -145
+        186,
+        -174
       ],
       "duty": "arcane_research_and_survivor_assessment",
       "quest_id": "vestigios_arcanos_do_bastiao",
       "unlocks": "arcanist",
       "advanced_form": "camile_archmage",
       "advanced_zone_only": true
+    },
+    {
+      "id": "faelen",
+      "role": "guardiao",
+      "position": [
+        -138,
+        102
+      ],
+      "duty": "rescue_defense_and_survivor_protection",
+      "presence": "bastion_resident"
+    },
+    {
+      "id": "rurik",
+      "role": "berserker",
+      "position": [
+        150,
+        84
+      ],
+      "duty": "perimeter_reinforcement_and_combat_training",
+      "presence": "bastion_resident"
+    },
+    {
+      "id": "ysoria",
+      "role": "cavaleira_de_guerra",
+      "position": [
+        -240,
+        -84
+      ],
+      "duty": "guard_training_and_gate_defense",
+      "presence": "bastion_resident"
+    },
+    {
+      "id": "othmar",
+      "role": "hierofante",
+      "position": [
+        -120,
+        -228
+      ],
+      "duty": "spiritual_care_and_survivor_blessings",
+      "presence": "bastion_resident"
+    },
+    {
+      "id": "taren",
+      "role": "sentinela",
+      "position": [
+        282,
+        48
+      ],
+      "duty": "watch_rotation_and_ranged_defense",
+      "presence": "bastion_resident"
+    },
+    {
+      "id": "maelis",
+      "role": "exorcista",
+      "position": [
+        12,
+        264
+      ],
+      "duty": "corruption_assessment_and_ritual_protection",
+      "presence": "bastion_resident"
+    },
+    {
+      "id": "nym",
+      "role": "cacadora",
+      "position": [
+        240,
+        -228
+      ],
+      "duty": "hunting_supply_and_frontier_tracking",
+      "presence": "bastion_resident"
     }
   ],
   "infirmary": {
@@ -420,5 +490,38 @@
       "preserve source image and all existing original sprite sheets unchanged"
     ]
   },
-  "status": "layout_specified_visual_scene_not_yet_integrated"
+  "status": "expanded_layout_specified_visual_scene_not_yet_integrated",
+  "expansion": {
+    "revision": "camp_expansion_2026-12-30",
+    "scale_factor": 1.2,
+    "purpose": "Aumentar o espaço útil para acomodar os 11 NPCs residentes, sobreviventes, circulação e atividades do acampamento sem transformar o Bastião em cidade ou fortaleza pronta.",
+    "preserve": "A mesma paliçada irregular, quatro torres, portão sudoeste, pátio aberto e caminho sinuoso; todas as posições originais foram ampliadas proporcionalmente.",
+    "new_resident_npcs": [
+      "faelen",
+      "rurik",
+      "ysoria",
+      "othmar",
+      "taren",
+      "maelis",
+      "nym"
+    ],
+    "advanced_region_npcs_excluded": [
+      "eryndor",
+      "maerith"
+    ],
+    "new_areas": [
+      {
+        "id": "northwest_survivor_quarters",
+        "purpose": "Alojamento adicional improvisado para sobreviventes e NPCs em recuperação."
+      },
+      {
+        "id": "east_training_clearing",
+        "purpose": "Área aberta para treinamento de guarda, combate e prática com armas."
+      },
+      {
+        "id": "southwest_supply_extension",
+        "purpose": "Área de circulação e apoio logístico sem bloquear o portão principal."
+      }
+    ]
+  }
 }
