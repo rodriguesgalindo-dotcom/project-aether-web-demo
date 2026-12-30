@@ -18,23 +18,23 @@ renderer.toneMappingExposure=1.12;
 
 const scene=new THREE.Scene();
 scene.background=null;
-scene.fog=new THREE.Fog(0x1b2927,13,28);
-const camera=new THREE.OrthographicCamera(-7,7,4.4,-4.4,.1,60);
-camera.position.set(0,7.2,12);
+scene.fog=new THREE.Fog(0x1b2927,18,38);
+const camera=new THREE.OrthographicCamera(-9,9,5.65,-5.65,.1,80);
+camera.position.set(0,9.2,15.5);
 camera.lookAt(0,0,0);
 const ambient=new THREE.HemisphereLight(0xc4d6d0,0x293025,2.1);scene.add(ambient);
 const moon=new THREE.DirectionalLight(0x9cb8c4,1.15);moon.position.set(-5,9,5);scene.add(moon);
 const fireLight=new THREE.PointLight(0xff8a36,3.4,10,1.7);fireLight.position.set(0,1.3,0);scene.add(fireLight);
 
 const mat=(color,roughness=.9)=>new THREE.MeshStandardMaterial({color,roughness});
-const ground=new THREE.Mesh(new THREE.CircleGeometry(8,64),mat(0x29372c));ground.rotation.x=-Math.PI/2;ground.position.y=-.08;scene.add(ground);
-const clearing=new THREE.Mesh(new THREE.CircleGeometry(4.5,48),mat(0x35402f));clearing.rotation.x=-Math.PI/2;clearing.position.y=-.065;scene.add(clearing);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(11.5,64),mat(0x29372c));ground.rotation.x=-Math.PI/2;ground.position.y=-.08;scene.add(ground);
+const clearing=new THREE.Mesh(new THREE.CircleGeometry(7.1,48),mat(0x35402f));clearing.rotation.x=-Math.PI/2;clearing.position.y=-.065;scene.add(clearing);
 function box(name,x,y,z,sx,sy,sz,color,rz=0){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(color));m.name=name;m.position.set(x,y,z);m.rotation.z=rz;scene.add(m);return m}
 function cylinder(name,x,y,z,r1,r2,h,color,segments=8){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),mat(color));m.name=name;m.position.set(x,y,z);scene.add(m);return m}
 // Silhuetas simples do cenário são geometria 3D, não arte rasterizada em canvas.
-for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const x=Math.cos(a)*6.6,z=Math.sin(a)*5.4;const h=1.8+(i%3)*.55;cylinder('pine-trunk',x,.35,z,.13,.18,.7,0x443b2b,6);const crown=new THREE.Mesh(new THREE.ConeGeometry(.72,h,7),mat(i%2?0x1b3028:0x24392e));crown.position.set(x,.65+h*.42,z);scene.add(crown)}
+for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const x=Math.cos(a)*9.4,z=Math.sin(a)*7.8;const h=1.8+(i%3)*.55;cylinder('pine-trunk',x,.35,z,.13,.18,.7,0x443b2b,6);const crown=new THREE.Mesh(new THREE.ConeGeometry(.72,h,7),mat(i%2?0x1b3028:0x24392e));crown.position.set(x,.65+h*.42,z);scene.add(crown)}
 // Troncos e pedras ao redor da clareira.
-for(const [x,z,rot] of [[-2.55,1.1,-.23],[2.55,1.1,.23],[-2.4,-1.4,.28],[2.4,-1.4,-.28]]){const log=cylinder('camp-log',x,.24,z,.22,.22,1.45,0x76543a,9);log.rotation.z=Math.PI/2;log.rotation.y=rot}
+for(const [x,z,rot] of [[-3.35,1.5,-.23],[3.35,1.5,.23],[-3.15,-1.9,.28],[3.15,-1.9,-.28]]){const log=cylinder('camp-log',x,.24,z,.22,.22,1.45,0x76543a,9);log.rotation.z=Math.PI/2;log.rotation.y=rot}
 for(let i=0;i<9;i++){const a=i/9*Math.PI*2;const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.19+(i%3)*.04,0),mat(0x59604a));rock.position.set(Math.cos(a)*1.1,.08,Math.sin(a)*.8);rock.scale.y=.55;scene.add(rock)}
 // Fogueira 3D com lenha, chamas animadas e brasas em partículas.
 for(let i=0;i<3;i++){const log=cylinder('firewood',0,.18,0,.12,.12,1.15,0x553822,8);log.rotation.z=Math.PI/2;log.rotation.y=i*Math.PI/3}
@@ -61,7 +61,7 @@ function addSpritePlane(texture,frames,opts={}){
  actor.setFrame=setFrame;setFrame(frame);sprites.push(actor);return actor
 }
 function addCampProp(x,z,color=0x5c4936){const seat=box('stool-seat',x,.45,z,.85,.16,.62,color);for(const dx of [-.3,.3])for(const dz of [-.2,.2])box('stool-leg',x+dx,.2,z+dz,.09,.45,.09,0x493522);return seat}
-addCampProp(-2.5,1.6,0x654a34);addCampProp(2.45,1.6,0x654a34);
+addCampProp(-3.35,2.1,0x654a34);addCampProp(3.35,2.1,0x654a34);
 
 let saelen=null,disposed=false,raf=0;
 function frameFor(map,state,direction){return map.frames.filter(f=>f.state===state&&f.direction===direction).sort((a,b)=>a.frame_index-b.frame_index).map(f=>({x:f.rect[0],y:f.rect[1],width:f.rect[2],height:f.rect[3],pivotX:f.pivot[0]-f.rect[0],pivotY:f.pivot[1]-f.rect[1]}))}
@@ -85,7 +85,7 @@ async function initialize(){
   if(status)status.textContent='Cena da fogueira ativa; Saelen aguarda a correção do carregamento.';
  }
 }
-function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight),aspect=w/h,viewH=8.8;camera.left=-viewH*aspect/2;camera.right=viewH*aspect/2;camera.top=viewH/2;camera.bottom=-viewH/2;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.setSize(w,h,false)}
+function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight),aspect=w/h,viewH=11.3;camera.left=-viewH*aspect/2;camera.right=viewH*aspect/2;camera.top=viewH/2;camera.bottom=-viewH/2;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.setSize(w,h,false)}
 const clock=new THREE.Clock();
 function animate(){if(disposed)return;raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  for(const [i,f] of flames.entries()){f.scale.set(1+Math.sin(t*8+i)*.1,1+Math.sin(t*9+i*1.7)*.16,1);f.rotation.y=t*.55+i*2.1}
@@ -148,6 +148,13 @@ async function syncDialogue(){
   }
   const latest=Array.isArray(commits)?commits[0]?.commit?.message?.split(/\r?\n/)[0]:'';
   const playerText='O trabalho segue com cuidado: '+validation+(latest?' A última alteração registrada foi: “'+latest+'”.':'');
+  messages.push(makeTalk("Faelen Aegisvale · Guardião","Cheguei para ajudar a proteger os sobreviventes. O pátio maior nos dará espaço para treinar e organizar a defesa.","#d9c59a"));
+  messages.push(makeTalk("Rurik Vhal · Berserker","Com mais espaço, podemos treinar sem atrapalhar quem está se recuperando. Deixem a lenha perto do fogo.","#c78b72"));
+  messages.push(makeTalk("Dame Ysoria Kest · Cavaleira de Guerra","A guarda precisa de turnos claros e um pátio livre. Vou organizar os exercícios junto à paliçada.","#a9bddb"));
+  messages.push(makeTalk("Othmar Vale · Hierofante","Há mais rostos para acolher e mais feridos para amparar. Que este fogo mantenha a esperança acesa.","#e5d8ae"));
+  messages.push(makeTalk("Taren Voss · Sentinela","Vou observar os acessos e reforçar a vigilância. O novo espaço melhora nossa circulação sem abrir brechas.","#b7c6a2"));
+  messages.push(makeTalk("Maelis Dorn · Exorcista","Antes de avançarmos, quero examinar os sinais de corrupção trazidos das expedições. A proteção do acampamento vem primeiro.","#c9b9d6"));
+  messages.push(makeTalk("Nym Ardel · Caçadora","Com mais espaço para guardar provisões, posso organizar as rotas de caça e rastrear trilhas seguras além do portão.","#b2c59b"));
   messages.push(makeTalk('Aventureiro · Jogador',playerText,'#a8c8dc'));
   dialogueRoot.replaceChildren(...messages);
   if(stamp)stamp.textContent='Atualizado em '+new Date().toLocaleTimeString('pt-BR');
