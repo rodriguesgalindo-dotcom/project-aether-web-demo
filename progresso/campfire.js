@@ -12,19 +12,19 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPr
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));
 renderer.setClearColor(0x000000,0);
-renderer.shadowMap.enabled=false;
+renderer.shadowMap.enabled=false; // Sombras dinâmicas desativadas no perfil mobile; contato do personagem é simulado no chão.
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.12;
 
 const scene=new THREE.Scene();
 scene.background=null;
-scene.fog=new THREE.Fog(0x1b2927,18,38);
+scene.fog=new THREE.FogExp2(0x14211d,0.032);
 const camera=new THREE.OrthographicCamera(-9,9,5.65,-5.65,.1,80);
 camera.position.set(0,9.2,15.5);
 camera.lookAt(0,0,0);
-const ambient=new THREE.HemisphereLight(0xc4d6d0,0x293025,2.1);scene.add(ambient);
-const moon=new THREE.DirectionalLight(0x9cb8c4,1.15);moon.position.set(-5,9,5);scene.add(moon);
-const fireLight=new THREE.PointLight(0xff8a36,3.4,10,1.7);fireLight.position.set(0,1.3,0);scene.add(fireLight);
+const ambient=new THREE.HemisphereLight(0x9fb8c8,0x20291f,1.05);scene.add(ambient);
+const moon=new THREE.DirectionalLight(0x8ba9c0,.62);moon.position.set(-5,9,5);scene.add(moon);
+const fireLight=new THREE.PointLight(0xff7628,2.65,12,1.65);fireLight.position.set(0,1.3,0);scene.add(fireLight);
 
 const mat=(color,roughness=.9)=>new THREE.MeshStandardMaterial({color,roughness});
 const ground=new THREE.Mesh(new THREE.CircleGeometry(11.5,64),mat(0x29372c));ground.rotation.x=-Math.PI/2;ground.position.y=-.08;scene.add(ground);
@@ -32,7 +32,8 @@ const clearing=new THREE.Mesh(new THREE.CircleGeometry(7.1,48),mat(0x35402f));cl
 function box(name,x,y,z,sx,sy,sz,color,rz=0){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(color));m.name=name;m.position.set(x,y,z);m.rotation.z=rz;scene.add(m);return m}
 function cylinder(name,x,y,z,r1,r2,h,color,segments=8){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),mat(color));m.name=name;m.position.set(x,y,z);scene.add(m);return m}
 // Silhuetas simples do cenário são geometria 3D, não arte rasterizada em canvas.
-for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const x=Math.cos(a)*9.4,z=Math.sin(a)*7.8;const h=1.8+(i%3)*.55;cylinder('pine-trunk',x,.35,z,.13,.18,.7,0x443b2b,6);const crown=new THREE.Mesh(new THREE.ConeGeometry(.72,h,7),mat(i%2?0x1b3028:0x24392e));crown.position.set(x,.65+h*.42,z);scene.add(crown)}
+const pineTops=[];
+for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const x=Math.cos(a)*9.4,z=Math.sin(a)*7.8;const h=1.8+(i%3)*.55;cylinder('pine-trunk',x,.35,z,.13,.18,.7,0x443b2b,6);const pine=new THREE.Group();pine.position.set(x,.55,z);const shade=i%2?0x1b3028:0x24392e;for(let tier=0;tier<3;tier++){const r=.72*(1-tier*.19),th=h*(.62-tier*.12);const crown=new THREE.Mesh(new THREE.ConeGeometry(r,th,7),mat(shade));crown.position.y=tier*.42;pine.add(crown)}scene.add(pine);pineTops.push({group:pine,phase:i*.83})}
 // Troncos e pedras ao redor da clareira.
 for(const [x,z,rot] of [[-3.35,1.5,-.23],[3.35,1.5,.23],[-3.15,-1.9,.28],[3.15,-1.9,-.28]]){const log=cylinder('camp-log',x,.24,z,.22,.22,1.45,0x76543a,9);log.rotation.z=Math.PI/2;log.rotation.y=rot}
 for(let i=0;i<9;i++){const a=i/9*Math.PI*2;const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.19+(i%3)*.04,0),mat(0x59604a));rock.position.set(Math.cos(a)*1.1,.08,Math.sin(a)*.8);rock.scale.y=.55;scene.add(rock)}
@@ -45,14 +46,19 @@ for(let i=0;i<3;i++){const flame=new THREE.Mesh(new THREE.ConeGeometry(.34-i*.06
 const emberCount=52,positions=new Float32Array(emberCount*3),velocities=[];
 for(let i=0;i<emberCount;i++){positions[i*3]=(Math.random()-.5)*.85;positions[i*3+1]=Math.random()*1.6+.2;positions[i*3+2]=(Math.random()-.5)*.75;velocities.push(.25+Math.random()*.65)}
 const emberGeo=new THREE.BufferGeometry();emberGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
-const embers=new THREE.Points(emberGeo,new THREE.PointsMaterial({color:0xffc16a,size:.045,transparent:true,opacity:.8,depthWrite:false}));scene.add(embers);
+const embers=new THREE.Points(emberGeo,new THREE.PointsMaterial({color:0xffa94f,size:.045,transparent:true,opacity:.82,depthWrite:false}));scene.add(embers);
+// Fumaça econômica: buffer fixo, sem alocação por quadro.
+const smokeCount=22,smokePositions=new Float32Array(smokeCount*3),smokeSpeeds=new Float32Array(smokeCount),smokePhases=new Float32Array(smokeCount);
+for(let i=0;i<smokeCount;i++){smokePositions[i*3]=(Math.random()-.5)*.38;smokePositions[i*3+1]=Math.random()*1.7+.25;smokePositions[i*3+2]=(Math.random()-.5)*.32;smokeSpeeds[i]=.18+Math.random()*.2;smokePhases[i]=Math.random()*Math.PI*2}
+const smokeGeo=new THREE.BufferGeometry();smokeGeo.setAttribute('position',new THREE.BufferAttribute(smokePositions,3));
+const smoke=new THREE.Points(smokeGeo,new THREE.PointsMaterial({color:0x84908a,size:.105,transparent:true,opacity:.16,depthWrite:false}));scene.add(smoke);
 
 const spriteLoader=new THREE.TextureLoader();spriteLoader.setCrossOrigin('anonymous');
 const sprites=[];
 function addSpritePlane(texture,frames,opts={}){
  const group=new THREE.Group();group.position.set(opts.x||0,0,opts.z||0);group.scale.setScalar(opts.scale||1);
  const map=texture.clone();map.colorSpace=THREE.SRGBColorSpace;map.magFilter=THREE.LinearFilter;map.minFilter=THREE.LinearFilter;map.generateMipmaps=false;map.needsUpdate=true;
- const material=new THREE.MeshBasicMaterial({map,transparent:true,alphaTest:.035,side:THREE.DoubleSide,depthWrite:false,toneMapped:false});
+ const material=new THREE.MeshStandardMaterial({map,transparent:true,alphaTest:.08,side:THREE.DoubleSide,depthWrite:false,roughness:.92,metalness:0,emissive:0x1b2020,emissiveIntensity:.42,toneMapped:false});
  const frame=frames[0];const height=opts.height||2.05;const aspect=frame.width/frame.height;
  const geometry=new THREE.PlaneGeometry(1,1);
  const mesh=new THREE.Mesh(geometry,material);mesh.position.z=.03;group.add(mesh);scene.add(group);
@@ -89,9 +95,11 @@ function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clien
 const clock=new THREE.Clock();
 function animate(){if(disposed)return;raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  for(const [i,f] of flames.entries()){f.scale.set(1+Math.sin(t*8+i)*.1,1+Math.sin(t*9+i*1.7)*.16,1);f.rotation.y=t*.55+i*2.1}
- fireLight.intensity=3+Math.sin(t*9)*.45+Math.sin(t*13)*.22;
+ fireLight.intensity=2.65+Math.sin(t*7.3)*.28+Math.sin(t*13.7)*.17+Math.sin(t*2.1)*.12;fireLight.position.x=Math.sin(t*5)*.045;fireLight.position.z=Math.cos(t*4.3)*.045;
+ for(const pine of pineTops){pine.group.rotation.z=Math.sin(t*.72+pine.phase)*.012;pine.group.rotation.x=Math.cos(t*.61+pine.phase)*.009}
  const p=emberGeo.attributes.position;for(let i=0;i<emberCount;i++){let y=p.getY(i)+velocities[i]*dt;if(y>2.8){y=.18+Math.random()*.25;p.setX(i,(Math.random()-.5)*.7);p.setZ(i,(Math.random()-.5)*.65)}p.setY(i,y)}p.needsUpdate=true;
- if(saelen){saelen.elapsed+=dt;if(saelen.elapsed>1/saelen.fps){saelen.elapsed=0;saelen.index=(saelen.index+1)%saelen.frames.length;saelen.setFrame(saelen.frames[saelen.index])}saelen.group.position.y=Math.sin(t*1.2+saelen.phase)*.018;saelen.group.rotation.z=Math.sin(t*.7+saelen.phase)*.012}
+ const sp=smokeGeo.attributes.position;for(let i=0;i<smokeCount;i++){const y=sp.getY(i)+smokeSpeeds[i]*dt;if(y>2.75){sp.setXYZ(i,(Math.random()-.5)*.28,.35,(Math.random()-.5)*.25)}else{sp.setY(i,y);sp.setX(i,sp.getX(i)+Math.sin(t*.8+smokePhases[i])*.0018);sp.setZ(i,sp.getZ(i)+Math.cos(t*.7+smokePhases[i])*.0015)}}sp.needsUpdate=true;
+ if(saelen){saelen.elapsed+=dt;if(saelen.elapsed>1/saelen.fps){saelen.elapsed=0;saelen.index=(saelen.index+1)%saelen.frames.length;saelen.setFrame(saelen.frames[saelen.index])}saelen.group.position.y=Math.sin(t*1.2+saelen.phase)*.018;saelen.mesh.scale.y=(saelen.mesh.scale.y>0?1:1)*(1+Math.sin(t*2.2)*.008);saelen.group.rotation.z=Math.sin(t*.7+saelen.phase)*.012}
  renderer.render(scene,camera)}
 window.addEventListener('resize',resize,{passive:true});window.addEventListener('pagehide',cleanup,{once:true});
 function cleanup(){if(disposed)return;disposed=true;if(dialogueTimer)window.clearInterval(dialogueTimer);if(dialogueRequest)dialogueRequest.abort();cancelAnimationFrame(raf);window.removeEventListener('resize',resize);for(const s of sprites)s.dispose();renderer.dispose()}
