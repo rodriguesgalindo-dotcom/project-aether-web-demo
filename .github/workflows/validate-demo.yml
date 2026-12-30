@@ -22,8 +22,8 @@ jobs:
           node scripts/validate-demo.mjs
       - name: Validate campfire scene fallback and module syntax
         run: |
-          node --input-type=module --check < progresso/campfire.js
-          node --input-type=module -e "import { readFileSync } from 'node:fs'; const html = readFileSync('progresso/index.html', 'utf8'); const js = readFileSync('progresso/campfire.js', 'utf8'); for (const token of ['campfire-fallback', 'fallback-fire', 'aether-campfire-webgl']) if (!html.includes(token)) throw new Error('Campfire fallback missing: ' + token); if (!js.includes('alpha:true') || !js.includes("map.validation?.pivots!=='validated_by_visual_foot_contact_review'")) throw new Error('Campfire renderer must remain transparent and require validated Saelen pivots'); if (js.includes('createSeatedPlayer') || js.includes('loadSequence(appearance')) throw new Error('Unvalidated player sprites must not be rendered at the campfire'); if (!js.includes("frameFor(map,'unarmed','S')")) throw new Error('The campfire must use Saelen\'s approved directional frames'); console.log('Campfire fallback and Saelen-only validated sprite policy verified.');"
+          node --check progresso/campfire.js
+          node scripts/validate-campfire.mjs
       - name: Install isolated HumanoidRig test dependencies
         run: npm install --no-save --no-package-lock three tsx typescript @types/three @types/node
       - name: Type-check canonical HumanoidRig modules
