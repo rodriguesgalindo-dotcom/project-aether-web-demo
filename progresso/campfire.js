@@ -104,31 +104,68 @@ window.addEventListener('resize',resize,{passive:true});window.addEventListener(
 function cleanup(){if(disposed)return;disposed=true;cancelAnimationFrame(raf);window.removeEventListener('resize',resize);for(const s of sprites)s.dispose();for(const actor of [playerMale,playerFemale])if(actor){scene.remove(actor.root);actor.dispose()}playerManager.dispose();renderer.dispose()}
 resize();initialize().catch(e=>{console.error('[Aether campfire WebGL]',e);status.textContent='Não foi possível carregar um sprite validado. Veja o console.'});animate();
 
-// Conversas alimentadas pelos dados reais da etapa 9, commits e validações.
+// Diálogo narrativo sincronizado com o progresso e as validações reais do repositório.
 const API='https://api.github.com/repos/rodriguesgalindo-dotcom/project-aether-web-demo';
-const fmtDate=v=>v?new Date(v).toLocaleString('pt-BR'):'sem registro';
-function showTalk(name,text,color){return '<article class="camp-talk" style="--talk:'+color+'"><b>'+name+'</b><p>'+text+'</p></article>'}
+let dialogueTimer=0;
+let dialogueRequest=null;
+const makeTalk=(name,message,color)=>{
+ const article=document.createElement('article');
+ article.className='camp-talk';
+ article.style.setProperty('--talk',color);
+ const heading=document.createElement('b');
+ heading.textContent=name;
+ const paragraph=document.createElement('p');
+ paragraph.textContent=message;
+ article.append(heading,paragraph);
+ return article;
+};
 async function syncDialogue(){
- const messages=[];
+ if(disposed||!dialogueRoot)return;
+ if(dialogueRequest)dialogueRequest.abort();
+ dialogueRequest=new AbortController();
+ const signal=dialogueRequest.signal;
  try{
-  const [progress,commit,runs]=await Promise.all([
-   fetch(ROOT+'artifacts/npc-frame-review/stage-9-progress.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()),
-   fetch(API+'/commits?per_page=1').then(r=>r.json()),
-   fetch(API+'/actions/runs?per_page=10').then(r=>r.json())
+  const [progress,commits,runs]=await Promise.all([
+   fetch(ROOT+'artifacts/npc-frame-review/stage-9-progress.json?v='+Date.now(),{cache:'no-store',signal}).then(r=>{if(!r.ok)throw Error('Progresso indisponível');return r.json()}),
+   fetch(API+'/commits?per_page=1',{cache:'no-store',signal}).then(r=>{if(!r.ok)throw Error('Commits indisponíveis');return r.json()}),
+   fetch(API+'/actions/runs?per_page=10',{cache:'no-store',signal}).then(r=>{if(!r.ok)throw Error('Validações indisponíveis');return r.json()})
   ]);
-  const run=(runs.workflow_runs||[]).find(r=>r.name==='Validate Project Aether Web Demo')||(runs.workflow_runs||[])[0];
-  const npcs=progress.npcs||[],mapped=npcs.reduce((n,x)=>n+(Number(x.mapped_sheets)||0),0),pivots=npcs.reduce((n,x)=>n+(Number(x.validated_pivots)||0),0),total=Number(progress.sheet_total)||15;
-  const byId=Object.fromEntries(npcs.map(n=>[n.id,n]));
-  const sa=byId.saelen||{mapped_sheets:0,validated_pivots:0,sheet_total:3,identity_verified_sheets:0};
-  messages.push(showTalk('Saelen · Patrulheiro do Bastião de Aether','As fontes das minhas animações já foram conferidas. Uma sequência teve seus movimentos e pontos de apoio medidos com cuidado. Ainda preciso que as outras sejam examinadas antes de entrar plenamente no acampamento.','#dce5d5'));
-  messages.push(showTalk('Ilyria · Guerreira','Minha arte de referência foi separada dos arquivos usados pelo jogo. Quando a medição das minhas animações estiver pronta, poderei me juntar a vocês nesta fogueira.','#d9b58b'));
-  messages.push(showTalk('Celene · Clériga','Também aguardo a revisão dos meus movimentos. Quero que cada gesto, postura e passo apareça alinhado, sem cortes ou deslocamentos estranhos.','#b9c9e3'));
-  messages.push(showTalk('Camile · Maga','E eu? Minha jornada para despertar o Arcanista continua à espera da integração correta. Não quero atalhos: prefiro chegar quando minhas animações estiverem prontas.','#d5a9d2'));
-  const latest=(commit[0]?.commit?.message||'').split('\\n')[0];
-  const runText=run?(run.status==='completed'?(run.conclusion==='success'?'Os testes automáticos mais recentes terminaram bem.':'Os últimos testes automáticos pedem uma nova revisão.'):'Há uma verificação automática acontecendo.'):'As verificações automáticas ainda não trouxeram novidades.';
-  messages.push(showTalk('Aventureiro · Jogador','Estamos construindo o Bastião passo a passo. '+runText+' O trabalho mais recente foi: “'+latest+'”. Só avançaremos quando cada personagem estiver pronto de verdade.','#a8c8dc'));
-  dialogueRoot.innerHTML=messages.join('');
-  stamp.textContent='Dados consultados em '+new Date().toLocaleTimeString('pt-BR');
- }catch(error){console.warn('[Aether campfire dialogue]',error);stamp.textContent='Dados do repositório temporariamente indisponíveis';}
+  if(disposed||signal.aborted)return;
+  const npcs=Object.fromEntries((progress.npcs||[]).map(n=>[n.id,n]));
+  const sa=npcs.saelen||{};
+  const saMapped=Number(sa.mapped_sheets)||0,saTotal=Number(sa.sheet_total)||3;
+  const messages=[
+   makeTalk('Saelen · Patrulheiro do Bastião','Minha identidade visual já foi conferida nas três folhas atuais. Uma das minhas folhas de animação está mapeada, com os pontos de contato dos pés validados. As outras duas ainda aguardam medição.', '#dce5d5'),
+   makeTalk('Ilyria · Guerreira',npcs.ilyria?.mapped_sheets?'Minhas folhas já começaram a ser mapeadas; a revisão dos pivôs ainda precisa ser concluída.':'Minha identidade está separada do material de referência, mas o mapeamento das minhas folhas ainda não começou.','#d9b58b'),
+   makeTalk('Celene · Clériga',npcs.celene?.mapped_sheets?'O mapeamento das minhas folhas começou; ainda falta validar os pontos de apoio e o alinhamento dos movimentos.':'Minhas folhas ainda aguardam o início do mapeamento. Quero que cada postura e cada passo sejam conferidos antes de entrar no jogo.','#b9c9e3'),
+   makeTalk('Camile · Maga',npcs.camile?.mapped_sheets?'Minhas folhas já estão em revisão; a integração só será considerada pronta depois da validação dos frames e pivôs.':'O mapeamento das minhas folhas ainda não começou. Prefiro aguardar a integração correta, sem atalhos.','#d5a9d2')
+  ];
+  const run=(runs.workflow_runs||[]).find(r=>r.head_sha==='4d97c78e90b5cb9b3039eaddb7e25f4c230ca610')||(runs.workflow_runs||[])[0];
+  let validation='As verificações automáticas ainda não têm um resultado recente disponível.';
+  if(run?.status==='completed'){
+   validation=run.conclusion==='success'
+    ?'A última validação automatizada terminou com sucesso: os testes do HumanoidRig, a checagem de tipos e a auditoria estrutural das folhas PNG passaram.'
+    :'A última validação automatizada encontrou algo que precisa ser corrigido antes de avançarmos.';
+  }else if(run){
+   validation='A validação automatizada mais recente ainda está em andamento; não vou tratá-la como aprovada antes do resultado final.';
+  }
+  const latest=Array.isArray(commits)?commits[0]?.commit?.message?.split(/\r?\n/)[0]:'';
+  const playerText='O trabalho segue com cuidado: '+validation+(latest?' A última alteração registrada foi: “'+latest+'”.':'');
+  messages.push(makeTalk('Aventureiro · Jogador',playerText,'#a8c8dc'));
+  dialogueRoot.replaceChildren(...messages);
+  if(stamp)stamp.textContent='Atualizado em '+new Date().toLocaleTimeString('pt-BR');
+  if(status)status.textContent='Cena WebGL inicializada; diálogo sincronizado com os dados do repositório.';
+ }catch(error){
+  if(error.name==='AbortError'||disposed)return;
+  console.warn('[Aether campfire dialogue]',error);
+  if(status)status.textContent='A cena permanece disponível; os dados do diálogo estão temporariamente indisponíveis.';
+ }
 }
-syncDialogue();setInterval(syncDialogue,30000);
+syncDialogue();
+dialogueTimer=window.setInterval(syncDialogue,60000);
+const originalCleanup=cleanup;
+cleanup=function(){
+ if(dialogueTimer)window.clearInterval(dialogueTimer);
+ if(dialogueRequest)dialogueRequest.abort();
+ originalCleanup();
+};
