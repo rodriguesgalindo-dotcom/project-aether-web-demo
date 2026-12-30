@@ -132,8 +132,14 @@ async function syncDialogue(){
   ]);
   if(disposed||signal.aborted)return;
   const npcs=Object.fromEntries((progress.npcs||[]).map(n=>[n.id,n]));
+  const saelen=npcs.saelen||{};
+  const saelenMapped=Number(saelen.mapped_sheets)||0;
+  const saelenTotal=Number(saelen.sheet_total)||3;
+  const saelenPivots=Number(saelen.validated_pivots)||0;
+  const saelenIdentity=Number(saelen.identity_verified_sheets)||0;
+  const saelenText='Minha identidade visual foi conferida em '+saelenIdentity+' das '+saelenTotal+' folhas atuais. Tenho '+saelenMapped+' de '+saelenTotal+' folhas de animação mapeadas e '+saelenPivots+' pivôs validados. Ainda há trabalho antes de minha integração completa.';
   const messages=[
-   makeTalk('Saelen · Patrulheiro do Bastião','Minha identidade visual já foi conferida nas três folhas atuais. Uma das minhas folhas de animação está mapeada, com os pontos de contato dos pés validados. As outras duas ainda aguardam medição.', '#dce5d5'),
+   makeTalk('Saelen · Patrulheiro do Bastião',saelenText, '#dce5d5'),
    makeTalk('Ilyria · Guerreira',npcs.ilyria?.mapped_sheets?'Minhas folhas já começaram a ser mapeadas; a revisão dos pivôs ainda precisa ser concluída.':'Minha identidade está separada do material de referência, mas o mapeamento das minhas folhas ainda não começou.','#d9b58b'),
    makeTalk('Celene · Clériga',npcs.celene?.mapped_sheets?'O mapeamento das minhas folhas começou; ainda falta validar os pontos de apoio e o alinhamento dos movimentos.':'Minhas folhas ainda aguardam o início do mapeamento. Quero que cada postura e cada passo sejam conferidos antes de entrar no jogo.','#b9c9e3'),
    makeTalk('Camile · Maga',npcs.camile?.mapped_sheets?'Minhas folhas já estão em revisão; a integração só será considerada pronta depois da validação dos frames e pivôs.':'O mapeamento das minhas folhas ainda não começou. Prefiro aguardar a integração correta, sem atalhos.','#d5a9d2')
