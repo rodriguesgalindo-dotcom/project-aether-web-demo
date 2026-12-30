@@ -11,8 +11,8 @@
       "name": "Saelen",
       "sheet_total": 3,
       "mapped_sheets": 1,
-      "validated_pivots": 0,
-      "status": "mapping_in_progress",
+      "validated_pivots": 1,
+      "status": "one_sheet_mapped_and_pivots_validated",
       "identity_verified_sheets": 3
     },
     {
@@ -52,8 +52,8 @@
     "sheet_id": "directional_movement_atlas",
     "frame_count": 96,
     "frame_rectangles": "mapped_and_visual_reviewed",
-    "pivots": "candidate_only_pending_foot_contact_validation",
+    "pivots": "validated_by_visual_foot_contact_review",
     "mapping_file": "assets/sprites/characters/npc_frame_maps/current/saelen_directional_movement_atlas.json",
-    "commit": "bee348a0b0d76db1b9ef51fe858c851ddf592480"
+    "commit": "91a87ab2643567efb4239e45106cc5116f350981"
   }
 }
