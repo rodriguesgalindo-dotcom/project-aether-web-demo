@@ -1,0 +1,1816 @@
+{
+  "schema": "project-aether.humanoid-static-skin-manifest",
+  "version": 1,
+  "generatedFrom": "NPC_SKIN_AUDIT_2026-12-30",
+  "purpose": "candidate cell rectangles and manual-review workflow; not runtime-ready",
+  "rules": {
+    "originals": "never crop, overwrite, recolor, or erase embedded equipment in source PNGs",
+    "adjustmentBase": "prefer weapon-free character art; when unavailable, keep source unchanged and block final base approval",
+    "pivots": "Bottom-Center at actual foot contact, recorded per cell after visual review",
+    "directionMapping": "must be assigned by visual inspection; never infer from slot number",
+    "accessories": "integrate as independent animated attachments with their own pivots, depth layers, and occlusion tests",
+    "rigCompatibility": "4x2 static appearance atlas must use a dedicated adapter; never pass directly to the 8x6 animation contract"
+  },
+  "assets": [
+    {
+      "id": "camile_pyraeth",
+      "source": "assets/sprites/skins/humanoids/npcs/camile_pyraeth/camile_skin_humanoidrig.png",
+      "sourcePreservation": "immutable",
+      "image": {
+        "width": 1344,
+        "height": 756,
+        "format": "PNG",
+        "colorMode": "RGBA"
+      },
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "cellWidth": 336,
+        "cellHeight": 378,
+        "coordinateOrigin": "top-left",
+        "cellOrder": "row-major-candidate",
+        "approval": "candidate_only"
+      },
+      "cells": [
+        {
+          "slot": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 1,
+          "rect": {
+            "x": 336,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 2,
+          "rect": {
+            "x": 672,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 3,
+          "rect": {
+            "x": 1008,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 4,
+          "rect": {
+            "x": 0,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 5,
+          "rect": {
+            "x": 336,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 6,
+          "rect": {
+            "x": 672,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 7,
+          "rect": {
+            "x": 1008,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        }
+      ],
+      "baseSkin": {
+        "weaponFreeVariant": null,
+        "approval": "blocked_until_weapon_free_source_or_layer_separation"
+      },
+      "accessories": {
+        "review": "accessories_not_yet_audited; do_not_assume_weapon_free"
+      },
+      "integration": {
+        "humanoidRig": "not_approved",
+        "reason": "static 4x2 appearance atlas is not the animated 8x6 contract"
+      }
+    },
+    {
+      "id": "celene_lumenvyr",
+      "source": "assets/sprites/skins/humanoids/npcs/celene_lumenvyr/celene_skin_humanoidrig.png",
+      "sourcePreservation": "immutable",
+      "image": {
+        "width": 1344,
+        "height": 756,
+        "format": "PNG",
+        "colorMode": "RGBA"
+      },
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "cellWidth": 336,
+        "cellHeight": 378,
+        "coordinateOrigin": "top-left",
+        "cellOrder": "row-major-candidate",
+        "approval": "candidate_only"
+      },
+      "cells": [
+        {
+          "slot": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 1,
+          "rect": {
+            "x": 336,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 2,
+          "rect": {
+            "x": 672,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 3,
+          "rect": {
+            "x": 1008,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 4,
+          "rect": {
+            "x": 0,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 5,
+          "rect": {
+            "x": 336,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 6,
+          "rect": {
+            "x": 672,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 7,
+          "rect": {
+            "x": 1008,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        }
+      ],
+      "baseSkin": {
+        "weaponFreeVariant": null,
+        "approval": "blocked_until_weapon_free_source_or_layer_separation"
+      },
+      "accessories": {
+        "review": "accessories_not_yet_audited; do_not_assume_weapon_free"
+      },
+      "integration": {
+        "humanoidRig": "not_approved",
+        "reason": "static 4x2 appearance atlas is not the animated 8x6 contract"
+      }
+    },
+    {
+      "id": "dame_ysoria_kest",
+      "source": "assets/sprites/skins/humanoids/npcs/dame_ysoria_kest/ysoria_kest_skin_humanoidrig.png",
+      "sourcePreservation": "immutable",
+      "image": {
+        "width": 1344,
+        "height": 756,
+        "format": "PNG",
+        "colorMode": "RGBA"
+      },
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "cellWidth": 336,
+        "cellHeight": 378,
+        "coordinateOrigin": "top-left",
+        "cellOrder": "row-major-candidate",
+        "approval": "candidate_only"
+      },
+      "cells": [
+        {
+          "slot": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 1,
+          "rect": {
+            "x": 336,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 2,
+          "rect": {
+            "x": 672,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 3,
+          "rect": {
+            "x": 1008,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 4,
+          "rect": {
+            "x": 0,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 5,
+          "rect": {
+            "x": 336,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 6,
+          "rect": {
+            "x": 672,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 7,
+          "rect": {
+            "x": 1008,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        }
+      ],
+      "baseSkin": {
+        "weaponFreeVariant": null,
+        "approval": "blocked_until_weapon_free_source_or_layer_separation"
+      },
+      "accessories": {
+        "review": "accessories_not_yet_audited; do_not_assume_weapon_free"
+      },
+      "integration": {
+        "humanoidRig": "not_approved",
+        "reason": "static 4x2 appearance atlas is not the animated 8x6 contract"
+      }
+    },
+    {
+      "id": "eryndor_veylith",
+      "source": "assets/sprites/skins/humanoids/npcs/eryndor_veylith/eryndor_veylith_skin.png",
+      "sourcePreservation": "immutable",
+      "image": {
+        "width": 1344,
+        "height": 756,
+        "format": "PNG",
+        "colorMode": "RGBA"
+      },
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "cellWidth": 336,
+        "cellHeight": 378,
+        "coordinateOrigin": "top-left",
+        "cellOrder": "row-major-candidate",
+        "approval": "candidate_only"
+      },
+      "cells": [
+        {
+          "slot": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 1,
+          "rect": {
+            "x": 336,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 2,
+          "rect": {
+            "x": 672,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 3,
+          "rect": {
+            "x": 1008,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 4,
+          "rect": {
+            "x": 0,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 5,
+          "rect": {
+            "x": 336,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 6,
+          "rect": {
+            "x": 672,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 7,
+          "rect": {
+            "x": 1008,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        }
+      ],
+      "baseSkin": {
+        "weaponFreeVariant": null,
+        "approval": "blocked_until_weapon_free_source_or_layer_separation"
+      },
+      "accessories": {
+        "embeddedInSource": "staff",
+        "adjustmentPolicy": "do_not_use_as_final_base; obtain weapon-free character source or separate layers",
+        "finalIntegration": {
+          "object": "staff",
+          "pivot": "pending",
+          "depthOcclusion": "special_review_required"
+        }
+      },
+      "integration": {
+        "humanoidRig": "not_approved",
+        "reason": "static 4x2 appearance atlas is not the animated 8x6 contract"
+      }
+    },
+    {
+      "id": "faelen_aegisvale",
+      "source": "assets/sprites/skins/humanoids/npcs/faelen_aegisvale/faelen_skin_humanoidrig.png",
+      "sourcePreservation": "immutable",
+      "image": {
+        "width": 1344,
+        "height": 756,
+        "format": "PNG",
+        "colorMode": "RGBA"
+      },
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "cellWidth": 336,
+        "cellHeight": 378,
+        "coordinateOrigin": "top-left",
+        "cellOrder": "row-major-candidate",
+        "approval": "candidate_only"
+      },
+      "cells": [
+        {
+          "slot": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 1,
+          "rect": {
+            "x": 336,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 2,
+          "rect": {
+            "x": 672,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 3,
+          "rect": {
+            "x": 1008,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 4,
+          "rect": {
+            "x": 0,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 5,
+          "rect": {
+            "x": 336,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 6,
+          "rect": {
+            "x": 672,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 7,
+          "rect": {
+            "x": 1008,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        }
+      ],
+      "baseSkin": {
+        "weaponFreeVariant": null,
+        "approval": "blocked_until_weapon_free_source_or_layer_separation"
+      },
+      "accessories": {
+        "review": "accessories_not_yet_audited; do_not_assume_weapon_free"
+      },
+      "integration": {
+        "humanoidRig": "not_approved",
+        "reason": "static 4x2 appearance atlas is not the animated 8x6 contract"
+      }
+    },
+    {
+      "id": "ilyria_aethervale",
+      "source": "assets/sprites/skins/humanoids/npcs/ilyria_aethervale/ilyria_skin_humanoidrig.png",
+      "sourcePreservation": "immutable",
+      "image": {
+        "width": 1344,
+        "height": 756,
+        "format": "PNG",
+        "colorMode": "RGBA"
+      },
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "cellWidth": 336,
+        "cellHeight": 378,
+        "coordinateOrigin": "top-left",
+        "cellOrder": "row-major-candidate",
+        "approval": "candidate_only"
+      },
+      "cells": [
+        {
+          "slot": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 1,
+          "rect": {
+            "x": 336,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 2,
+          "rect": {
+            "x": 672,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 3,
+          "rect": {
+            "x": 1008,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 4,
+          "rect": {
+            "x": 0,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 5,
+          "rect": {
+            "x": 336,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 6,
+          "rect": {
+            "x": 672,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 7,
+          "rect": {
+            "x": 1008,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        }
+      ],
+      "baseSkin": {
+        "weaponFreeVariant": null,
+        "approval": "blocked_until_weapon_free_source_or_layer_separation"
+      },
+      "accessories": {
+        "embeddedInSource": [
+          "sword",
+          "shield"
+        ],
+        "adjustmentPolicy": "do_not_use_as_final_base; obtain weapon-free character source or separate layers",
+        "finalIntegration": {
+          "objects": [
+            "sword",
+            "shield"
+          ],
+          "pivots": "pending",
+          "cellBounds": "special_review_required",
+          "depthOcclusion": "pending"
+        }
+      },
+      "integration": {
+        "humanoidRig": "not_approved",
+        "reason": "static 4x2 appearance atlas is not the animated 8x6 contract"
+      }
+    },
+    {
+      "id": "maelis_dorn",
+      "source": "assets/sprites/skins/humanoids/npcs/maelis_dorn/maelis_dorn_skin_humanoidrig.png",
+      "sourcePreservation": "immutable",
+      "image": {
+        "width": 1344,
+        "height": 756,
+        "format": "PNG",
+        "colorMode": "RGBA"
+      },
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "cellWidth": 336,
+        "cellHeight": 378,
+        "coordinateOrigin": "top-left",
+        "cellOrder": "row-major-candidate",
+        "approval": "candidate_only"
+      },
+      "cells": [
+        {
+          "slot": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 1,
+          "rect": {
+            "x": 336,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 2,
+          "rect": {
+            "x": 672,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 3,
+          "rect": {
+            "x": 1008,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 4,
+          "rect": {
+            "x": 0,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 5,
+          "rect": {
+            "x": 336,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 6,
+          "rect": {
+            "x": 672,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 7,
+          "rect": {
+            "x": 1008,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        }
+      ],
+      "baseSkin": {
+        "weaponFreeVariant": null,
+        "approval": "blocked_until_weapon_free_source_or_layer_separation"
+      },
+      "accessories": {
+        "review": "accessories_not_yet_audited; do_not_assume_weapon_free"
+      },
+      "integration": {
+        "humanoidRig": "not_approved",
+        "reason": "static 4x2 appearance atlas is not the animated 8x6 contract"
+      }
+    },
+    {
+      "id": "maerith_thalvyr",
+      "source": "assets/sprites/skins/humanoids/npcs/maerith_thalvyr/maerith_thalvyr_skin.png",
+      "sourcePreservation": "immutable",
+      "image": {
+        "width": 1344,
+        "height": 756,
+        "format": "PNG",
+        "colorMode": "RGBA"
+      },
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "cellWidth": 336,
+        "cellHeight": 378,
+        "coordinateOrigin": "top-left",
+        "cellOrder": "row-major-candidate",
+        "approval": "candidate_only"
+      },
+      "cells": [
+        {
+          "slot": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 1,
+          "rect": {
+            "x": 336,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 2,
+          "rect": {
+            "x": 672,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 3,
+          "rect": {
+            "x": 1008,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 4,
+          "rect": {
+            "x": 0,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 5,
+          "rect": {
+            "x": 336,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 6,
+          "rect": {
+            "x": 672,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 7,
+          "rect": {
+            "x": 1008,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        }
+      ],
+      "baseSkin": {
+        "weaponFreeVariant": null,
+        "approval": "blocked_until_weapon_free_source_or_layer_separation"
+      },
+      "accessories": {
+        "review": "accessories_not_yet_audited; do_not_assume_weapon_free"
+      },
+      "integration": {
+        "humanoidRig": "not_approved",
+        "reason": "static 4x2 appearance atlas is not the animated 8x6 contract"
+      }
+    },
+    {
+      "id": "nym_ardel",
+      "source": "assets/sprites/skins/humanoids/npcs/nym_ardel/nym_ardel_skin_humanoidrig.png",
+      "sourcePreservation": "immutable",
+      "image": {
+        "width": 1344,
+        "height": 756,
+        "format": "PNG",
+        "colorMode": "RGBA"
+      },
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "cellWidth": 336,
+        "cellHeight": 378,
+        "coordinateOrigin": "top-left",
+        "cellOrder": "row-major-candidate",
+        "approval": "candidate_only"
+      },
+      "cells": [
+        {
+          "slot": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 1,
+          "rect": {
+            "x": 336,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 2,
+          "rect": {
+            "x": 672,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 3,
+          "rect": {
+            "x": 1008,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 4,
+          "rect": {
+            "x": 0,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 5,
+          "rect": {
+            "x": 336,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 6,
+          "rect": {
+            "x": 672,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 7,
+          "rect": {
+            "x": 1008,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        }
+      ],
+      "baseSkin": {
+        "weaponFreeVariant": null,
+        "approval": "blocked_until_weapon_free_source_or_layer_separation"
+      },
+      "accessories": {
+        "review": "accessories_not_yet_audited; do_not_assume_weapon_free"
+      },
+      "integration": {
+        "humanoidRig": "not_approved",
+        "reason": "static 4x2 appearance atlas is not the animated 8x6 contract"
+      }
+    },
+    {
+      "id": "othmar_vale",
+      "source": "assets/sprites/skins/humanoids/npcs/othmar_vale/othmar_vale_skin_humanoidrig.png",
+      "sourcePreservation": "immutable",
+      "image": {
+        "width": 1408,
+        "height": 704,
+        "format": "PNG",
+        "colorMode": "RGBA"
+      },
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "cellWidth": 352,
+        "cellHeight": 352,
+        "coordinateOrigin": "top-left",
+        "cellOrder": "row-major-candidate",
+        "approval": "candidate_only"
+      },
+      "cells": [
+        {
+          "slot": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 352,
+            "height": 352
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 1,
+          "rect": {
+            "x": 352,
+            "y": 0,
+            "width": 352,
+            "height": 352
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 2,
+          "rect": {
+            "x": 704,
+            "y": 0,
+            "width": 352,
+            "height": 352
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 3,
+          "rect": {
+            "x": 1056,
+            "y": 0,
+            "width": 352,
+            "height": 352
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 4,
+          "rect": {
+            "x": 0,
+            "y": 352,
+            "width": 352,
+            "height": 352
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 5,
+          "rect": {
+            "x": 352,
+            "y": 352,
+            "width": 352,
+            "height": 352
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 6,
+          "rect": {
+            "x": 704,
+            "y": 352,
+            "width": 352,
+            "height": 352
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 7,
+          "rect": {
+            "x": 1056,
+            "y": 352,
+            "width": 352,
+            "height": 352
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        }
+      ],
+      "baseSkin": {
+        "weaponFreeVariant": null,
+        "approval": "blocked_until_weapon_free_source_or_layer_separation"
+      },
+      "accessories": {
+        "review": "accessories_not_yet_audited; do_not_assume_weapon_free"
+      },
+      "integration": {
+        "humanoidRig": "not_approved",
+        "reason": "static 4x2 appearance atlas is not the animated 8x6 contract"
+      }
+    },
+    {
+      "id": "rurik_vhal",
+      "source": "assets/sprites/skins/humanoids/npcs/rurik_vhal/rurik_vhal_skin_humanoidrig.png",
+      "sourcePreservation": "immutable",
+      "image": {
+        "width": 1344,
+        "height": 756,
+        "format": "PNG",
+        "colorMode": "RGBA"
+      },
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "cellWidth": 336,
+        "cellHeight": 378,
+        "coordinateOrigin": "top-left",
+        "cellOrder": "row-major-candidate",
+        "approval": "candidate_only"
+      },
+      "cells": [
+        {
+          "slot": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 1,
+          "rect": {
+            "x": 336,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 2,
+          "rect": {
+            "x": 672,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 3,
+          "rect": {
+            "x": 1008,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 4,
+          "rect": {
+            "x": 0,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 5,
+          "rect": {
+            "x": 336,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 6,
+          "rect": {
+            "x": 672,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 7,
+          "rect": {
+            "x": 1008,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        }
+      ],
+      "baseSkin": {
+        "weaponFreeVariant": null,
+        "approval": "blocked_until_weapon_free_source_or_layer_separation"
+      },
+      "accessories": {
+        "review": "accessories_not_yet_audited; do_not_assume_weapon_free"
+      },
+      "integration": {
+        "humanoidRig": "not_approved",
+        "reason": "static 4x2 appearance atlas is not the animated 8x6 contract"
+      }
+    },
+    {
+      "id": "saelen_veyrath",
+      "source": "assets/sprites/skins/humanoids/npcs/saelen_veyrath/saelen_skin_humanoidrig.png",
+      "sourcePreservation": "immutable",
+      "image": {
+        "width": 1344,
+        "height": 756,
+        "format": "PNG",
+        "colorMode": "RGBA"
+      },
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "cellWidth": 336,
+        "cellHeight": 378,
+        "coordinateOrigin": "top-left",
+        "cellOrder": "row-major-candidate",
+        "approval": "candidate_only"
+      },
+      "cells": [
+        {
+          "slot": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 1,
+          "rect": {
+            "x": 336,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 2,
+          "rect": {
+            "x": 672,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 3,
+          "rect": {
+            "x": 1008,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 4,
+          "rect": {
+            "x": 0,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 5,
+          "rect": {
+            "x": 336,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 6,
+          "rect": {
+            "x": 672,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 7,
+          "rect": {
+            "x": 1008,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        }
+      ],
+      "baseSkin": {
+        "weaponFreeVariant": null,
+        "approval": "blocked_until_weapon_free_source_or_layer_separation"
+      },
+      "accessories": {
+        "review": "accessories_not_yet_audited; do_not_assume_weapon_free"
+      },
+      "integration": {
+        "humanoidRig": "not_approved",
+        "reason": "static 4x2 appearance atlas is not the animated 8x6 contract"
+      }
+    },
+    {
+      "id": "taren_voss",
+      "source": "assets/sprites/skins/humanoids/npcs/taren_voss/taren_voss_skin_humanoidrig.png",
+      "sourcePreservation": "immutable",
+      "image": {
+        "width": 1344,
+        "height": 756,
+        "format": "PNG",
+        "colorMode": "RGBA"
+      },
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "cellWidth": 336,
+        "cellHeight": 378,
+        "coordinateOrigin": "top-left",
+        "cellOrder": "row-major-candidate",
+        "approval": "candidate_only"
+      },
+      "cells": [
+        {
+          "slot": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 1,
+          "rect": {
+            "x": 336,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 2,
+          "rect": {
+            "x": 672,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 3,
+          "rect": {
+            "x": 1008,
+            "y": 0,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 4,
+          "rect": {
+            "x": 0,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 5,
+          "rect": {
+            "x": 336,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 6,
+          "rect": {
+            "x": 672,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        },
+        {
+          "slot": 7,
+          "rect": {
+            "x": 1008,
+            "y": 378,
+            "width": 336,
+            "height": 378
+          },
+          "direction": null,
+          "footPivot": null,
+          "visibleBounds": null,
+          "review": "pending_manual_review"
+        }
+      ],
+      "baseSkin": {
+        "weaponFreeVariant": null,
+        "approval": "blocked_until_weapon_free_source_or_layer_separation"
+      },
+      "accessories": {
+        "review": "accessories_not_yet_audited; do_not_assume_weapon_free"
+      },
+      "integration": {
+        "humanoidRig": "not_approved",
+        "reason": "static 4x2 appearance atlas is not the animated 8x6 contract"
+      }
+    }
+  ]
+}
