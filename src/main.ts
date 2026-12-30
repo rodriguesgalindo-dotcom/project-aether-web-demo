@@ -35,6 +35,7 @@ scene.add(floor);
 const loader = new THREE.TextureLoader();
 const clock = new THREE.Clock();
 const rigs: HumanoidRig[] = [];
+let sourceTexture: THREE.Texture | null = null;
 let animationFrame = 0;
 let disposed = false;
 
@@ -73,7 +74,9 @@ function cleanup(): void {
   for (const rig of rigs) rig.dispose();
   rigs.length = 0;
 
-  // A textura original pertence ao loader; cada rig descarta apenas seu clone.
+  // Os rigs descartam seus clones; aqui liberamos a textura-fonte do loader.
+  sourceTexture?.dispose();
+  sourceTexture = null;
   renderer.dispose();
   renderer.domElement.remove();
 }
@@ -89,6 +92,7 @@ loader.load(
       return;
     }
 
+    sourceTexture = baseSheet;
     baseSheet.colorSpace = THREE.SRGBColorSpace;
     baseSheet.magFilter = THREE.NearestFilter;
     baseSheet.minFilter = THREE.NearestFilter;
