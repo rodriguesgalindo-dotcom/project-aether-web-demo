@@ -38,10 +38,10 @@ jobs:
         run: python3 tools/asset_pipeline/audit_npc_source_art.py
       - name: Inventory source art archives without changing originals
         run: python3 tools/asset_pipeline/inspect_source_archives.py
-      - name: Install Pillow for NPC skin pixel audit
-        run: python3 -m pip install --disable-pip-version-check Pillow
       - name: Audit all 13 uploaded NPC HumanoidRig skins (pixel alpha and 4x2 candidates)
-        run: python3 tools/asset_pipeline/audit_npc_humanoid_skins.py
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow
+          python3 tools/asset_pipeline/audit_npc_humanoid_skins.py
       - name: Build review artifacts from current approved NPC sheets only (read-only)
         run: |
           python3 -m pip install --disable-pip-version-check Pillow
