@@ -23,9 +23,9 @@ Todos os 13 arquivos possuem transparência real por pixel; o quadriculado visto
 | Camile | `camile_skin_humanoidrig.png` | 1344×756 | 75,06% | Oito vistas legíveis; roupa e capuz preservados. |
 | Celene | `celene_skin_humanoidrig.png` | 1344×756 | 77,98% | Oito vistas legíveis; vestimenta clerical preservada. |
 | Ysoria | `ysoria_kest_skin_humanoidrig.png` | 1344×756 | 81,90% | Oito vistas legíveis; armadura e silhueta consistentes. |
-| Eryndor | `eryndor_veylith_skin.png` | 1344×756 | 73,63% | Oito vistas legíveis; cajado tem extensão visual própria e exige atenção ao recorte/oclusão. |
+| Eryndor | `eryndor_veylith_skin.png` | 1344×756 | 73,63% | Oito vistas legíveis; cajado exige atenção especial à oclusão. Na etapa de ajuste, priorizar uma skin-base sem cajado equipado; integrar o cajado como adereço separado na versão animada final. |
 | Faelen | `faelen_skin_humanoidrig.png` | 1344×756 | 78,83% | Oito vistas legíveis; armadura pesada preservada. |
-| Ilyria | `ilyria_skin_humanoidrig.png` | 1344×756 | 78,41% | Oito vistas legíveis; espada e escudo próximos dos limites de algumas células, mas visíveis no preview. |
+| Ilyria | `ilyria_skin_humanoidrig.png` | 1344×756 | 78,41% | Oito vistas legíveis; espada e escudo aproximam-se dos limites de algumas células. Na etapa de ajuste, priorizar uma skin-base sem armas equipadas; integrar espada e escudo como adereços separados na versão animada final. |
 | Maelis | `maelis_dorn_skin_humanoidrig.png` | 1344×756 | 75,57% | Oito vistas legíveis; vestes e cabelo preservados. |
 | Maerith | `maerith_thalvyr_skin.png` | 1344×756 | 81,48% | Chifres claramente visíveis. Maerith não possui cauda por definição canônica; ausência de cauda está correta e não é defeito. |
 | Nym | `nym_ardel_skin_humanoidrig.png` | 1344×756 | 80,51% | Oito vistas legíveis; capa e equipamento de caça preservados. |
@@ -38,7 +38,7 @@ Todos os 13 arquivos possuem transparência real por pixel; o quadriculado visto
 
 1. **Pivôs:** medir Bottom-Center no contato real dos pés em cada vista; não usar automaticamente o limite inferior do bounding box quando adereços ou efeitos tocarem a borda.
 2. **Maerith:** chifres presentes e sem cauda, conforme o cânone. Nenhuma correção de cauda é necessária.
-3. **Adereços:** validar profundidade, recorte e oclusão de cajado de Eryndor, espada/escudo de Ilyria e armas de Taren.
+3. **Armas e adereços por etapa:** durante ajustes de aparência, pivôs e limites de célula, preferir skins-base sem armas equipadas. Eryndor: retirar o cajado da composição-base e tratá-lo como adereço separado, com atenção especial à oclusão. Ilyria: retirar espada e escudo da composição-base; integrar ambos como adereços separados na versão animada final, validando bounds, pivôs e oclusão. Para Taren e demais NPCs, aplicar a mesma separação sempre que a arma comprometer leitura, recorte ou pivô.
 4. **Escala:** normalizar altura visual sem modificar root, colisão ou plano do chão.
 5. **Runtime:** testar as oito vistas com HumanoidRig, alpha, textura, ordenação, pivô e sombra; estas pranchas são skins estáticas, não folhas de animação.
 
