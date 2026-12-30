@@ -50,7 +50,48 @@
           ],
           "alpha_verified": true
         }
-      ]
+      ],
+      "identity_policy": {
+        "canonical_reference": "saelen/reference/saelen_character_reference.png",
+        "canonical_visual_description": "Saelen atual: cabelos brancos; esta referência é a autoridade visual para identidade.",
+        "root_legacy_assets": {
+          "status": "excluded_from_current_pipeline",
+          "reason": "PNGs antigos mantidos na raiz antes da organização atual; não mapear, validar nem contabilizar como Saelen atual sem confirmação visual explícita.",
+          "files": [
+            "saelen_bow_moviment.png",
+            "saelen_check_idle.png",
+            "saelen_dagger_moviment.png",
+            "saelen_equipment.png",
+            "saelen_idle.png",
+            "saelen_portrait.png",
+            "saelen_sheet.png",
+            "saelen_sheet_v2.png"
+          ]
+        },
+        "archived_zip_status": "identity_unverified_quarantined",
+        "rule": "Nome de arquivo/pasta não comprova identidade. Só a comparação visual com a referência canônica libera uma folha para o pipeline."
+      },
+      "current_animation_sheets": [
+        {
+          "id": "directional_movement_atlas",
+          "path": "saelen/animations/saelen_directional_movement_atlas.png",
+          "runtime_candidate": true,
+          "identity_status": "awaiting_visual_comparison"
+        },
+        {
+          "id": "idle_actions_atlas",
+          "path": "saelen/animations/saelen_idle_actions_atlas.png",
+          "runtime_candidate": true,
+          "identity_status": "awaiting_visual_comparison"
+        },
+        {
+          "id": "combat_movement_atlas",
+          "path": "saelen/animations/saelen_combat_movement_atlas.png",
+          "runtime_candidate": true,
+          "identity_status": "awaiting_visual_comparison"
+        }
+      ],
+      "source_archive_status": "quarantined_until_identity_comparison"
     },
     {
       "id": "ilyria",
