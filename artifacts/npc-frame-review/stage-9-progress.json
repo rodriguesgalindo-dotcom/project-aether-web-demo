@@ -1,0 +1,42 @@
+{
+  "stage": 9,
+  "status": "not_started",
+  "definition": "A medição só conta quando retângulos de frames e pivôs estiverem registrados e validados.",
+  "sheet_total": 16,
+  "npc_total": 4,
+  "updated_at": "2026-12-30",
+  "npcs": [
+    {
+      "id": "saelen",
+      "name": "Saelen",
+      "sheet_total": 4,
+      "mapped_sheets": 0,
+      "validated_pivots": 0,
+      "status": "not_started"
+    },
+    {
+      "id": "ilyria",
+      "name": "Ilyria",
+      "sheet_total": 4,
+      "mapped_sheets": 0,
+      "validated_pivots": 0,
+      "status": "not_started"
+    },
+    {
+      "id": "celene",
+      "name": "Celene",
+      "sheet_total": 4,
+      "mapped_sheets": 0,
+      "validated_pivots": 0,
+      "status": "not_started"
+    },
+    {
+      "id": "camile",
+      "name": "Camile",
+      "sheet_total": 4,
+      "mapped_sheets": 0,
+      "validated_pivots": 0,
+      "status": "not_started"
+    }
+  ]
+}
