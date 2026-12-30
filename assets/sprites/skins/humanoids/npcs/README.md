@@ -17,4 +17,4 @@ Arquivos previstos para o elenco atual:
 - eryndor_veylith/eryndor_veylith_skin.png
 - maerith_thalvyr/maerith_thalvyr_skin.png
 
-Os PNGs ainda não foram criados por este commit; esta estrutura apenas reserva o destino canônico.
+Os 13 PNGs já estão presentes no repositório. A auditoria inicial está em `docs/art/NPC_SKIN_AUDIT_2026-12-30.md`. Presença e cabeçalho RGBA8 foram confirmados; transparência por pixel, recortes, pivôs e compatibilidade de runtime continuam pendentes. Os nomes de arquivos reais podem diferir dos nomes originalmente previstos acima; não renomear os originais sem atualizar manifestos e referências.
