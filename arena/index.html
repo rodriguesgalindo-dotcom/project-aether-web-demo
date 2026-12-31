@@ -26,7 +26,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .card p{font-size:13px;line-height:1.55;color:#c5c5b5}
 .card button{width:100%;min-height:52px;padding:13px;margin-top:8px;border-radius:7px;background:#b18e50;color:#17170f;border:0;font-weight:900;letter-spacing:.08em}
 
-#sheetOpen{position:fixed;z-index:5;left:calc(var(--safe-left) + 10px);top:calc(var(--safe-top) + 84px);padding:9px 12px;border:1px solid #c5a66a;background:#20271d;color:#f0dfb8;border-radius:7px;font-size:clamp(10px,1.3vw,12px);font-weight:900;pointer-events:auto}
+
 #safeLabel{position:fixed;left:50%;top:calc(var(--safe-top) + 48px);transform:translateX(-50%);z-index:3;padding:6px 10px;border:1px solid #c5a66a;background:#152018ed;color:#e8d5a7;border-radius:7px;font-size:clamp(9px,1.2vw,11px);font-weight:900;letter-spacing:.08em;pointer-events:none;white-space:nowrap}
 .sheet-overlay{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;padding:12px;background:#080d0bed}
 .sheet-card{width:min(720px,96vw);max-height:92dvh;overflow:auto;border:1px solid #b99b63;border-radius:12px;background:linear-gradient(145deg,#263027,#101712);padding:clamp(13px,2.5vw,22px);box-shadow:0 15px 50px #000}
@@ -131,7 +131,9 @@ function refreshHeroHud(){const p=profileData(),prog=progressionData(),level=Mat
  else sheetContent.innerHTML='<div class="sheet-grid">'+stat('ESPAÇOS DE AURA','3 passivos')+stat('EFEITO','Automático')+stat('BÔNUS DE SINTONIZAÇÃO',unlocked.includes('aura_affinity')?'+10%':'Ainda não desbloqueado')+'</div><div class="sheet-list" style="margin-top:9px">'+item('Ígnea','Afinidade de calor; configuração ainda não compartilhada com a arena.')+item('Glacial','Afinidade de frio; configuração ainda não compartilhada com a arena.')+item('Elétrica','Afinidade de energia; configuração ainda não compartilhada com a arena.')+'</div>';
 }
 document.querySelectorAll('[data-sheet]').forEach(b=>b.addEventListener('click',()=>showSheetTab(b.dataset.sheet)));
-document.querySelector('#sheetOpen').addEventListener('click',()=>{showSheetTab('summary');sheetOverlay.classList.remove('hidden')});
+document.querySelector('#menuToggle').addEventListener('click',()=>{const panel=document.querySelector('#menuPanel');panel.classList.toggle('hidden');document.querySelector('#menuToggle').setAttribute('aria-expanded',String(!panel.classList.contains('hidden')))});
+document.querySelector('#menuSheet').addEventListener('click',()=>{document.querySelector('#menuPanel').classList.add('hidden');showSheetTab('summary');sheetOverlay.classList.remove('hidden')});
+document.querySelector('#menuReturn').addEventListener('click',()=>location.href='../');
 document.querySelector('#sheetClose').addEventListener('click',()=>sheetOverlay.classList.add('hidden'));
 sheetOverlay.addEventListener('click',e=>{if(e.target===sheetOverlay)sheetOverlay.classList.add('hidden')});
 
