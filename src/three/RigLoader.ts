@@ -53,7 +53,7 @@ export function validateRigScene(scene: THREE.Object3D, options: Pick<RigLoadOpt
       const available = new Set<string>();
       for (const skeleton of skeletons) for (const bone of skeleton.bones) available.add(bone.name);
       const missing = options.requiredBones.filter(name => !available.has(name));
-      throw new Error('No single GLB skeleton satisfies the required rig contract. Missing bones: ' + (missing.length ? missing.join(', ') : 'bones are split across separate skeletons'));
+      throw new Error('Missing required rig bones: no single GLB skeleton satisfies the contract. Missing bones: ' + (missing.length ? missing.join(', ') : 'bones are split across separate skeletons'));
     }
   }
   for (const mesh of skinnedMeshes) {
