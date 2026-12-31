@@ -93,3 +93,42 @@ export class CreatureRigController {
   getSocket(name) { return this.rig.root.getObjectByName(name) || null; }
   dispose() { this.mixer.stopAllAction(); this.mixer.uncacheRoot(this.rig.root); this.mesh.removeFromParent(); }
 }
+
+/** Onda axial viajante para cadeias segmentadas e corpos aquáticos. */
+export class AxialWaveSolver {
+  constructor(rig, { boneNames = null, bonePrefix = 'seg_', count = null, amp = 0.18, freq = 6, phaseStep = 0.65, axis = 'y' } = {}) {
+    this.rig = rig; this.amp = amp; this.freq = freq; this.phaseStep = phaseStep; this.axis = axis; this.time = 0;
+    this.boneNames = boneNames ?? Array.from({ length: count ?? 0 }, (_, i) => `${bonePrefix}${String(i).padStart(2, '0')}`);
+    if (!['x', 'y', 'z'].includes(axis)) throw new RangeError('Eixo axial inválido.');
+  }
+  update(dt, { speed = 1, amplitude = this.amp } = {}) {
+    this.time += dt * (0.4 + Math.max(0, speed) * 0.8);
+    for (let i = 0; i < this.boneNames.length; i++) {
+      const bone = this.rig.bones[this.boneNames[i]];
+      if (!bone) continue;
+      const angle = Math.sin(this.time * this.freq - i * this.phaseStep) * amplitude;
+      bone.rotation[this.axis] = angle;
+    }
+  }
+}
+
+/** Ondulação independente de cada cadeia de tentáculos. */
+export class TentacleMotionSolver {
+  constructor(rig, { armCount = rig.armCount ?? 0, segments = rig.armSegments ?? 0, amp = 0.22, freq = 2.8, phaseStep = 0.7 } = {}) {
+    this.rig = rig; this.armCount = armCount; this.segments = segments; this.amp = amp; this.freq = freq; this.phaseStep = phaseStep; this.time = 0;
+  }
+  update(dt, { targetByArm = null, strength = 1 } = {}) {
+    this.time += dt;
+    for (let arm = 0; arm < this.armCount; arm++) {
+      const target = targetByArm?.[arm] ?? 0;
+      for (let segment = 1; segment <= this.segments; segment++) {
+        const bone = this.rig.bones[`arm_${arm}_${String(segment).padStart(2, '0')}`];
+        if (!bone) continue;
+        const phase = this.time * this.freq - segment * this.phaseStep + arm * 0.61;
+        bone.rotation.x = Math.sin(phase) * this.amp * strength + target * (segment / this.segments);
+        bone.rotation.y = Math.cos(phase * 0.73) * this.amp * 0.45;
+      }
+    }
+  }
+}
+
