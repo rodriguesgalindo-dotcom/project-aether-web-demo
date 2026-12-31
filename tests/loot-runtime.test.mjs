@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createLootRuntime, LOOT_RARITIES } from '../src/gameplay/loot-runtime.mjs';
+import catalog from '../assets/data/loot-tables.v1.json' with { type: 'json' };
+
+const makeRuntime = () => createLootRuntime({ regions: catalog.regions, tables: catalog.tables });
+
+test('mantém as sete raridades canônicas em ordem', () => {
+  assert.deepEqual(LOOT_RARITIES, ['common','uncommon','rare','exceptional','ultra-rare','legendary','epic']);
+  assert.deepEqual(catalog.rarityOrder, LOOT_RARITIES);
+});
+
+test('resolve loot determinístico para mesma seed e fonte', () => {
+  const a = makeRuntime().resolve({ sourceInstanceId:'room-1-rat-1', regionId:'tutorial_dungeon', sourceKind:'creature', tableId:'tutorial_weak_creature', sourceLevel:1, playerLevel:1, seed:'run-42' });
+  const b = makeRuntime().resolve({ sourceInstanceId:'room-1-rat-1', regionId:'tutorial_dungeon', sourceKind:'creature', tableId:'tutorial_weak_creature', sourceLevel:1, playerLevel:1, seed:'run-42' });
+  assert.deepEqual(a.drops, b.drops);
+});
+
+test('fauna, monstros, boss, destrutíveis e exploração usam tabelas distintas', () => {
+  const runtime = makeRuntime();
+  const cases = [
+    ['creature','tutorial_weak_creature'], ['monster','tutorial_weak_monster'],
+    ['boss','tutorial_boss_rescue'], ['destructible','tutorial_breakable_cache'],
+    ['exploration','tutorial_exploration_cache']
+  ];
+  for (const [kind, table] of cases) {
+    const result = runtime.resolve({ sourceInstanceId:'source-'+kind, regionId:'tutorial_dungeon', sourceKind:kind, tableId:table, sourceLevel:1, playerLevel:1, seed:'tutorial' });
+    assert.equal(result.resolved, true);
+    assert.ok(result.drops.length > 0);
+  }
+});
+
+test('nível de drop nunca ultrapassa os limites da região e da fonte', () => {
+  const runtime = makeRuntime();
+  const result = runtime.resolve({ sourceInstanceId:'overlevelled-player', regionId:'tutorial_dungeon', sourceKind:'monster', tableId:'tutorial_weak_monster', sourceLevel:3, playerLevel:80, seed:'fixed' });
+  for (const drop of result.drops) assert.ok(drop.itemLevel >= 1 && drop.itemLevel <= 3);
+});
+
+test('fonte só resolve uma vez e coleta não duplica', () => {
+  const runtime = makeRuntime();
+  const args = { sourceInstanceId:'chest-unique', regionId:'tutorial_dungeon', sourceKind:'exploration', tableId:'tutorial_exploration_cache', sourceLevel:1, playerLevel:1, seed:'fixed' };
+  const first = runtime.resolve(args);
+  const again = runtime.resolve({ ...args, seed:'different' });
+  assert.deepEqual(again, first);
+  const collected = runtime.collect('chest-unique', 0);
+  assert.deepEqual(collected.collected, [0]);
+  assert.throws(() => runtime.collect('chest-unique', 0), /já coletado/);
+});
+
+test('rejeita tabela incompatível com tipo de fonte', () => {
+  assert.throws(() => makeRuntime().resolve({ sourceInstanceId:'wrong-source', regionId:'tutorial_dungeon', sourceKind:'boss', tableId:'tutorial_weak_creature', sourceLevel:1, playerLevel:1 }), /não atende fonte/);
+});
