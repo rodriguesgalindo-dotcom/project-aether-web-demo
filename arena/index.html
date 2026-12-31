@@ -147,7 +147,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <div id="controls"><div class="stick" id="stick"><div class="nub" id="nub"></div></div><div class="actions" aria-label="Comandos de combate"><button id="attack" class="action-main" type="button" aria-label="Ataque básico" title="Ataque básico"><span class="glyph">⚔</span><span class="action-name">Ataque</span></button><button id="dodge" type="button" aria-label="Esquiva" title="Esquiva"><span class="glyph">➤</span><span class="action-name">Esquiva</span></button><button id="skill" type="button" aria-label="Técnica especial" title="Técnica especial"><span class="glyph">✧</span><span class="action-name">Técnica</span></button><button id="use" class="action-context" type="button" aria-label="Interagir" title="Interagir"><span class="glyph">◇</span><span class="action-name">Interagir</span></button></div></div>
 <button id="back" type="button">VOLTAR AO BASTIÃO</button>
 <div id="topMenu"><button id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button><div id="menuPanel" class="hidden"><button id="menuSheet" type="button">◈ &nbsp; Ficha do personagem</button><button type="button" disabled>▣ &nbsp; Inventário · em integração</button><button type="button" disabled>✧ &nbsp; Habilidades · em integração</button><button id="menuReturn" type="button">↩ &nbsp; Voltar ao Bastião</button></div></div><div id="xpDock"><div id="xpMeta"><span>EXPERIÊNCIA</span><span id="xpText">0 / 100 XP</span></div><div id="xpTrack"><i id="xpFill"></i></div></div>
-<div id="safeLabel">SALA SEGURA · PREPARAÇÃO</div>
+<div id="safeLabel">SALA SEGURA · PREPARAÇÃO</div><div id="blenderStatus" style="position:fixed;z-index:3;left:50%;top:calc(var(--safe-top) + 110px);transform:translateX(-50%);padding:6px 10px;border:1px solid #b99b63;background:#101712eF;border-radius:7px;color:#e8d5a7;font-size:10px;letter-spacing:.08em;pointer-events:none;white-space:nowrap">BLENDER · aguardando rig 3D</div>
 <div class="sheet-overlay hidden" id="characterSheet"><section class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
 <div class="sheet-head"><div><small style="color:#c9ad76;letter-spacing:.2em">PROJECT AETHER · PREPARAÇÃO</small><h2 id="sheetTitle">Ficha do aventureiro</h2></div><button class="sheet-close" id="sheetClose">FECHAR</button></div>
 <div class="sheet-tabs"><button class="sheet-tab active" data-sheet="summary">RESUMO</button><button class="sheet-tab" data-sheet="attributes">ATRIBUTOS</button><button class="sheet-tab" data-sheet="skills">HABILIDADES</button><button class="sheet-tab" data-sheet="gear">EQUIPAMENTO</button><button class="sheet-tab" data-sheet="passives">PASSIVAS & AURAS</button></div>
@@ -156,7 +156,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 </section></div><div id="help">WASD / setas · Espaço atacar · Shift esquivar · E interagir · toque nos comandos</div>
 <div class="overlay" id="rotate"><div class="card"><h1>Gire o aparelho</h1><p>As Catacumbas foram ajustadas para tela cheia na horizontal. Gire o Galaxy para continuar.</p></div></div><div class="overlay" id="intro"><div class="card"><small>PROJECT AETHER · AMBIENTE DE TESTES</small><h1>As Catacumbas da Ruptura</h1><p>Uma masmorra ampla para testar deslocamento, colisão, câmera, ataques, esquiva, armadilhas e combate. Criaturas de teste surgem em posições aleatórias. Um invasor simulado tentará caçar você. Nenhum outro jogador real está conectado.</p><p><b>Controles:</b> joystick ou WASD, atacar, esquivar, pulso de energia e usar/interagir. A arena é isolada do progresso do Bastião.</p><button id="start">ENTRAR NA MASMORRA</button></div></div>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';\nimport { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js';
 
 const sheetOverlay=document.querySelector('#characterSheet'),sheetContent=document.querySelector('#sheetContent');
 const safeLabel=document.querySelector('#safeLabel');
@@ -189,7 +189,28 @@ const scene=new THREE.Scene();scene.background=new THREE.Color(0x111713);scene.f
 const camera=new THREE.OrthographicCamera(-22,22,15,-15,.1,220);camera.position.set(24,30,24);camera.lookAt(0,0,0);
 const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=false;document.body.prepend(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0x9eaf9b,0x24201a,2));const key=new THREE.DirectionalLight(0xe5c995,2.1);key.position.set(-18,32,12);scene.add(key);
+
 const mat=(color,roughness=1,emissive=0)=>new THREE.MeshStandardMaterial({color,roughness,emissive,emissiveIntensity:.35});
+// Visualização direta do armature exportado pelo Blender: sem corpo fictício ou sprite.
+const blenderPreview=new THREE.Group();blenderPreview.position.set(5.4,0,-1.2);blenderPreview.scale.setScalar(.92);scene.add(blenderPreview);
+const previewPedestal=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.55,.32,8),mat(0x4a5144));
+previewPedestal.position.set(5.4,.16,-1.2);scene.add(previewPedestal);
+const previewRing=new THREE.Mesh(new THREE.TorusGeometry(1.12,.045,6,32),mat(0xc7a66a,.7,0x6e5228));
+previewRing.rotation.x=Math.PI/2;previewRing.position.set(5.4,.34,-1.2);scene.add(previewRing);
+const blenderStatus=document.querySelector('#blenderStatus');
+new GLTFLoader().load('../assets/models/glb/humanoid-rig-preview.glb',gltf=>{
+ const rig=gltf.scene;blenderPreview.add(rig);
+ rig.updateMatrixWorld(true);
+ const bones=[];rig.traverse(o=>{if(o.isBone)bones.push(o)});
+ if(!bones.length){blenderStatus.textContent='BLENDER · GLB carregado, hierarquia óssea não encontrada';blenderStatus.style.borderColor='#b97856';return}
+ const skeleton=new THREE.SkeletonHelper(rig);skeleton.material=new THREE.LineBasicMaterial({color:0xe8c77f,depthTest:false});skeleton.renderOrder=5;blenderPreview.add(skeleton);
+ const jointMat=new THREE.MeshBasicMaterial({color:0xffe0a0,depthTest:false});
+ for(const bone of bones){const joint=new THREE.Mesh(new THREE.SphereGeometry(.045,6,5),jointMat);joint.name='BlenderBoneJoint';bone.add(joint);joint.position.set(0,0,0)}
+ blenderStatus.textContent='BLENDER · HUMANOID RIG 3D · '+bones.length+' OSSOS · 13 ACTIONS';
+ blenderStatus.style.borderColor='#c7a66a';
+ console.info('[Aether Arena] Blender rig preview loaded:',bones.length,'bones');
+},undefined,error=>{blenderStatus.textContent='BLENDER · GLB ainda não publicado';blenderStatus.style.borderColor='#b97856';console.warn('[Aether Arena] Blender rig GLB unavailable',error)});
+
 const stone=mat(0x465047),dark=mat(0x242b27),floorMat=mat(0x303a32),gold=mat(0x9b7941),lava=mat(0x9e3d26,.8,0x9e2f13),blue=mat(0x477b91,.8,0x1b647d);
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(132,132),floorMat);floor.rotation.x=-Math.PI/2;floor.position.y=-.12;scene.add(floor);
 const grid=new THREE.GridHelper(128,64,0x5d6654,0x3b463d);grid.position.y=-.1;scene.add(grid);
