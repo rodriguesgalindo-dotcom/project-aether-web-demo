@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 
 const html = readFileSync('progresso/index.html', 'utf8');
 const js = readFileSync('progresso/campfire.js', 'utf8');
@@ -6,6 +6,9 @@ const js = readFileSync('progresso/campfire.js', 'utf8');
 for (const token of ['campfire-fallback', 'fallback-fire', 'aether-campfire-webgl', 'campfire-chat-form', 'campfire-chat-log', 'campfire-music-toggle', 'kings-feast.mp3']) {
   if (!html.includes(token)) throw new Error('Campfire interaction element missing: ' + token);
 }
+const musicPath = 'assets/audio/title/kings-feast.mp3';
+const music = statSync(musicPath);
+if (!music.isFile() || music.size < 100000) throw new Error('The selected camp music file is missing or unexpectedly small.');
 if (!js.includes('alpha:true')) throw new Error('Campfire renderer must preserve transparent WebGL.');
 if (!js.includes('assets/sprites/skins/humanoids/npcs/saelen_veyrath/saelen_skin_humanoidrig.png')) {
   throw new Error('Campfire must load Saelen from the canonical NPC skin.');
@@ -28,4 +31,5 @@ if (js.includes('makeTalk(') || /makeTalk\(['"](?:Ilyria|Celene|Camile|Faelen|Ru
 if (js.includes('createSeatedPlayer') || js.includes('loadSequence(appearance')) {
   throw new Error('Unvalidated player sprites must not be rendered at the campfire.');
 }
-console.log('Campfire canonical Saelen skin, visitor chat, optional music, and presence-gated NPC dialogue verified.');
+if (html.includes('O grupo compartilha histórias')) throw new Error('Campfire copy must not imply absent NPCs are currently present.');
+console.log('Campfire canonical Saelen skin, visitor chat, verified music asset, and presence-gated NPC dialogue verified.');
