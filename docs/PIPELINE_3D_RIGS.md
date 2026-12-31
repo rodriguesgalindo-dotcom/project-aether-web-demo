@@ -68,3 +68,21 @@ O GitHub Actions executa os três builders em diretório temporário e valida se
 **Limite importante:** esses três templates não representam todas as anatomias de monstros. Serpentes/vermes/centopeias, aracnídeos, cefalópodes, aquáticos, amorfos, cubos gelatinosos, hidras e mímicos continuam usando os contratos especializados já implementados em `src/engine/creatures/rigFactory.js`. O template MonsterRig_3D é apenas um arquétipo bípede alado.
 
 Para liberar qualquer modelo para exportação GLB, ainda é obrigatório adicionar malha autoral, pesos de deformação reais, modificador Armature e ações exigidas pela família. Os templates são guias de autoria, não personagens prontos.
+
+
+## Deformação anatômica e entrada de modelos humanoides (2026-12-31)
+
+A camada provisória de skinning 2D agora usa até quatro influências por vértice, calculadas pela distância ao segmento completo pai→filho de cada osso. Isso melhora a transição entre articulações; não converte a superfície PNG em volume e não substitui pesos autorados nos modelos 3D.
+
+Antes de exportar um modelo humanoide do Blender, `export_rig_glb.py` exige:
+- malha real vinculada ao Armature Modifier;
+- grupos de vértices com nomes existentes no armature;
+- todos os vértices com peso atribuído e soma de influências igual a 1,0 ± 0,01;
+- contrato completo de ossos e seis ações obrigatórias;
+- origem inferior central e extensão vertical válida.
+
+No runtime, `loadHumanoidGLB(url)` é a entrada estrita para modelos humanoides autorados. Ela exige um SkinnedMesh real, os 29 ossos do contrato, pesos normalizados e os clips Idle, Walk, Run, Attack, Hurt e Death. `validateRigScene` também pode ser usada isoladamente para auditar outros rigs.
+
+A escala de altura é aplicada uma única vez no contêiner do esqueleto/modelo; a malha da skin não recebe uma segunda escala. Testes cobrem normalização, índices, hierarquia, escala única e deformação efetiva dos vértices durante caminhada.
+
+**Ainda pendente:** importar um GLB de personagem realmente modelado e ponderado pelo usuário, validar deformação visual em ombros/cotovelos/punhos/quadris/joelhos/tornozelos e ajustar pesos no Blender conforme a malha e roupas reais. Nenhum GLB final foi fabricado ou declarado aprovado nesta etapa.
