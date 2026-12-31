@@ -22,10 +22,12 @@ jobs:
           import re
           from pathlib import Path
           html = Path('arena/index.html').read_text()
-          match = re.search(r'<script\\b[^>]*\\btype=[\"\\\']module[\"\\\'][^>]*>(.*?)</script>', html, re.S)
-          if not match:
+          start = html.find('<script type="module">')
+          end = html.find('</script>', start)
+          if start < 0 or end < 0:
               raise SystemExit('Arena module script not found')
-          Path('/tmp/aether-arena-check.mjs').write_text(match.group(1))
+          start += len('<script type="module">')
+          Path('/tmp/aether-arena-check.mjs').write_text(html[start:end])
           PY
           node --check /tmp/aether-arena-check.mjs
       - name: Check JavaScript syntax and local assets
