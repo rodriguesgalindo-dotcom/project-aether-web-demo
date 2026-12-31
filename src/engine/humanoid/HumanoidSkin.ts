@@ -12,6 +12,7 @@ export interface SkinConfig {
   skeleton?: HumanoidSkeleton;
 }
 let sharedBottomCenterGeometry: THREE.PlaneGeometry | null = null;
+let sharedWeightedGeometry: THREE.BufferGeometry | null = null;
 function getSharedGeometry(): THREE.PlaneGeometry {
   if (!sharedBottomCenterGeometry) {
     sharedBottomCenterGeometry = new THREE.PlaneGeometry(SPRITE_CONTRACT.baseWidth, SPRITE_CONTRACT.baseHeight, 16, 32);
@@ -67,6 +68,11 @@ function createWeightedGeometry(skeleton: HumanoidSkeleton): THREE.BufferGeometr
   return geometry;
 }
 
+function getSharedWeightedGeometry(skeleton: HumanoidSkeleton): THREE.BufferGeometry {
+  if (!sharedWeightedGeometry) sharedWeightedGeometry = createWeightedGeometry(skeleton);
+  return sharedWeightedGeometry;
+}
+
 export class HumanoidSkin {
   public readonly id: string;
   public readonly mesh: THREE.SkinnedMesh;
@@ -96,10 +102,10 @@ export class HumanoidSkin {
       map: this.texture, color: config.tintColor ?? 0xffffff, transparent: true,
       alphaTest: 0.1, side: THREE.DoubleSide, depthWrite: false, toneMapped: false,
     });
-    this.geometry = createWeightedGeometry(config.skeleton);
+    this.geometry = getSharedWeightedGeometry(config.skeleton);
     this.mesh = new THREE.SkinnedMesh(this.geometry, this.material);
     this.mesh.name = `humanoid-skin:${this.id}`;
-    this.mesh.scale.setScalar(this._heightScale);
+    this.mesh.scale.set(this._heightScale, this._heightScale, 1);
     this.mesh.userData.pivot = 'bottom-center';
     this.mesh.userData.heightScale = this._heightScale;
     config.skeleton.root.updateMatrixWorld(true);
@@ -125,7 +131,7 @@ export class HumanoidSkin {
     if (this.disposed) throw new Error('HumanoidSkin já foi descartada.');
     if (!Number.isFinite(heightScale) || heightScale <= 0) throw new RangeError('heightScale deve ser positivo.');
     this._heightScale = heightScale;
-    this.mesh.scale.setScalar(heightScale);
+    this.mesh.scale.set(heightScale, heightScale, 1);
     this.mesh.userData.heightScale = heightScale;
   }
 
@@ -134,6 +140,5 @@ export class HumanoidSkin {
     this.disposed = true;
     this.material.dispose();
     this.texture.dispose();
-    this.geometry.dispose();
   }
 }
