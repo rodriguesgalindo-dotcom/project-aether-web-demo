@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate an armature-only authoring template against assets/specs/rigs.json.
 
-This validator is used by CI and never promotes a template to production GLB.
+This validator is used by CI and never promotes a template to production GLB.\nIt validates humanoid, animal, mount, and monster armature-only authoring templates.
 """
 import argparse
 import json
