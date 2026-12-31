@@ -44,7 +44,8 @@ jobs:
             tools/blender/build_monster_rig.py \
             tools/blender/validate_rig_template.py \
             tools/blender/create_humanoid_animations.py \
-            tools/blender/prepare_saelen_authoring_stage.py
+            tools/blender/prepare_saelen_authoring_stage.py \\
+            tools/blender/export_humanoid_rig_preview.py
 
       - name: Generate and validate all four armature-only templates
         shell: bash
@@ -121,7 +122,8 @@ jobs:
             assets/models/blender/_templates/MountRig_3D_template.blend \
             assets/models/blender/_templates/MonsterRig_3D_template.blend \
             assets/models/blender/_templates/HumanoidRig_3D_AnimationLibrary.blend \
-            assets/models/blender/_authoring/saelen_veyrath_reference_stage.blend
+            assets/models/blender/_authoring/saelen_veyrath_reference_stage.blend \\
+            assets/models/glb/humanoid-rig-preview.glb
 
           if git diff --cached --quiet; then
             echo "No template changes to publish."
