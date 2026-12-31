@@ -175,12 +175,14 @@ function animate(){if(disposed)return;raf=requestAnimationFrame(animate);const d
   saelen.velocity=THREE.MathUtils.damp(saelen.velocity||0,desired,3.8,dt);
   const step=Math.min(dist,saelen.velocity*dt);
   saelen.group.position.x+=dx/dist*step;saelen.group.position.z+=dz/dist*step;
-  saelen.group.rotation.y=Math.atan2(dx,dz);
+  // A skin canônica é uma arte 2D frontal: manter o plano voltado à câmera
+  // evita que a rotação de direção o deixe de perfil, parecendo uma folha fina.
+  saelen.group.rotation.y=0;
   const stride=t*saelen.velocity*7.2;
   const gait=Math.sin(stride);
-  saelen.mesh.position.y=1.125+Math.abs(gait)*.045;
-  saelen.mesh.rotation.z=Math.sin(stride*.5)*.035;
-  saelen.mesh.scale.y=1+Math.cos(stride)*.018;
+  saelen.mesh.position.y=1.125+Math.abs(gait)*.018;
+  saelen.mesh.rotation.set(0,0,0);
+  saelen.mesh.scale.y=1;
  }
  const visitor=saelenAtVisitor;
  cameraViewTarget=visitor?8.25:11.3;
