@@ -5,7 +5,9 @@ This is one monster archetype only. Serpentine, arachnid, cephalopod, aquatic,
 amorphous, gelatinous-cube, hydra and mimic anatomies keep their specialized
 runtime contracts in src/engine/creatures/rigFactory.js.
 """
+import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rig_template_common import create_armature_template, parse_common_args
 
 def definitions():
