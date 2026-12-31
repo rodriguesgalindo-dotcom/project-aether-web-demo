@@ -1,5 +1,9 @@
 # Contrato de integração das skins 4×2 com o HumanoidRig
 
+## Fonte visual canônica
+
+As 13 skins atuais em `assets/sprites/skins/humanoids/npcs/` são a fonte canônica de aparência de todos os NPCs. Toda variante desarmada, recorte técnico, camada de equipamento ou folha animada deve derivar destas referências e preservar a identidade visual aprovada. Sprites antigas divergentes ficam exclusivamente na galeria histórica e nunca podem alimentar o runtime, manifestos ativos, testes ou integrações.
+
 ## Problema identificado
 
 As 13 pranchas novas em `assets/sprites/skins/humanoids/npcs/` são folhas estáticas de oito vistas em grade 4×2. O `HumanoidSkin` atual usa o contrato de animação `SPRITE_CONTRACT` de 8×6, e o `HumanoidRig.applyCurrentFrame()` seleciona colunas/linhas de acordo com os estados idle, walk, run, attack, hurt e death.
@@ -22,7 +26,7 @@ Todos os campos `direction`, `footPivot` e `visibleBounds` permanecem nulos até
 
 ### Regra de skin-base desarmada
 
-O PNG original é imutável. Não remover armas por apagamento automático, preenchimento generativo ou corte de pixels. Quando uma arma estiver incorporada à prancha, obter a fonte desarmada ou a arte em camadas; até lá, a skin-base permanece bloqueada para aprovação final.
+O PNG canônico original é imutável. Não remover armas por apagamento automático, preenchimento generativo ou corte de pixels. Uma base desarmada, quando necessária, deve ser produzida como derivado controlado da arte canônica, idealmente a partir das camadas-fonte, e nunca substituir a skin oficial. Quando uma arma estiver incorporada à prancha, obter a fonte desarmada ou a arte em camadas; até lá, a skin-base permanece bloqueada para aprovação final.
 
 - **Eryndor:** cajado separado do corpo-base; validar pivô próprio, ordem de profundidade e oclusão em todas as direções.
 - **Ilyria:** espada e escudo separados do corpo-base; revisar bounds de cada célula antes de criar os adereços animados.
@@ -46,4 +50,4 @@ O validador `tools/asset_pipeline/validate_npc_skin_manifests.py` verifica integ
 
 ## Regra de segurança
 
-Não converter, cortar, renomear ou sobrescrever os PNGs originais durante a preparação. Toda normalização deve ocorrer em cópias derivadas e ser rastreável por manifesto/hash.
+Não converter, cortar, renomear ou sobrescrever os PNGs canônicos originais durante a preparação. Sprites antigas divergentes devem ser arquivadas somente em `assets/sprites/archive/historical-gallery/`, sem referências no runtime ou nos manifestos ativos. Toda normalização deve ocorrer em cópias derivadas e ser rastreável por manifesto/hash.
