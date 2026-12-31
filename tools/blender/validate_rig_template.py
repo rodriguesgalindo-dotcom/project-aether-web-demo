@@ -22,6 +22,8 @@ def main():
     parser.add_argument("--input", required=True)
     parser.add_argument("--family", choices=sorted(FAMILY_KEYS), required=True)
     parser.add_argument("--spec", default="assets/specs/rigs.json")
+    parser.add_argument("--allow-actions", action="store_true",
+                        help="Validate the reusable humanoid animation library instead of an armature-only template.")
     args = parser.parse_args(argv)
     if not os.path.isfile(args.input) or not os.path.isfile(args.spec):
         raise RuntimeError("Template input or rig specification is missing.")
@@ -44,8 +46,26 @@ def main():
     missing = sorted(required - actual)
     if missing:
         raise RuntimeError("Template missing contract bones: " + ", ".join(missing))
-    if bpy.data.actions:
-        raise RuntimeError("Template must not contain fabricated animation actions.")
+    if args.allow_actions:
+        if args.family != "humanoid":
+            raise RuntimeError("Animation libraries are supported only for HumanoidRig_3D.")
+        expected_actions = set(family.get("supportedActions", []))
+        actual_actions = {action.name for action in bpy.data.actions}
+        missing_actions = sorted(expected_actions - actual_actions)
+        extra_actions = sorted(actual_actions - expected_actions)
+        if missing_actions or extra_actions:
+            raise RuntimeError("Animation library action mismatch; missing={}, extra={}".format(
+                missing_actions, extra_actions))
+        if len(armature.animation_data.nla_tracks) != len(expected_actions):
+            raise RuntimeError("Animation library must contain one NLA track per supported action.")
+        track_names = {track.name for track in armature.animation_data.nla_tracks}
+        if track_names != expected_actions:
+            raise RuntimeError("Animation library NLA tracks do not match the supported action names.")
+        for track in armature.animation_data.nla_tracks:
+            if len(track.strips) != 1 or track.strips[0].action is None:
+                raise RuntimeError("Every animation NLA track must contain exactly one Action strip.")
+    elif bpy.data.actions:
+        raise RuntimeError("Armature-only template must not contain fabricated animation actions.")
     if abs(armature.matrix_world.translation.x) > 0.025 or abs(armature.matrix_world.translation.y) > 0.025:
         raise RuntimeError("Template armature origin must be centered on ground X/Y.")
     print("RIG_TEMPLATE_VALID {} bones={}".format(family_key, len(actual)))
