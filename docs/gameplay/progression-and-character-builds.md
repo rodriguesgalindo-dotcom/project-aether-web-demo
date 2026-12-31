@@ -68,8 +68,9 @@ Cada atributo precisa exibir: valor base, bônus de equipamento, bônus temporá
 
 ### 5. Passivas e Auras
 - Preservar as seis passivas já especificadas: Lâmina Precisa (+8% dano), Mãos Ligeiras (+8% velocidade de ataque), Vigor (+20 vida máxima), Passo do Batedor (+8% movimento), Sintonização (+10% eficácia de Aura) e Guarda Natural (-5% dano recebido).
-- Auras equipadas ocupam três espaços passivos e não têm ativação manual.
-- Mostrar fonte da Aura (personagem ou item), efeito, alcance/condição e contribuição total sem duplicar bônus.
+- A aba **Auras** fica ao lado de **Skills** na ficha do personagem, como área de Ressonância. Ela apresenta Auras ativas/disponíveis, fontes, efeitos, sinergias e maestria individual.
+- Não há slots fixos: Auras compatíveis coexistem e funcionam passivamente, sem ativação manual.
+- Mostrar fonte da Aura (personagem, skill, classe ou item), efeito, alcance/condição e contribuição total sem duplicar bônus.
 - Resolver conflitos de empilhamento por regra de dados explícita.
 
 ### 6. Equipamento e inventário
@@ -87,8 +88,8 @@ Abas sugeridas:
 1. **Resumo:** retrato/modelo, nome, nível, classe, XP, vida, recurso principal e poder geral.
 2. **Atributos:** cinco atributos, derivados ofensivos/defensivos, resistências e detalhamento de fontes.
 3. **Equipamento:** personagem central com slots clicáveis e comparação de itens.
-4. **Habilidades:** coleção, espaços ativos, recargas/custos e árvores individuais.
-5. **Passivas e Auras:** árvore passiva conectada às famílias de Aura, Auras desbloqueadas/equipadas sem limite fixo e maestria individual treinada pelo uso.
+4. **Skills:** árvore de skills/passivas, coleção de habilidades, espaços ativos, recargas/custos e árvores individuais.
+5. **Auras:** aba própria ao lado de Skills, dentro da área de Ressonância; coleção sem limite fixo, fontes, sinergias, efeitos e maestria individual treinada pelo uso.
 6. **Progressão:** classe atual, prova de instrutor, requisitos da próxima etapa e Corrupção quando desbloqueada.
 
 ## Direção visual e UX
@@ -117,7 +118,7 @@ Separar dados, regras e apresentação:
 1. Auditar e consolidar o perfil atual, quests e inventário; definir esquema versionado e testes de migração.
 2. Criar ficha funcional com Resumo, Atributos e Equipamento, alimentada pelo perfil real.
 3. Implementar XP/nível e atributos derivados com fórmulas configuráveis e testes.
-4. Ligar as seis passivas existentes e três slots de Aura ao cálculo de combate.
+4. Ligar as seis passivas existentes e o sistema ilimitado de Auras ao cálculo de combate; conectar a aba Auras à árvore de Skills/Ressonância.
 5. Implementar árvore das quatro classes iniciais respeitando as provas dos instrutores.
 6. Implementar especialização por habilidade com poucas habilidades completas e demonstráveis.
 7. Adicionar progressão avançada após Corrupção e testar pré-requisitos.
