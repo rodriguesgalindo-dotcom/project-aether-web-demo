@@ -10,7 +10,7 @@
 3. A progressão avançada só ocorre após o desbloqueio da Corrupção. Não antecipar Arquimago, Elementalista, Paladino ou outras classes avançadas no Bastião inicial.
 4. Guardião exige a combinação de pré-requisitos Guerreiro + Clérigo. Não confundir Faelen Guardião (zona inicial) com Faelen Paladino (região avançada).
 5. O jogador equipa três espaços de Aura passiva. Auras equipadas funcionam automaticamente; não criar botão de ativação. Auras podem vir do personagem e de itens/equipamentos.
-6. Preservar as raridades canônicas: comum, incomum, raro, ultra raro, lendário e épico. Raridades altas não devem ser distribuídas no início.
+6. Preservar as raridades canônicas: comum, incomum, raro, excepcional, ultra raro, lendário e épico. Raridades altas não devem ser distribuídas no início.
 7. Preservar identidade, proporções e arte canônica dos personagens. Não alterar PNGs canônicos para construir a interface.
 8. A arena Catacumbas da Ruptura é atualmente um ambiente de teste isolado; não presumir que seu personagem, XP, inventário ou salvamento estejam conectados à campanha.
 9. A demo atual salva perfil e quests localmente no navegador. Isso não é autoridade multiplayer; não apresentar invasão simulada como PvP online.
