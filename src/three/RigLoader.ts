@@ -17,6 +17,61 @@ export interface RigLoadOptions {
   requiredActions?: readonly string[];
   /** Ground-origin tolerance in Three.js world units after glTF axis conversion. */
   groundTolerance?: number;
+  /** Required bone names for a specific rig family (e.g. HumanoidRig_3D). */
+  requiredBones?: readonly string[];
+  /** Reject scenes without at least one real THREE.SkinnedMesh. */
+  requireSkinnedMesh?: boolean;
+  /** Maximum allowed absolute deviation from a normalized per-vertex weight sum. */
+  weightTolerance?: number;
+}
+
+/**
+ * Validate actual glTF skin bindings before a model enters gameplay.
+ * Checks skeleton names, vertex influence indices and normalized weights.
+ */
+export function validateRigScene(scene: THREE.Object3D, options: Pick<RigLoadOptions,'requiredBones'|'requireSkinnedMesh'|'weightTolerance'> = {}): void {
+  const tolerance = options.weightTolerance ?? 1e-4;
+  if (!Number.isFinite(tolerance) || tolerance < 0) throw new RangeError('weightTolerance must be finite and non-negative.');
+  const skeletons = new Set<THREE.Skeleton>();
+  const skinnedMeshes: THREE.SkinnedMesh[] = [];
+  scene.traverse(object => {
+    if ((object as THREE.SkinnedMesh).isSkinnedMesh) {
+      const mesh = object as THREE.SkinnedMesh;
+      skinnedMeshes.push(mesh);
+      skeletons.add(mesh.skeleton);
+    }
+  });
+  if (options.requireSkinnedMesh && skinnedMeshes.length === 0) {
+    throw new Error('GLB contains no SkinnedMesh; a rigid/static model cannot satisfy a deforming rig contract.');
+  }
+  if (options.requiredBones?.length) {
+    const available = new Set<string>();
+    for (const skeleton of skeletons) for (const bone of skeleton.bones) available.add(bone.name);
+    const missing = options.requiredBones.filter(name => !available.has(name));
+    if (missing.length) throw new Error('GLB missing required rig bones: ' + missing.join(', '));
+  }
+  for (const mesh of skinnedMeshes) {
+    const geometry = mesh.geometry;
+    const indices = geometry.getAttribute('skinIndex');
+    const weights = geometry.getAttribute('skinWeight');
+    if (!indices || !weights || indices.itemSize < 4 || weights.itemSize < 4) {
+      throw new Error('SkinnedMesh must provide four skinIndex and skinWeight influences: ' + mesh.name);
+    }
+    if (indices.count !== weights.count) throw new Error('skinIndex/skinWeight vertex count mismatch: ' + mesh.name);
+    for (let i=0;i<weights.count;i++) {
+      let sum=0;
+      for (let j=0;j<4;j++) {
+        const weight=weights.getComponent(i,j);
+        const index=indices.getComponent(i,j);
+        if (!Number.isFinite(weight) || weight < 0) throw new Error('Invalid skin weight at vertex '+i+' on '+mesh.name);
+        if (weight > tolerance && (!Number.isInteger(index) || index < 0 || index >= mesh.skeleton.bones.length)) {
+          throw new Error('Skin bone index out of range at vertex '+i+' on '+mesh.name);
+        }
+        sum+=weight;
+      }
+      if (Math.abs(sum-1)>tolerance) throw new Error('Skin weights are not normalized at vertex '+i+' on '+mesh.name+' (sum='+sum.toFixed(6)+').');
+    }
+  }
 }
 
 export async function loadRigGLB(
@@ -36,6 +91,7 @@ export async function loadRigGLB(
   const gltf = await loader.loadAsync(url);
   const scene = gltf.scene;
   scene.updateMatrixWorld(true);
+  validateRigScene(scene, options);
 
   const box = new THREE.Box3().setFromObject(scene);
   if (box.isEmpty() || !Number.isFinite(box.min.y) || !Number.isFinite(box.max.y)) {
