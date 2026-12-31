@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createEquipmentRuntime, RARITY_TIERS, AURA_SLOT_LIMIT } from '../src/gameplay/equipment-runtime.js';
+import { createEquipmentRuntime, RARITY_TIERS } from '../src/gameplay/equipment-runtime.js';
 
 const slots = [{ id: 'head' }, { id: 'chest' }, { id: 'main_hand' }];
 const items = [
@@ -15,7 +15,8 @@ const sets = [{
 const auraDefinitions = [
   { id: 'aura_one', slotCost: 1 }, { id: 'aura_two', slotCost: 1 },
   { id: 'aura_three', slotCost: 1 }, { id: 'aura_set', slotCost: 1 },
-  { id: 'aura_cost_two', slotCost: 2 }
+  { id: 'aura_cost_two', slotCost: 2 },
+  { id: 'aura_four' }, { id: 'aura_five' }, { id: 'aura_six' }
 ];
 const titles = [{ id: 'title_set', displayName: 'Guardião do Conjunto' }];
 const makeRuntime = () => createEquipmentRuntime({ slotDefinitions: slots, items, sets, auraDefinitions, titles });
@@ -38,14 +39,12 @@ test('equipar peças ativa bônus e título do conjunto completo; remover recalc
   assert.deepEqual(runtime.getSnapshot().unlockedTitleIds, ['title_set']);
 });
 
-test('limita Auras passivas aos três espaços', () => {
+test('ativa todas as Auras desbloqueadas sem limite fixo de espaços', () => {
   const runtime = makeRuntime();
-  runtime.unlockAura('aura_one');
-  runtime.unlockAura('aura_two');
-  runtime.unlockAura('aura_three');
-  runtime.unlockAura('aura_set');
-  assert.equal(runtime.getSnapshot().activeAuraIds.length, AURA_SLOT_LIMIT);
-  assert.equal(runtime.getSnapshot().auraSlotsUsed, AURA_SLOT_LIMIT);
+  for (const id of ['aura_one', 'aura_two', 'aura_three', 'aura_set', 'aura_cost_two', 'aura_four', 'aura_five', 'aura_six']) runtime.unlockAura(id);
+  assert.equal(runtime.getSnapshot().activeAuraIds.length, 8);
+  assert.deepEqual(runtime.getSnapshot().activeAuraIds, ['aura_one', 'aura_two', 'aura_three', 'aura_set', 'aura_cost_two', 'aura_four', 'aura_five', 'aura_six']);
+  assert.equal('auraSlotsUsed' in runtime.getSnapshot(), false);
 });
 
 test('não permite item em slot incompatível nem raridade inventada', () => {
