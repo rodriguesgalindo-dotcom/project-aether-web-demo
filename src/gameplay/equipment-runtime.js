@@ -96,13 +96,13 @@ export class EquipmentRuntime {
   unlockTitle(titleId) {
     assert(this.titles.has(titleId), 'Título desconhecido: ' + titleId + '.');
     this.unlockedTitles.add(titleId);
-    return this._snapshot();
+    return this._commit();
   }
 
   selectTitle(titleId = null) {
     assert(titleId === null || this.unlockedTitles.has(titleId), 'Título ainda não desbloqueado: ' + titleId + '.');
     this.selectedTitleId = titleId;
-    return this._snapshot();
+    return this._commit();
   }
 
   _commit() {
