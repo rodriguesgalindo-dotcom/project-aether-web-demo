@@ -32,9 +32,9 @@ test('reference action poses drive distinct joint groups without changing the le
     }
   }
   rig.updatePose({ state: 'sit', time: 0 });
-  assert.notEqual(rig.bones.thigh.L.rotation.x, 0);
+  assert.notEqual(rig.bones['thigh.L'].rotation.x, 0);
   rig.updatePose({ state: 'cast', time: 0 });
-  assert.notEqual(rig.bones.upperArm.L.rotation.x, rig.bones.upperArm.R.rotation.x);
+  assert.notEqual(rig.bones['upperArm.L'].rotation.x, rig.bones['upperArm.R'].rotation.x);
   assert.ok(rig.skeleton instanceof THREE.Skeleton);
 });
 
@@ -42,10 +42,10 @@ test('facial expression controls remain independent from body action poses', () 
   const rig = new HumanoidSkeleton('face-review');
   rig.setExpression('focused');
   assert.equal(rig.getExpression(), 'focused');
-  assert.notEqual(rig.bones.brow.L.rotation.x, 0);
+  assert.notEqual(rig.bones['brow.L'].rotation.x, 0);
   rig.updatePose({ state: 'walk', time: 1 });
   assert.notEqual(rig.bones.brow.L.rotation.x, 0);
   rig.setExpression('sleepy');
-  assert.notEqual(rig.bones.eye.L.rotation.x, 0);
+  assert.notEqual(rig.bones['eye.L'].rotation.x, 0);
   assert.equal(rig.getExpression(), 'sleepy');
 });
