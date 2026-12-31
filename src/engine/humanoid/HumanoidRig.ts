@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { ANIM_CLIPS, AnimState, SPRITE_CONTRACT } from './animationContract';
 import { HumanoidSkin, SkinConfig } from './HumanoidSkin';
 import { HumanoidSkeleton } from './HumanoidSkeleton';
+import type { HumanoidAction, HumanoidExpression, HumanoidPose } from './HumanoidSkeleton';
 export class HumanoidRig {
   public readonly root: THREE.Group;
   public readonly headAnchor: THREE.Group;
@@ -13,6 +14,8 @@ export class HumanoidRig {
   private elapsed = 0;
   private facingLeft = false;
   private disposed = false;
+  private poseOverride: HumanoidAction | null = null;
+  private poseSpeed = 1;
   constructor(skinConfig: SkinConfig) {
     this.root = new THREE.Group();
     this.root.name = `humanoid-rig:${skinConfig.id}`;
@@ -34,8 +37,8 @@ export class HumanoidRig {
     this.assertActive();
     if (this.state === 'death' && nextState !== 'death') return;
     if (this.state === nextState && !forceRestart) return;
-    this.state = nextState; this.frameIndex = 0; this.elapsed = 0; this.applyCurrentFrame();
-    this.skeleton.updatePose({ state: this.state, time: this.poseTime });
+    this.state = nextState; this.poseOverride = null; this.frameIndex = 0; this.elapsed = 0; this.applyCurrentFrame();
+    this.skeleton.updatePose({ state: this.poseOverride ?? this.state, time: this.poseTime, speed: this.poseSpeed });
   }
   public setFacingLeft(left: boolean): void {
     this.assertActive();
@@ -45,6 +48,29 @@ export class HumanoidRig {
   public getFacingLeft(): boolean { return this.facingLeft; }
   public getState(): AnimState { return this.state; }
   public getFrameIndex(): number { return this.frameIndex; }
+  /** Aplica uma pose anatômica sem alterar o estado/atlas legado de sprites. */
+  public setPose(state: HumanoidAction, speed = 1): void {
+    this.assertActive();
+    if (!Number.isFinite(speed) || speed <= 0) throw new RangeError('Velocidade da pose deve ser positiva.');
+    this.poseOverride = state;
+    this.poseSpeed = speed;
+    this.poseTime = 0;
+    this.skeleton.updatePose({ state, time: this.poseTime, speed });
+  }
+  /** Retoma a pose derivada do estado de animação legado atual. */
+  public clearPose(): void {
+    this.assertActive();
+    this.poseOverride = null;
+    this.poseSpeed = 1;
+    this.skeleton.updatePose({ state: this.state, time: this.poseTime });
+  }
+  public setExpression(expression: HumanoidExpression): void {
+    this.assertActive();
+    this.skeleton.setExpression(expression);
+  }
+  public getExpression(): HumanoidExpression {
+    return this.skeleton.getExpression();
+  }
   public setGroundPosition(x: number, z: number): void {
     this.assertActive();
     if (!Number.isFinite(x) || !Number.isFinite(z)) throw new TypeError('Posição deve conter números finitos.');
@@ -59,7 +85,7 @@ export class HumanoidRig {
     if (!Number.isFinite(deltaSeconds) || deltaSeconds <= 0) return;
     this.poseTime += deltaSeconds;
     const clip = ANIM_CLIPS[this.state], frameDuration = 1 / clip.fps;
-    this.skeleton.updatePose({ state: this.state, time: this.poseTime });
+    this.skeleton.updatePose({ state: this.poseOverride ?? this.state, time: this.poseTime, speed: this.poseSpeed });
     this.elapsed += deltaSeconds;
     while (this.elapsed >= frameDuration) {
       this.elapsed -= frameDuration;
