@@ -23,22 +23,45 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y blender
-      - name: Validate Blender exporter syntax
+      - name: Validate exporter syntax
         run: python3 -m py_compile tools/blender/export_rig_glb.py
-      - name: Export authored Blender sources
+      - name: Export authored Blender sources by rig family
         shell: bash
         run: |
+          set -euo pipefail
           shopt -s globstar nullglob
-          sources=(assets/models/blender/**/*.blend)
-          if [ ${#sources[@]} -eq 0 ]; then
-            echo "No authored .blend source is present; refusing to generate placeholder models."
-            exit 0
-          fi
+          declare -A family_armature=(
+            [humanoids]=HumanoidRig_3D
+            [animals]=AnimalRig_3D
+            [mounts]=MountRig_3D
+            [monsters]=MonsterRig_3D
+          )
+          declare -A family_key=(
+            [humanoids]=humanoid
+            [animals]=animal
+            [mounts]=mount
+            [monsters]=monster
+          )
+          total=0
           mkdir -p assets/glb
-          for source in "${sources[@]}"; do
-            name="$(basename "${source}" .blend)"
-            blender --background --python tools/blender/export_rig_glb.py -- --input "${source}" --output "assets/glb/${name}.glb" --armature HumanoidRig_3D --family humanoid
+          for directory in humanoids animals mounts monsters; do
+            sources=(assets/models/blender/"$directory"/**/*.blend)
+            for source in "${sources[@]}"; do
+              total=$((total + 1))
+              name="$(basename "$source" .blend)"
+              blender --background --python tools/blender/export_rig_glb.py -- \
+                --input "$source" \
+                --output "assets/glb/${directory}-${name}.glb" \
+                --armature "${family_armature[$directory]}" \
+                --family "${family_key[$directory]}" \
+                --spec assets/specs/rigs.json
+            done
           done
+          if [ "$total" -eq 0 ]; then
+            echo "No authored .blend source found. No placeholder model was generated."
+          else
+            echo "Validated and exported $total authored Blender source(s)."
+          fi
       - name: Upload GLB artifacts
         uses: actions/upload-artifact@v4
         with:
