@@ -37,7 +37,7 @@ export class HumanoidRig {
     this.assertActive();
     if (this.state === 'death' && nextState !== 'death') return;
     if (this.state === nextState && !forceRestart && this.poseOverride === null) return;
-    this.state = nextState; this.poseOverride = null; this.frameIndex = 0; this.elapsed = 0; this.applyCurrentFrame();
+    this.state = nextState; this.poseOverride = null; this.poseSpeed = 1; this.frameIndex = 0; this.elapsed = 0; this.applyCurrentFrame();
     this.skeleton.updatePose({ state: this.poseOverride ?? this.state, time: this.poseTime, speed: this.poseSpeed });
   }
   public setFacingLeft(left: boolean): void {
