@@ -65,3 +65,27 @@ test('HumanoidRig exposes new poses without changing legacy sprite state', async
   assert.equal(rig.getExpression(), 'joy');
   rig.dispose();
 });
+
+test('weighted skin uses four normalized influences and applies height scale once', async () => {
+  const { HumanoidRig } = await import('../../src/engine/humanoid/HumanoidRig.ts');
+  const rig = new HumanoidRig({ id: 'weight-audit', texture: new THREE.Texture(), heightScale: 1.25 });
+  const indices = rig.skin.mesh.geometry.getAttribute('skinIndex');
+  const weights = rig.skin.mesh.geometry.getAttribute('skinWeight');
+  assert.equal(indices.itemSize, 4);
+  assert.equal(weights.itemSize, 4);
+  assert.equal(weights.count, indices.count);
+  for (let i=0;i<weights.count;i++) {
+    const sum=weights.getX(i)+weights.getY(i)+weights.getZ(i)+weights.getW(i);
+    assert.ok(Math.abs(sum-1)<1e-5, 'vertex '+i+' weight sum='+sum);
+    for (const value of [weights.getX(i),weights.getY(i),weights.getZ(i),weights.getW(i)]) {
+      assert.ok(Number.isFinite(value) && value>=0);
+    }
+  }
+  assert.equal(rig.skin.mesh.scale.x,1);
+  assert.equal(rig.skin.mesh.scale.y,1);
+  assert.equal(rig.skeleton.root.scale.x,1.25);
+  rig.setHeightScale(1.5);
+  assert.equal(rig.skin.mesh.scale.x,1);
+  assert.equal(rig.skeleton.root.scale.x,1.5);
+  rig.dispose();
+});
