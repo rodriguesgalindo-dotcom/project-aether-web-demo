@@ -156,7 +156,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 </section></div><div id="help">WASD / setas · Espaço atacar · Shift esquivar · E interagir · toque nos comandos</div>
 <div class="overlay" id="rotate"><div class="card"><h1>Gire o aparelho</h1><p>As Catacumbas foram ajustadas para tela cheia na horizontal. Gire o Galaxy para continuar.</p></div></div><div class="overlay" id="intro"><div class="card"><small>PROJECT AETHER · AMBIENTE DE TESTES</small><h1>As Catacumbas da Ruptura</h1><p>Uma masmorra ampla para testar deslocamento, colisão, câmera, ataques, esquiva, armadilhas e combate. Criaturas de teste surgem em posições aleatórias. Um invasor simulado tentará caçar você. Nenhum outro jogador real está conectado.</p><p><b>Controles:</b> joystick ou WASD, atacar, esquivar, pulso de energia e usar/interagir. A arena é isolada do progresso do Bastião.</p><button id="start">ENTRAR NA MASMORRA</button></div></div>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';\nimport { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js';
 
 const sheetOverlay=document.querySelector('#characterSheet'),sheetContent=document.querySelector('#sheetContent');
 const safeLabel=document.querySelector('#safeLabel');
