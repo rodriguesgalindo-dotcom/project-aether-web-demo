@@ -77,7 +77,16 @@ jobs:
             sha256sum "$target"
           done
 
-      - name: Publish only the four validated template files
+          # Build the reusable humanoid animation library on a clean copy of the rig.
+          ANIMATED="$OUT/HumanoidRig_3D_AnimationLibrary.blend"
+          blender --background --python tools/blender/create_humanoid_animations.py -- \
+            --input "$OUT/HumanoidRig_3D_template.blend" --output "$ANIMATED"
+          blender --background --python tools/blender/validate_rig_template.py -- \
+            --input "$ANIMATED" --family humanoid --spec assets/specs/rigs.json
+          test -s "$ANIMATED"
+          sha256sum "$ANIMATED"
+
+      - name: Publish validated rig templates and animation library
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -89,7 +98,8 @@ jobs:
             assets/models/blender/_templates/HumanoidRig_3D_template.blend \
             assets/models/blender/_templates/AnimalRig_3D_template.blend \
             assets/models/blender/_templates/MountRig_3D_template.blend \
-            assets/models/blender/_templates/MonsterRig_3D_template.blend
+            assets/models/blender/_templates/MonsterRig_3D_template.blend \\
+            assets/models/blender/_templates/HumanoidRig_3D_AnimationLibrary.blend
 
           if git diff --cached --quiet; then
             echo "No template changes to publish."
@@ -105,7 +115,7 @@ jobs:
           {
             echo "## Project Aether rig templates"
             echo ""
-            echo "Blender generated and validated four armature-only templates."
+            echo "Blender generated and validated four armature-only templates plus a humanoid animation library (13 named Actions/NLA strips)."
             echo ""
             find assets/models/blender/_templates -maxdepth 1 -type f -name '*.blend' -printf '- %f (%s bytes)\n' | sort
             echo ""
