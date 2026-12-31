@@ -2,15 +2,49 @@
   "schemaVersion": 1,
   "purpose": "Shared appearance, rarity, class visual, set bonus, aura and title contract for character equipment, inventory and shops.",
   "rarityTaxonomy": {
-    "scope": ["weapons", "armor", "accessories", "monsters", "creatures"],
+    "scope": [
+      "weapons",
+      "armor",
+      "accessories",
+      "monsters",
+      "creatures"
+    ],
     "orderedTiers": [
-      {"id":"common","label":"Comum","order":1},
-      {"id":"uncommon","label":"Incomum","order":2},
-      {"id":"rare","label":"Raro","order":3},
-      {"id":"exceptional","label":"Excepcional","order":4},
-      {"id":"ultra-rare","label":"Ultra raro","order":5},
-      {"id":"legendary","label":"Lendário","order":6},
-      {"id":"epic","label":"Épico","order":7}
+      {
+        "id": "common",
+        "label": "Comum",
+        "order": 1
+      },
+      {
+        "id": "uncommon",
+        "label": "Incomum",
+        "order": 2
+      },
+      {
+        "id": "rare",
+        "label": "Raro",
+        "order": 3
+      },
+      {
+        "id": "exceptional",
+        "label": "Excepcional",
+        "order": 4
+      },
+      {
+        "id": "ultra-rare",
+        "label": "Ultra raro",
+        "order": 5
+      },
+      {
+        "id": "legendary",
+        "label": "Lendário",
+        "order": 6
+      },
+      {
+        "id": "epic",
+        "label": "Épico",
+        "order": 7
+      }
     ],
     "rules": [
       "This is the canonical rarity taxonomy shared by items and world entities.",
@@ -19,53 +53,218 @@
     ]
   },
   "appearanceLayers": [
-    {"id":"base_mesh","order":0,"purpose":"authored item geometry and silhouette"},
-    {"id":"class_style","order":10,"purpose":"class-compatible visual variant; may change trim, motifs, material accents and approved attachments, never the underlying item identity"},
-    {"id":"rarity_finish","order":20,"purpose":"rarity material, edge treatment, ornament density and restrained glow"},
-    {"id":"enchantment_effect","order":30,"purpose":"elemental runes, particles, trails and impact/cast effects"},
-    {"id":"set_identity","order":40,"purpose":"coordinated set motifs, emblem and visual recognition"},
-    {"id":"active_cosmetic","order":50,"purpose":"optional player cosmetic override, subject to visibility and clipping rules"}
+    {
+      "id": "base_mesh",
+      "order": 0,
+      "purpose": "authored item geometry and silhouette"
+    },
+    {
+      "id": "class_style",
+      "order": 10,
+      "purpose": "class-compatible visual variant; may change trim, motifs, material accents and approved attachments, never the underlying item identity"
+    },
+    {
+      "id": "rarity_finish",
+      "order": 20,
+      "purpose": "rarity material, edge treatment, ornament density and restrained glow"
+    },
+    {
+      "id": "enchantment_effect",
+      "order": 30,
+      "purpose": "elemental runes, particles, trails and impact/cast effects"
+    },
+    {
+      "id": "set_identity",
+      "order": 40,
+      "purpose": "coordinated set motifs, emblem and visual recognition"
+    },
+    {
+      "id": "active_cosmetic",
+      "order": 50,
+      "purpose": "optional player cosmetic override, subject to visibility and clipping rules"
+    }
   ],
   "classVisualProfiles": {
-    "patrulheiro": ["leather","wood","natural-fiber","wind-rune","precision-metal"],
-    "guerreiro": ["forged-metal","reinforced-leather","battle-worn","heraldic-enamel"],
-    "clerigo": ["sanctified-metal","cloth","light-rune","holy-ornament"],
-    "arcanista": ["arcane-metal","crystal","inscribed-cloth","elemental-rune"]
+    "patrulheiro": [
+      "leather",
+      "wood",
+      "natural-fiber",
+      "wind-rune",
+      "precision-metal"
+    ],
+    "guerreiro": [
+      "forged-metal",
+      "reinforced-leather",
+      "battle-worn",
+      "heraldic-enamel"
+    ],
+    "clerigo": [
+      "sanctified-metal",
+      "cloth",
+      "light-rune",
+      "holy-ornament"
+    ],
+    "arcanista": [
+      "arcane-metal",
+      "crystal",
+      "inscribed-cloth",
+      "elemental-rune"
+    ]
   },
   "rarityProfiles": {
-    "common": {"label":"Comum","finish":"plain","glow":"none","ornament":"minimal"},
-    "uncommon": {"label":"Incomum","finish":"refined","glow":"subtle","ornament":"light"},
-    "rare": {"label":"Raro","finish":"enchanted","glow":"controlled","ornament":"distinct"},
-    "exceptional": {"label":"Excepcional","finish":"exceptional","glow":"focused","ornament":"ornate"},
-    "ultra-rare": {"label":"Ultra raro","finish":"masterwork","glow":"pronounced","ornament":"elaborate"},
-    "legendary": {"label":"Lendário","finish":"signature","glow":"signature","ornament":"unique"},
-    "epic": {"label":"Épico","finish":"mythic","glow":"mythic","ornament":"exceptional"}
+    "common": {
+      "label": "Comum",
+      "finish": "plain",
+      "glow": "none",
+      "ornament": "minimal"
+    },
+    "uncommon": {
+      "label": "Incomum",
+      "finish": "refined",
+      "glow": "subtle",
+      "ornament": "light"
+    },
+    "rare": {
+      "label": "Raro",
+      "finish": "enchanted",
+      "glow": "controlled",
+      "ornament": "distinct"
+    },
+    "exceptional": {
+      "label": "Excepcional",
+      "finish": "exceptional",
+      "glow": "focused",
+      "ornament": "ornate"
+    },
+    "ultra-rare": {
+      "label": "Ultra raro",
+      "finish": "masterwork",
+      "glow": "pronounced",
+      "ornament": "elaborate"
+    },
+    "legendary": {
+      "label": "Lendário",
+      "finish": "signature",
+      "glow": "signature",
+      "ornament": "unique"
+    },
+    "epic": {
+      "label": "Épico",
+      "finish": "mythic",
+      "glow": "mythic",
+      "ornament": "exceptional"
+    }
   },
-  "effectChannels": ["aura","weapon-trail","impact","cast","projectile","ambient-particles","material-emission","sound-cue"],
+  "effectChannels": [
+    "aura",
+    "weapon-trail",
+    "impact",
+    "cast",
+    "projectile",
+    "ambient-particles",
+    "material-emission",
+    "sound-cue"
+  ],
   "setSystem": {
     "matchingRule": "Only items with the same setId and valid equipped slot count toward a set.",
     "partialBonuses": "A set may define multiple thresholds; each threshold activates once its required piece count is met.",
     "completeSet": {
-      "mayGrant": ["special_bonus","set_aura","character_title","visual_set_completion"],
+      "mayGrant": [
+        "special_bonus",
+        "set_aura",
+        "character_title",
+        "visual_set_completion"
+      ],
       "titleUnlock": "Unlocks a title; it does not automatically equip it unless the player chooses.",
-      "auraBehavior": "Passive aura, never an activation button. Set aura must respect the character's available aura capacity."
+      "auraBehavior": "Passive aura, never an activation button. Set-granted auras are added to the character's active aura collection without a slot-capacity check."
     },
-    "dataFields": ["setId","displayName","pieceItemIds","thresholds","bonusIds","auraId","titleId","visualProfileId"]
+    "dataFields": [
+      "setId",
+      "displayName",
+      "pieceItemIds",
+      "thresholds",
+      "bonusIds",
+      "auraId",
+      "titleId",
+      "visualProfileId"
+    ]
   },
   "auraSystem": {
-    "slots": 3,
-    "behavior": "passive while equipped or unlocked according to the aura definition; no manual activation button",
-    "sources": ["player-unlock","equipment","complete-set","class-progression"],
-    "stacking": "Each aura declares stackingGroup and stackingPolicy; conflicting auras resolve deterministically.",
-    "fields": ["auraId","displayName","source","visualAsset","passiveEffects","stackingGroup","stackingPolicy","slotCost"]
+    "capacity": "unlimited",
+    "behavior": "all unlocked, equipped, item-granted and set-granted auras are passive and automatically applied; no activation button and no fixed slot count",
+    "sources": [
+      "player-unlock",
+      "equipment",
+      "complete-set",
+      "class-progression",
+      "skill-tree",
+      "aura-mastery"
+    ],
+    "progression": {
+      "unlock": "Auras are unlocked through exploration, quests, class progression, equipment and explicit skill-tree nodes.",
+      "skillTree": "The shared passive tree contains resonance branches that alter aura strength, interactions, range, duration and synergies; nodes may unlock new aura families or modify defined groups.",
+      "useMastery": "Each aura tracks its own use mastery independently. Valid aura effects grant mastery progress; repeated passive uptime alone must not grant progress without a meaningful trigger.",
+      "masteryRanks": [
+        "Iniciado",
+        "Praticante",
+        "Adepto",
+        "Especialista",
+        "Mestre"
+      ],
+      "milestones": "Mastery milestones unlock aura-specific behavior choices and modifiers, not only flat numerical bonuses.",
+      "persistence": "Aura unlocks, chosen evolutions and per-aura mastery persist in the character profile."
+    },
+    "stacking": "Each aura declares stackingGroup and stackingPolicy; compatible auras coexist, while conflicting effects resolve deterministically by authored rules. No aura is silently discarded because of a slot limit.",
+    "fields": [
+      "auraId",
+      "displayName",
+      "source",
+      "visualAsset",
+      "passiveEffects",
+      "stackingGroup",
+      "stackingPolicy",
+      "masteryTrack",
+      "skillTreeLinks"
+    ]
   },
   "titleSystem": {
-    "fields": ["titleId","displayName","unlockCondition","sourceSetId","displayPosition","optionalVisualAccent"],
-    "rules": ["Titles are unlockable identity cosmetics.", "Set completion can unlock a title.", "Equipping a title is separate from receiving its unlock."]
+    "fields": [
+      "titleId",
+      "displayName",
+      "unlockCondition",
+      "sourceSetId",
+      "displayPosition",
+      "optionalVisualAccent"
+    ],
+    "rules": [
+      "Titles are unlockable identity cosmetics.",
+      "Set completion can unlock a title.",
+      "Equipping a title is separate from receiving its unlock."
+    ]
   },
   "itemDataContract": {
-    "required": ["itemId","displayName","category","slotId","rarity","meshAsset","rigProfile","materialProfile","classCompatibility"],
-    "optional": ["setId","appearanceLayers","effects","statBonuses","requirements","shopPrice","iconAsset","auraId","titleId"],
+    "required": [
+      "itemId",
+      "displayName",
+      "category",
+      "slotId",
+      "rarity",
+      "meshAsset",
+      "rigProfile",
+      "materialProfile",
+      "classCompatibility"
+    ],
+    "optional": [
+      "setId",
+      "appearanceLayers",
+      "effects",
+      "statBonuses",
+      "requirements",
+      "shopPrice",
+      "iconAsset",
+      "auraId",
+      "titleId"
+    ],
     "separation": "Gameplay stats and unlock conditions are data; meshes, materials and effects are presentation assets. Never infer stats from visual rarity."
   },
   "runtimeRules": [
@@ -74,7 +273,7 @@
     "Appearance layers compose in declared order and must not replace the authored base mesh or alter canonical character identity.",
     "Class appearance is a visual compatibility profile, not a forced class change.",
     "Rarity changes presentation and may be associated with authored item stats, but no numeric stat is invented by this visual schema.",
-    "Set aura is passive and consumes an aura slot only if its aura definition declares slotCost; no silent overflow beyond three slots.",
+    "All unlocked and granted auras are passive; there is no fixed aura-slot capacity. Resolve only authored stacking conflicts.",
     "When an item is removed, recalculate all set thresholds and derived bonuses immediately.",
     "Effects must be budgeted for mobile performance and support reduced particle quality on Galaxy A15.",
     "All effects, overlays and attachments must preserve silhouette readability and avoid clipping through body/armor.",
