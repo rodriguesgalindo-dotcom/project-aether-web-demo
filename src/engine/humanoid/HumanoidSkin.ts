@@ -32,7 +32,8 @@ function createWeightedGeometry(skeleton: HumanoidSkeleton): THREE.BufferGeometr
   const skinIndices = new Uint16Array(positions.count * 4);
   const skinWeights = new Float32Array(positions.count * 4);
   const names = Object.keys(skeleton.bones) as HumanoidBoneName[];
-  const boneIndex = new Map(names.map((name, index) => [name, index]));
+  const boneIndex = new Map<HumanoidBoneName, number>();
+  names.forEach((name, index) => boneIndex.set(name, index));
   const samples: Array<{ name: HumanoidBoneName; index: number; x: number; y: number; z: number }> = [];
   skeleton.root.updateMatrixWorld(true);
   const rootInverse = skeleton.root.matrixWorld.clone().invert();
