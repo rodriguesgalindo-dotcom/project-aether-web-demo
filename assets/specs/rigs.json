@@ -44,7 +44,7 @@
     "AnimalRig_3D": {
       "sourceDirectory": "assets/models/blender/animals",
       "requiredBones": [
-        "root",
+        "Root",
         "Pelvis",
         "Spine",
         "Neck",
@@ -70,7 +70,7 @@
     "MountRig_3D": {
       "sourceDirectory": "assets/models/blender/mounts",
       "requiredBones": [
-        "root",
+        "Root",
         "Pelvis",
         "Spine",
         "Saddle_Socket",
@@ -97,7 +97,7 @@
     "MonsterRig_3D": {
       "sourceDirectory": "assets/models/blender/monsters",
       "requiredBones": [
-        "root",
+        "Root",
         "Hips",
         "Torso",
         "Head",
