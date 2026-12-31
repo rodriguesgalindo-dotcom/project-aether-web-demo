@@ -17,7 +17,8 @@ test('anatomical humanoid rig exposes joint chains and facial controls', () => {
     assert.ok(bone?.isBone, name);
     assert.ok(bone.parent?.isBone, name + ' parent');
   }
-  assert.equal(rig.skeleton.bones.length, expected.length);
+  assert.equal(rig.skeleton.bones.length, expected.length + 1);
+  assert.equal(rig.skeleton.bones[0].name, 'root');
   assert.equal(rig.root.userData.anchor, 'bottom-center');
   assert.equal(rig.root.userData.anatomyVersion, 2);
 });
