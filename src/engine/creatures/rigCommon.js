@@ -76,7 +76,7 @@ export function buildPartialAdditiveClip(
   attackClip,
   { boneNames, referenceClip = null, referenceFrame = 0, fps = 30 }
 ) {
-  if (!attackClip?.isAnimationClip) throw new TypeError('attackClip deve ser um AnimationClip.');
+  if (!(attackClip instanceof THREE.AnimationClip)) throw new TypeError('attackClip deve ser um AnimationClip.');
   const partialAttack = filterClipToBones(attackClip, boneNames);
   if (!partialAttack.tracks.length) throw new Error('O ataque não possui tracks nos ossos permitidos.');
   const reference = referenceClip
