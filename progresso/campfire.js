@@ -153,7 +153,7 @@ async function initialize(){
  try{
   const tex=await spriteLoader.loadAsync(ROOT+'assets/sprites/skins/humanoids/npcs/saelen_veyrath/saelen_skin_humanoidrig.png');
   if(disposed){tex.dispose();return}
-  const map=tex.clone();tex.dispose();map.colorSpace=THREE.SRGBColorSpace;map.magFilter=THREE.LinearFilter;map.minFilter=THREE.LinearFilter;map.generateMipmaps=false;map.repeat.set(.25,.5);map.offset.set(0,.5);map.needsUpdate=true;
+  const map=tex.clone();tex.dispose();map.colorSpace=THREE.SRGBColorSpace;map.magFilter=THREE.LinearFilter;map.minFilter=THREE.LinearFilter;map.generateMipmaps=false;map.wrapS=map.wrapT=THREE.ClampToEdgeWrapping;map.repeat.set(1,1);map.offset.set(0,0);map.needsUpdate=true;
   const rig=createSaelenVolumetricBody({id:'saelen-veyrath',texture:map,height:3.0});
   rig.root.position.set(saelenRoute[0].x,0,saelenRoute[0].z);
   const shadowGeo=new THREE.CircleGeometry(.62,28),shadowMat=new THREE.MeshBasicMaterial({color:0x050806,transparent:true,opacity:.42,depthWrite:false,toneMapped:false});
