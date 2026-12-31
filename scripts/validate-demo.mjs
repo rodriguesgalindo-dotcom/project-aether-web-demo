@@ -50,8 +50,8 @@ for (const modulePath of ['src/three/npcSprites.js', 'src/three/NpcBillboard.js'
 }
 
 const previewHtml = fs.readFileSync('three-npc-preview.html', 'utf8');
-if (!previewHtml.includes('./src/three/main.js')) {
-  throw new Error('Página de preview não referencia o entrypoint Three.js');
+if (previewHtml.includes('./src/three/main.js') || !previewHtml.includes('Álbum histórico de NPCs')) {
+  throw new Error('Sprites antigas de NPCs devem aparecer apenas no álbum histórico, nunca no preview de produção');
 }
 
 if (!html.includes('creatorSpritePreviewLink') || !html.includes('three-adventurer-preview.html')) {
