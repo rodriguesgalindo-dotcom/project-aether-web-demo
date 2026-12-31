@@ -1,6 +1,23 @@
 {
   "schemaVersion": 1,
   "purpose": "Shared appearance, rarity, class visual, set bonus, aura and title contract for character equipment, inventory and shops.",
+  "rarityTaxonomy": {
+    "scope": ["weapons", "armor", "accessories", "monsters", "creatures"],
+    "orderedTiers": [
+      {"id":"common","label":"Comum","order":1},
+      {"id":"uncommon","label":"Incomum","order":2},
+      {"id":"rare","label":"Raro","order":3},
+      {"id":"exceptional","label":"Excepcional","order":4},
+      {"id":"ultra-rare","label":"Ultra raro","order":5},
+      {"id":"legendary","label":"Lendário","order":6},
+      {"id":"epic","label":"Épico","order":7}
+    ],
+    "rules": [
+      "This is the canonical rarity taxonomy shared by items and world entities.",
+      "Rarity presentation is separate from gameplay stats, monster strength, creature behavior and encounter difficulty.",
+      "Each category may define its own drop, spawn and progression rules without changing the shared tier names or order."
+    ]
+  },
   "appearanceLayers": [
     {"id":"base_mesh","order":0,"purpose":"authored item geometry and silhouette"},
     {"id":"class_style","order":10,"purpose":"class-compatible visual variant; may change trim, motifs, material accents and approved attachments, never the underlying item identity"},
@@ -11,17 +28,18 @@
   ],
   "classVisualProfiles": {
     "patrulheiro": ["leather","wood","natural-fiber","wind-rune","precision-metal"],
-    "guerreiro": ["forged-metal","reinforced-leather","battle-worn"," heraldic-enamel"],
+    "guerreiro": ["forged-metal","reinforced-leather","battle-worn","heraldic-enamel"],
     "clerigo": ["sanctified-metal","cloth","light-rune","holy-ornament"],
     "arcanista": ["arcane-metal","crystal","inscribed-cloth","elemental-rune"]
   },
   "rarityProfiles": {
-    "common": {"finish":"plain","glow":"none","ornament":"minimal"},
-    "uncommon": {"finish":"refined","glow":"subtle","ornament":"light"},
-    "rare": {"finish":"enchanted","glow":"controlled","ornament":"distinct"},
-    "ultra-rare": {"finish":"masterwork","glow":"pronounced","ornament":"elaborate"},
-    "legendary": {"finish":"signature","glow":"signature","ornament":"unique"},
-    "epic": {"finish":"mythic","glow":"mythic","ornament":"exceptional"}
+    "common": {"label":"Comum","finish":"plain","glow":"none","ornament":"minimal"},
+    "uncommon": {"label":"Incomum","finish":"refined","glow":"subtle","ornament":"light"},
+    "rare": {"label":"Raro","finish":"enchanted","glow":"controlled","ornament":"distinct"},
+    "exceptional": {"label":"Excepcional","finish":"exceptional","glow":"focused","ornament":"ornate"},
+    "ultra-rare": {"label":"Ultra raro","finish":"masterwork","glow":"pronounced","ornament":"elaborate"},
+    "legendary": {"label":"Lendário","finish":"signature","glow":"signature","ornament":"unique"},
+    "epic": {"label":"Épico","finish":"mythic","glow":"mythic","ornament":"exceptional"}
   },
   "effectChannels": ["aura","weapon-trail","impact","cast","projectile","ambient-particles","material-emission","sound-cue"],
   "setSystem": {
@@ -59,6 +77,7 @@
     "Set aura is passive and consumes an aura slot only if its aura definition declares slotCost; no silent overflow beyond three slots.",
     "When an item is removed, recalculate all set thresholds and derived bonuses immediately.",
     "Effects must be budgeted for mobile performance and support reduced particle quality on Galaxy A15.",
-    "All effects, overlays and attachments must preserve silhouette readability and avoid clipping through body/armor."
+    "All effects, overlays and attachments must preserve silhouette readability and avoid clipping through body/armor.",
+    "Monster and creature rarity uses the same seven-tier taxonomy but has separately authored spawn, encounter and reward rules."
   ]
 }
