@@ -74,6 +74,27 @@ export function validateRigScene(scene: THREE.Object3D, options: Pick<RigLoadOpt
   }
 }
 
+export const HUMANOID_GLB_REQUIRED_BONES = Object.freeze([
+  'root','pelvis','spine','chest','neck','head','jaw','eye.L','eye.R','brow.L','brow.R',
+  'clavicle.L','shoulder.L','upperArm.L','forearm.L','hand.L',
+  'clavicle.R','shoulder.R','upperArm.R','forearm.R','hand.R',
+  'thigh.L','shin.L','foot.L','toe.L','thigh.R','shin.R','foot.R','toe.R',
+] as const);
+
+export const HUMANOID_GLB_REQUIRED_ACTIONS = Object.freeze([
+  'Idle','Walk','Run','Attack','Hurt','Death',
+] as const);
+
+/** Strict entry point for authored, volumetric humanoid GLBs. */
+export function loadHumanoidGLB(url:string, options:RigLoadOptions = {}):Promise<LoadedRigGLB> {
+  return loadRigGLB(url,{
+    ...options,
+    requiredBones:options.requiredBones ?? HUMANOID_GLB_REQUIRED_BONES,
+    requiredActions:options.requiredActions ?? HUMANOID_GLB_REQUIRED_ACTIONS,
+    requireSkinnedMesh:true,
+  });
+}
+
 export async function loadRigGLB(
   url: string,
   options: RigLoadOptions = {},
