@@ -1,12 +1,18 @@
 {
   "schema_version": 1,
-  "purpose": "Current source inventory for the four initial-camp NPCs. Saelen current_animation_sheets are the only approved Saelen pipeline inputs; the historical ZIP is preserved but quarantined and excluded.",
+  "purpose": "Historical inventory only. Every sprite sheet and archive recorded here is excluded from the active NPC pipeline. The only canonical NPC appearance sources are the 13 skins under assets/sprites/skins/humanoids/npcs/. New animation derivatives must be produced from those canonical skins.",
   "source_policy": {
     "preserve_original_archives": true,
     "preserve_rgba_alpha": true,
     "chroma_key": false,
     "runtime_must_use_explicit_frame_regions": true,
-    "reference_assets_runtime_eligible": false
+    "reference_assets_runtime_eligible": false,
+    "canonical_npc_skin_root": "assets/sprites/skins/humanoids/npcs/",
+    "runtime_npc_sources_only_canonical_skins": true,
+    "historical_sprites_runtime_eligible": false,
+    "legacy_sheets_runtime_eligible": false,
+    "legacy_sheets_validation_eligible": false,
+    "historical_gallery": "assets/sprites/archive/historical-gallery/"
   },
   "characters": [
     {
@@ -21,7 +27,9 @@
             756,
             1344
           ],
-          "alpha_verified": true
+          "alpha_verified": true,
+          "runtime_candidate": false,
+          "classification": "historical_gallery_only"
         },
         {
           "id": "idle_stretch_sit",
@@ -30,7 +38,9 @@
             756,
             1344
           ],
-          "alpha_verified": true
+          "alpha_verified": true,
+          "runtime_candidate": false,
+          "classification": "historical_gallery_only"
         },
         {
           "id": "movement_8_directions",
@@ -39,7 +49,9 @@
             756,
             1344
           ],
-          "alpha_verified": true
+          "alpha_verified": true,
+          "runtime_candidate": false,
+          "classification": "historical_gallery_only"
         },
         {
           "id": "portraits_expressions",
@@ -48,7 +60,9 @@
             756,
             1344
           ],
-          "alpha_verified": true
+          "alpha_verified": true,
+          "runtime_candidate": false,
+          "classification": "historical_gallery_only"
         }
       ],
       "identity_policy": {
@@ -68,8 +82,8 @@
             "saelen_sheet_v2.png"
           ]
         },
-        "archived_zip_status": "identity_unverified_quarantined_excluded_from_pipeline",
-        "rule": "Nome de arquivo/pasta não comprova identidade. As três folhas current_animation_sheets foram comparadas com a referência canônica e são as únicas fontes Saelen liberadas; o ZIP histórico permanece preservado em quarentena e não pode ser auditado, mapeado, validado nem contabilizado.",
+        "archived_zip_status": "historical_gallery_only",
+        "rule": "Este inventário registra fontes históricas. Nenhuma folha listada aqui é elegível para runtime, validação ativa ou derivação de animações. A aparência canônica vem exclusivamente da skin atual em assets/sprites/skins/humanoids/npcs/.",
         "last_visual_audit": {
           "verified_on": "2026-12-29",
           "verified_sheets": [
@@ -86,7 +100,7 @@
         {
           "id": "directional_movement_atlas",
           "path": "saelen/animations/saelen_directional_movement_atlas.png",
-          "runtime_candidate": true,
+          "runtime_candidate": false,
           "identity_status": "visually_verified_against_canonical_reference",
           "identity_audit": {
             "reference": "saelen/reference/saelen_character_reference.png",
@@ -94,12 +108,13 @@
             "result": "same white-haired ranger, pointed elf ears, green ranger clothing, leather armor and sword equipment",
             "frame_mapping_status": "mapped_and_pivots_visually_validated",
             "frame_map": "npc_frame_maps/current/saelen_directional_movement_atlas.json"
-          }
+          },
+          "classification": "historical_gallery_only"
         },
         {
           "id": "idle_actions_atlas",
           "path": "saelen/animations/saelen_idle_actions_atlas.png",
-          "runtime_candidate": true,
+          "runtime_candidate": false,
           "identity_status": "visually_verified_against_canonical_reference",
           "identity_audit": {
             "reference": "saelen/reference/saelen_character_reference.png",
@@ -107,12 +122,13 @@
             "result": "same white-haired ranger, pointed elf ears, green ranger clothing, leather armor and sword equipment",
             "frame_mapping_status": "mapped_and_pivots_visually_validated",
             "frame_map": "npc_frame_maps/current/saelen_supplemental_maps.compact.json"
-          }
+          },
+          "classification": "historical_gallery_only"
         },
         {
           "id": "combat_movement_atlas",
           "path": "saelen/animations/saelen_combat_movement_atlas.png",
-          "runtime_candidate": true,
+          "runtime_candidate": false,
           "identity_status": "visually_verified_against_canonical_reference",
           "identity_audit": {
             "reference": "saelen/reference/saelen_character_reference.png",
@@ -120,10 +136,13 @@
             "result": "same white-haired ranger, pointed elf ears, green ranger clothing, leather armor and sword equipment",
             "frame_mapping_status": "mapped_and_pivots_visually_validated",
             "frame_map": "npc_frame_maps/current/saelen_supplemental_maps.compact.json"
-          }
+          },
+          "classification": "historical_gallery_only"
         }
       ],
-      "source_archive_status": "preserved_quarantined_excluded_from_current_pipeline"
+      "source_archive_status": "preserved_quarantined_excluded_from_current_pipeline",
+      "source_status": "historical_gallery_only",
+      "runtime_eligible": false
     },
     {
       "id": "ilyria",
@@ -137,7 +156,9 @@
             756,
             1344
           ],
-          "alpha_verified": true
+          "alpha_verified": true,
+          "runtime_candidate": false,
+          "classification": "historical_gallery_only"
         },
         {
           "id": "combat_sword_shield",
@@ -146,7 +167,9 @@
             756,
             1344
           ],
-          "alpha_verified": true
+          "alpha_verified": true,
+          "runtime_candidate": false,
+          "classification": "historical_gallery_only"
         },
         {
           "id": "idle_helmet_weapon",
@@ -155,7 +178,9 @@
             756,
             1344
           ],
-          "alpha_verified": true
+          "alpha_verified": true,
+          "runtime_candidate": false,
+          "classification": "historical_gallery_only"
         },
         {
           "id": "movement_8_directions",
@@ -164,7 +189,9 @@
             756,
             1344
           ],
-          "alpha_verified": true
+          "alpha_verified": true,
+          "runtime_candidate": false,
+          "classification": "historical_gallery_only"
         }
       ],
       "excluded_assets": [
@@ -174,7 +201,9 @@
           "runtime_eligible": false,
           "reason": "Reference art is not an animation sheet and is explicitly excluded from the sprite pipeline."
         }
-      ]
+      ],
+      "source_status": "historical_gallery_only",
+      "runtime_eligible": false
     },
     {
       "id": "celene",
@@ -188,7 +217,9 @@
             756,
             1344
           ],
-          "alpha_verified": true
+          "alpha_verified": true,
+          "runtime_candidate": false,
+          "classification": "historical_gallery_only"
         },
         {
           "id": "combat_mace_shield",
@@ -197,7 +228,9 @@
             756,
             1344
           ],
-          "alpha_verified": true
+          "alpha_verified": true,
+          "runtime_candidate": false,
+          "classification": "historical_gallery_only"
         },
         {
           "id": "idle_prayer_weapon",
@@ -206,7 +239,9 @@
             756,
             1344
           ],
-          "alpha_verified": true
+          "alpha_verified": true,
+          "runtime_candidate": false,
+          "classification": "historical_gallery_only"
         },
         {
           "id": "movement_8_directions",
@@ -215,9 +250,13 @@
             756,
             1344
           ],
-          "alpha_verified": true
+          "alpha_verified": true,
+          "runtime_candidate": false,
+          "classification": "historical_gallery_only"
         }
-      ]
+      ],
+      "source_status": "historical_gallery_only",
+      "runtime_eligible": false
     },
     {
       "id": "camile",
@@ -231,7 +270,9 @@
             756,
             1344
           ],
-          "alpha_verified": true
+          "alpha_verified": true,
+          "runtime_candidate": false,
+          "classification": "historical_gallery_only"
         },
         {
           "id": "idle_stretch_rest",
@@ -240,7 +281,9 @@
             756,
             1344
           ],
-          "alpha_verified": true
+          "alpha_verified": true,
+          "runtime_candidate": false,
+          "classification": "historical_gallery_only"
         },
         {
           "id": "inspection_weapon_movement",
@@ -249,7 +292,9 @@
             756,
             1344
           ],
-          "alpha_verified": true
+          "alpha_verified": true,
+          "runtime_candidate": false,
+          "classification": "historical_gallery_only"
         },
         {
           "id": "movement_8_directions",
@@ -258,9 +303,13 @@
             756,
             1344
           ],
-          "alpha_verified": true
+          "alpha_verified": true,
+          "runtime_candidate": false,
+          "classification": "historical_gallery_only"
         }
-      ]
+      ],
+      "source_status": "historical_gallery_only",
+      "runtime_eligible": false
     }
   ],
   "audit": {
