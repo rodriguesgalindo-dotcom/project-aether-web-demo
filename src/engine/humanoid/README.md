@@ -21,17 +21,18 @@ Os valores de linha, quantidade de quadros, FPS e loop em `animationContract.ts`
 ## Integração do esqueleto 3D — estado real
 
 - `HumanoidRig` instancia e mantém um `HumanoidSkeleton` por personagem.
+- `HumanoidSkin` agora é um `THREE.SkinnedMesh` subdividido, com `skinIndex`/`skinWeight` e bind explícito ao mesmo `THREE.Skeleton` que recebe as poses.
+- Os pesos são calculados a partir da hierarquia de ossos e a geometria ponderada é compartilhada entre instâncias; textura/material continuam individuais.
 - A hierarquia de ossos está organizada sob uma raiz Bottom-Center; `update()` e `setState()` atualizam a pose para idle/walk/run/attack/hurt/death.
-- O esqueleto é exportado pelo barrel `src/engine/humanoid/index.ts` e o adaptador de compatibilidade `src/entities/HumanoidRig.ts` continua apontando para a implementação central.
-- **Ainda não existe deformação visível:** nenhum `THREE.SkinnedMesh`, pesos de vértice ou bind entre a malha corporal e os ossos foi criado. A skin atual continua sendo um plano 2D e não é articulada pelo esqueleto.
-- A cena `progresso/campfire.js` ainda instancia Saelen por um caminho independente; não declarar essa cena integrada ao HumanoidRig.
+- A cena da fogueira instancia Saelen pela skin canônica e pelo módulo `progresso/humanoid-skeleton.js`, que cria um `SkinnedMesh` com pesos e animação por ossos. É uma superfície frontal deformável, não um modelo volumétrico 3D final.
+- O esqueleto tipado é exportado pelo barrel `src/engine/humanoid/index.ts`; o adaptador de compatibilidade `src/entities/HumanoidRig.ts` continua apontando para a implementação central.
 - O contrato 8×6 permanece provisório e não corresponde às folhas canônicas 4×2 em revisão. Não conectar essas folhas ao recorte 8×6, nem inferir direção, animação ou pivôs.
 
 ## Limites atuais — não considerar concluído
 
 1. O rig implementa temporização e seleção de quadros, mas ainda não implementa um controlador central de movimento/deslocamento.
 2. Não há sistema de hitboxes/hurtboxes ligado aos estados.
-3. Não há teste automatizado de execução TypeScript/Three.js para estas classes no workflow atual.
+3. A ligação skin–esqueleto tem teste automatizado de malha skinned, pesos normalizados e resposta de pose; a validação visual em dispositivo ainda é necessária.
 4. O exemplo de integração em `src/main.ts` é isolado e não comprova integração no runtime principal.
 5. O contrato de atlas e os clips só podem ser finalizados depois da validação das folhas correspondentes. Não assumir que todas as linhas representam ciclos temporais sem validar a semântica das colunas.
 
