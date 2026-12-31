@@ -56,7 +56,7 @@ jobs:
       - name: Validate equipment runtime, rarity and set progression
         run: |
           node --input-type=module --check < src/gameplay/equipment-runtime.js
-          node --experimental-default-type=module --test tests/equipment-runtime.test.mjs
+          node --import tsx --test tests/equipment-runtime.test.mjs
       - name: Audit RGBA alpha coverage for character and world PNG sources
         run: node tools/asset_pipeline/audit-png-alpha.mjs
       - name: Audit Adventurer PNG integrity and atlas manifests
