@@ -42,7 +42,8 @@ jobs:
             tools/blender/build_animal_rig.py \
             tools/blender/build_mount_rig.py \
             tools/blender/build_monster_rig.py \
-            tools/blender/validate_rig_template.py
+            tools/blender/validate_rig_template.py \\
+            tools/blender/create_humanoid_animations.py
 
       - name: Generate and validate all four armature-only templates
         shell: bash
@@ -119,5 +120,5 @@ jobs:
             echo ""
             find assets/models/blender/_templates -maxdepth 1 -type f -name '*.blend' -printf '- %f (%s bytes)\n' | sort
             echo ""
-            echo "These are authoring armatures only: no character meshes, weight painting, or animation clips are fabricated."
+            echo "The humanoid animation library contains 13 named Blender Actions organized as NLA strips. It is a reusable motion source, not a finished character model."
           } >> "$GITHUB_STEP_SUMMARY"
