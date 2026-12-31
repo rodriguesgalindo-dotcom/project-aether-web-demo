@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "policy": {
+    "armorUses": "HumanoidRig_3D",
+    "rigidItemsUse": "EquipmentAttachmentRig_3D",
+    "skinnedItemsUseIndependentArmatures": false,
+    "neverGeneratePlaceholderGeometry": true,
+    "preserveAuthoredMeshAndMaterials": true,
+    "units": "meters",
+    "blenderUpAxis": "Z",
+    "runtimeUpAxis": "Y"
+  },
+  "characterSlots": [
+    {"id":"head","label":"Cabeça","socket":"socket.head","categories":["helmet","hood","hat","crown"]},
+    {"id":"face","label":"Rosto","socket":"socket.face","categories":["mask","glasses","face-decoration"]},
+    {"id":"neck","label":"Pescoço","socket":"socket.neck","categories":["amulet","necklace","collar"]},
+    {"id":"shoulders","label":"Ombros","socket":"socket.shoulders","categories":["pauldrons","mantle"]},
+    {"id":"chest","label":"Peitoral","socket":"socket.chest","categories":["chest-armor","robe","tunic"]},
+    {"id":"back","label":"Costas","socket":"socket.back","categories":["cape","cloak","quiver","backpack","banner"]},
+    {"id":"hands","label":"Mãos","socket":"socket.hand.L;socket.hand.R","categories":["gloves","gauntlets","rings"]},
+    {"id":"waist","label":"Cintura","socket":"socket.waist","categories":["belt","trophy","pouch"]},
+    {"id":"legs","label":"Pernas","socket":"socket.legs","categories":["leggings","greaves"]},
+    {"id":"feet","label":"Pés","socket":"socket.foot.L;socket.foot.R","categories":["boots","shoes"]},
+    {"id":"main_hand","label":"Mão principal","socket":"socket.hand.L;socket.hand.R","categories":["sword","axe","mace","dagger","spear","staff","wand","bow","crossbow"]},
+    {"id":"off_hand","label":"Mão secundária","socket":"socket.hand.L;socket.hand.R","categories":["shield","focus","dagger","torch"]},
+    {"id":"mount","label":"Montaria","socket":"socket.mount","categories":["saddle","barding","mount-accessory"]}
+  ],
+  "equipmentRig": {
+    "name": "EquipmentAttachmentRig_3D",
+    "bones": [
+      "root","grip","pommel","guard","blade_base","blade_mid","blade_tip",
+      "staff_core","staff_tip","bow_limb_upper","bow_limb_lower","bow_string_top",
+      "bow_string_mid","bow_string_bottom","projectile_socket","shield_center",
+      "shield_grip","strap.L","strap.R","socket.hand.L","socket.hand.R",
+      "socket.back","socket.waist","socket.mount"
+    ],
+    "notes": "One reusable attachment rig for rigid or articulated weapons, shields, bows, staffs and props. Not every bone is used by every item."
+  },
+  "accessorySockets": [
+    "socket.head","socket.face","socket.neck","socket.shoulders","socket.chest",
+    "socket.back","socket.waist","socket.hand.L","socket.hand.R",
+    "socket.foot.L","socket.foot.R","socket.mount"
+  ],
+  "armorDeformGroups": {
+    "helmet": ["head","jaw","neck"],
+    "chest": ["spine","chest","pelvis","clavicle.L","clavicle.R"],
+    "shoulders": ["clavicle.L","clavicle.R","upperArm.L","upperArm.R"],
+    "arms": ["upperArm.L","forearm.L","hand.L","upperArm.R","forearm.R","hand.R"],
+    "gloves": ["hand.L","hand.R"],
+    "waist": ["pelvis","spine"],
+    "legs": ["thigh.L","shin.L","thigh.R","shin.R"],
+    "boots": ["foot.L","toe.L","foot.R","toe.R"]
+  },
+  "inventoryCategories": [
+    "weapon","shield","head-armor","chest-armor","shoulder-armor","gloves",
+    "belt","legs-armor","boots","cape","amulet","ring","accessory","mount-equipment"
+  ],
+  "rarities": ["common","uncommon","rare","ultra-rare","legendary","epic"],
+  "integration": {
+    "characterSheet": "slot id maps to one equipped item instance",
+    "shop": "catalog item references category, slot, rig profile, mesh asset and material set",
+    "equipmentVisuals": "load item mesh, attach to named socket or bind armor mesh to HumanoidRig_3D",
+    "stats": "item data remains separate from mesh and rig data",
+    "cosmetics": "appearance variants do not change item stats"
+  }
+}
