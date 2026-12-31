@@ -24,6 +24,7 @@ jobs:
         run: |
           node --input-type=module --check < progresso/campfire.js
           node --input-type=module --check < progresso/humanoid-skeleton.js
+          node --input-type=module --check < progresso/saelen-volumetric.js
           node scripts/validate-campfire.mjs
       - name: Install isolated HumanoidRig test dependencies
         run: npm install --no-save --no-package-lock three tsx typescript @types/three @types/node
