@@ -165,3 +165,143 @@ export function createMimicRig(profile = {}) {
   attachSocket(body, 'socket_interior', [0, 0.05, 0]);
   return finalizeRig('MIMICO', root, bones, { profile: { ...profile } });
 }
+
+
+/** Segmentos axiais sem pelvis ou apoio fixo: serpentes, vermes e centopeias. */
+export function createSerpentineRig(profile = {}) {
+  const { segments = 12, segLen = 0.28, hasLegs = false, legPairs = 0 } = profile;
+  if (!Number.isInteger(segments) || segments < 2 || !(segLen > 0)) throw new RangeError('SERPENTINO exige segments >= 2 e segLen > 0.');
+  if (!Number.isInteger(legPairs) || legPairs < 0) throw new RangeError('legPairs deve ser inteiro >= 0.');
+  const bones = {};
+  const root = addBone('root', null, [0, 0.2, 0], bones);
+  let parent = addBone('seg_00', root, [0, 0, 0], bones);
+  const legStride = Math.max(1, Math.floor(segments / (legPairs + 1)));
+  for (let i = 1; i < segments; i++) {
+    const tag = String(i).padStart(2, '0');
+    parent = addBone(`seg_${tag}`, parent, [0, 0, -segLen], bones);
+    if (hasLegs && legPairs > 0 && i < segments - 1 && i % legStride === 0) {
+      for (const side of ['L', 'R']) {
+        const dir = side === 'L' ? 1 : -1;
+        const leg = addBone(`leg_${tag}_${side}`, parent, [dir * 0.16, -0.06, 0], bones);
+        addBone(`leg_tip_${tag}_${side}`, leg, [dir * 0.18, -0.14, 0], bones);
+      }
+    }
+  }
+  addBone('jaw', bones.seg_00, [0, -0.06, 0.18], bones);
+  attachSocket(bones.seg_00, 'socket_mouth', [0, -0.02, 0.28]);
+  attachSocket(parent, 'socket_tail_tip', [0, 0, -segLen * 0.5]);
+  return finalizeRig('SERPENTINO', root, bones, { segments, profile: { ...profile } });
+}
+
+/** Cefalotórax, abdômen, membros radiais e ferrão opcional. */
+export function createArachnidRig(profile = {}) {
+  const { legPairs = 4, legSpan = 0.9, hasTailStinger = true, tailSegments = 5 } = profile;
+  if (!Number.isInteger(legPairs) || legPairs < 2 || !(legSpan > 0)) throw new RangeError('ARACNIDEO exige legPairs >= 2 e legSpan > 0.');
+  if (!Number.isInteger(tailSegments) || tailSegments < 1) throw new RangeError('tailSegments deve ser inteiro >= 1.');
+  const bones = {};
+  const root = addBone('root', null, [0, 0.45, 0], bones);
+  const thorax = addBone('thorax', root, [0, 0, 0.15], bones);
+  const abdomen = addBone('abdomen', thorax, [0, 0.04, -0.45], bones);
+  for (const side of ['L', 'R']) {
+    const dir = side === 'L' ? 1 : -1;
+    const chelicera = addBone(`chelicera_${side}`, thorax, [dir * 0.12, -0.05, 0.28], bones);
+    addBone(`fang_${side}`, chelicera, [0, -0.08, 0.12], bones);
+  }
+  for (let p = 0; p < legPairs; p++) {
+    const zOffset = 0.16 - (p / Math.max(1, legPairs - 1)) * 0.36;
+    const spreadAngle = ((p / Math.max(1, legPairs - 1)) - 0.5) * 1.3;
+    for (const side of ['L', 'R']) {
+      const dir = side === 'L' ? 1 : -1;
+      const prefix = `leg_${p}_${side}`;
+      const coxa = addBone(`${prefix}_coxa`, thorax, [dir * 0.22, -0.02, zOffset], bones);
+      const femur = addBone(`${prefix}_femur`, coxa, [dir * Math.cos(spreadAngle) * legSpan * 0.45, 0.18, Math.sin(spreadAngle) * legSpan * 0.3], bones);
+      const tibia = addBone(`${prefix}_tibia`, femur, [dir * Math.cos(spreadAngle) * legSpan * 0.35, -0.26, Math.sin(spreadAngle) * legSpan * 0.2], bones);
+      addBone(`${prefix}_tarsus`, tibia, [dir * 0.12, -0.22, 0.08], bones);
+    }
+  }
+  if (hasTailStinger) {
+    let parent = addBone('tail_01', abdomen, [0, 0.12, -0.35], bones);
+    for (let i = 2; i <= tailSegments; i++) parent = addBone(`tail_${String(i).padStart(2, '0')}`, parent, [0, 0.18, -0.14], bones);
+    addBone('stinger', parent, [0, 0.12, 0.14], bones);
+    attachSocket(parent, 'socket_stinger', [0, 0.16, 0.16]);
+  }
+  attachSocket(thorax, 'socket_mouth', [0, -0.04, 0.36]);
+  attachSocket(abdomen, 'socket_back', [0, 0.22, -0.15]);
+  return finalizeRig('ARACNIDEO', root, bones, { legPairs, hasTailStinger, tailSegments, profile: { ...profile } });
+}
+
+/** Manto central e braços radiais com cadeias independentes. */
+export function createCephalopodRig(profile = {}) {
+  const { armCount = 8, armSegments = 4, armLength = 1.4, mantleHeight = 1.1 } = profile;
+  if (!Number.isInteger(armCount) || armCount < 4 || !Number.isInteger(armSegments) || armSegments < 2 || !(armLength > 0)) throw new RangeError('CEFALOPODE exige armCount >= 4, armSegments >= 2 e armLength > 0.');
+  const bones = {};
+  const root = addBone('root', null, [0, 0.4, 0], bones);
+  const mantle = addBone('mantle', root, [0, mantleHeight * 0.45, -0.15], bones);
+  addBone('mantle_tip', mantle, [0, mantleHeight * 0.55, -0.25], bones);
+  const head = addBone('head', root, [0, 0.25, 0.25], bones);
+  for (let i = 0; i < armCount; i++) {
+    const angle = (i / armCount) * Math.PI * 2;
+    const radius = 0.32;
+    let parent = addBone(`arm_${i}_01`, head, [Math.sin(angle) * radius, -0.08, Math.cos(angle) * radius + 0.12], bones);
+    const segLen = armLength / armSegments;
+    for (let s = 2; s <= armSegments; s++) parent = addBone(`arm_${i}_${String(s).padStart(2, '0')}`, parent, [Math.sin(angle) * segLen * 0.45, -segLen * 0.25, Math.cos(angle) * segLen * 0.85], bones);
+    attachSocket(parent, `socket_arm_tip_${i}`, [0, 0, 0.1]);
+  }
+  attachSocket(head, 'socket_beak', [0, -0.08, 0.28]);
+  attachSocket(mantle, 'socket_core', [0, 0, 0]);
+  return finalizeRig('CEFALOPODE', root, bones, { armCount, armSegments, profile: { ...profile } });
+}
+
+/** Corpo aquático axial: segmento 00 na cabeça e cauda em ordem contínua. */
+export function createAquaticRig(profile = {}) {
+  const { bodySegments = 5, segLen = 0.35, hasDorsal = true, hasPelvicFins = true } = profile;
+  if (!Number.isInteger(bodySegments) || bodySegments < 3 || !(segLen > 0)) throw new RangeError('AQUATICO exige bodySegments >= 3 e segLen > 0.');
+  const bones = {};
+  const root = addBone('root', null, [0, 0, 0], bones);
+  const body = addBone('body_00', root, [0, 0, 0], bones);
+  let parent = body;
+  for (let i = 1; i < bodySegments; i++) parent = addBone(`body_${String(i).padStart(2, '0')}`, parent, [0, 0, -segLen], bones);
+  const head = addBone('head', body, [0, 0, segLen * 0.8], bones);
+  addBone('jaw', head, [0, -0.08, 0.25], bones);
+  addBone('tail_fin', parent, [0, 0, -segLen * 0.8], bones);
+  if (hasDorsal) addBone('dorsal_fin', body, [0, 0.35, -0.05], bones);
+  for (const side of ['L', 'R']) {
+    const dir = side === 'L' ? 1 : -1;
+    const pec = addBone(`pectoral_${side}`, head, [dir * 0.22, -0.08, -0.08], bones);
+    addBone(`pectoral_tip_${side}`, pec, [dir * 0.35, -0.04, -0.18], bones);
+    if (hasPelvicFins) {
+      const pelvic = addBone(`pelvic_fin_${side}`, parent, [dir * 0.14, -0.04, 0.05], bones);
+      addBone(`pelvic_fin_tip_${side}`, pelvic, [dir * 0.2, -0.03, -0.08], bones);
+    }
+  }
+  attachSocket(head, 'socket_mouth', [0, -0.04, 0.35]);
+  attachSocket(body, 'socket_back', [0, 0.26, 0]);
+  return finalizeRig('AQUATICO', root, bones, { bodySegments, profile: { ...profile } });
+}
+
+/** Bípede colossal com membros longos e sockets de pontos fracos. */
+export function createColossalBipedRig(profile = {}) {
+  const { height = 3.2, shoulderWidth = 1.6, armLength = 0.68 } = profile;
+  if (!(height > 0) || !(shoulderWidth > 0) || !(armLength > 0)) throw new RangeError('COLOSSAL_BIPEDE exige dimensões positivas.');
+  const bones = {};
+  const root = addBone('root', null, [0, height * 0.52, 0], bones);
+  const pelvis = addBone('pelvis', root, [0, 0, 0], bones);
+  const torso = addBone('torso', pelvis, [0, height * 0.22, 0], bones);
+  const chest = addBone('chest', torso, [0, height * 0.22, 0.05], bones);
+  const head = addBone('head', chest, [0, height * 0.14, 0.18], bones);
+  addBone('jaw', head, [0, -0.14, 0.22], bones);
+  for (const side of ['L', 'R']) {
+    const dir = side === 'L' ? 1 : -1;
+    const shoulder = addBone(`shoulder_${side}`, chest, [dir * shoulderWidth * 0.5, 0.05, 0], bones);
+    const upper = addBone(`upperArm_${side}`, shoulder, [dir * 0.25, -height * armLength * 0.4, 0.05], bones);
+    const fore = addBone(`forearm_${side}`, upper, [0, -height * armLength * 0.38, 0.12], bones);
+    const fist = addBone(`hand_${side}`, fore, [0, -height * armLength * 0.22, 0.08], bones);
+    attachSocket(fist, `socket_fist_${side}`, [0, -0.1, 0.05]);
+    const hip = addBone(`thigh_${side}`, pelvis, [dir * shoulderWidth * 0.28, -height * 0.18, 0], bones);
+    const shin = addBone(`shin_${side}`, hip, [0, -height * 0.22, 0.05], bones);
+    addBone(`foot_${side}`, shin, [0, -height * 0.12, 0.18], bones);
+  }
+  attachSocket(chest, 'socket_weakpoint_core', [0, 0, 0.45]);
+  attachSocket(head, 'socket_weakpoint_head', [0, 0.1, 0.32]);
+  return finalizeRig('COLOSSAL_BIPEDE', root, bones, { height, shoulderWidth, profile: { ...profile } });
+}
