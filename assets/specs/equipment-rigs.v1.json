@@ -55,7 +55,19 @@
     "weapon","shield","head-armor","chest-armor","shoulder-armor","gloves",
     "belt","legs-armor","boots","cape","amulet","ring","accessory","mount-equipment"
   ],
-  "rarities": ["common","uncommon","rare","ultra-rare","legendary","epic"],
+  "rarityTaxonomy": {
+    "scope": ["weapons","armor","accessories","monsters","creatures"],
+    "orderedTiers": [
+      {"id":"common","label":"Comum","order":1},
+      {"id":"uncommon","label":"Incomum","order":2},
+      {"id":"rare","label":"Raro","order":3},
+      {"id":"exceptional","label":"Excepcional","order":4},
+      {"id":"ultra-rare","label":"Ultra raro","order":5},
+      {"id":"legendary","label":"Lendário","order":6},
+      {"id":"epic","label":"Épico","order":7}
+    ],
+    "note": "Shared taxonomy only; entity-specific spawn, drop and encounter rules are defined separately."
+  },
   "integration": {
     "characterSheet": "slot id maps to one equipped item instance",
     "shop": "catalog item references category, slot, rig profile, mesh asset and material set",
