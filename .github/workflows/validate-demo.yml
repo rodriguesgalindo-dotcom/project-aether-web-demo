@@ -22,7 +22,7 @@ jobs:
           import re
           from pathlib import Path
           html = Path('arena/index.html').read_text()
-          match = re.search(r'<script type="module">(.*?)</script>', html, re.S)
+          match = re.search(r'<script\\b[^>]*\\btype=[\"\\\']module[\"\\\'][^>]*>(.*?)</script>', html, re.S)
           if not match:
               raise SystemExit('Arena module script not found')
           Path('/tmp/aether-arena-check.mjs').write_text(match.group(1))
