@@ -24,3 +24,24 @@ A armature de equipamento é uma estrutura de encaixe/animação, não contém g
 ## Separação de dados
 
 Inventário, loja, atributos, raridade, requisitos e preço pertencem aos dados do item. Rig e mesh pertencem à camada visual. Trocar um item atualiza o mesmo slot no inventário/equipamento, sem alterar a ficha ou os atributos do personagem por efeitos colaterais.
+
+## Camadas de aparência, raridade e conjuntos
+
+O contrato de aparência e progressão fica em `assets/specs/equipment-appearance-sets.v1.json`. Cada item combina a malha-base com camadas independentes, nesta ordem:
+
+1. Malha e silhueta originais.
+2. Perfil visual compatível com a classe (patrulheiro, guerreiro, clérigo ou arcanista).
+3. Acabamento e ornamentos da raridade.
+4. Encantamentos e efeitos (runas, brilho, partículas, rastros e impactos).
+5. Identidade visual de conjunto (emblema, motivos e detalhes coordenados).
+6. Cosmético opcional do jogador, se compatível.
+
+Essas camadas não devem substituir a malha autoral nem mudar a identidade visual canônica do personagem. Compatibilidade de classe é visual e não troca a classe do jogador.
+
+## Bônus de conjunto, Auras e títulos
+
+Todos os itens do conjunto compartilham um `setId`. Os limiares definidos no conjunto ativam bônus parciais; completar o conjunto pode conceder bônus especial, Aura passiva, título desbloqueável e acabamento visual de conjunto. O título é desbloqueado separadamente de sua seleção/equipamento.
+
+As Auras são passivas e não possuem botão de ativação. A ficha tem três espaços de Aura; efeitos vindos de equipamento e conjunto precisam respeitar a capacidade e as regras de combinação declaradas na definição de cada Aura. Ao equipar ou remover qualquer peça, o jogo recalcula imediatamente bônus parciais, bônus completos, Auras disponíveis e títulos desbloqueados.
+
+A loja, o inventário, o saque e a ficha consultam a mesma definição por `itemId`; não manter versões divergentes de um item. Os valores numéricos de atributos, preços e requisitos devem ser definidos nos dados de cada item/conjunto, nunca deduzidos automaticamente apenas pela cor ou raridade visual.
