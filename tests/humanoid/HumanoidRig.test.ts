@@ -127,3 +127,23 @@ test('rejects invalid scale and prevents use after disposal', () => {
   assert.throws(() => rig.setHeightScale(1.1), /descartado/);
   assert.throws(() => rig.skin.applyFrame(0, 0), /descartada/);
 });
+
+test('binds a weighted SkinnedMesh to the same skeleton that drives humanoid poses', () => {
+  const rig = makeRig('bound-skin');
+  assert.equal(rig.skin.mesh.isSkinnedMesh, true);
+  assert.equal(rig.skin.mesh.skeleton, rig.skeleton.skeleton);
+  assert.equal(rig.skin.mesh.userData.skeletonBound, true);
+  const indices = rig.skin.mesh.geometry.getAttribute('skinIndex');
+  const weights = rig.skin.mesh.geometry.getAttribute('skinWeight');
+  assert.ok(indices.count > 400);
+  assert.equal(weights.count, indices.count);
+  for (let i = 0; i < weights.count; i++) {
+    const sum = weights.getX(i) + weights.getY(i) + weights.getZ(i) + weights.getW(i);
+    assert.ok(Math.abs(sum - 1) < 1e-5);
+  }
+  const before = rig.skeleton.getBone('thigh.L').rotation.x;
+  rig.setState('walk');
+  rig.update(0.12);
+  assert.notEqual(rig.skeleton.getBone('thigh.L').rotation.x, before);
+  rig.dispose();
+});
