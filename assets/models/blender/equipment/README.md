@@ -42,6 +42,6 @@ Essas camadas não devem substituir a malha autoral nem mudar a identidade visua
 
 Todos os itens do conjunto compartilham um `setId`. Os limiares definidos no conjunto ativam bônus parciais; completar o conjunto pode conceder bônus especial, Aura passiva, título desbloqueável e acabamento visual de conjunto. O título é desbloqueado separadamente de sua seleção/equipamento.
 
-As Auras são passivas e não possuem botão de ativação. A ficha tem três espaços de Aura; efeitos vindos de equipamento e conjunto precisam respeitar a capacidade e as regras de combinação declaradas na definição de cada Aura. Ao equipar ou remover qualquer peça, o jogo recalcula imediatamente bônus parciais, bônus completos, Auras disponíveis e títulos desbloqueados.
+As Auras são passivas e não possuem botão de ativação. Não existe limite fixo de espaços ou quantidade de Auras. A ficha lista todas as Auras ativas; efeitos vindos de equipamento e conjunto são adicionados automaticamente. A definição de cada Aura declara sinergias e regras de conflito/empilhamento. Ao equipar ou remover qualquer peça, o jogo recalcula imediatamente bônus parciais, bônus completos, Auras disponíveis e títulos desbloqueados.
 
 A loja, o inventário, o saque e a ficha consultam a mesma definição por `itemId`; não manter versões divergentes de um item. Os valores numéricos de atributos, preços e requisitos devem ser definidos nos dados de cada item/conjunto, nunca deduzidos automaticamente apenas pela cor ou raridade visual.
