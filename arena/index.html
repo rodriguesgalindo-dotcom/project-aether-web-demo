@@ -192,7 +192,7 @@ scene.add(new THREE.HemisphereLight(0x9eaf9b,0x24201a,2));const key=new THREE.Di
 
 const mat=(color,roughness=1,emissive=0)=>new THREE.MeshStandardMaterial({color,roughness,emissive,emissiveIntensity:.35});
 // Visualização direta do armature exportado pelo Blender: sem corpo fictício ou sprite.
-const blenderPreview=new THREE.Group();blenderPreview.position.set(5.4,0,-1.2);blenderPreview.scale.setScalar(.92);scene.add(blenderPreview);
+const blenderPreview=new THREE.Group();blenderPreview.position.set(5.4,0,-1.2);blenderPreview.scale.setScalar(.92);scene.add(blenderPreview);\nlet blenderMixer=null;
 const previewPedestal=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.55,.32,8),mat(0x4a5144));
 previewPedestal.position.set(5.4,.16,-1.2);scene.add(previewPedestal);
 const previewRing=new THREE.Mesh(new THREE.TorusGeometry(1.12,.045,6,32),mat(0xc7a66a,.7,0x6e5228));
@@ -203,10 +203,10 @@ new GLTFLoader().load('../assets/models/glb/humanoid-rig-preview.glb',gltf=>{
  rig.updateMatrixWorld(true);
  const bones=[];rig.traverse(o=>{if(o.isBone)bones.push(o)});
  if(!bones.length){blenderStatus.textContent='BLENDER · GLB carregado, hierarquia óssea não encontrada';blenderStatus.style.borderColor='#b97856';return}
- const skeleton=new THREE.SkeletonHelper(rig);skeleton.material=new THREE.LineBasicMaterial({color:0xe8c77f,depthTest:false});skeleton.renderOrder=5;blenderPreview.add(skeleton);
+ const skeleton=new THREE.SkeletonHelper(rig);skeleton.material=new THREE.LineBasicMaterial({color:0xe8c77f,depthTest:false});skeleton.renderOrder=5;blenderPreview.add(skeleton);\n if(gltf.animations.length){blenderMixer=new THREE.AnimationMixer(rig);const idle=gltf.animations.find(clip=>/idle/i.test(clip.name))||gltf.animations[0];blenderMixer.clipAction(idle).reset().play();}
  const jointMat=new THREE.MeshBasicMaterial({color:0xffe0a0,depthTest:false});
  for(const bone of bones){const joint=new THREE.Mesh(new THREE.SphereGeometry(.045,6,5),jointMat);joint.name='BlenderBoneJoint';bone.add(joint);joint.position.set(0,0,0)}
- blenderStatus.textContent='BLENDER · HUMANOID RIG 3D · '+bones.length+' OSSOS · 13 ACTIONS';
+ blenderStatus.textContent='BLENDER · RIG 3D · '+bones.length+' OSSOS · '+gltf.animations.length+' ACTIONS';
  blenderStatus.style.borderColor='#c7a66a';
  console.info('[Aether Arena] Blender rig preview loaded:',bones.length,'bones');
 },undefined,error=>{blenderStatus.textContent='BLENDER · GLB ainda não publicado';blenderStatus.style.borderColor='#b97856';console.warn('[Aether Arena] Blender rig GLB unavailable',error)});
@@ -255,6 +255,6 @@ player.userData.invuln=Math.max(0,(player.userData.invuln||0)-dt);
 for(const t of traps){t.phase+=dt;t.cool-=dt;if(t.cool<=0&&t.active){t.active=false;t.mesh.material=blue}if(t.active&&!inSafeRoom()&&Math.hypot(t.x-player.position.x,t.z-player.position.z)<2&&player.userData.invuln<=0){hp=Math.max(0,hp-9*dt);if(hp<=0){hp=100;player.position.set(0,0,0);player.userData.invuln=1.5;say('Armadilha fatal. Reinício no átrio.');break}}}
 for(const e of effects){e.t+=dt;e.mesh.scale.setScalar(1+e.t*2);e.mesh.material.opacity=Math.max(0,1-e.t);e.mesh.material.transparent=true;if(e.t>0.55){scene.remove(e.mesh);effects.splice(effects.indexOf(e),1)}}
 const target=player.position.clone().add(new THREE.Vector3(0,0,0));camera.position.set(target.x+24,30,target.z+24);camera.lookAt(target);document.querySelector('#hpbar').style.width=hp+'%';document.querySelector('#stats').textContent='PV '+Math.ceil(hp)+'/100';document.querySelector('#coords').textContent='X '+player.position.x.toFixed(0)+' · Z '+player.position.z.toFixed(0);document.querySelector('#wave').textContent='Ameaças: '+enemies.length;document.querySelector('#mode').textContent=inSafeRoom()?'SALA SEGURA':enemies.some(e=>e.invader)?'INVASÃO SIMULADA':'EXPLORAÇÃO';safeLabel.classList.toggle('hidden',!inSafeRoom());document.querySelector('#zone').textContent='Setor '+(1+Math.floor(Math.hypot(player.position.x,player.position.z)/18)).toString().padStart(2,'0')+' · Catacumbas';refreshHeroHud();}
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(active)update(dt);renderer.render(scene,camera)}requestAnimationFrame(frame);
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(active)update(dt);if(blenderMixer)blenderMixer.update(dt);renderer.render(scene,camera)}requestAnimationFrame(frame);
 function resizeArena(){const w=innerWidth,h=innerHeight,aspect=w/Math.max(1,h);camera.left=-22*Math.max(1,aspect/1.5);camera.right=22*Math.max(1,aspect/1.5);camera.top=15*Math.max(1,1.5/aspect);camera.bottom=-15*Math.max(1,1.5/aspect);camera.updateProjectionMatrix();renderer.setSize(w,h);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35))}addEventListener('resize',resizeArena);addEventListener('orientationchange',()=>setTimeout(resizeArena,180));document.addEventListener('fullscreenchange',()=>setTimeout(resizeArena,80));resizeArena();
 </script></body></html>
