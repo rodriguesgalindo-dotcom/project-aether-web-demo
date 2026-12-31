@@ -51,6 +51,10 @@ jobs:
           node --input-type=module --check < src/engine/creatures/creatureController.js
           node --input-type=module --check < src/engine/creatures/rigPresets.js
           node --test tests/creatures/*.test.mjs
+      - name: Validate equipment runtime, rarity and set progression
+        run: |
+          node --experimental-default-type=module --check src/gameplay/equipment-runtime.js
+          node --experimental-default-type=module --test tests/equipment-runtime.test.mjs
       - name: Audit RGBA alpha coverage for character and world PNG sources
         run: node tools/asset_pipeline/audit-png-alpha.mjs
       - name: Audit Adventurer PNG integrity and atlas manifests
