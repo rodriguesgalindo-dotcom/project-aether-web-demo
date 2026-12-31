@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Validate an armature-only authoring template against assets/specs/rigs.json."""
+"""Validate an armature-only authoring template against assets/specs/rigs.json.
+
+This validator is used by CI and never promotes a template to production GLB.
+"""
 import argparse
 import json
 import os
