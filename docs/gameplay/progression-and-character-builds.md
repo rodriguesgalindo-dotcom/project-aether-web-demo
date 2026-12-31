@@ -1,6 +1,6 @@
 # Progressão, ficha e construção de personagem — Project Aether
 
-**Estado:** proposta de arquitetura e experiência; valores de balanceamento ainda não são canônicos.
+**Estado:** arquitetura de referência em implementação incremental na demo web; valores de balanceamento continuam provisórios e não são cânone.
 **Referências de design:** Diablo IV (legibilidade da ficha e escolhas conectadas), Path of Exile 2 (combinações e especialização de builds) e Last Epoch (árvores individuais por habilidade).
 
 ## Princípios obrigatórios
@@ -123,3 +123,31 @@ Separar dados, regras e apresentação:
 - Quests e classes respeitam o cânone e os pré-requisitos.
 - UI testada em Galaxy A15, horizontal e vertical, sem sobreposição com controles.
 - Nenhuma skin canônica ou arte histórica é modificada/reintroduzida como substituta.
+
+
+## Implementação incremental da demo web — 31/12/2026
+
+Esta seção registra somente o que foi integrado ao protótipo; não significa que a progressão completa esteja pronta ou sincronizada com a campanha principal.
+
+### Controles de combate integrados
+- Joystick virtual continua responsável pelo movimento.
+- **Atacar:** golpe básico, com alvo mais próximo dentro do alcance e direção do personagem.
+- **Esquiva:** botão independente, deslocamento rápido na direção atual e janela curta de evasão; recarga provisória de 4 segundos.
+- **Técnica:** botão independente com comportamento baseado na arma equipada. Armas corpo a corpo atingem até três alvos próximos no arco frontal; arco e cajado disparam um projétil reforçado. Recarga provisória de 8 segundos.
+- A HUD dos dois botões exibe a recarga restante. No teclado, Espaço ataca, C esquiva, R executa a técnica e E interage.
+- Os tempos, multiplicadores e limites são valores de protótipo para teste, não números finais de balanceamento.
+
+### XP, talentos e domínio pelo uso
+- A barra de XP e o nível já são alimentados pela experiência recebida em combate; o nível concede um ponto para a árvore passiva.
+- A árvore passiva existente contém ramos de Combate, Sobrevivência, Essência e Convergência, com pré-requisitos.
+- Domínio de arma, estilos corpo a corpo/à distância/arcano e domínio de Auras avançam por acertos e efeitos válidos. Ao atingir Adepto, o jogador escolhe uma evolução de estilo entre duas opções.
+- O salvamento do domínio foi consolidado: além dos três estilos, agora persiste o domínio geral de arma e os domínios individuais de Auras, mantendo compatibilidade com o formato antigo que salvava apenas os estilos.
+- A ficha continua sendo o local de leitura de nível, XP, pontos, passivas e domínio. Os três espaços de Aura permanecem passivos e não recebem botão de ativação.
+
+### Próximas etapas de implementação
+1. Validar a nova esquiva e técnica em aparelho móvel e ajustar tamanho/posição dos botões após teste real.
+2. Exibir feedback de XP e pontos disponíveis sem interromper o combate.
+3. Completar árvores individuais das técnicas com escolhas que alterem comportamento, não apenas dano.
+4. Unificar atributos, equipamento, passivas e Auras em um perfil versionado, preservando saves existentes.
+5. Acrescentar XP de missões e exploração com recompensas únicas, sem duplicação por repetição de interações.
+6. Só então expandir talentos de classe e progressão avançada, respeitando as provas dos instrutores e o desbloqueio da Corrupção.
