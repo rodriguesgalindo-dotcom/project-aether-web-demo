@@ -19,10 +19,10 @@ def definitions():
     for side, x in (("L",0.20),("R",-0.20)):
         add("UpperLeg_Front_"+side, "Spine", (x,0,0.98), (x,0,0.52))
         add("LowerLeg_Front_"+side, "UpperLeg_Front_"+side, (x,0,0.52), (x,0,0.18))
-        add("Paw_Front_"+side, "LowerLeg_Front_"+side, (x,0,0.18), (x,0.16,0.06))
+        add("Paw_Front_"+side, "LowerLeg_Front_"+side, (x,0,0.18), (x,0.16,0.0))
         add("UpperLeg_Back_"+side, "Pelvis", (x,-0.02,0.78), (x,-0.02,0.42))
         add("LowerLeg_Back_"+side, "UpperLeg_Back_"+side, (x,-0.02,0.42), (x,-0.02,0.16))
-        add("Paw_Back_"+side, "LowerLeg_Back_"+side, (x,-0.02,0.16), (x,0.14,0.05))
+        add("Paw_Back_"+side, "LowerLeg_Back_"+side, (x,-0.02,0.16), (x,0.14,0.0))
     return b
 
 def main():
