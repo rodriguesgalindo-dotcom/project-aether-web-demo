@@ -136,7 +136,7 @@ function addCampProp(x,z,color=0x5c4936){const seat=box('stool-seat',x,.45,z,.85
 addCampProp(-3.35,2.1,0x654a34);addCampProp(3.35,2.1,0x654a34);
 
 let saelen=null,disposed=false,raf=0;
-const saelenRoute=[{x:-5.2,z:-3.4},{x:-3.7,z:-4.7},{x:-.8,z:-5},{x:2.4,z:-4.4},{x:4.8,z:-2.6},{x:5.1,z:.5},{x:3.7,z:3.1},{x:.8,z:4},{x:-2.7,z:3.4},{x:-4.9,z:1},{x:-5.2,z:-3.4},{x:-2.8,z:-1.8},{x:0,z:5.7}];
+const saelenRoute=[{x:-3.35,z:-3.1},{x:-2.6,z:-4.1},{x:-.6,z:-4.35},{x:1.8,z:-3.9},{x:3.2,z:-2.2},{x:3.35,z:.4},{x:2.45,z:2.7},{x:.55,z:3.35},{x:-1.8,z:2.85},{x:-3.15,z:.8},{x:-3.35,z:-3.1},{x:-1.9,z:-1.5},{x:0,z:4.45}];
 let saelenGreetingTimer=0,saelenAtVisitor=false;
 async function initialize(){
  try{
@@ -181,4 +181,4 @@ function answerSaelen(raw){const q=raw.toLocaleLowerCase('pt-BR');if(/miss[aã]o
 function startCampMusic(){if(!audio)return;audio.volume=.38;audio.loop=true;const play=audio.play();if(play&&typeof play.catch==='function')play.catch(e=>console.warn('[Aether] Música indisponível; a conversa continua.',e));if(audioButton){audioButton.textContent='♫ Música ativa';audioButton.setAttribute('aria-pressed','true')}}
 if(chatForm&&chatInput)chatForm.addEventListener('submit',e=>{e.preventDefault();const value=chatInput.value.trim();if(!value)return;appendChat('Você',value);chatInput.value='';window.setTimeout(()=>appendChat('Saelen',answerSaelen(value)),380);if(audio&&audio.paused)startCampMusic()});
 if(audioButton)audioButton.addEventListener('click',()=>{if(!audio)return;if(!audio.paused){audio.pause();audioButton.textContent='♫ Ouvir música';audioButton.setAttribute('aria-pressed','false')}else startCampMusic()});
-function showSaelenGreeting(visible){if(!greeting)return;greeting.hidden=!visible;if(visible)greeting.textContent='Saelen para diante de você, olha diretamente para fora da cena e sorri: “Ei, viajante! Sim, estou falando com você. Bem-vindo ao Bastião de Aether. Tem um instante para conversar?”'}
+
