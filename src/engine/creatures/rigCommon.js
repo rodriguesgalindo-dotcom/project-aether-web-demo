@@ -27,6 +27,9 @@ export function finalizeRig(rigType, root, bones, meta = {}) {
   if (!root?.isBone || orderedBones[0] !== root) throw new Error('A raiz deve ser o primeiro osso do rig.');
   if (orderedBones.length !== new Set(orderedBones).size) throw new Error('O rig contém referências de osso duplicadas.');
   for (const bone of orderedBones) {
+    if (bone.scale.x <= 0 || bone.scale.y <= 0 || bone.scale.z <= 0) {
+      throw new Error(`Escala de osso deve ser positiva: ${bone.name}`);
+    }
     if (!bone.isBone || (bone !== root && !bone.parent?.isBone)) {
       throw new Error(`Hierarquia inválida no osso: ${bone.name}`);
     }
@@ -44,12 +47,18 @@ export function getTrackBoneName(trackName) {
   return direct?.[1] ?? null;
 }
 
+function hasSafeScaleTrack(track) {
+  if (!/\\.scale(?:\\.|$)/.test(track.name)) return true;
+  for (const value of track.values) if (!Number.isFinite(value) || value <= 0) return false;
+  return true;
+}
+
 export function sanitizeClipForRig(clip, boneNamesSet) {
   const allowed = boneNamesSet instanceof Set ? boneNamesSet : new Set(boneNamesSet);
   const tracks = clip.tracks
     .filter((track) => {
       const boneName = getTrackBoneName(track.name);
-      return boneName !== null && allowed.has(boneName);
+      return boneName !== null && allowed.has(boneName) && hasSafeScaleTrack(track);
     })
     .map((track) => track.clone());
   return new THREE.AnimationClip(clip.name, clip.duration, tracks, clip.blendMode);
@@ -58,7 +67,7 @@ export function sanitizeClipForRig(clip, boneNamesSet) {
 export function filterClipToBones(clip, allowedBoneNames) {
   const allowed = allowedBoneNames instanceof Set ? allowedBoneNames : new Set(allowedBoneNames);
   const tracks = clip.tracks
-    .filter((track) => allowed.has(getTrackBoneName(track.name)))
+    .filter((track) => allowed.has(getTrackBoneName(track.name)) && hasSafeScaleTrack(track))
     .map((track) => track.clone());
   return new THREE.AnimationClip(`${clip.name}_partial`, clip.duration, tracks, clip.blendMode);
 }
