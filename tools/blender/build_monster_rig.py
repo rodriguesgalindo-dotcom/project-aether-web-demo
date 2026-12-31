@@ -24,7 +24,7 @@ def definitions():
     for side, x in (("L",0.24),("R",-0.24)):
         add("Thigh_"+side, "Hips", (x,0,1.04), (x,0,0.58))
         add("Shin_"+side, "Thigh_"+side, (x,0,0.58), (x,0,0.18))
-        add("Foot_"+side, "Shin_"+side, (x,0,0.18), (x,0.18,0.06))
+        add("Foot_"+side, "Shin_"+side, (x,0,0.18), (x,0.18,0.0))
         add("UpperArm_"+side, "Torso", (x*1.6,0,1.62), (x*2.0,0,1.22))
         add("Forearm_"+side, "UpperArm_"+side, (x*2.0,0,1.22), (x*2.15,0.02,0.92))
         add("Claw_"+side, "Forearm_"+side, (x*2.15,0.02,0.92), (x*2.18,0.16,0.82))
