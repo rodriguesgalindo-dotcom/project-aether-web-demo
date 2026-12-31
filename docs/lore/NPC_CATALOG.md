@@ -2,6 +2,10 @@
 
 Este documento reúne os 13 NPCs conhecidos. Nomes completos e funções explicitamente definidos são tratados como identificadores narrativos; características não fornecidas permanecem **a definir**. Pastas e arquivos técnicos podem usar somente o primeiro nome sem alterar o nome completo do personagem.
 
+## Cânone visual dos NPCs
+
+As 13 skins definidas em `assets/sprites/skins/humanoids/npcs/` são as referências visuais canônicas e obrigatórias dos NPCs. Toda representação jogável, animação, retrato derivado ou equipamento separado deve preservar a identidade visual dessas fontes. Sprites antigas com aparência diferente não são variantes canônicas e devem permanecer exclusivamente em uma galeria histórica, sem uso no jogo ou no pipeline ativo.
+
 ## Padrão comum de skin
 
 - PNG RGBA8, transparência real, grade 4×2 de oito vistas estáticas em pose neutra.
