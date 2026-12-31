@@ -1,5 +1,5 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
-import { createCampfireHumanoid } from './humanoid-skeleton.js';
+import { createSaelenVolumetricBody } from './saelen-volumetric.js';
 
 const ROOT='https://raw.githubusercontent.com/rodriguesgalindo-dotcom/project-aether-web-demo/main/';
 const stage=document.querySelector('#aether-campfire-stage');
@@ -146,14 +146,12 @@ async function initialize(){
   const tex=await spriteLoader.loadAsync(ROOT+'assets/sprites/skins/humanoids/npcs/saelen_veyrath/saelen_skin_humanoidrig.png');
   if(disposed){tex.dispose();return}
   const map=tex.clone();tex.dispose();map.colorSpace=THREE.SRGBColorSpace;map.magFilter=THREE.LinearFilter;map.minFilter=THREE.LinearFilter;map.generateMipmaps=false;map.repeat.set(.25,.5);map.offset.set(0,.5);map.needsUpdate=true;
-  const height=3.0,width=height*336/378;
-  const material=new THREE.MeshStandardMaterial({map,transparent:true,alphaTest:.08,side:THREE.DoubleSide,depthWrite:false,roughness:.92,metalness:0,emissive:0x171b19,emissiveIntensity:.22,toneMapped:false});
-  const rig=createCampfireHumanoid({id:'saelen-veyrath',texture:map,material,height,width});
+  const rig=createSaelenVolumetricBody({id:'saelen-veyrath',texture:map,height:3.0});
   rig.root.position.set(saelenRoute[0].x,0,saelenRoute[0].z);
   const shadowGeo=new THREE.CircleGeometry(.62,28),shadowMat=new THREE.MeshBasicMaterial({color:0x050806,transparent:true,opacity:.42,depthWrite:false,toneMapped:false});
   const shadow=new THREE.Mesh(shadowGeo,shadowMat);shadow.rotation.x=-Math.PI/2;shadow.position.y=.014;shadow.scale.set(1.05,.38,1);rig.root.add(shadow);scene.add(rig.root);
-  saelen={...rig,group:rig.root,routeIndex:1,wait:0,velocity:0,dispose(){scene.remove(rig.root);rig.dispose();shadowGeo.dispose();shadowMat.dispose()}};
-  sprites.push(saelen);if(status)status.textContent='Saelen entrou no acampamento usando sua skin canônica.';
+  saelen={...rig,group:rig.root,routeIndex:1,wait:0,velocity:0,dispose(){scene.remove(rig.root);rig.dispose();map.dispose();shadowGeo.dispose();shadowMat.dispose()}};
+  sprites.push(saelen);if(status)status.textContent='Saelen entrou no acampamento com corpo 3D volumétrico e esqueleto articulado.';
  }catch(error){console.warn('[Aether] Skin canônica de Saelen não carregada.',error);if(status)status.textContent='Saelen aguarda o carregamento da skin canônica.'}
 }
 function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight),aspect=w/h;camera.left=-cameraViewH*aspect/2;camera.right=cameraViewH*aspect/2;camera.top=cameraViewH/2;camera.bottom=-cameraViewH/2;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,MAX_PIXEL_RATIO));renderer.setSize(w,h,false)}
