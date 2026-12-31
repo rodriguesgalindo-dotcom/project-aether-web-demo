@@ -76,7 +76,7 @@ export class HumanoidSkeleton {
     }
 
     this.bones = b;
-    this.skeleton = new THREE.Skeleton(Object.values(b));
+    this.skeleton = new THREE.Skeleton([this.skeletonRoot, ...Object.values(b)]);
     this.root.userData.skeleton = this.skeleton;
     this.root.userData.height = height;
     this.root.userData.anchor = 'bottom-center';
