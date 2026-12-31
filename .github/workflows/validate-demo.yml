@@ -16,6 +16,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Check Catacombs arena module syntax
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path('arena/index.html').read_text()
+          match = re.search(r'<script type="module">(.*?)</script>', html, re.S)
+          if not match:
+              raise SystemExit('Arena module script not found')
+          Path('/tmp/aether-arena-check.mjs').write_text(match.group(1))
+          PY
+          node --check /tmp/aether-arena-check.mjs
       - name: Check JavaScript syntax and local assets
         run: |
           node --version
