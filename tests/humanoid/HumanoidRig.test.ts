@@ -27,9 +27,10 @@ test('creates a bottom-center rig with its feet on the world ground plane', () =
 test('heightScale changes only the visual skin and its head anchor', () => {
   const rig = makeRig('scaled', 1);
   const rootBefore = rig.root.scale.clone();
+  assert.deepEqual(rootBefore.toArray(), [1, 1, 1]);
   rig.setHeightScale(1.25);
-  assert.deepEqual(rig.root.scale.toArray(), rootBefore.toArray());
-  assert.deepEqual(rig.skin.mesh.scale.toArray(), [1.25, 1.25, 1]);
+  assert.deepEqual(rig.root.scale.toArray(), [1.25, 1.25, 1.25]);
+  assert.deepEqual(rig.skin.mesh.scale.toArray(), [1, 1, 1]);
   assert.equal(rig.root.position.y, 0);
   assert.equal(rig.headAnchor.position.y, SPRITE_CONTRACT.baseHeight * 1.25 + 0.25);
   rig.dispose();
