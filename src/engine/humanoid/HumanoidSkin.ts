@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { SPRITE_CONTRACT } from './animationContract';
-import { HumanoidSkeleton, HumanoidBoneName } from './HumanoidSkeleton';
+import { HumanoidSkeleton } from './HumanoidSkeleton';
+import type { HumanoidBoneName } from './HumanoidSkeleton';
 
 export interface SkinConfig {
   id: string;
@@ -33,10 +34,11 @@ function createWeightedGeometry(skeleton: HumanoidSkeleton): THREE.BufferGeometr
   const boneIndex = new Map(names.map((name, index) => [name, index]));
   const samples: Array<{ name: HumanoidBoneName; index: number; x: number; y: number; z: number }> = [];
   skeleton.root.updateMatrixWorld(true);
+  const rootInverse = skeleton.root.matrixWorld.clone().invert();
   for (const name of names) {
     const bone = skeleton.bones[name];
     const p = new THREE.Vector3();
-    bone.getWorldPosition(p);
+    bone.getWorldPosition(p).applyMatrix4(rootInverse);
     samples.push({ name, index: boneIndex.get(name)!, x: p.x, y: p.y, z: p.z });
   }
   for (let i = 0; i < positions.count; i++) {
