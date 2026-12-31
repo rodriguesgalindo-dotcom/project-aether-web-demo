@@ -1,3 +1,7 @@
 # Rig-base terrestre
 
-Pasta reservada para contratos, esqueleto-base e perfis de criaturas terrestres. Separar perfis quadrúpedes e bípedes quando a anatomia exigir. A implementação deverá definir pivôs por articulação, contato com o solo, passada, corrida/galope, ataque, dano e morte. Estado atual: documentação e reserva de diretório; sem rig funcional.
+Implementação em `src/engine/creatures/rigFactory.js`, função `createTerrestrialRig(profile)`.
+
+Perfis aceitam proporções de tronco, altura das pernas, cauda, sela, orelhas e chifres. A família inclui coluna, pescoço, mandíbula, cauda, membros anteriores e posteriores e sockets de boca/costas/sela.
+
+O perfil é apenas hierarquia e proporções ósseas: ainda exige malha skinned e clips compatíveis antes de aparecer como criatura animada no jogo.
