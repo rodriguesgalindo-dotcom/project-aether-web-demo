@@ -68,6 +68,10 @@ test('clip filtering understands both direct bone tracks and Three.js .bones[] p
   const filtered = sanitizeClipForRig(clip, new Set(['root', 'head']));
   assert.equal(filtered.tracks.length, 2);
   assert.equal(filterClipToBones(clip, ['head']).tracks.length, 1);
+  const unsafeScale = new THREE.AnimationClip('unsafe-scale', 1, [
+    new THREE.VectorKeyframeTrack('head.scale', [0, 1], [1, 1, 1, 1, -1, 1])
+  ]);
+  assert.equal(sanitizeClipForRig(unsafeScale, new Set(['head'])).tracks.length, 0);
 });
 
 test('partial attack clips are additive and restricted to requested bones', () => {
