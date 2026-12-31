@@ -18,6 +18,15 @@ Este diretório é a implementação canônica compartilhada do rig humanoide pa
 
 Os valores de linha, quantidade de quadros, FPS e loop em `animationContract.ts` ainda são **provisórios**. Não são uma aprovação do mapeamento das folhas recém-carregadas. O mapeamento definitivo depende da auditoria visual e técnica de cada atlas, inclusive da folha idle/rest e da comparação entre as bases masculina e feminina.
 
+## Integração do esqueleto 3D — estado real
+
+- `HumanoidRig` instancia e mantém um `HumanoidSkeleton` por personagem.
+- A hierarquia de ossos está organizada sob uma raiz Bottom-Center; `update()` e `setState()` atualizam a pose para idle/walk/run/attack/hurt/death.
+- O esqueleto é exportado pelo barrel `src/engine/humanoid/index.ts` e o adaptador de compatibilidade `src/entities/HumanoidRig.ts` continua apontando para a implementação central.
+- **Ainda não existe deformação visível:** nenhum `THREE.SkinnedMesh`, pesos de vértice ou bind entre a malha corporal e os ossos foi criado. A skin atual continua sendo um plano 2D e não é articulada pelo esqueleto.
+- A cena `progresso/campfire.js` ainda instancia Saelen por um caminho independente; não declarar essa cena integrada ao HumanoidRig.
+- O contrato 8×6 permanece provisório e não corresponde às folhas canônicas 4×2 em revisão. Não conectar essas folhas ao recorte 8×6, nem inferir direção, animação ou pivôs.
+
 ## Limites atuais — não considerar concluído
 
 1. O rig implementa temporização e seleção de quadros, mas ainda não implementa um controlador central de movimento/deslocamento.
