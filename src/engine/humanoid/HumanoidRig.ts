@@ -17,11 +17,13 @@ export class HumanoidRig {
     this.root = new THREE.Group();
     this.root.name = `humanoid-rig:${skinConfig.id}`;
     this.root.position.y = 0;
-    this.skin = new HumanoidSkin(skinConfig);
-    this.root.add(this.skin.mesh);
+    // Build and attach the bone hierarchy first so the skin can bind against
+    // the final bind-pose world matrices instead of keeping a detached skeleton.
     this.skeleton = new HumanoidSkeleton(skinConfig.id);
     this.skeleton.root.scale.setScalar(skinConfig.heightScale ?? 1);
     this.root.add(this.skeleton.root);
+    this.skin = new HumanoidSkin({ ...skinConfig, skeleton: this.skeleton });
+    this.root.add(this.skin.mesh);
     this.headAnchor = new THREE.Group();
     this.headAnchor.name = `humanoid-head-anchor:${skinConfig.id}`;
     this.syncHeadAnchor();
