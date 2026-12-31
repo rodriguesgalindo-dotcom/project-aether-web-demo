@@ -10,6 +10,7 @@ import sys
 import bpy
 
 FAMILY_KEYS = {
+    "humanoid": "HumanoidRig_3D",
     "animal": "AnimalRig_3D",
     "mount": "MountRig_3D",
     "monster": "MonsterRig_3D",
