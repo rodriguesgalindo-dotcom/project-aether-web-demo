@@ -1,4 +1,5 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+import { createCampfireHumanoid } from './humanoid-skeleton.js';
 
 const ROOT='https://raw.githubusercontent.com/rodriguesgalindo-dotcom/project-aether-web-demo/main/';
 const stage=document.querySelector('#aether-campfire-stage');
@@ -146,12 +147,13 @@ async function initialize(){
   if(disposed){tex.dispose();return}
   const map=tex.clone();map.colorSpace=THREE.SRGBColorSpace;map.magFilter=THREE.LinearFilter;map.minFilter=THREE.LinearFilter;map.generateMipmaps=false;map.repeat.set(.25,.5);map.offset.set(0,.5);map.needsUpdate=true;
   const material=new THREE.MeshStandardMaterial({map,transparent:true,alphaTest:.08,side:THREE.DoubleSide,depthWrite:false,roughness:.92,metalness:0,emissive:0x171b19,emissiveIntensity:.22,toneMapped:false});
-  const height=3.0,geometry=new THREE.PlaneGeometry(height*336/378,height);
-  const mesh=new THREE.Mesh(geometry,material);mesh.position.set(0,height/2,.035);mesh.castShadow=true;mesh.receiveShadow=true;
-  const group=new THREE.Group();group.position.set(saelenRoute[0].x,0,saelenRoute[0].z);group.add(mesh);
+  const height=3.0,width=height*336/378;
+  const material=new THREE.MeshStandardMaterial({map,transparent:true,alphaTest:.08,side:THREE.DoubleSide,depthWrite:false,roughness:.92,metalness:0,emissive:0x171b19,emissiveIntensity:.22,toneMapped:false});
+  const rig=createCampfireHumanoid({id:'saelen-veyrath',texture:map,material,height,width});
+  rig.root.position.set(saelenRoute[0].x,0,saelenRoute[0].z);
   const shadowGeo=new THREE.CircleGeometry(.62,28),shadowMat=new THREE.MeshBasicMaterial({color:0x050806,transparent:true,opacity:.42,depthWrite:false,toneMapped:false});
-  const shadow=new THREE.Mesh(shadowGeo,shadowMat);shadow.rotation.x=-Math.PI/2;shadow.position.y=.014;shadow.scale.set(1.05,.38,1);group.add(shadow);scene.add(group);
-  saelen={group,mesh,map,material,geometry,shadowGeo,shadowMat,routeIndex:1,wait:0,velocity:0,dispose(){scene.remove(group);geometry.dispose();material.dispose();map.dispose();shadowGeo.dispose();shadowMat.dispose()}};
+  const shadow=new THREE.Mesh(shadowGeo,shadowMat);shadow.rotation.x=-Math.PI/2;shadow.position.y=.014;shadow.scale.set(1.05,.38,1);rig.root.add(shadow);scene.add(rig.root);
+  saelen={...rig,group:rig.root,routeIndex:1,wait:0,velocity:0,dispose(){scene.remove(rig.root);rig.dispose();shadowGeo.dispose();shadowMat.dispose()}};
   sprites.push(saelen);if(status)status.textContent='Saelen entrou no acampamento usando sua skin canônica.';
  }catch(error){console.warn('[Aether] Skin canônica de Saelen não carregada.',error);if(status)status.textContent='Saelen aguarda o carregamento da skin canônica.'}
 }
@@ -168,6 +170,7 @@ function animate(){if(disposed)return;raf=requestAnimationFrame(animate);const d
  const arriving=dist<.10;
  if(arriving){
   saelen.velocity=0;
+  saelen.setPose('idle',t,0);
   if(saelen.wait<=0){saelen.wait=saelen.routeIndex===saelenRoute.length-1?7:.35;if(saelen.routeIndex===saelenRoute.length-1){saelenAtVisitor=true;showSaelenGreeting(true)}else if(saelenAtVisitor){saelenAtVisitor=false;showSaelenGreeting(false)}}
   saelen.wait-=dt;if(saelen.wait<=0)saelen.routeIndex=(saelen.routeIndex+1)%saelenRoute.length;
  }else{
@@ -179,10 +182,8 @@ function animate(){if(disposed)return;raf=requestAnimationFrame(animate);const d
   // evita que a rotação de direção o deixe de perfil, parecendo uma folha fina.
   saelen.group.rotation.y=0;
   const stride=t*saelen.velocity*7.2;
-  const gait=Math.sin(stride);
-  saelen.mesh.position.y=1.5+Math.abs(gait)*.028;
-  saelen.mesh.rotation.set(0,0,0);
-  saelen.mesh.scale.y=1;
+  saelen.setPose('walk',t,saelen.velocity);
+  // A pose idle is restored below when the route waypoint is reached.
  }
  const visitor=saelenAtVisitor;
  cameraViewTarget=visitor?7.6:10.2;
