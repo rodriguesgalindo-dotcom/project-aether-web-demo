@@ -42,7 +42,7 @@ jobs:
             tools/blender/build_animal_rig.py \
             tools/blender/build_mount_rig.py \
             tools/blender/build_monster_rig.py \
-            tools/blender/validate_rig_template.py \\
+            tools/blender/validate_rig_template.py \
             tools/blender/create_humanoid_animations.py
 
       - name: Generate and validate all four armature-only templates
@@ -99,7 +99,7 @@ jobs:
             assets/models/blender/_templates/HumanoidRig_3D_template.blend \
             assets/models/blender/_templates/AnimalRig_3D_template.blend \
             assets/models/blender/_templates/MountRig_3D_template.blend \
-            assets/models/blender/_templates/MonsterRig_3D_template.blend \\
+            assets/models/blender/_templates/MonsterRig_3D_template.blend \
             assets/models/blender/_templates/HumanoidRig_3D_AnimationLibrary.blend
 
           if git diff --cached --quiet; then
