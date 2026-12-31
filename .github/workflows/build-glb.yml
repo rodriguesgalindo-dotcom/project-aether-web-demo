@@ -7,6 +7,7 @@ on:
       - "tools/blender/**"
       - "assets/specs/rigs.json"
       - "assets/models/blender/**"
+      - ".github/workflows/build-glb.yml"
 
 permissions:
   contents: read
