@@ -20,10 +20,10 @@ export class HumanoidRig {
     this.root = new THREE.Group();
     this.root.name = `humanoid-rig:${skinConfig.id}`;
     this.root.position.y = 0;
+    this.root.scale.setScalar(skinConfig.heightScale ?? 1);
     // Build and attach the bone hierarchy first so the skin can bind against
     // the final bind-pose world matrices instead of keeping a detached skeleton.
     this.skeleton = new HumanoidSkeleton(skinConfig.id);
-    this.skeleton.root.scale.setScalar(skinConfig.heightScale ?? 1);
     this.root.add(this.skeleton.root);
     this.skin = new HumanoidSkin({ ...skinConfig, skeleton: this.skeleton });
     this.root.add(this.skin.mesh);
@@ -77,7 +77,7 @@ export class HumanoidRig {
     this.root.position.set(x, 0, z);
   }
   public setHeightScale(heightScale: number): void {
-    this.assertActive(); this.skin.setHeightScale(heightScale); this.skeleton.root.scale.setScalar(heightScale); this.syncHeadAnchor();
+    this.assertActive(); this.skin.setHeightScale(heightScale); this.root.scale.setScalar(heightScale); this.syncHeadAnchor();
   }
   public update(deltaSeconds: number): void {
     this.assertActive();
@@ -97,7 +97,7 @@ export class HumanoidRig {
     }
   }
   private syncHeadAnchor(): void {
-    this.headAnchor.position.set(0, SPRITE_CONTRACT.baseHeight * this.skin.heightScale + 0.25, 0);
+    this.headAnchor.position.set(0, SPRITE_CONTRACT.baseHeight + 0.25, 0);
   }
   private applyCurrentFrame(): void {
     const clip = ANIM_CLIPS[this.state];
