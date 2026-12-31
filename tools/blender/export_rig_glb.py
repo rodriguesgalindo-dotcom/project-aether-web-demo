@@ -62,6 +62,17 @@ def main():
             require(bool(mesh.vertex_groups), "Skinned mesh has no vertex groups: " + mesh.name)
             require(len(mesh.data.vertices) > 8,
                     "Mesh is too simple to be accepted as an authored character: " + mesh.name)
+            group_names = {group.name for group in mesh.vertex_groups}
+            unknown_groups = sorted(group_names - set(armature.data.bones.keys()))
+            require(not unknown_groups, "Vertex groups do not map to armature bones on {}: {}".format(
+                mesh.name, ", ".join(unknown_groups)))
+            for vertex in mesh.data.vertices:
+                total_weight = sum(item.weight for item in vertex.groups)
+                require(total_weight > 0.0,
+                        "Unweighted vertex {} on mesh {}".format(vertex.index, mesh.name))
+                require(abs(total_weight - 1.0) <= 0.01,
+                        "Vertex weights must sum to 1.0 ± 0.01 (mesh {}, vertex {}, sum {:.4f})".format(
+                            mesh.name, vertex.index, total_weight))
             bound_meshes.append(mesh)
     require(bool(bound_meshes), "No mesh is bound to the selected armature.")
 
