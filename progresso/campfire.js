@@ -146,7 +146,6 @@ async function initialize(){
   const tex=await spriteLoader.loadAsync(ROOT+'assets/sprites/skins/humanoids/npcs/saelen_veyrath/saelen_skin_humanoidrig.png');
   if(disposed){tex.dispose();return}
   const map=tex.clone();tex.dispose();map.colorSpace=THREE.SRGBColorSpace;map.magFilter=THREE.LinearFilter;map.minFilter=THREE.LinearFilter;map.generateMipmaps=false;map.repeat.set(.25,.5);map.offset.set(0,.5);map.needsUpdate=true;
-  const material=new THREE.MeshStandardMaterial({map,transparent:true,alphaTest:.08,side:THREE.DoubleSide,depthWrite:false,roughness:.92,metalness:0,emissive:0x171b19,emissiveIntensity:.22,toneMapped:false});
   const height=3.0,width=height*336/378;
   const material=new THREE.MeshStandardMaterial({map,transparent:true,alphaTest:.08,side:THREE.DoubleSide,depthWrite:false,roughness:.92,metalness:0,emissive:0x171b19,emissiveIntensity:.22,toneMapped:false});
   const rig=createCampfireHumanoid({id:'saelen-veyrath',texture:map,material,height,width});
