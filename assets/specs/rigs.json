@@ -17,10 +17,17 @@
         "chest",
         "neck",
         "head",
+        "jaw",
+        "eye.L",
+        "eye.R",
+        "brow.L",
+        "brow.R",
+        "clavicle.L",
         "shoulder.L",
         "upperArm.L",
         "forearm.L",
         "hand.L",
+        "clavicle.R",
         "shoulder.R",
         "upperArm.R",
         "forearm.R",
@@ -28,9 +35,11 @@
         "thigh.L",
         "shin.L",
         "foot.L",
+        "toe.L",
         "thigh.R",
         "shin.R",
-        "foot.R"
+        "foot.R",
+        "toe.R"
       ],
       "requiredActions": [
         "Idle",
@@ -39,6 +48,21 @@
         "Attack",
         "Hurt",
         "Death"
+      ],
+      "supportedActions": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Attack",
+        "Hurt",
+        "Death",
+        "Cast",
+        "Sit",
+        "Sleep",
+        "Eat",
+        "Evolve",
+        "Victory",
+        "Defeat"
       ]
     },
     "AnimalRig_3D": {
