@@ -45,10 +45,16 @@ export function validateRigScene(scene: THREE.Object3D, options: Pick<RigLoadOpt
     throw new Error('GLB contains no SkinnedMesh; a rigid/static model cannot satisfy a deforming rig contract.');
   }
   if (options.requiredBones?.length) {
-    const available = new Set<string>();
-    for (const skeleton of skeletons) for (const bone of skeleton.bones) available.add(bone.name);
-    const missing = options.requiredBones.filter(name => !available.has(name));
-    if (missing.length) throw new Error('GLB missing required rig bones: ' + missing.join(', '));
+    const completeSkeleton = [...skeletons].find(skeleton => {
+      const available = new Set(skeleton.bones.map(bone => bone.name));
+      return options.requiredBones!.every(name => available.has(name));
+    });
+    if (!completeSkeleton) {
+      const available = new Set<string>();
+      for (const skeleton of skeletons) for (const bone of skeleton.bones) available.add(bone.name);
+      const missing = options.requiredBones.filter(name => !available.has(name));
+      throw new Error('No single GLB skeleton satisfies the required rig contract. Missing bones: ' + (missing.length ? missing.join(', ') : 'bones are split across separate skeletons'));
+    }
   }
   for (const mesh of skinnedMeshes) {
     const geometry = mesh.geometry;
