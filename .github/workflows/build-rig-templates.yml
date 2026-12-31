@@ -1,0 +1,113 @@
+name: Build and publish Project Aether rig templates
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-rig-templates.yml"
+      - "tools/blender/**"
+      - "assets/specs/rigs.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: project-aether-rig-templates
+  cancel-in-progress: false
+
+jobs:
+  build-validate-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Blender and Python tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+          blender --version
+          python3 --version
+
+      - name: Validate project rig specification and script syntax
+        run: |
+          python3 -m json.tool assets/specs/rigs.json >/dev/null
+          python3 -m py_compile \
+            tools/blender/rig_template_common.py \
+            tools/blender/build_humanoid_rig.py \
+            tools/blender/build_animal_rig.py \
+            tools/blender/build_mount_rig.py \
+            tools/blender/build_monster_rig.py \
+            tools/blender/validate_rig_template.py
+
+      - name: Generate and validate all four armature-only templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="assets/models/blender/_templates"
+          mkdir -p "$OUT"
+
+          declare -A families=(
+            [humanoid]="HumanoidRig_3D_template.blend"
+            [animal]="AnimalRig_3D_template.blend"
+            [mount]="MountRig_3D_template.blend"
+            [monster]="MonsterRig_3D_template.blend"
+          )
+
+          for family in humanoid animal mount monster; do
+            file="${families[$family]}"
+            target="$OUT/$file"
+            if [ -e "$target" ]; then
+              echo "::error::Refusing to overwrite existing template: $target"
+              exit 1
+            fi
+
+            echo "=== BUILD $family ==="
+            blender --background --python "tools/blender/build_${family}_rig.py" -- --output "$target"
+
+            echo "=== VALIDATE $family ==="
+            blender --background --python tools/blender/validate_rig_template.py -- \
+              --input "$target" --family "$family" --spec assets/specs/rigs.json
+
+            test -s "$target"
+            sha256sum "$target"
+          done
+
+      - name: Publish only the four validated template files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -- \
+            assets/models/blender/_templates/HumanoidRig_3D_template.blend \
+            assets/models/blender/_templates/AnimalRig_3D_template.blend \
+            assets/models/blender/_templates/MountRig_3D_template.blend \
+            assets/models/blender/_templates/MonsterRig_3D_template.blend
+
+          if git diff --cached --quiet; then
+            echo "No template changes to publish."
+            exit 0
+          fi
+
+          git commit -m "Generate and validate Project Aether Blender rig templates"
+          git push origin HEAD:main
+
+      - name: Summarize generated templates
+        if: success()
+        run: |
+          {
+            echo "## Project Aether rig templates"
+            echo ""
+            echo "Blender generated and validated four armature-only templates."
+            echo ""
+            find assets/models/blender/_templates -maxdepth 1 -type f -name '*.blend' -printf '- %f (%s bytes)\n' | sort
+            echo ""
+            echo "These are authoring armatures only: no character meshes, weight painting, or animation clips are fabricated."
+          } >> "$GITHUB_STEP_SUMMARY"
