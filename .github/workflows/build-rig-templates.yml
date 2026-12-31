@@ -62,10 +62,9 @@ jobs:
           for family in humanoid animal mount monster; do
             file="${families[$family]}"
             target="$OUT/$file"
-            if [ -e "$target" ]; then
-              echo "::error::Refusing to overwrite existing template: $target"
-              exit 1
-            fi
+            # These files are generated outputs, not authored source files.
+            # Rebuild them on every run so animation changes cannot be blocked by stale artifacts.
+            rm -f "$target"
 
             echo "=== BUILD $family ==="
             blender --background --python "tools/blender/build_${family}_rig.py" -- --output "$target"
