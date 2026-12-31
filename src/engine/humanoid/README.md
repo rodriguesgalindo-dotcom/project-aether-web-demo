@@ -46,3 +46,19 @@ Os valores de linha, quantidade de quadros, FPS e loop em `animationContract.ts`
 6. Só então substituir caminhos antigos ou remover camadas auxiliares.
 
 Até a conclusão dessa sequência, preservar o runtime atual e não remover o Canvas 2D.
+
+
+## Revisão anatômica v2 — referência visual recebida em 2026-12-31
+
+A referência de anatomia/mecânica foi incorporada ao contrato do esqueleto sem alterar PNGs canônicos, pivôs, atlas ou os seis estados legados do HumanoidRig.
+
+- Cadeia axial mantida: root → pelvis → spine → chest → neck → head.
+- Cintura escapular refinada com clavículas independentes antes dos ombros.
+- Cadeias de membros preservadas e ampliadas: ombro → braço superior → antebraço → mão; quadril → coxa → canela → pé → dedos.
+- Controles faciais independentes adicionados para mandíbula, olhos e sobrancelhas. setExpression() oferece neutral, focused, pain, sleepy, joy e sad.
+- Biblioteca procedural de poses agora reconhece idle, walk, run, attack, hurt, death, cast, sit, sleep, eat, evolve, victory e defeat.
+- O catálogo de ações não declara que existem clips finais nos GLBs: animações autoradas continuam dependentes dos modelos e clips reais. Ações adicionais estão em supportedActions; os seis clips obrigatórios de exportação permanecem inalterados.
+- O atlas provisório 8×6 e as folhas canônicas 4×2 não foram remapeados. A nova mecânica esquelética não presume que as imagens enviadas sejam sprites de produção.
+- Testes dedicados verificam articulações, hierarquia, poses, controles faciais e preservação do contrato de origem.
+
+Limite importante: o HumanoidSkin atual continua sendo uma superfície skinned 2D subdividida. A nova anatomia fornece o contrato e a mecânica para os futuros modelos 3D volumétricos; não transforma automaticamente uma folha PNG em um corpo 3D.
