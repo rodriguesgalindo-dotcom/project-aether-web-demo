@@ -82,7 +82,7 @@ jobs:
           blender --background --python tools/blender/create_humanoid_animations.py -- \
             --input "$OUT/HumanoidRig_3D_template.blend" --output "$ANIMATED"
           blender --background --python tools/blender/validate_rig_template.py -- \
-            --input "$ANIMATED" --family humanoid --spec assets/specs/rigs.json
+            --input "$ANIMATED" --family humanoid --spec assets/specs/rigs.json --allow-actions
           test -s "$ANIMATED"
           sha256sum "$ANIMATED"
 
