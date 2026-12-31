@@ -215,15 +215,15 @@ export function createSaelenVolumetricBody({ id = 'saelen-veyrath', texture, hei
   swordRig.position.set(-.06*s,.12*s,-.245*s);
   swordRig.rotation.z=-.39;
   chest.add(swordRig);
-  const sheath=new THREE.Mesh(new THREE.BoxGeometry(.105*s,1.18*s,.085*s),darkLeather);
+  const sheath=new THREE.Mesh(new THREE.BoxGeometry(.105*s,1.18*s,.085*s),material(0x28251f,.94));
   sheath.name='back-sword-scabbard';sheath.position.set(.13*s,-.02*s,0);sheath.rotation.z=-.08;swordRig.add(sheath);
-  const sheathEdge=new THREE.Mesh(new THREE.BoxGeometry(.025*s,1.12*s,.018*s),clothTrim);
+  const sheathEdge=new THREE.Mesh(new THREE.BoxGeometry(.025*s,1.12*s,.018*s),material(0x9a7848,.82,{metalness:.12}));
   sheathEdge.position.set(.18*s,-.02*s,.047*s);sheathEdge.rotation.z=-.08;swordRig.add(sheathEdge);
-  const grip=new THREE.Mesh(new THREE.CylinderGeometry(.035*s,.035*s,.34*s,10),leather);
+  const grip=new THREE.Mesh(new THREE.CylinderGeometry(.035*s,.035*s,.34*s,10),material(0x493426,.92));
   grip.name='sword-grip';grip.position.set(-.10*s,.69*s,0);grip.rotation.z=-.12;swordRig.add(grip);
-  const pommel=new THREE.Mesh(new THREE.SphereGeometry(.055*s,12,10),clothTrim);
+  const pommel=new THREE.Mesh(new THREE.SphereGeometry(.055*s,12,10),material(0x9a7848,.82,{metalness:.12}));
   pommel.position.set(-.12*s,.87*s,0);swordRig.add(pommel);
-  const guard=new THREE.Mesh(new THREE.BoxGeometry(.30*s,.045*s,.07*s),clothTrim);
+  const guard=new THREE.Mesh(new THREE.BoxGeometry(.30*s,.045*s,.07*s),material(0x9a7848,.82,{metalness:.12}));
   guard.position.set(-.10*s,.51*s,0);guard.rotation.z=-.12;swordRig.add(guard);
 
   const limbMaterials = { upper: tunic, lower: leather, skin };
@@ -240,9 +240,9 @@ export function createSaelenVolumetricBody({ id = 'saelen-veyrath', texture, hei
     }
     ellipsoid(shoulder, 'shoulder-joint-'+side, new THREE.Vector3(0,0,0), [.13*s,.14*s,.13*s], leather);
     const bracer = new THREE.Mesh(new THREE.TorusGeometry(.073*s,.022*s,8,16),darkLeather);
-    bracer.name='forearm-wrap-'+side;bracer.rotation.x=Math.PI/2;bracer.position.set(0,-.11*s,.01*s);forearm.add(bracer);
+    bracer.name='forearm-wrap-'+side;bracer.rotation.x=Math.PI/2;bracer.position.set(0,-.11*s,.01*s);forearm.add(bracer);applyCanonicalSkinProjection(bracer);
     const wristWrap = new THREE.Mesh(new THREE.TorusGeometry(.068*s,.018*s,8,16),clothTrim);
-    wristWrap.name='wrist-wrap-'+side;wristWrap.rotation.x=Math.PI/2;wristWrap.position.set(0,-.19*s,.012*s);forearm.add(wristWrap);
+    wristWrap.name='wrist-wrap-'+side;wristWrap.rotation.x=Math.PI/2;wristWrap.position.set(0,-.19*s,.012*s);forearm.add(wristWrap);applyCanonicalSkinProjection(wristWrap);
 
     const thigh = B('thigh.'+side, pelvis, sign*.145*s, -.10*s, 0);
     const shin = B('shin.'+side, thigh, 0, -.43*s, .005*s);
