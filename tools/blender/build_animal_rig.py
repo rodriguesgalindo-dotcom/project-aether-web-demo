@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Create the canonical quadruped AnimalRig_3D armature template (no mesh)."""
 import os
+import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rig_template_common import create_armature_template, parse_common_args
 
 def definitions():
