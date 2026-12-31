@@ -1,22 +1,20 @@
 # Esqueletos-base de movimento para criaturas
 
-Este diretório reserva a arquitetura compartilhada de rigs de criaturas terrestres e aladas. A implementação deverá ser validada antes de conectar skins ao runtime.
+A arquitetura funcional está em `src/engine/creatures/` e é dividida em quatro módulos:
 
-## Estrutura prevista
+- `rigCommon.js`: convenções +Y/+Z, criação de ossos e sockets, validação da hierarquia e filtragem de AnimationClip por nome de osso.
+- `rigFactory.js`: seis famílias anatômicas: TERRESTRE, ALADO, AMORFO, CUBO_GELATINOSO, HIDRA e MIMICO.
+- `creatureController.js`: bind de SkinnedMesh, AnimationMixer, locomoção normal, ataques aditivos parciais, look-at suavizado e solvers especializados.
+- `rigPresets.js`: catálogo de variantes sem duplicar as fábricas.
 
-- `terrestrial/`: base para quadrúpedes e bípedes não humanoides terrestres, com perfis anatômicos derivados por espécie.
-- `aerial/`: base para criaturas voadoras, com asas articuladas, corpo, cauda e perfis de voo.
-- `contracts/`: contratos comuns de estados, âncoras, escalas, temporização e eventos.
+## Convenções
 
-## Requisitos arquiteturais
+- Frente em +Z, cima em +Y e direita em +X.
+- Escalas dos ossos permanecem positivas; deformação é feita por poses, pesos e solvers.
+- A raiz lógica, a hierarquia esquelética e o mesh deformável são objetos distintos, mas ligados pelo bind.
+- Os nomes dos ossos são o contrato de compatibilidade dos clips.
+- Os presets definem proporções, não criam geometria, textura ou animação visual automaticamente.
 
-- Separar raiz lógica, esqueleto, contêiner visual, colisões e navegação.
-- Estados-base previstos: idle, locomotion, run/gallop quando aplicável, attack, hurt, death; voo deve acrescentar takeoff, fly, glide e landing quando a espécie exigir.
-- Não impor um esqueleto universal rígido a anatomias incompatíveis. Compartilhar contratos e bases por morfologia; perfis específicos podem acrescentar/remapear articulações.
-- A escala visual não pode alterar automaticamente colisão, velocidade ou navegação.
-- Terrestres e alados devem compartilhar convenções de nomes, temporização e eventos, mas não precisam compartilhar a mesma hierarquia de ossos.
-- Não gerar animações por duplicação de quadros nem assumir grade uniforme em atlas antigos.
+## Limites desta etapa
 
-## Estado
-
-Somente estrutura documental reservada. Nenhum rig, esqueleto animado ou integração de runtime foi implementado por este arquivo.
+Os rigs criam hierarquias ósseas e sockets reais. Para deformar um modelo visível, cada criatura ainda precisa de uma malha com atributos `skinIndex`/`skinWeight` preparados para a hierarquia correspondente e ser conectada pelo `CreatureRigController`. Os presets não são modelos prontos e ainda não estão conectados a fauna, montarias, monstros ou combate do jogo.
