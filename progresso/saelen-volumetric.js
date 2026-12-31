@@ -4,6 +4,37 @@ const Y = new THREE.Vector3(0, 1, 0);
 const material = (color, roughness = .88, extra = {}) =>
   new THREE.MeshStandardMaterial({ color, roughness, ...extra });
 
+function applyCanonicalSkinProjection(mesh) {
+  if (!mesh.material?.map || !mesh.geometry?.attributes?.position) return;
+  let root = mesh.parent;
+  while (root && !root.userData.skinProjection) root = root.parent;
+  if (!root) return;
+  root.updateWorldMatrix(true, true);
+  mesh.updateWorldMatrix(true, false);
+  const projection = root.userData.skinProjection;
+  const toRoot = new THREE.Matrix4().copy(root.matrixWorld).invert().multiply(mesh.matrixWorld);
+  const normalMatrix = new THREE.Matrix3().getNormalMatrix(toRoot);
+  const positions = mesh.geometry.attributes.position;
+  const normals = mesh.geometry.attributes.normal;
+  const uv = new Float32Array(positions.count * 2);
+  const point = new THREE.Vector3();
+  const normal = new THREE.Vector3(0, 0, 1);
+  const { width, height, cellWidth, cellHeight, modelHeight } = projection;
+  const pixelsPerUnit = cellHeight / modelHeight;
+  for (let i = 0; i < positions.count; i++) {
+    point.fromBufferAttribute(positions, i).applyMatrix4(toRoot);
+    if (normals) normal.fromBufferAttribute(normals, i).applyMatrix3(normalMatrix).normalize();
+    const cell = Math.abs(normal.z) > .24 ? (normal.z >= 0 ? 0 : 4) : (normal.x >= 0 ? 2 : 3);
+    const cellX = (cell % 4) * cellWidth;
+    const cellY = Math.floor(cell / 4) * cellHeight;
+    const px = THREE.MathUtils.clamp(cellWidth * .5 + point.x * pixelsPerUnit, 1, cellWidth - 1);
+    const py = THREE.MathUtils.clamp(8 + (modelHeight - point.y) * pixelsPerUnit, 1, cellHeight - 1);
+    uv[i * 2] = (cellX + px) / width;
+    uv[i * 2 + 1] = 1 - (cellY + py) / height;
+  }
+  mesh.geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+}
+
 function ellipsoid(parent, name, position, scale, mat, segments = 16) {
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, segments, Math.max(10, segments - 2)), mat);
   mesh.name = name;
@@ -12,19 +43,28 @@ function ellipsoid(parent, name, position, scale, mat, segments = 16) {
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   parent.add(mesh);
+  applyCanonicalSkinProjection(mesh);
   return mesh;
 }
 
 function capsuleBetween(parent, name, start, end, radius, mat) {
   const direction = end.clone().sub(start);
   const length = direction.length();
-  const mesh = new THREE.Mesh(new THREE.CapsuleGeometry(radius, Math.max(.025, length - radius * 2), 4, 10), mat);
+  const profile = [
+    new THREE.Vector2(radius * .58, 0), new THREE.Vector2(radius * .84, length * .08),
+    new THREE.Vector2(radius, length * .30), new THREE.Vector2(radius * .94, length * .58),
+    new THREE.Vector2(radius * .76, length * .84), new THREE.Vector2(radius * .52, length)
+  ];
+  const geometry = new THREE.LatheGeometry(profile, 18);
+  geometry.translate(0, -length * .5, 0);
+  const mesh = new THREE.Mesh(geometry, mat);
   mesh.name = name;
   mesh.position.copy(start).add(end).multiplyScalar(.5);
   mesh.quaternion.setFromUnitVectors(Y, direction.normalize());
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   parent.add(mesh);
+  applyCanonicalSkinProjection(mesh);
   return mesh;
 }
 
@@ -49,6 +89,11 @@ export function createSaelenVolumetricBody({ id = 'saelen-veyrath', texture, hei
   if (!texture?.isTexture) throw new TypeError('A skin canônica de Saelen é obrigatória como referência.');
   const root = new THREE.Group();
   root.name = 'saelen-volumetric-root:' + id;
+  root.userData.skinProjection = {
+    width: texture.image.width, height: texture.image.height,
+    cellWidth: texture.image.width / 4, cellHeight: texture.image.height / 2,
+    modelHeight: height
+  };
   const bones = {};
   const rootBone = new THREE.Bone();
   rootBone.name = 'root';
@@ -69,14 +114,24 @@ export function createSaelenVolumetricBody({ id = 'saelen-veyrath', texture, hei
   const neck = B('neck', chest, 0, .38*s, .015*s);
   const head = B('head', neck, 0, .19*s, .025*s);
 
-  const skin = material(0xc99570, .82);
-  const skinLight = material(0xd9a47d, .8);
-  const tunic = material(0x34483b, .94);
-  const leather = material(0x493426, .92);
-  const darkLeather = material(0x28251f, .94);
-  const clothTrim = material(0x9a7848, .82, { metalness: .12 });
-  const hair = material(0xe8e5d7, .76);
-  const hairShadow = material(0xb8b8ad, .86);
+  const mapped = (roughness = .88, extra = {}) => {
+    const m = new THREE.MeshStandardMaterial({
+      color: 0xffffff, map: texture, roughness, transparent: true,
+      alphaTest: .035, side: THREE.DoubleSide, ...extra
+    });
+    m.userData.canonicalSkinMapped = true;
+    return m;
+  };
+  // A arte canônica é projetada sobre superfícies volumétricas: frente,
+  // costas e perfis usam as vistas correspondentes do atlas 4x2.
+  const skin = mapped(.82);
+  const skinLight = mapped(.8);
+  const tunic = mapped(.94);
+  const leather = mapped(.92);
+  const darkLeather = mapped(.94);
+  const clothTrim = mapped(.82, { metalness: .12 });
+  const hair = mapped(.76);
+  const hairShadow = mapped(.86);
   const eye = material(0x252b2a, .5);
   const iris = material(0x78918c, .42);
   const mouth = material(0x754b43, .9);
@@ -130,6 +185,46 @@ export function createSaelenVolumetricBody({ id = 'saelen-veyrath', texture, hei
   strap.position.set(-.08*s,.22*s,.22*s);
   strap.rotation.z = -.38;
   chest.add(strap);
+  applyCanonicalSkinProjection(strap);
+
+  const tunicSkirt = new THREE.Mesh(new THREE.CylinderGeometry(.235*s,.345*s,.57*s,20,3,true),tunic);
+  tunicSkirt.name = 'layered-ranger-tunic-hem';
+  tunicSkirt.position.set(0,-.19*s,0);
+  pelvis.add(tunicSkirt);
+  applyCanonicalSkinProjection(tunicSkirt);
+  const cowl = new THREE.Mesh(new THREE.TorusGeometry(.155*s,.065*s,10,24),leather);
+  cowl.name = 'layered-ranger-cowl';
+  cowl.rotation.x = Math.PI/2;
+  cowl.position.set(0,.30*s,.025*s);
+  chest.add(cowl);
+  applyCanonicalSkinProjection(cowl);
+
+  // Manto de pele assimétrico no ombro esquerdo, como na arte canônica.
+  ellipsoid(chest,'left-shoulder-fur-base',new THREE.Vector3(-.30*s,.34*s,-.005*s),[.19*s,.13*s,.19*s],hairShadow,16);
+  for(let i=0;i<7;i++){
+    const a=i/7*Math.PI*2;
+    const tuft=ellipsoid(chest,'left-shoulder-fur-tuft-'+i,
+      new THREE.Vector3(-.30*s+Math.cos(a)*.12*s,.32*s+Math.sin(a)*.055*s,Math.sin(a)*.13*s),
+      [.075*s,.055*s,.075*s],hair,10);
+    tuft.rotation.z=Math.cos(a)*.35;
+  }
+
+  // Bainha, punho e guarda da espada nas costas: acessório tridimensional.
+  const swordRig=new THREE.Group();
+  swordRig.name='saelen-back-sword-and-scabbard';
+  swordRig.position.set(-.06*s,.12*s,-.245*s);
+  swordRig.rotation.z=-.39;
+  chest.add(swordRig);
+  const sheath=new THREE.Mesh(new THREE.BoxGeometry(.105*s,1.18*s,.085*s),darkLeather);
+  sheath.name='back-sword-scabbard';sheath.position.set(.13*s,-.02*s,0);sheath.rotation.z=-.08;swordRig.add(sheath);
+  const sheathEdge=new THREE.Mesh(new THREE.BoxGeometry(.025*s,1.12*s,.018*s),clothTrim);
+  sheathEdge.position.set(.18*s,-.02*s,.047*s);sheathEdge.rotation.z=-.08;swordRig.add(sheathEdge);
+  const grip=new THREE.Mesh(new THREE.CylinderGeometry(.035*s,.035*s,.34*s,10),leather);
+  grip.name='sword-grip';grip.position.set(-.10*s,.69*s,0);grip.rotation.z=-.12;swordRig.add(grip);
+  const pommel=new THREE.Mesh(new THREE.SphereGeometry(.055*s,12,10),clothTrim);
+  pommel.position.set(-.12*s,.87*s,0);swordRig.add(pommel);
+  const guard=new THREE.Mesh(new THREE.BoxGeometry(.30*s,.045*s,.07*s),clothTrim);
+  guard.position.set(-.10*s,.51*s,0);guard.rotation.z=-.12;swordRig.add(guard);
 
   const limbMaterials = { upper: tunic, lower: leather, skin };
   for (const [side, sign] of [['L',-1],['R',1]]) {
@@ -144,6 +239,10 @@ export function createSaelenVolumetricBody({ id = 'saelen-veyrath', texture, hei
       ellipsoid(hand, 'finger-'+side+'-'+finger, new THREE.Vector3(sign*(finger-1)*.035*s,-.09*s,.025*s), [.018*s,.065*s,.022*s], skin, 10);
     }
     ellipsoid(shoulder, 'shoulder-joint-'+side, new THREE.Vector3(0,0,0), [.13*s,.14*s,.13*s], leather);
+    const bracer = new THREE.Mesh(new THREE.TorusGeometry(.073*s,.022*s,8,16),darkLeather);
+    bracer.name='forearm-wrap-'+side;bracer.rotation.x=Math.PI/2;bracer.position.set(0,-.11*s,.01*s);forearm.add(bracer);
+    const wristWrap = new THREE.Mesh(new THREE.TorusGeometry(.068*s,.018*s,8,16),clothTrim);
+    wristWrap.name='wrist-wrap-'+side;wristWrap.rotation.x=Math.PI/2;wristWrap.position.set(0,-.19*s,.012*s);forearm.add(wristWrap);
 
     const thigh = B('thigh.'+side, pelvis, sign*.145*s, -.10*s, 0);
     const shin = B('shin.'+side, thigh, 0, -.43*s, .005*s);
@@ -210,7 +309,7 @@ export function createSaelenVolumetricBody({ id = 'saelen-veyrath', texture, hei
   const skeleton = new THREE.Skeleton(Object.values(bones));
   skeleton.calculateInverses();
   return {
-    root, bones, skeleton, setPose, height,
+    root, bones, skeleton, setPose, height, skinTexture: texture, skinProjection: 'canonical-atlas-front-back-profile',
     dispose() {
       root.removeFromParent();
       root.traverse(object => {
