@@ -1,3 +1,12 @@
 # Contratos comuns de rigs de criaturas
 
-Reservar aqui os contratos compartilhados de estados, eventos, unidades, âncoras, temporização, escalas e integração com navegação/colisão. Os contratos devem permitir perfis morfológicos diferentes sem impor um esqueleto universal. Estado atual: pasta reservada, sem código funcional.
+Implementação compartilhada em `src/engine/creatures/rigCommon.js`.
+
+- Eixos: frente +Z, cima +Y, direita +X.
+- `addBone`: nomes únicos e hierarquia Bone → Bone.
+- `attachSocket`: sockets Object3D filhos do osso de referência.
+- `finalizeRig`: ordena ossos por inserção hierárquica, valida pais e calcula inversas do Skeleton.
+- `sanitizeClipForRig`: filtra tracks por nomes diretos ou paths Three.js `.bones[Nome]`.
+- `filterClipToBones` e `buildPartialAdditiveClip`: recortam ataques e convertem a faixa permitida para blend aditivo.
+
+O contrato de nomes dos ossos precisa ser respeitado por modelos e clips exportados.
