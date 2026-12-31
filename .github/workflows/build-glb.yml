@@ -23,8 +23,27 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y blender
-      - name: Validate exporter syntax
-        run: python3 -m py_compile tools/blender/export_rig_glb.py
+      - name: Validate Blender script syntax
+        run: |
+          python3 -m py_compile \
+            tools/blender/export_rig_glb.py \
+            tools/blender/rig_template_common.py \
+            tools/blender/build_animal_rig.py \
+            tools/blender/build_mount_rig.py \
+            tools/blender/build_monster_rig.py \
+            tools/blender/validate_rig_template.py
+      - name: Build and validate armature-only templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/aether-rig-templates
+          for family in animal mount monster; do
+            blender --background --python "tools/blender/build_${family}_rig.py" -- \
+              --output "/tmp/aether-rig-templates/${family}.blend"
+            blender --background --python tools/blender/validate_rig_template.py -- \
+              --input "/tmp/aether-rig-templates/${family}.blend" \
+              --family "$family" --spec assets/specs/rigs.json
+          done
       - name: Export authored Blender sources by rig family
         shell: bash
         run: |
