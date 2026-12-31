@@ -5,4 +5,4 @@ export { HumanoidSkin } from './HumanoidSkin';
 export type { SkinConfig } from './HumanoidSkin';
 
 export { HumanoidSkeleton } from './HumanoidSkeleton';
-export type { HumanoidBoneName, HumanoidPose } from './HumanoidSkeleton';
+export type { HumanoidBoneName, HumanoidPose, HumanoidAction, HumanoidExpression } from './HumanoidSkeleton';
