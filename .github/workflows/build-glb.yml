@@ -1,0 +1,48 @@
+name: Build authored 3D rigs (Blender to GLB)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/blender/**"
+      - "assets/specs/rigs.json"
+      - "assets/models/blender/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate rig specification
+        run: python3 -m json.tool assets/specs/rigs.json >/dev/null
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+      - name: Validate Blender exporter syntax
+        run: python3 -m py_compile tools/blender/export_rig_glb.py
+      - name: Export authored Blender sources
+        shell: bash
+        run: |
+          shopt -s globstar nullglob
+          sources=(assets/models/blender/**/*.blend)
+          if [ ${#sources[@]} -eq 0 ]; then
+            echo "No authored .blend source is present; refusing to generate placeholder models."
+            exit 0
+          fi
+          mkdir -p assets/glb
+          for source in "${sources[@]}"; do
+            name="$(basename "${source}" .blend)"
+            blender --background --python tools/blender/export_rig_glb.py -- --input "${source}" --output "assets/glb/${name}.glb" --armature HumanoidRig_3D --family humanoid
+          done
+      - name: Upload GLB artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-aether-authored-glb
+          path: assets/glb/*.glb
+          if-no-files-found: ignore
+          retention-days: 30
