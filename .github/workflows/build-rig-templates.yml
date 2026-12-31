@@ -43,7 +43,8 @@ jobs:
             tools/blender/build_mount_rig.py \
             tools/blender/build_monster_rig.py \
             tools/blender/validate_rig_template.py \
-            tools/blender/create_humanoid_animations.py
+            tools/blender/create_humanoid_animations.py \
+            tools/blender/prepare_saelen_authoring_stage.py
 
       - name: Generate and validate all four armature-only templates
         shell: bash
@@ -86,6 +87,17 @@ jobs:
           test -s "$ANIMATED"
           sha256sum "$ANIMATED"
 
+          # Prepare a non-production Saelen authoring stage with the untouched
+          # canonical 4x2 skin atlas as a viewport reference and the 13 Actions.
+          # No mesh is fabricated and no atlas cell is guessed or cropped.
+          STAGE="assets/models/blender/_authoring/saelen_veyrath_reference_stage.blend"
+          blender --background --python tools/blender/prepare_saelen_authoring_stage.py -- \\
+            --input "$ANIMATED" \\
+            --reference "assets/sprites/skins/humanoids/npcs/saelen_veyrath/saelen_skin_humanoidrig.png" \\
+            --output "$STAGE"
+          test -s "$STAGE"
+          sha256sum "$STAGE"
+
       - name: Publish validated rig templates and animation library
         env:
           GH_TOKEN: ${{ github.token }}
@@ -99,7 +111,8 @@ jobs:
             assets/models/blender/_templates/AnimalRig_3D_template.blend \
             assets/models/blender/_templates/MountRig_3D_template.blend \
             assets/models/blender/_templates/MonsterRig_3D_template.blend \
-            assets/models/blender/_templates/HumanoidRig_3D_AnimationLibrary.blend
+            assets/models/blender/_templates/HumanoidRig_3D_AnimationLibrary.blend \\
+            assets/models/blender/_authoring/saelen_veyrath_reference_stage.blend
 
           if git diff --cached --quiet; then
             echo "No template changes to publish."
@@ -120,4 +133,5 @@ jobs:
             find assets/models/blender/_templates -maxdepth 1 -type f -name '*.blend' -printf '- %f (%s bytes)\n' | sort
             echo ""
             echo "The humanoid animation library contains 13 named Blender Actions organized as NLA strips. It is a reusable motion source, not a finished character model."
+            echo "A Saelen authoring stage is also generated with the original 4x2 skin atlas packed unchanged as a viewport reference; it contains no fabricated mesh."
           } >> "$GITHUB_STEP_SUMMARY"
