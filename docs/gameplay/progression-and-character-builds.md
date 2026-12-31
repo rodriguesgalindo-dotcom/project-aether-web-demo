@@ -9,7 +9,7 @@
 2. Classes iniciais canônicas: Guerreiro (Ilyria), Patrulheiro (Saelen), Clérigo (Celene) e Arcanista (Camile). A prova de Camile ainda está especificada, não implementada.
 3. A progressão avançada só ocorre após o desbloqueio da Corrupção. Não antecipar Arquimago, Elementalista, Paladino ou outras classes avançadas no Bastião inicial.
 4. Guardião exige a combinação de pré-requisitos Guerreiro + Clérigo. Não confundir Faelen Guardião (zona inicial) com Faelen Paladino (região avançada).
-5. O jogador equipa três espaços de Aura passiva. Auras equipadas funcionam automaticamente; não criar botão de ativação. Auras podem vir do personagem e de itens/equipamentos.
+5. Não existe limite fixo de espaços ou quantidade de Auras. Todas as Auras desbloqueadas/equipadas e concedidas por itens, conjuntos, classe ou árvore funcionam passivamente; nunca criar botão de ativação. Conflitos são resolvidos por regras explícitas de sinergia/empilhamento, não por corte de capacidade.
 6. Preservar as raridades canônicas: comum, incomum, raro, excepcional, ultra raro, lendário e épico. Raridades altas não devem ser distribuídas no início.
 7. Preservar identidade, proporções e arte canônica dos personagens. Não alterar PNGs canônicos para construir a interface.
 8. A arena Catacumbas da Ruptura é atualmente um ambiente de teste isolado; não presumir que seu personagem, XP, inventário ou salvamento estejam conectados à campanha.
@@ -22,6 +22,17 @@
 - **Last Epoch:** cada habilidade ativa pode ter uma pequena árvore própria que altera comportamento, área, custo, elemento, encadeamento ou função — não apenas o dano.
 
 Aether deve ser mais legível em tela móvel e ligar cada escolha a uma mudança perceptível no combate.
+
+## Sistema de Auras integrado à árvore e à maestria
+
+- **Sem slots e sem limite numérico:** Auras desbloqueadas, equipadas, concedidas por itens/conjuntos e liberadas por classe ficam ativas automaticamente. A interface apresenta a coleção ativa em lista/ícones adaptáveis, sem reservar três posições.
+- **Três estados distintos:** descoberta/desbloqueio (a Aura passa a pertencer ao personagem), ativa (sua fonte está válida e seus efeitos passivos estão aplicados) e maestria (progresso individual adquirido ao produzir efeitos válidos). Não confundir esses estados.
+- **Árvore de skills:** a ramificação Essência/Ressonância deve conectar-se às famílias de Aura. Nós podem desbloquear novas Auras, ampliar alcance/condição, melhorar eficiência, alterar interação elemental, criar sinergias entre famílias ou reduzir conflitos. Cada nó precisa descrever e aplicar uma mudança de comportamento verificável.
+- **Maestria treinável:** cada Aura mantém XP e nível próprios. Só ações/efeitos válidos geram progresso (por exemplo, queimar um alvo com Ígnea, aplicar lentidão com Glacial ou propagar um salto com Elétrica); tempo passivo sem ocorrência útil não concede XP. A maestria não deve ser substituída por XP genérico de combate.
+- **Marcos de maestria:** Iniciado → Praticante → Adepto → Especialista → Mestre. Marcos podem abrir uma escolha de especialização por Aura, com efeitos funcionais alternativos em vez de apenas bônus numéricos. Evoluções escolhidas ficam salvas no perfil.
+- **Sinergias e conflitos:** cada Aura declara grupo e política de empilhamento. Efeitos compatíveis coexistem; efeitos que conflitam seguem regra de dados determinística, visível na ficha. Nunca descartar silenciosamente uma Aura por falta de espaço.
+- **Ficha:** mostrar todas as Auras ativas e suas fontes, efeito/condição, maestria individual, próximo marco e especialização. A ficha também deve separar desbloqueadas mas inativas quando a fonte depender de equipamento temporário.
+- **Desempenho móvel:** limitar custo visual/partículas por Aura e agregar efeitos semelhantes no renderizador; não limitar a quantidade lógica de Auras. O Galaxy A15 deve receber qualidade visual adaptativa sem desativar os efeitos de gameplay.
 
 ## Modelo de progressão
 
@@ -77,7 +88,7 @@ Abas sugeridas:
 2. **Atributos:** cinco atributos, derivados ofensivos/defensivos, resistências e detalhamento de fontes.
 3. **Equipamento:** personagem central com slots clicáveis e comparação de itens.
 4. **Habilidades:** coleção, espaços ativos, recargas/custos e árvores individuais.
-5. **Passivas e Auras:** passivas adquiridas e três slots de Aura equipados.
+5. **Passivas e Auras:** árvore passiva conectada às famílias de Aura, Auras desbloqueadas/equipadas sem limite fixo e maestria individual treinada pelo uso.
 6. **Progressão:** classe atual, prova de instrutor, requisitos da próxima etapa e Corrupção quando desbloqueada.
 
 ## Direção visual e UX
