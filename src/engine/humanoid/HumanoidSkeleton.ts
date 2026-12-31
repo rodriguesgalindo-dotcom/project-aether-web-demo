@@ -49,13 +49,13 @@ export class HumanoidSkeleton {
     const neck = make('neck', chest, 0, .22, 0);
     make('head', neck, 0, .13, 0);
     for (const [side,sign] of [['L',-1],['R',1]] as const) {
-      const shoulder = make(`shoulder.${side}`, chest, sign*.20*s, .13*s, 0);
-      const upperArm = make(`upperArm.${side}`, shoulder, sign*.18*s, -.035*s, 0);
-      const forearm = make(`forearm.${side}`, upperArm, sign*.23*s, -.015*s, 0);
-      make(`hand.${side}`, forearm, sign*.19*s, 0, 0);
-      const thigh = make(`thigh.${side}`, pelvis, sign*.105*s, -.08*s, 0);
-      const shin = make(`shin.${side}`, thigh, 0, -.40*s, 0);
-      make(`foot.${side}`, shin, 0, -.39*s, .07*s);
+      const shoulder = make(`shoulder.${side}`, chest, sign*.20, .13, 0);
+      const upperArm = make(`upperArm.${side}`, shoulder, sign*.18, -.035, 0);
+      const forearm = make(`forearm.${side}`, upperArm, sign*.23, -.015, 0);
+      make(`hand.${side}`, forearm, sign*.19, 0, 0);
+      const thigh = make(`thigh.${side}`, pelvis, sign*.105, -.08, 0);
+      const shin = make(`shin.${side}`, thigh, 0, -.40, 0);
+      make(`foot.${side}`, shin, 0, -.39, .07);
     }
     this.bones = b;
     this.skeleton = new THREE.Skeleton(Object.values(b));
