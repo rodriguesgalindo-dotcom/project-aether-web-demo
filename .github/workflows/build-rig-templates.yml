@@ -131,6 +131,7 @@ jobs:
           fi
 
           git commit -m "Generate and validate Project Aether Blender rig templates"
+          git pull --rebase origin main
           git push origin HEAD:main
 
       - name: Summarize generated templates
