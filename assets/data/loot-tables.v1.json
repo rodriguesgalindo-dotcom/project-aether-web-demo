@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "rarityOrder": ["common", "uncommon", "rare", "exceptional", "ultra-rare", "legendary", "epic"],
+  "regions": [
+    {"id":"tutorial_dungeon","recommendedLevel":1,"minDropLevel":1,"maxDropLevel":3,"lootProfile":"starter"},
+    {"id":"bastion_outskirts","recommendedLevel":3,"minDropLevel":2,"maxDropLevel":5,"lootProfile":"frontier"},
+    {"id":"frontier_wilds","recommendedLevel":6,"minDropLevel":4,"maxDropLevel":9,"lootProfile":"wilds"}
+  ],
+  "tables": [
+    {"id":"tutorial_weak_creature","sourceKinds":["creature"],"minDropLevel":1,"maxDropLevel":2,"guaranteed":[{"itemId":"raw_meat_small","category":"material","rarity":"common","minCount":1,"maxCount":2}],"rollCount":1,"rolls":[{"itemId":"thin_hide","category":"material","rarity":"common","weight":70},{"itemId":"small_bone","category":"material","rarity":"common","weight":30}]},
+    {"id":"tutorial_weak_monster","sourceKinds":["monster"],"minDropLevel":1,"maxDropLevel":3,"guaranteed":[{"itemId":"monster_essence_faint","category":"material","rarity":"common","minCount":1,"maxCount":1}],"rollCount":2,"rolls":[{"itemId":"worn_weapon_part","category":"crafting","rarity":"common","weight":55},{"itemId":"minor_healing_draught","category":"consumable","rarity":"common","weight":30},{"itemId":"dungeon_coin","category":"currency","rarity":"common","weight":15}]},
+    {"id":"tutorial_boss_rescue","sourceKinds":["boss"],"minDropLevel":1,"maxDropLevel":3,"guaranteed":[{"itemId":"rescue_seal_fragment","category":"quest","rarity":"uncommon","minCount":1,"maxCount":1}],"rollCount":1,"rolls":[{"itemId":"ancient_dungeon_relic","category":"relic","rarity":"rare","weight":8},{"itemId":"dungeon_coin","category":"currency","rarity":"common","weight":92}]},
+    {"id":"tutorial_breakable_cache","sourceKinds":["destructible"],"minDropLevel":1,"maxDropLevel":2,"guaranteed":[],"rollCount":1,"rolls":[{"itemId":"rough_material_bundle","category":"material","rarity":"common","weight":65},{"itemId":"dungeon_coin","category":"currency","rarity":"common","weight":35}]},
+    {"id":"tutorial_exploration_cache","sourceKinds":["exploration","container","harvest"],"minDropLevel":1,"maxDropLevel":3,"guaranteed":[{"itemId":"explorer_supply","category":"consumable","rarity":"common","minCount":1,"maxCount":1}],"rollCount":1,"rolls":[{"itemId":"old_map_scrap","category":"knowledge","rarity":"uncommon","weight":25},{"itemId":"dungeon_coin","category":"currency","rarity":"common","weight":75}]},
+    {"id":"frontier_creature","sourceKinds":["creature"],"minDropLevel":4,"maxDropLevel":7,"guaranteed":[{"itemId":"regional_meat","category":"material","rarity":"common","minCount":1,"maxCount":3}],"rollCount":1,"rolls":[{"itemId":"regional_hide","category":"material","rarity":"uncommon","weight":65},{"itemId":"rare_fang","category":"crafting","rarity":"rare","weight":8},{"itemId":"bone_bundle","category":"material","rarity":"common","weight":27}]},
+    {"id":"frontier_monster","sourceKinds":["monster"],"minDropLevel":4,"maxDropLevel":9,"guaranteed":[{"itemId":"regional_essence","category":"crafting","rarity":"uncommon","minCount":1,"maxCount":1}],"rollCount":2,"rolls":[{"itemId":"field_weapon_part","category":"crafting","rarity":"uncommon","weight":45},{"itemId":"healing_draught","category":"consumable","rarity":"common","weight":35},{"itemId":"frontier_coin","category":"currency","rarity":"common","weight":20}]},
+    {"id":"frontier_destructible","sourceKinds":["destructible"],"minDropLevel":4,"maxDropLevel":6,"guaranteed":[],"rollCount":1,"rolls":[{"itemId":"salvage_bundle","category":"material","rarity":"common","weight":75},{"itemId":"frontier_coin","category":"currency","rarity":"common","weight":25}]},
+    {"id":"frontier_exploration","sourceKinds":["exploration","container","harvest"],"minDropLevel":4,"maxDropLevel":9,"guaranteed":[{"itemId":"field_supplies","category":"consumable","rarity":"uncommon","minCount":1,"maxCount":1}],"rollCount":1,"rolls":[{"itemId":"regional_recipe","category":"knowledge","rarity":"rare","weight":8},{"itemId":"frontier_coin","category":"currency","rarity":"common","weight":92}]}
+  ]
+}
