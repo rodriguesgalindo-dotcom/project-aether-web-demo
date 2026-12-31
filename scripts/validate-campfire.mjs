@@ -17,12 +17,13 @@ if (!js.includes("import { createSaelenVolumetricBody } from './saelen-volumetri
 if (!js.includes("createSaelenVolumetricBody({id:'saelen-veyrath'")) {
   throw new Error('Saelen must instantiate from the approved canonical-skin identity reference.');
 }
-for (const token of ['new THREE.CapsuleGeometry', 'new THREE.SphereGeometry', 'white-hair-cap', 'eye-white-', 'boneSegment', 'new THREE.Skeleton', "state === 'greet'", "bones['shoulder.R'].rotation.z = 2.18", "bones['thigh.L'].rotation.x = swing", 'setPose']) {
+for (const token of ['new THREE.LatheGeometry', 'new THREE.SphereGeometry', 'white-hair-cap', 'eye-white-', 'boneSegment', 'new THREE.Skeleton', 'applyCanonicalSkinProjection', 'cellWidth: texture.image.width / 4', 'canonicalSkinMapped', 'layered-ranger-tunic-hem', 'left-shoulder-fur-tuft-', 'saelen-back-sword-and-scabbard', "state === 'greet'", "bones['shoulder.R'].rotation.z = 2.18", "bones['thigh.L'].rotation.x = swing", 'setPose']) {
   if (!humanoid.includes(token)) throw new Error('Saelen volumetric character component missing: ' + token);
 }
 if (!js.includes('assets/sprites/skins/humanoids/npcs/saelen_veyrath/saelen_skin_humanoidrig.png')) {
   throw new Error('Campfire must load Saelen from the canonical NPC skin.');
 }
+if (!js.includes('map.repeat.set(1,1)') || js.includes('map.repeat.set(.25,.5)') || js.includes('map.offset.set(0,.5)')) throw new Error('The full canonical 4x2 skin atlas must be available to the 3D projection, not cropped to one sprite cell.');
 if (js.includes('saelen_directional_movement_atlas') || js.includes('npc_frame_maps/current/saelen')) {
   throw new Error('Historical/legacy Saelen movement sheets must not enter the production campfire.');
 }
