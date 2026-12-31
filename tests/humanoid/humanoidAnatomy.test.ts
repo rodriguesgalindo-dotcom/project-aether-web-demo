@@ -83,10 +83,12 @@ test('weighted skin uses four normalized influences and applies height scale onc
   }
   assert.equal(rig.skin.mesh.scale.x,1);
   assert.equal(rig.skin.mesh.scale.y,1);
-  assert.equal(rig.skeleton.root.scale.x,1.25);
+  assert.equal(rig.root.scale.x,1.25);
+  assert.equal(rig.skeleton.root.scale.x,1);
   rig.setHeightScale(1.5);
   assert.equal(rig.skin.mesh.scale.x,1);
-  assert.equal(rig.skeleton.root.scale.x,1.5);
+  assert.equal(rig.root.scale.x,1.5);
+  assert.equal(rig.skeleton.root.scale.x,1);
   rig.dispose();
 });
 
