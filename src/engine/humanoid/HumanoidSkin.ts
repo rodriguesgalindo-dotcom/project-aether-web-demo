@@ -136,7 +136,7 @@ export class HumanoidSkin {
     if (this.disposed) throw new Error('HumanoidSkin já foi descartada.');
     if (!Number.isFinite(heightScale) || heightScale <= 0) throw new RangeError('heightScale deve ser positivo.');
     this._heightScale = heightScale;
-    // Height is applied once by HumanoidRig on the shared skeleton root.
+    // Height is applied once by HumanoidRig on the shared visual root.
     this.mesh.userData.heightScale = heightScale;
   }
 
