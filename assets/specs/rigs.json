@@ -44,23 +44,83 @@
     "AnimalRig_3D": {
       "sourceDirectory": "assets/models/blender/animals",
       "requiredBones": [
-        "root"
+        "root",
+        "Pelvis",
+        "Spine",
+        "Neck",
+        "Head",
+        "Tail_01",
+        "UpperLeg_Front_L",
+        "LowerLeg_Front_L",
+        "Paw_Front_L",
+        "UpperLeg_Front_R",
+        "LowerLeg_Front_R",
+        "Paw_Front_R",
+        "UpperLeg_Back_L",
+        "LowerLeg_Back_L",
+        "Paw_Back_L",
+        "UpperLeg_Back_R",
+        "LowerLeg_Back_R",
+        "Paw_Back_R"
       ],
-      "requiredActions": []
+      "requiredActions": [
+        "Idle"
+      ]
     },
     "MountRig_3D": {
       "sourceDirectory": "assets/models/blender/mounts",
       "requiredBones": [
-        "root"
+        "root",
+        "Pelvis",
+        "Spine",
+        "Saddle_Socket",
+        "Neck",
+        "Head",
+        "Tail_Base",
+        "UpperLeg_Front_L",
+        "LowerLeg_Front_L",
+        "Hoof_Front_L",
+        "UpperLeg_Front_R",
+        "LowerLeg_Front_R",
+        "Hoof_Front_R",
+        "UpperLeg_Back_L",
+        "LowerLeg_Back_L",
+        "Hoof_Back_L",
+        "UpperLeg_Back_R",
+        "LowerLeg_Back_R",
+        "Hoof_Back_R"
       ],
-      "requiredActions": []
+      "requiredActions": [
+        "Idle"
+      ]
     },
     "MonsterRig_3D": {
       "sourceDirectory": "assets/models/blender/monsters",
       "requiredBones": [
-        "root"
+        "root",
+        "Hips",
+        "Torso",
+        "Head",
+        "Jaw",
+        "Thigh_L",
+        "Shin_L",
+        "Foot_L",
+        "Thigh_R",
+        "Shin_R",
+        "Foot_R",
+        "UpperArm_L",
+        "Forearm_L",
+        "Claw_L",
+        "UpperArm_R",
+        "Forearm_R",
+        "Claw_R",
+        "Tail_01",
+        "Wing_L_01",
+        "Wing_R_01"
       ],
-      "requiredActions": []
+      "requiredActions": [
+        "Idle"
+      ]
     }
   },
   "canonicalHumanoids": [
