@@ -48,7 +48,7 @@ export function getTrackBoneName(trackName) {
 }
 
 function hasSafeScaleTrack(track) {
-  if (!/\\.scale(?:\\.|$)/.test(track.name)) return true;
+  if (!/\.scale(?:\.|$)/.test(track.name)) return true;
   for (const value of track.values) if (!Number.isFinite(value) || value <= 0) return false;
   return true;
 }
