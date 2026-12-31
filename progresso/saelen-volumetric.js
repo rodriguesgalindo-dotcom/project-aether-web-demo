@@ -74,7 +74,10 @@ export function createSaelenVolumetricBody({ id = 'saelen-veyrath', texture, hei
     return bone;
   };
 
-  const s = height / 3;
+  // A malha base mede ~2,48 unidades; normalizamos para a altura solicitada
+  // e compensamos a sola para manter o ponto de contato dos pés em y=0.
+  const s = height / 2.48;
+  rootBone.position.y = .13*s;
   const pelvis = B('pelvis', rootBone, 0, .91*s, 0);
   const spine = B('spine', pelvis, 0, .18*s, 0);
   const chest = B('chest', spine, 0, .34*s, .015*s);
