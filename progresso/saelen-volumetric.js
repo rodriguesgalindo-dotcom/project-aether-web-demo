@@ -256,9 +256,9 @@ export function createSaelenVolumetricBody({ id='saelen-veyrath', texture, heigh
 
   // Outer clothing shells: real thickness, overlapping panels, and skin weights.
   createWeightedLoft({root,skeleton,parentBone:pelvis,childBone:chest,name:'tailored-ranger-tunic-shell',
-    profile:[[0,.285*s,.205*s],[.12,.30*s,.215*s],[.35,.275*s,.205*s],[.58,.34*s,.225*s],[.78,.36*s,.23*s],[.94,.31*s,.205*s],[1,.265*s,.18*s]],material:tunic,radial:28});
+    profile:[[0,.315*s,.235*s],[.12,.33*s,.245*s],[.35,.305*s,.235*s],[.58,.37*s,.255*s],[.78,.395*s,.26*s],[.94,.34*s,.235*s],[1,.29*s,.205*s]],material:tunic,radial:28});
   createWeightedLoft({root,skeleton,parentBone:pelvis,childBone:spine,name:'overlapping-waist-tunic-layer',
-    profile:[[0,.30*s,.22*s],[.18,.34*s,.235*s],[.42,.325*s,.225*s],[.72,.29*s,.205*s],[1,.27*s,.19*s]],material:tunicShadow,radial:28});
+    profile:[[0,.33*s,.245*s],[.18,.37*s,.255*s],[.42,.355*s,.245*s],[.72,.32*s,.225*s],[1,.30*s,.21*s]],material:tunicShadow,radial:28});
   createWeightedLoft({root,skeleton,parentBone:spine,childBone:chest,name:'inner-chest-gambeson',
     profile:[[0,.245*s,.18*s],[.2,.27*s,.19*s],[.5,.30*s,.20*s],[.8,.33*s,.21*s],[1,.31*s,.20*s]],material:tunicShadow,radial:24});
   const hem=new THREE.Mesh(new THREE.TorusGeometry(.31*s,.028*s,8,32),leather);
