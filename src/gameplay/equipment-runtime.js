@@ -7,7 +7,6 @@
 export const RARITY_TIERS = Object.freeze([
   'common', 'uncommon', 'rare', 'exceptional', 'ultra-rare', 'legendary', 'epic'
 ]);
-export const AURA_SLOT_LIMIT = 3;
 
 const asArray = value => Array.isArray(value) ? value : [];
 const nonEmpty = value => typeof value === 'string' && value.trim().length > 0;
@@ -61,7 +60,6 @@ export class EquipmentRuntime {
       }
     }
     for (const aura of this.auras.values()) {
-      assert(Number.isInteger(aura.slotCost ?? 1) && (aura.slotCost ?? 1) > 0, 'slotCost inválido na Aura ' + aura.id + '.');
     }
 
     this.equipped = new Map();
@@ -145,14 +143,10 @@ export class EquipmentRuntime {
 
     const auraCandidates = new Set([...this.unlockedAuraIds, ...grantedAuraIds]);
     const activeAuras = [];
-    let auraSlotsUsed = 0;
     for (const auraId of auraCandidates) {
       const aura = this.auras.get(auraId);
       if (!aura) continue;
-      const cost = aura.slotCost ?? 1;
-      if (auraSlotsUsed + cost > AURA_SLOT_LIMIT) continue;
       activeAuras.push(auraId);
-      auraSlotsUsed += cost;
     }
 
     return {
@@ -160,7 +154,6 @@ export class EquipmentRuntime {
       activeSetBonuses: [...new Set(activeSetBonuses)],
       grantedAuraIds: [...grantedAuraIds],
       activeAuraIds: activeAuras,
-      auraSlotsUsed,
       unlockedTitleIds: [...this.unlockedTitles],
       selectedTitleId: this.selectedTitleId
     };
