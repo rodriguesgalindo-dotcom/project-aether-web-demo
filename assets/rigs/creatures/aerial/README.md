@@ -1,3 +1,7 @@
 # Rig-base alado/aéreo
 
-Pasta reservada para contratos, esqueleto-base e perfis de criaturas aladas. Prever articulação de asas, corpo, pescoço/cabeça, cauda e membros auxiliares conforme a espécie; estados takeoff, fly, glide, attack, hurt, death e landing quando aplicáveis. Estado atual: documentação e reserva de diretório; sem rig funcional.
+Implementação em `src/engine/creatures/rigFactory.js`, função `createWingedRig(profile)`.
+
+A hierarquia inclui coluna, pescoço, mandíbula, cauda, cintura escapular, ombro/cotovelo/pulso/ponta das asas, pernas e sockets de boca/costas/sela.
+
+O rig fornece articulações para voo, planagem e ataque, mas não inventa animações nem malhas. Cada espécie precisa de SkinnedMesh e AnimationClips exportados para os nomes ósseos correspondentes.
