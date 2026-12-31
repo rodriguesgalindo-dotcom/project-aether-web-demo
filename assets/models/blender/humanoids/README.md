@@ -13,6 +13,12 @@ Este diretório recebe somente fontes Blender autorais completas (.blend). Os ar
 
 A arte PNG é referência de identidade, roupa, paleta e silhueta. Não deve ser convertida em plano 2D nem deformada como se fosse um corpo 3D.
 
+## Etapa de autoria preparada no Blender
+
+O workflow também gera `assets/models/blender/_authoring/saelen_veyrath_reference_stage.blend`. É uma cena de preparação, não um NPC pronto: contém o HumanoidRig_3D e as 13 Actions/NLA, além da skin canônica 4x2 de Saelen empacotada intacta como referência visual no viewport. A prancha inteira permanece sem corte porque a grade e a direção de cada célula ainda são candidatas, não aprovadas.
+
+A cena não contém malha de personagem, geometria provisória ou projeção da skin sobre um corpo. A modelagem volumétrica autoral ainda precisa ser feita e comparada com a referência antes de qualquer exportação GLB.
+
 ## Requisitos do arquivo .blend
 
 1. Personagem tridimensional completo e volumétrico: corpo, rosto reconhecível, cabelo com volume, roupas e acessórios com espessura adequada.
