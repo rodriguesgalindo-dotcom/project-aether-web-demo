@@ -22,7 +22,6 @@ def args_from_cli():
     parser.add_argument("--armature", required=True)
     parser.add_argument("--family", choices=sorted(FAMILY_KEYS), required=True)
     parser.add_argument("--spec", default="assets/specs/rigs.json")
-    parser.add_argument("--height", type=float, default=1.8)
     return parser.parse_args(argv)
 
 def require(condition, message):
@@ -31,7 +30,6 @@ def require(condition, message):
 
 def main():
     args = args_from_cli()
-    require(args.height > 0, "Character height must be positive.")
     require(os.path.isfile(args.input), "Authored .blend source is missing: " + args.input)
     require(os.path.isfile(args.spec), "Rig specification is missing: " + args.spec)
 
@@ -142,7 +140,6 @@ def main():
         "armature": armature.name,
         "family": family_key,
         "meshCount": len(bound_meshes),
-        "heightMeters": args.height,
     }, sort_keys=True))
 
 if __name__ == "__main__":
