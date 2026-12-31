@@ -76,6 +76,9 @@ export class HumanoidSkeleton {
     }
 
     this.bones = b;
+    // Calculate every bone's bind-world matrix before THREE.Skeleton captures inverse binds.
+    // Creating the Skeleton first would cache identity inverses and deform the mesh even at rest.
+    this.root.updateMatrixWorld(true);
     this.skeleton = new THREE.Skeleton([this.skeletonRoot, ...Object.values(b)]);
     this.root.userData.skeleton = this.skeleton;
     this.root.userData.height = height;
