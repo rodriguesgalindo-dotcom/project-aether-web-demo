@@ -73,16 +73,52 @@ def main():
     require(not missing_actions, "Missing required actions for {}: {}".format(
         family_key, ", ".join(missing_actions)))
 
+    # Blender's glTF exporter reliably exports named actions through the active
+    # action or NLA strips. Merely having an Action datablock is not sufficient.
+    animation_data = armature.animation_data
+    exported_action_names = set()
+    if animation_data and animation_data.action:
+        exported_action_names.add(animation_data.action.name)
+    if animation_data:
+        for track in animation_data.nla_tracks:
+            for strip in track.strips:
+                if strip.action:
+                    exported_action_names.add(strip.action.name)
+    unbound_actions = sorted(required_actions - exported_action_names)
+    require(not unbound_actions,
+            "Required actions are not assigned to the armature active action/NLA: " +
+            ", ".join(unbound_actions))
+
+    # Every deform mesh must actually reference this rig's required bone groups.
+    required_group_names = required_bones
+    for mesh in bound_meshes:
+        group_names = {group.name for group in mesh.vertex_groups}
+        linked_groups = group_names & required_group_names
+        require(bool(linked_groups),
+                "Mesh has no vertex groups matching the rig contract: " + mesh.name)
+
     bpy.context.view_layer.update()
     min_z = None
     max_z = None
+    min_x = None
+    max_x = None
+    min_y = None
+    max_y = None
     for mesh in bound_meshes:
         for corner in mesh.bound_box:
-            z_value = (mesh.matrix_world @ Vector(corner)).z
-            min_z = z_value if min_z is None else min(min_z, z_value)
-            max_z = z_value if max_z is None else max(max_z, z_value)
+            point = mesh.matrix_world @ Vector(corner)
+            min_x = point.x if min_x is None else min(min_x, point.x)
+            max_x = point.x if max_x is None else max(max_x, point.x)
+            min_y = point.y if min_y is None else min(min_y, point.y)
+            max_y = point.y if max_y is None else max(max_y, point.y)
+            min_z = point.z if min_z is None else min(min_z, point.z)
+            max_z = point.z if max_z is None else max(max_z, point.z)
     require(min_z is not None and abs(min_z) <= 0.025,
             "Ground origin invalid: lowest skinned mesh point Z={:.4f}m; expected 0 +/- 0.025m.".format(min_z or 0))
+    center_x = ((min_x or 0) + (max_x or 0)) * 0.5
+    center_y = ((min_y or 0) + (max_y or 0)) * 0.5
+    require(abs(center_x) <= 0.025 and abs(center_y) <= 0.025,
+            "Origin must be centered between the feet on Blender X/Y; got ({:.4f}, {:.4f}).".format(center_x, center_y))
     require(max_z is not None and max_z > min_z + 0.25,
             "Skinned mesh has invalid vertical extent.")
 
@@ -99,6 +135,8 @@ def main():
         export_yup=True,
         export_skins=True,
         export_animations=True,
+        export_nla_strips=True,
+        export_force_sampling=True,
         export_apply=False,
         export_selected=True,
         export_materials="EXPORT",
