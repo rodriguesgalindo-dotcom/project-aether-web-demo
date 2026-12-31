@@ -204,6 +204,7 @@ function safeWall(x,z,w,d,h=3){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,
 safeWall(-7.5,-10,5,1.2);safeWall(7.5,-10,5,1.2);safeWall(-10,0,1.2,20);safeWall(10,0,1.2,20);safeWall(0,10,20,1.2);
 obstacles.push({x:-7.5,z:-10,rx:2.8,rz:1},{x:7.5,z:-10,rx:2.8,rz:1},{x:-10,z:0,rx:1,rz:10.7},{x:10,z:0,rx:1,rz:10.7},{x:0,z:10,rx:10.7,rz:1});
 const safeFloor=new THREE.Mesh(new THREE.PlaneGeometry(19,19),mat(0x3b4639));safeFloor.rotation.x=-Math.PI/2;safeFloor.position.set(0,-.04,0);safeRoom.add(safeFloor);
+const exitPath=new THREE.Mesh(new THREE.PlaneGeometry(8,9),mat(0x465247));exitPath.rotation.x=-Math.PI/2;exitPath.position.set(0,-.035,-13.5);scene.add(exitPath);
 const portal=new THREE.Mesh(new THREE.TorusGeometry(2.2,.16,8,24),blue);portal.position.set(0,1,-9.15);portal.rotation.y=0;safeRoom.add(portal);
 function inSafeRoom(x=player.position.x,z=player.position.z){return Math.abs(x)<9.15&&Math.abs(z)<9.15}
 
