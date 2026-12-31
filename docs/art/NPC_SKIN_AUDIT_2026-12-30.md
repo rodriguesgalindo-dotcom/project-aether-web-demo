@@ -2,7 +2,7 @@
 
 ## Escopo e método
 
-Auditoria dos 13 PNGs existentes em `assets/sprites/skins/humanoids/npcs/`, realizada pelo workflow de CI com decodificação integral usando Pillow, contagem do canal alfa por pixel, análise de limites visíveis e geração de contact sheets 4×2. As imagens de revisão usam quadriculado composto apenas no preview; os arquivos originais não foram alterados.
+Auditoria dos 13 PNGs canônicos definidos no repositório em `assets/sprites/skins/humanoids/npcs/`, realizada pelo workflow de CI com decodificação integral usando Pillow, contagem do canal alfa por pixel, análise de limites visíveis e geração de contact sheets 4×2. As imagens de revisão usam quadriculado composto apenas no preview; os arquivos originais não foram alterados.
 
 **Execução:** workflow `52850702091`, conclusão `success`, commit `649d476604159cee7359f4f2ed784f106c6b91df`. Artefato: `npc-frame-review` (inclui `humanoid-skins/npc-humanoid-skin-audit.json` e 13 contact sheets).
 
@@ -15,6 +15,8 @@ Auditoria dos 13 PNGs existentes em `assets/sprites/skins/humanoids/npcs/`, real
 - Quatro cantos totalmente transparentes: **13/13**.
 - Candidatas a grade uniforme 4×2: **13/13**.
 - Originais modificados: **não**.
+
+**Status de cânone:** estes 13 PNGs são a fonte visual oficial dos respectivos NPCs. Sprites antigas que apresentem diferenças de aparência não podem substituir, complementar ou ser misturadas a estas skins no jogo; devem permanecer exclusivamente na galeria histórica. Derivados de ajuste e animação devem preservar a identidade visual destas fontes.
 
 Todos os 13 arquivos possuem transparência real por pixel; o quadriculado visto nos contact sheets é apenas fundo de inspeção. A grade 4×2 é uma hipótese estrutural fortemente sustentada pelos recortes e previews, mas ainda não representa aprovação de pivôs ou integração no HumanoidRig.
 
@@ -38,7 +40,7 @@ Todos os 13 arquivos possuem transparência real por pixel; o quadriculado visto
 
 1. **Pivôs:** medir Bottom-Center no contato real dos pés em cada vista; não usar automaticamente o limite inferior do bounding box quando adereços ou efeitos tocarem a borda.
 2. **Maerith:** chifres presentes e sem cauda, conforme o cânone. Nenhuma correção de cauda é necessária.
-3. **Armas e adereços por etapa:** durante ajustes de aparência, pivôs e limites de célula, preferir skins-base sem armas equipadas. Eryndor: retirar o cajado da composição-base e tratá-lo como adereço separado, com atenção especial à oclusão. Ilyria: retirar espada e escudo da composição-base; integrar ambos como adereços separados na versão animada final, validando bounds, pivôs e oclusão. Para Taren e demais NPCs, aplicar a mesma separação sempre que a arma comprometer leitura, recorte ou pivô.
+3. **Armas e adereços por etapa:** as skins atuais continuam sendo a referência canônica de identidade visual. Durante ajustes de aparência, pivôs e limites de célula, preparar derivados-base sem armas equipadas quando necessário, sem alterar nem substituir a fonte canônica. Eryndor: retirar o cajado da composição-base e tratá-lo como adereço separado, com atenção especial à oclusão. Ilyria: retirar espada e escudo da composição-base; integrar ambos como adereços separados na versão animada final, validando bounds, pivôs e oclusão. Para Taren e demais NPCs, aplicar a mesma separação sempre que a arma comprometer leitura, recorte ou pivô.
 4. **Escala:** normalizar altura visual sem modificar root, colisão ou plano do chão.
 5. **Runtime:** testar as oito vistas com HumanoidRig, alpha, textura, ordenação, pivô e sombra; estas pranchas são skins estáticas, não folhas de animação.
 
