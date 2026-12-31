@@ -3,17 +3,29 @@ import { readFileSync } from 'node:fs';
 const html = readFileSync('progresso/index.html', 'utf8');
 const js = readFileSync('progresso/campfire.js', 'utf8');
 
-for (const token of ['campfire-fallback', 'fallback-fire', 'aether-campfire-webgl']) {
-  if (!html.includes(token)) throw new Error('Campfire fallback missing: ' + token);
+for (const token of ['campfire-fallback', 'fallback-fire', 'aether-campfire-webgl', 'campfire-chat-form', 'campfire-chat-log', 'campfire-music-toggle', 'kings-feast.mp3']) {
+  if (!html.includes(token)) throw new Error('Campfire interaction element missing: ' + token);
 }
 if (!js.includes('alpha:true')) throw new Error('Campfire renderer must preserve transparent WebGL.');
-if (!js.includes("map.validation?.pivots!=='validated_by_visual_foot_contact_review'")) {
-  throw new Error('Saelen pivot validation gate is missing.');
+if (!js.includes('assets/sprites/skins/humanoids/npcs/saelen_veyrath/saelen_skin_humanoidrig.png')) {
+  throw new Error('Campfire must load Saelen from the canonical NPC skin.');
+}
+if (js.includes('saelen_directional_movement_atlas') || js.includes('npc_frame_maps/current/saelen')) {
+  throw new Error('Historical/legacy Saelen movement sheets must not enter the production campfire.');
+}
+if (js.includes("frameFor(map,'unarmed','S')") || js.includes('stage-9-progress.json')) {
+  throw new Error('Campfire must not depend on historical movement atlases or workflow-progress dialogue.');
+}
+if (!js.includes('const saelenRoute=') || !js.includes('showSaelenGreeting(true)')) {
+  throw new Error('Saelen camp route and fourth-wall greeting are required.');
+}
+if (!js.includes("document.querySelector('#campfire-chat-form')") || !js.includes("document.querySelector('#campfire-music')")) {
+  throw new Error('Visitor text chat and optional camp music must be wired.');
+}
+if (js.includes('makeTalk(') || /makeTalk\(['"](?:Ilyria|Celene|Camile|Faelen|Rurik)/.test(js)) {
+  throw new Error('NPC dialogue must not appear unless that NPC is physically rendered in the camp.');
 }
 if (js.includes('createSeatedPlayer') || js.includes('loadSequence(appearance')) {
   throw new Error('Unvalidated player sprites must not be rendered at the campfire.');
 }
-if (!js.includes("frameFor(map,'unarmed','S')")) {
-  throw new Error('The campfire must use Saelen approved directional frames.');
-}
-console.log('Campfire fallback and Saelen-only validated sprite policy verified.');
+console.log('Campfire canonical Saelen skin, visitor chat, optional music, and presence-gated NPC dialogue verified.');
