@@ -151,10 +151,10 @@ Esta seção registra somente o que foi integrado ao protótipo; não significa 
 
 ### XP, talentos e domínio pelo uso
 - A barra de XP e o nível já são alimentados pela experiência recebida em combate; o nível concede um ponto para a árvore passiva.
-- A árvore passiva existente contém ramos de Combate, Sobrevivência, Essência e Convergência, com pré-requisitos.
-- Domínio de arma, estilos corpo a corpo/à distância/arcano e domínio de Auras avançam por acertos e efeitos válidos. Ao atingir Adepto, o jogador escolhe uma evolução de estilo entre duas opções.
+- A aba **Skills** reúne a árvore de habilidades e progressão, incluindo os ramos de Combate, Sobrevivência, Essência e Convergência, com pré-requisitos. A aba **Auras**, ao lado, apresenta a coleção, a sintonização e a maestria individual.
+- Domínio de arma, estilos corpo a corpo/à distância/arcano e domínio individual de cada Aura avançam por acertos e efeitos válidos. A Ressonância conecta Skills, Auras, classe e equipamento; Auras compatíveis podem ser sintonizadas sem limite fixo de espaços. Ao atingir Adepto, o jogador escolhe uma evolução de estilo entre duas opções.
 - O salvamento do domínio foi consolidado: além dos três estilos, agora persiste o domínio geral de arma e os domínios individuais de Auras, mantendo compatibilidade com o formato antigo que salvava apenas os estilos.
-- A ficha continua sendo o local de leitura de nível, XP, pontos, passivas e domínio. Os três espaços de Aura permanecem passivos e não recebem botão de ativação.
+- A ficha continua sendo o local de leitura de nível, XP, pontos, passivas e domínio. As Auras sintonizadas concedem efeitos passivos, sem botão de ativação e sem limite fixo de slots; a aba Auras mostra quantidade ativa e progresso de maestria.
 
 ### Próximas etapas de implementação
 1. Validar a nova esquiva e técnica em aparelho móvel e ajustar tamanho/posição dos botões após teste real.
