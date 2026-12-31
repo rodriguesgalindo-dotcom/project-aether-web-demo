@@ -102,7 +102,8 @@ for(let i=0;i<36;i++){const x=(Math.random()-.5)*116,z=(Math.random()-.5)*116;if
 const player=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.55,.8,3,7),mat(0xc1a36b));body.position.y=1.15;player.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.38,8,6),mat(0xd9c29a));head.position.y=2;player.add(head);const blade=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,1.6),gold);blade.position.set(.5,1.2,-.65);blade.rotation.x=.3;player.add(blade);scene.add(player);player.position.set(0,0,4);
 const safeRoom=new THREE.Group();scene.add(safeRoom);
 function safeWall(x,z,w,d,h=3){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),dark);m.position.set(x,h/2,z);safeRoom.add(m)}
-safeWall(0,-10,20,1.2);safeWall(-10,0,1.2,20);safeWall(10,0,1.2,20);safeWall(-5,10,10,1.2);safeWall(5,10,10,1.2);
+safeWall(-5,-10,10,1.2);safeWall(5,-10,10,1.2);safeWall(-10,0,1.2,20);safeWall(10,0,1.2,20);safeWall(0,10,20,1.2);
+obstacles.push({x:-5,z:-10,rx:5.7,rz:1},{x:5,z:-10,rx:5.7,rz:1},{x:-10,z:0,rx:1,rz:10.7},{x:10,z:0,rx:1,rz:10.7},{x:0,z:10,rx:10.7,rz:1});
 const safeFloor=new THREE.Mesh(new THREE.PlaneGeometry(19,19),mat(0x3b4639));safeFloor.rotation.x=-Math.PI/2;safeFloor.position.set(0,-.04,0);safeRoom.add(safeFloor);
 const portal=new THREE.Mesh(new THREE.TorusGeometry(2.2,.16,8,24),blue);portal.position.set(0,1,-9.15);portal.rotation.y=0;safeRoom.add(portal);
 function inSafeRoom(x=player.position.x,z=player.position.z){return Math.abs(x)<9.15&&Math.abs(z)<9.15}
