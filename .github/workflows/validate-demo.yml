@@ -57,6 +57,10 @@ jobs:
         run: |
           node --input-type=module --check < src/gameplay/equipment-runtime.js
           node --import tsx --test tests/equipment-runtime.test.mjs
+      - name: Validate deterministic region-aware loot runtime
+        run: |
+          node --input-type=module --check < src/gameplay/loot-runtime.mjs
+          node --test tests/loot-runtime.test.mjs
       - name: Audit RGBA alpha coverage for character and world PNG sources
         run: node tools/asset_pipeline/audit-png-alpha.mjs
       - name: Audit Adventurer PNG integrity and atlas manifests
