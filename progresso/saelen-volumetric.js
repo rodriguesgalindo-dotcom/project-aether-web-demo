@@ -134,9 +134,9 @@ export function createSaelenVolumetricBody({ id = 'saelen-veyrath', texture, hei
   const limbMaterials = { upper: tunic, lower: leather, skin };
   for (const [side, sign] of [['L',-1],['R',1]]) {
     const shoulder = B('shoulder.'+side, chest, sign*.34*s, .28*s, 0);
-    const upperArm = B('upperArm.'+side, shoulder, sign*.20*s, -.045*s, 0);
-    const forearm = B('forearm.'+side, upperArm, sign*.22*s, -.02*s, .015*s);
-    const hand = B('hand.'+side, forearm, sign*.17*s, -.01*s, .025*s);
+    const upperArm = B('upperArm.'+side, shoulder, sign*.035*s, -.22*s, 0);
+    const forearm = B('forearm.'+side, upperArm, sign*.012*s, -.22*s, .015*s);
+    const hand = B('hand.'+side, forearm, sign*.008*s, -.14*s, .025*s);
     boneSegment(shoulder, upperArm, 'upper-arm-'+side, .105*s, limbMaterials.upper);
     boneSegment(upperArm, forearm, 'forearm-'+side, .078*s, limbMaterials.lower);
     ellipsoid(hand, 'hand-volume-'+side, new THREE.Vector3(0,0,0), [.075*s,.105*s,.065*s], skin);
@@ -170,13 +170,27 @@ export function createSaelenVolumetricBody({ id = 'saelen-veyrath', texture, hei
     bones['foot.R'].rotation.x = -Math.max(0,counter)*.28;
     bones['upperArm.L'].rotation.x = counter*.72;
     bones['upperArm.R'].rotation.x = swing*.72;
-    bones['forearm.L'].rotation.x = -.12;
-    bones['forearm.R'].rotation.x = -.12;
+    bones['forearm.L'].rotation.x = -.12 + Math.max(0, swing)*.22;
+    bones['forearm.R'].rotation.x = -.12 + Math.max(0, counter)*.22;
+    bones['shoulder.L'].rotation.z = Math.sin(phase)*.045;
+    bones['shoulder.R'].rotation.z = -Math.sin(phase)*.045;
+    bones['hand.L'].rotation.z = 0;
+    bones['hand.R'].rotation.z = 0;
     bones.spine.rotation.x = state === 'idle' ? Math.sin(time*1.6)*.012 : moving ? Math.sin(phase*2)*.018 : 0;
     bones.chest.rotation.x = state === 'idle' ? Math.sin(time*1.6)*.006 : 0;
     bones.head.rotation.x = state === 'idle' ? Math.sin(time*.8)*.018 : 0;
     bones.head.rotation.y = state === 'idle' ? Math.sin(time*.55)*.035 : 0;
-    if (state === 'attack') {
+    if (state === 'greet') {
+      // Braço direito sobe acima do ombro; antebraço e mão fazem o aceno.
+      bones['shoulder.R'].rotation.z = 2.18;
+      bones['upperArm.R'].rotation.z = -.10;
+      bones['forearm.R'].rotation.z = -.22 + Math.sin(time*7.2)*.48;
+      bones['hand.R'].rotation.z = Math.sin(time*9.5)*.22;
+      bones['upperArm.L'].rotation.x = -.08;
+      bones['forearm.L'].rotation.x = -.18;
+      bones.spine.rotation.x = Math.sin(time*2.1)*.018;
+      bones.head.rotation.y = Math.sin(time*1.2)*.025;
+    } else if (state === 'attack') {
       bones['upperArm.R'].rotation.x = -1.05;
       bones['forearm.R'].rotation.x = -.72;
       bones.spine.rotation.x = -.10;
