@@ -55,8 +55,8 @@ test('specialized families expose their expected independent anatomy', () => {
 
 test('preset catalog spawns all twelve named variants without mutating preset profiles', () => {
   const keys = Object.keys(RIG_PRESETS);
-  assert.equal(keys.length, 12);
-  for (const key of keys) assert.ok(spawnRigFromPreset(key).skeleton.isSkeleton);
+  assert.equal(keys.length, 20);
+  for (const key of keys) assert.ok(spawnRigFromPreset(key).skeleton instanceof THREE.Skeleton);
   assert.throws(() => spawnRigFromPreset('unknown_creature'), /desconhecido/);
 });
 
@@ -140,7 +140,7 @@ test('five additional rig families expose valid connected skeletons', () => {
     }
   }
   assert.ok(rigs[0].bones.seg_13);
-  assert.ok(rigs[1].bones.leg_02_L_coxa);
+  assert.ok(rigs[1].bones.leg_02_L);
   assert.ok(rigs[2].bones.stinger);
   assert.ok(rigs[3].root.getObjectByName('socket_arm_tip_7'));
   assert.ok(rigs[4].bones.tail_fin && rigs[4].bones.pectoral_L);
@@ -165,6 +165,6 @@ test('axial wave and tentacle solvers animate their own bone chains', () => {
 
 test('preset catalog includes the new creature families', () => {
   for (const key of ['cobra_gigante','centopeia','aranha_cacadora','escorpiao_rei','kraken_jovem','tubarao','arraia','golem_anciao']) {
-    assert.ok(spawnRigFromPreset(key).skeleton.isSkeleton, key);
+    assert.ok(spawnRigFromPreset(key).skeleton instanceof THREE.Skeleton, key);
   }
 });
