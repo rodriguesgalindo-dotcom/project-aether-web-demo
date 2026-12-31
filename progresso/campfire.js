@@ -136,26 +136,22 @@ function addCampProp(x,z,color=0x5c4936){const seat=box('stool-seat',x,.45,z,.85
 addCampProp(-3.35,2.1,0x654a34);addCampProp(3.35,2.1,0x654a34);
 
 let saelen=null,disposed=false,raf=0;
-function frameFor(map,state,direction){return map.frames.filter(f=>f.state===state&&f.direction===direction).sort((a,b)=>a.frame_index-b.frame_index).map(f=>({x:f.rect[0],y:f.rect[1],width:f.rect[2],height:f.rect[3],pivotX:f.pivot[0]-f.rect[0],pivotY:f.pivot[1]-f.rect[1]}))}
+const saelenRoute=[{x:-5.2,z:-3.4},{x:-3.7,z:-4.7},{x:-.8,z:-5},{x:2.4,z:-4.4},{x:4.8,z:-2.6},{x:5.1,z:.5},{x:3.7,z:3.1},{x:.8,z:4},{x:-2.7,z:3.4},{x:-4.9,z:1},{x:-5.2,z:-3.4},{x:-2.8,z:-1.8},{x:0,z:5.7}];
+let saelenGreetingTimer=0,saelenAtVisitor=false;
 async function initialize(){
- if(status)status.textContent='Cena da fogueira ativa; carregando Saelen…';
- // Somente Saelen entra na cena: sua folha direcional atual possui retângulos
- // mapeados e pivôs aprovados. Os aventureiros aguardam validação própria.
  try{
-  const [tex,map]=await Promise.all([
-   spriteLoader.loadAsync(ROOT+'assets/sprites/characters/saelen/animations/saelen_directional_movement_atlas.png'),
-   fetch(ROOT+'assets/sprites/characters/npc_frame_maps/current/saelen_directional_movement_atlas.json').then(r=>{if(!r.ok)throw Error('Mapa do Saelen indisponível');return r.json()})
-  ]);
+  const tex=await spriteLoader.loadAsync(ROOT+'assets/sprites/skins/humanoids/npcs/saelen_veyrath/saelen_skin_humanoidrig.png');
   if(disposed){tex.dispose();return}
-  const frames=frameFor(map,'unarmed','S');
-  if(!frames.length||map.validation?.pivots!=='validated_by_visual_foot_contact_review'||frames.some(f=>!Number.isFinite(f.pivotX)||!Number.isFinite(f.pivotY)))throw Error('O mapa do Saelen não possui pivôs aprovados para esta cena.');
-  saelen=addSpritePlane(tex,frames,{x:0,z:-2.25,height:2.25,fps:3.1,phase:1.4});
-  saelen.group.rotation.y=Math.PI;
-  if(status)status.textContent='Cena 3D ativa; Saelen carregado com pivôs validados.';
- }catch(error){
-  console.warn('[Aether] Saelen não carregado; nenhum personagem não validado será exibido.',error);
-  if(status)status.textContent='Cena da fogueira ativa; Saelen aguarda a correção do carregamento.';
- }
+  const map=tex.clone();map.colorSpace=THREE.SRGBColorSpace;map.magFilter=THREE.LinearFilter;map.minFilter=THREE.LinearFilter;map.generateMipmaps=false;map.repeat.set(.25,.5);map.offset.set(0,.5);map.needsUpdate=true;
+  const material=new THREE.MeshStandardMaterial({map,transparent:true,alphaTest:.08,side:THREE.DoubleSide,depthWrite:false,roughness:.92,metalness:0,emissive:0x171b19,emissiveIntensity:.22,toneMapped:false});
+  const height=2.25,geometry=new THREE.PlaneGeometry(height*336/378,height);
+  const mesh=new THREE.Mesh(geometry,material);mesh.position.set(0,height/2,.035);mesh.castShadow=true;mesh.receiveShadow=true;
+  const group=new THREE.Group();group.position.set(saelenRoute[0].x,0,saelenRoute[0].z);group.add(mesh);
+  const shadowGeo=new THREE.CircleGeometry(.52,24),shadowMat=new THREE.MeshBasicMaterial({color:0x050806,transparent:true,opacity:.38,depthWrite:false,toneMapped:false});
+  const shadow=new THREE.Mesh(shadowGeo,shadowMat);shadow.rotation.x=-Math.PI/2;shadow.position.y=.014;shadow.scale.set(.95,.34,1);group.add(shadow);scene.add(group);
+  saelen={group,mesh,map,material,geometry,shadowGeo,shadowMat,routeIndex:1,wait:0,dispose(){scene.remove(group);geometry.dispose();material.dispose();map.dispose();shadowGeo.dispose();shadowMat.dispose()}};
+  sprites.push(saelen);if(status)status.textContent='Saelen entrou no acampamento usando sua skin canônica.';
+ }catch(error){console.warn('[Aether] Skin canônica de Saelen não carregada.',error);if(status)status.textContent='Saelen aguarda o carregamento da skin canônica.'}
 }
 function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight),aspect=w/h,viewH=11.3;camera.left=-viewH*aspect/2;camera.right=viewH*aspect/2;camera.top=viewH/2;camera.bottom=-viewH/2;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,MAX_PIXEL_RATIO));renderer.setSize(w,h,false)}
 const clock=new THREE.Clock();
@@ -165,79 +161,24 @@ function animate(){if(disposed)return;raf=requestAnimationFrame(animate);const d
  for(const pine of pineTops){pine.group.rotation.z=Math.sin(t*.72+pine.phase)*.012;pine.group.rotation.x=Math.cos(t*.61+pine.phase)*.009}
  const p=emberGeo.attributes.position;for(let i=0;i<emberCount;i++){let y=p.getY(i)+velocities[i]*dt;if(y>2.8){y=.18+Math.random()*.25;p.setX(i,(Math.random()-.5)*.7);p.setZ(i,(Math.random()-.5)*.65)}p.setY(i,y)}p.needsUpdate=true;
  const sp=smokeGeo.attributes.position;for(let i=0;i<smokeCount;i++){const y=sp.getY(i)+smokeSpeeds[i]*dt;if(y>2.75){sp.setXYZ(i,(Math.random()-.5)*.28,.35,(Math.random()-.5)*.25)}else{sp.setY(i,y);sp.setX(i,sp.getX(i)+Math.sin(t*.8+smokePhases[i])*.0018);sp.setZ(i,sp.getZ(i)+Math.cos(t*.7+smokePhases[i])*.0015)}}sp.needsUpdate=true;
- if(saelen){saelen.elapsed+=dt;if(saelen.elapsed>1/saelen.fps){saelen.elapsed=0;saelen.index=(saelen.index+1)%saelen.frames.length;saelen.setFrame(saelen.frames[saelen.index])}saelen.group.position.y=Math.sin(t*1.2+saelen.phase)*.018;saelen.mesh.scale.y=saelen.baseScaleY*(1+Math.sin(t*2.2)*.008);saelen.group.rotation.z=Math.sin(t*.7+saelen.phase)*.012}
+ if(saelen){
+ const target=saelenRoute[saelen.routeIndex],dx=target.x-saelen.group.position.x,dz=target.z-saelen.group.position.z,dist=Math.hypot(dx,dz);
+ if(dist<.09){
+  if(saelen.wait<=0){saelen.wait=saelen.routeIndex===saelenRoute.length-1?7:.35;if(saelen.routeIndex===saelenRoute.length-1){saelenAtVisitor=true;showSaelenGreeting(true)}else if(saelenAtVisitor){saelenAtVisitor=false;showSaelenGreeting(false)}}
+  saelen.wait-=dt;if(saelen.wait<=0)saelen.routeIndex=(saelen.routeIndex+1)%saelenRoute.length;
+ }else{const step=Math.min(dist,1.18*dt);saelen.group.position.x+=dx/dist*step;saelen.group.position.z+=dz/dist*step;saelen.mesh.position.y=1.125+Math.sin(t*8.5)*.018;saelen.group.rotation.y=0}
+}
  renderer.render(scene,camera)}
 window.addEventListener('resize',resize,{passive:true});window.addEventListener('pagehide',cleanup,{once:true});
-function cleanup(){if(disposed)return;disposed=true;if(dialogueTimer)window.clearInterval(dialogueTimer);if(dialogueRequest)dialogueRequest.abort();cancelAnimationFrame(raf);window.removeEventListener('resize',resize);for(const s of sprites)s.dispose();renderer.dispose()}
+function cleanup(){if(disposed)return;disposed=true;if(saelenGreetingTimer)window.clearTimeout(saelenGreetingTimer);cancelAnimationFrame(raf);window.removeEventListener('resize',resize);for(const s of sprites)s.dispose();renderer.dispose()}
 resize();initialize().catch(e=>{console.error('[Aether campfire WebGL]',e);if(status)status.textContent='Não foi possível carregar um sprite validado. Veja o console.'});animate();
 
-// Diálogo narrativo sincronizado com o progresso e as validações reais do repositório.
-const API='https://api.github.com/repos/rodriguesgalindo-dotcom/project-aether-web-demo';
-let dialogueTimer=0;
-let dialogueRequest=null;
-const makeTalk=(name,message,color)=>{
- const article=document.createElement('article');
- article.className='camp-talk';
- article.style.setProperty('--talk',color);
- const heading=document.createElement('b');
- heading.textContent=name;
- const paragraph=document.createElement('p');
- paragraph.textContent=message;
- article.append(heading,paragraph);
- return article;
-};
-async function syncDialogue(){
- if(disposed||!dialogueRoot)return;
- if(dialogueRequest)dialogueRequest.abort();
- dialogueRequest=new AbortController();
- const signal=dialogueRequest.signal;
- try{
-  const [progress,commits,runs]=await Promise.all([
-   fetch(ROOT+'artifacts/npc-frame-review/stage-9-progress.json?v='+Date.now(),{cache:'no-store',signal}).then(r=>{if(!r.ok)throw Error('Progresso indisponível');return r.json()}),
-   fetch(API+'/commits?per_page=1',{cache:'no-store',signal}).then(r=>{if(!r.ok)throw Error('Commits indisponíveis');return r.json()}),
-   fetch(API+'/actions/runs?per_page=10',{cache:'no-store',signal}).then(r=>{if(!r.ok)throw Error('Validações indisponíveis');return r.json()})
-  ]);
-  if(disposed||signal.aborted)return;
-  const npcs=Object.fromEntries((progress.npcs||[]).map(n=>[n.id,n]));
-  const saelen=npcs.saelen||{};
-  const saelenMapped=Number(saelen.mapped_sheets)||0;
-  const saelenTotal=Number(saelen.sheet_total)||3;
-  const saelenPivots=Number(saelen.validated_pivots)||0;
-  const saelenIdentity=Number(saelen.identity_verified_sheets)||0;
-  const saelenText='Minha identidade visual foi conferida em '+saelenIdentity+' das '+saelenTotal+' folhas atuais. Tenho '+saelenMapped+' de '+saelenTotal+' folhas de animação mapeadas e '+saelenPivots+' pivôs validados. Ainda há trabalho antes de minha integração completa.';
-  const messages=[
-   makeTalk('Saelen · Patrulheiro do Bastião',saelenText, '#dce5d5'),
-   makeTalk('Ilyria · Guerreira',npcs.ilyria?.mapped_sheets?'Minhas folhas já começaram a ser mapeadas; a revisão dos pivôs ainda precisa ser concluída.':'Minha identidade está separada do material de referência, mas o mapeamento das minhas folhas ainda não começou.','#d9b58b'),
-   makeTalk('Celene · Clériga',npcs.celene?.mapped_sheets?'O mapeamento das minhas folhas começou; ainda falta validar os pontos de apoio e o alinhamento dos movimentos.':'Minhas folhas ainda aguardam o início do mapeamento. Quero que cada postura e cada passo sejam conferidos antes de entrar no jogo.','#b9c9e3'),
-   makeTalk('Camile · Maga',npcs.camile?.mapped_sheets?'Minhas folhas já estão em revisão; a integração só será considerada pronta depois da validação dos frames e pivôs.':'O mapeamento das minhas folhas ainda não começou. Prefiro aguardar a integração correta, sem atalhos.','#d5a9d2')
-  ];
-  const run=(runs.workflow_runs||[]).find(r=>r.head_sha==='4d97c78e90b5cb9b3039eaddb7e25f4c230ca610')||(runs.workflow_runs||[])[0];
-  let validation='As verificações automáticas ainda não têm um resultado recente disponível.';
-  if(run?.status==='completed'){
-   validation=run.conclusion==='success'
-    ?'A última validação automatizada terminou com sucesso: os testes do HumanoidRig, a checagem de tipos e a auditoria estrutural das folhas PNG passaram.'
-    :'A última validação automatizada encontrou algo que precisa ser corrigido antes de avançarmos.';
-  }else if(run){
-   validation='A validação automatizada mais recente ainda está em andamento; não vou tratá-la como aprovada antes do resultado final.';
-  }
-  const latest=Array.isArray(commits)?commits[0]?.commit?.message?.split(/\r?\n/)[0]:'';
-  const playerText='O trabalho segue com cuidado: '+validation+(latest?' A última alteração registrada foi: “'+latest+'”.':'');
-  messages.push(makeTalk("Faelen Aegisvale · Guardião","Cheguei para ajudar a proteger os sobreviventes. O pátio maior nos dará espaço para treinar e organizar a defesa.","#d9c59a"));
-  messages.push(makeTalk("Rurik Vhal · Berserker","Com mais espaço, podemos treinar sem atrapalhar quem está se recuperando. Deixem a lenha perto do fogo.","#c78b72"));
-  messages.push(makeTalk("Dame Ysoria Kest · Cavaleira de Guerra","A guarda precisa de turnos claros e um pátio livre. Vou organizar os exercícios junto à paliçada.","#a9bddb"));
-  messages.push(makeTalk("Othmar Vale · Hierofante","Há mais rostos para acolher e mais feridos para amparar. Que este fogo mantenha a esperança acesa.","#e5d8ae"));
-  messages.push(makeTalk("Taren Voss · Sentinela","Vou observar os acessos e reforçar a vigilância. O novo espaço melhora nossa circulação sem abrir brechas.","#b7c6a2"));
-  messages.push(makeTalk("Maelis Dorn · Exorcista","Antes de avançarmos, quero examinar os sinais de corrupção trazidos das expedições. A proteção do acampamento vem primeiro.","#c9b9d6"));
-  messages.push(makeTalk("Nym Ardel · Caçadora","Com mais espaço para guardar provisões, posso organizar as rotas de caça e rastrear trilhas seguras além do portão.","#b2c59b"));
-  messages.push(makeTalk('Aventureiro · Jogador',playerText,'#a8c8dc'));
-  dialogueRoot.replaceChildren(...messages);
-  if(stamp)stamp.textContent='Atualizado em '+new Date().toLocaleTimeString('pt-BR');
-  if(status)status.textContent='Cena WebGL inicializada; diálogo sincronizado com os dados do repositório.';
- }catch(error){
-  if(error.name==='AbortError'||disposed)return;
-  console.warn('[Aether campfire dialogue]',error);
-  if(status)status.textContent='A cena permanece disponível; os dados do diálogo estão temporariamente indisponíveis.';
- }
-}
-syncDialogue();
-dialogueTimer=window.setInterval(syncDialogue,60000);
+// Conversa direta com o visitante. Somente Saelen está presente nesta cena.
+const greeting=document.querySelector('#saelen-greeting'),chatLog=document.querySelector('#campfire-chat-log'),chatForm=document.querySelector('#campfire-chat-form'),chatInput=document.querySelector('#campfire-chat-input'),audio=document.querySelector('#campfire-music'),audioButton=document.querySelector('#campfire-music-toggle');
+function showSaelenGreeting(visible){if(!greeting)return;greeting.hidden=!visible;if(visible)greeting.textContent='Saelen para diante de você, olha diretamente para fora da cena e sorri: “Ei, viajante! Sim, estou falando com você. Bem-vindo ao Bastião de Aether. Tem um instante para conversar?”'}
+function appendChat(who,message){if(!chatLog)return;const item=document.createElement('div');item.className='camp-chat-message '+(who==='Você'?'from-visitor':'from-npc');const name=document.createElement('b');name.textContent=who;const body=document.createElement('p');body.textContent=message;item.append(name,body);chatLog.append(item);chatLog.scrollTop=chatLog.scrollHeight}
+function answerSaelen(raw){const q=raw.toLocaleLowerCase('pt-BR');if(/miss[aã]o|ajud|fazer|come[cç]/.test(q))return'Se quiser ajudar, posso orientar sua primeira prova. Sou patrulheiro: conheço as trilhas além dos portões e posso ensinar você a observar antes de avançar.';if(/basti[aã]o|acamp|cidade|lugar/.test(q))return'Este é nosso abrigo enquanto reunimos forças. Há sobreviventes se recuperando, guardas nas paliçadas e caminhos sendo preparados para as próximas expedições.';if(/quem|voc[eê]|saelen/.test(q))return'Sou Saelen Veyrath, patrulheiro do Bastião. Costumo observar quem chega antes de me apresentar… mas hoje resolvi falar diretamente com você.';if(/perigo|monstro|amea[cç]|fora|trilha/.test(q))return'Além das pontes, mantenha os olhos no terreno. Nem todo rastro pertence a uma criatura hostil, mas nenhum deve ser ignorado.';if(/m[uú]sica|som/.test(q))return'A música acompanha nossas noites ao redor do fogo. Você pode ligá-la no controle logo acima da conversa.';if(/ol[aá]|oi|bom dia|boa tarde|boa noite|e a[ií]/.test(q))return'Saudações, viajante! É bom ter companhia nesta noite. O que gostaria de saber sobre o Bastião?';return'Entendo. Conte-me um pouco mais. Posso falar sobre o Bastião, as trilhas, as ameaças além dos portões ou sua primeira missão.'}
+function startCampMusic(){if(!audio)return;audio.volume=.38;audio.loop=true;const play=audio.play();if(play&&typeof play.catch==='function')play.catch(e=>console.warn('[Aether] Música indisponível; a conversa continua.',e));if(audioButton){audioButton.textContent='♫ Música ativa';audioButton.setAttribute('aria-pressed','true')}}
+if(chatForm&&chatInput)chatForm.addEventListener('submit',e=>{e.preventDefault();const value=chatInput.value.trim();if(!value)return;appendChat('Você',value);chatInput.value='';window.setTimeout(()=>appendChat('Saelen',answerSaelen(value)),380);if(audio&&audio.paused)startCampMusic()});
+if(audioButton)audioButton.addEventListener('click',()=>{if(!audio)return;if(!audio.paused){audio.pause();audioButton.textContent='♫ Ouvir música';audioButton.setAttribute('aria-pressed','false')}else startCampMusic()});
+function showSaelenGreeting(visible){if(!greeting)return;greeting.hidden=!visible;if(visible)greeting.textContent='Saelen para diante de você, olha diretamente para fora da cena e sorri: “Ei, viajante! Sim, estou falando com você. Bem-vindo ao Bastião de Aether. Tem um instante para conversar?”'}
