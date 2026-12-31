@@ -25,47 +25,51 @@ function getSharedGeometry(): THREE.PlaneGeometry {
  * Generates a subdivided, weighted skin surface. The canonical RGBA atlas remains
  * the visual source; the skeleton now deforms the actual rendered mesh.
  */
+function distanceToSegment2D(px:number, py:number, ax:number, ay:number, bx:number, by:number): number {
+  const dx = bx - ax, dy = by - ay;
+  const lengthSq = dx*dx + dy*dy;
+  const t = lengthSq > 1e-8 ? Math.max(0, Math.min(1, ((px-ax)*dx + (py-ay)*dy) / lengthSq)) : 0;
+  return Math.hypot(px - (ax + t*dx), py - (ay + t*dy));
+}
+
+/** Four-influence skinning weighted by full parent→child bone segments. */
 function createWeightedGeometry(skeleton: HumanoidSkeleton): THREE.BufferGeometry {
-  const source = getSharedGeometry();
-  const geometry = source.clone();
+  const geometry = getSharedGeometry().clone();
   const positions = geometry.getAttribute('position') as THREE.BufferAttribute;
   const skinIndices = new Uint16Array(positions.count * 4);
   const skinWeights = new Float32Array(positions.count * 4);
   const names = Object.keys(skeleton.bones) as HumanoidBoneName[];
   const boneIndex = new Map<HumanoidBoneName, number>();
-  names.forEach((name, index) => boneIndex.set(name, index));
-  const samples: Array<{ name: HumanoidBoneName; index: number; x: number; y: number; z: number }> = [];
+  names.forEach((name,index)=>boneIndex.set(name,index));
   skeleton.root.updateMatrixWorld(true);
   const rootInverse = skeleton.root.matrixWorld.clone().invert();
+  const segments: Array<{name:HumanoidBoneName;index:number;ax:number;ay:number;bx:number;by:number}> = [];
   for (const name of names) {
     const bone = skeleton.bones[name];
-    const p = new THREE.Vector3();
-    bone.getWorldPosition(p).applyMatrix4(rootInverse);
-    samples.push({ name, index: boneIndex.get(name)!, x: p.x, y: p.y, z: p.z });
+    if (!(bone.parent instanceof THREE.Bone)) continue;
+    const a = new THREE.Vector3(), b = new THREE.Vector3();
+    bone.parent.getWorldPosition(a).applyMatrix4(rootInverse);
+    bone.getWorldPosition(b).applyMatrix4(rootInverse);
+    segments.push({name,index:boneIndex.get(name)!,ax:a.x,ay:a.y,bx:b.x,by:b.y});
   }
-  for (let i = 0; i < positions.count; i++) {
-    const x = positions.getX(i), y = positions.getY(i);
-    const candidates = samples.map(sample => {
-      let dx = x - sample.x, dy = y - sample.y;
-      // Keep arm influence local to the shoulder/arm silhouette and leg influence
-      // local to the lower half instead of allowing the torso bones to dominate.
-      const isArmVertex = Math.abs(x) > .27 && y > .58 && y < 1.48;
-      const isLegVertex = y < .82;
-      let penalty = 0;
-      if (sample.name.includes('Arm') || sample.name.includes('hand') || sample.name.includes('shoulder')) penalty += isArmVertex ? 0 : 1.1;
-      if (sample.name.includes('thigh') || sample.name.includes('shin') || sample.name.includes('foot')) penalty += isLegVertex ? 0 : 1.1;
-      if (sample.name === 'head') penalty += y > 1.48 ? 0 : 1.4;
-      const distance = Math.hypot(dx, dy) + penalty;
-      return { index: sample.index, distance };
-    }).sort((a, b) => a.distance - b.distance).slice(0, 2);
-    const total = candidates.reduce((sum, item) => sum + 1 / Math.max(.035, item.distance) ** 2, 0);
-    candidates.forEach((item, j) => {
-      skinIndices[i * 4 + j] = item.index;
-      skinWeights[i * 4 + j] = (1 / Math.max(.035, item.distance) ** 2) / total;
-    });
+  for (let i=0;i<positions.count;i++) {
+    const x=positions.getX(i), y=positions.getY(i);
+    const armRegion=Math.abs(x)>.27 && y>.58 && y<1.52;
+    const legRegion=y<.88;
+    const candidates=segments.map(segment=>{
+      let distance=distanceToSegment2D(x,y,segment.ax,segment.ay,segment.bx,segment.by);
+      const n=segment.name;
+      if ((n.includes('Arm')||n.includes('hand')||n.includes('shoulder')||n.includes('clavicle'))&&!armRegion) distance+=.22;
+      if ((n.includes('thigh')||n.includes('shin')||n.includes('foot')||n.includes('toe'))&&!legRegion) distance+=.22;
+      if ((n==='head'||n.startsWith('eye.')||n.startsWith('brow.')||n==='jaw')&&y<1.42) distance+=.28;
+      return {index:segment.index,distance};
+    }).sort((a,b)=>a.distance-b.distance).slice(0,4);
+    const raw=candidates.map(item=>1/Math.max(.025,item.distance)**2);
+    const total=raw.reduce((sum,value)=>sum+value,0)||1;
+    candidates.forEach((item,j)=>{skinIndices[i*4+j]=item.index;skinWeights[i*4+j]=raw[j]/total;});
   }
-  geometry.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(skinIndices, 4));
-  geometry.setAttribute('skinWeight', new THREE.Float32BufferAttribute(skinWeights, 4));
+  geometry.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(skinIndices,4));
+  geometry.setAttribute('skinWeight',new THREE.Float32BufferAttribute(skinWeights,4));
   return geometry;
 }
 
@@ -106,7 +110,7 @@ export class HumanoidSkin {
     this.geometry = getSharedWeightedGeometry(config.skeleton);
     this.mesh = new THREE.SkinnedMesh(this.geometry, this.material);
     this.mesh.name = `humanoid-skin:${this.id}`;
-    this.mesh.scale.set(this._heightScale, this._heightScale, 1);
+    this.mesh.scale.set(1, 1, 1);
     this.mesh.userData.pivot = 'bottom-center';
     this.mesh.userData.heightScale = this._heightScale;
     config.skeleton.root.updateMatrixWorld(true);
@@ -132,7 +136,7 @@ export class HumanoidSkin {
     if (this.disposed) throw new Error('HumanoidSkin já foi descartada.');
     if (!Number.isFinite(heightScale) || heightScale <= 0) throw new RangeError('heightScale deve ser positivo.');
     this._heightScale = heightScale;
-    this.mesh.scale.set(heightScale, heightScale, 1);
+    // Height is applied once by HumanoidRig on the shared skeleton root.
     this.mesh.userData.heightScale = heightScale;
   }
 
