@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "coordinateSystem": {
+    "blenderUpAxis": "Z",
+    "gltfUpAxis": "Y",
+    "groundPlane": "y=0",
+    "origin": "bottom-center-between-feet",
+    "unit": "meter"
+  },
+  "rigFamilies": {
+    "HumanoidRig_3D": {
+      "sourceDirectory": "assets/models/blender/humanoids",
+      "requiredBones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "shoulder.L",
+        "upperArm.L",
+        "forearm.L",
+        "hand.L",
+        "shoulder.R",
+        "upperArm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "requiredActions": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Attack",
+        "Hurt",
+        "Death"
+      ]
+    },
+    "AnimalRig_3D": {
+      "sourceDirectory": "assets/models/blender/animals",
+      "requiredBones": [
+        "root"
+      ],
+      "requiredActions": []
+    },
+    "MountRig_3D": {
+      "sourceDirectory": "assets/models/blender/mounts",
+      "requiredBones": [
+        "root"
+      ],
+      "requiredActions": []
+    },
+    "MonsterRig_3D": {
+      "sourceDirectory": "assets/models/blender/monsters",
+      "requiredBones": [
+        "root"
+      ],
+      "requiredActions": []
+    }
+  },
+  "canonicalHumanoids": [
+    {
+      "id": "faelen-aegisvale",
+      "heightMeters": 1.93,
+      "sourceSkin": "assets/sprites/skins/humanoids/npcs/faelen_aegisvale/faelen_skin_humanoidrig.png",
+      "modelStatus": "awaiting-user-3d-model"
+    },
+    {
+      "id": "rurik-vhal",
+      "heightMeters": 1.9,
+      "sourceSkin": "assets/sprites/skins/humanoids/npcs/rurik_vhal/rurik_vhal_skin_humanoidrig.png",
+      "modelStatus": "awaiting-user-3d-model"
+    },
+    {
+      "id": "saelen-veyrath",
+      "heightMeters": 1.8,
+      "sourceSkin": "assets/sprites/skins/humanoids/npcs/saelen_veyrath/saelen_skin_humanoidrig.png",
+      "modelStatus": "awaiting-user-3d-model"
+    },
+    {
+      "id": "dame-ysoria-kest",
+      "heightMeters": 1.78,
+      "sourceSkin": "assets/sprites/skins/humanoids/npcs/dame_ysoria_kest/ysoria_kest_skin_humanoidrig.png",
+      "modelStatus": "awaiting-user-3d-model"
+    },
+    {
+      "id": "othmar-vale",
+      "heightMeters": 1.75,
+      "sourceSkin": "assets/sprites/skins/humanoids/npcs/othmar_vale/othmar_vale_skin_humanoidrig.png",
+      "modelStatus": "awaiting-user-3d-model"
+    },
+    {
+      "id": "taren-voss",
+      "heightMeters": 1.75,
+      "sourceSkin": "assets/sprites/skins/humanoids/npcs/taren_voss/taren_voss_skin_humanoidrig.png",
+      "modelStatus": "awaiting-user-3d-model"
+    },
+    {
+      "id": "ilyria-aethervale",
+      "heightMeters": 1.74,
+      "sourceSkin": "assets/sprites/skins/humanoids/npcs/ilyria_aethervale/ilyria_skin_humanoidrig.png",
+      "modelStatus": "awaiting-user-3d-model"
+    },
+    {
+      "id": "maelis-dorn",
+      "heightMeters": 1.72,
+      "sourceSkin": "assets/sprites/skins/humanoids/npcs/maelis_dorn/maelis_dorn_skin_humanoidrig.png",
+      "modelStatus": "awaiting-user-3d-model"
+    },
+    {
+      "id": "nym-ardel",
+      "heightMeters": 1.68,
+      "sourceSkin": "assets/sprites/skins/humanoids/npcs/nym_ardel/nym_ardel_skin_humanoidrig.png",
+      "modelStatus": "awaiting-user-3d-model"
+    },
+    {
+      "id": "celene-lumenvyr",
+      "heightMeters": 1.68,
+      "sourceSkin": "assets/sprites/skins/humanoids/npcs/celene_lumenvyr/celene_skin_humanoidrig.png",
+      "modelStatus": "awaiting-user-3d-model"
+    },
+    {
+      "id": "camile-pyraeth",
+      "heightMeters": 1.56,
+      "sourceSkin": "assets/sprites/skins/humanoids/npcs/camile_pyraeth/camile_skin_humanoidrig.png",
+      "modelStatus": "awaiting-user-3d-model"
+    },
+    {
+      "id": "eryndor-veylith",
+      "heightMeters": 1.8,
+      "sourceSkin": "assets/sprites/skins/humanoids/npcs/eryndor_veylith/eryndor_veylith_skin.png",
+      "modelStatus": "awaiting-user-3d-model"
+    },
+    {
+      "id": "maerith-thalvyr",
+      "heightMeters": 1.5,
+      "sourceSkin": "assets/sprites/skins/humanoids/npcs/maerith_thalvyr/maerith_thalvyr_skin.png",
+      "modelStatus": "awaiting-user-3d-model"
+    }
+  ],
+  "exportPolicy": {
+    "neverGeneratePlaceholderGeometry": true,
+    "preserveSourceBlend": true,
+    "preserveCanonicalPngs": true,
+    "requireArmatureDeformMeshes": true,
+    "requireExplicitActionNames": true,
+    "validateGroundOriginBeforeExport": true
+  }
+}
