@@ -91,9 +91,9 @@ jobs:
           # canonical 4x2 skin atlas as a viewport reference and the 13 Actions.
           # No mesh is fabricated and no atlas cell is guessed or cropped.
           STAGE="assets/models/blender/_authoring/saelen_veyrath_reference_stage.blend"
-          blender --background --python tools/blender/prepare_saelen_authoring_stage.py -- \\
-            --input "$ANIMATED" \\
-            --reference "assets/sprites/skins/humanoids/npcs/saelen_veyrath/saelen_skin_humanoidrig.png" \\
+          blender --background --python tools/blender/prepare_saelen_authoring_stage.py -- \
+            --input "$ANIMATED" \
+            --reference "assets/sprites/skins/humanoids/npcs/saelen_veyrath/saelen_skin_humanoidrig.png" \
             --output "$STAGE"
           test -s "$STAGE"
           sha256sum "$STAGE"
@@ -111,7 +111,7 @@ jobs:
             assets/models/blender/_templates/AnimalRig_3D_template.blend \
             assets/models/blender/_templates/MountRig_3D_template.blend \
             assets/models/blender/_templates/MonsterRig_3D_template.blend \
-            assets/models/blender/_templates/HumanoidRig_3D_AnimationLibrary.blend \\
+            assets/models/blender/_templates/HumanoidRig_3D_AnimationLibrary.blend \
             assets/models/blender/_authoring/saelen_veyrath_reference_stage.blend
 
           if git diff --cached --quiet; then
