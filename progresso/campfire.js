@@ -23,7 +23,7 @@ scene.background=new THREE.Color(0x0b1210);
 scene.fog=new THREE.FogExp2(0x0b1210,0.045);
 const camera=new THREE.OrthographicCamera(-9,9,5.65,-5.65,.1,80);
 const cameraLook=new THREE.Vector3(0,0,0),cameraLookTarget=new THREE.Vector3(0,0,0);
-let cameraViewH=11.3,cameraViewTarget=11.3;
+let cameraViewH=10.2,cameraViewTarget=10.2;
 camera.position.set(0,9.2,15.5);
 camera.lookAt(0,0,0);
 const ambient=new THREE.HemisphereLight(0x3a5a78,0x0d1510,.62);scene.add(ambient);
@@ -146,11 +146,11 @@ async function initialize(){
   if(disposed){tex.dispose();return}
   const map=tex.clone();map.colorSpace=THREE.SRGBColorSpace;map.magFilter=THREE.LinearFilter;map.minFilter=THREE.LinearFilter;map.generateMipmaps=false;map.repeat.set(.25,.5);map.offset.set(0,.5);map.needsUpdate=true;
   const material=new THREE.MeshStandardMaterial({map,transparent:true,alphaTest:.08,side:THREE.DoubleSide,depthWrite:false,roughness:.92,metalness:0,emissive:0x171b19,emissiveIntensity:.22,toneMapped:false});
-  const height=2.25,geometry=new THREE.PlaneGeometry(height*336/378,height);
+  const height=3.0,geometry=new THREE.PlaneGeometry(height*336/378,height);
   const mesh=new THREE.Mesh(geometry,material);mesh.position.set(0,height/2,.035);mesh.castShadow=true;mesh.receiveShadow=true;
   const group=new THREE.Group();group.position.set(saelenRoute[0].x,0,saelenRoute[0].z);group.add(mesh);
-  const shadowGeo=new THREE.CircleGeometry(.52,24),shadowMat=new THREE.MeshBasicMaterial({color:0x050806,transparent:true,opacity:.38,depthWrite:false,toneMapped:false});
-  const shadow=new THREE.Mesh(shadowGeo,shadowMat);shadow.rotation.x=-Math.PI/2;shadow.position.y=.014;shadow.scale.set(.95,.34,1);group.add(shadow);scene.add(group);
+  const shadowGeo=new THREE.CircleGeometry(.62,28),shadowMat=new THREE.MeshBasicMaterial({color:0x050806,transparent:true,opacity:.42,depthWrite:false,toneMapped:false});
+  const shadow=new THREE.Mesh(shadowGeo,shadowMat);shadow.rotation.x=-Math.PI/2;shadow.position.y=.014;shadow.scale.set(1.05,.38,1);group.add(shadow);scene.add(group);
   saelen={group,mesh,map,material,geometry,shadowGeo,shadowMat,routeIndex:1,wait:0,velocity:0,dispose(){scene.remove(group);geometry.dispose();material.dispose();map.dispose();shadowGeo.dispose();shadowMat.dispose()}};
   sprites.push(saelen);if(status)status.textContent='Saelen entrou no acampamento usando sua skin canônica.';
  }catch(error){console.warn('[Aether] Skin canônica de Saelen não carregada.',error);if(status)status.textContent='Saelen aguarda o carregamento da skin canônica.'}
@@ -180,12 +180,12 @@ function animate(){if(disposed)return;raf=requestAnimationFrame(animate);const d
   saelen.group.rotation.y=0;
   const stride=t*saelen.velocity*7.2;
   const gait=Math.sin(stride);
-  saelen.mesh.position.y=1.125+Math.abs(gait)*.018;
+  saelen.mesh.position.y=1.5+Math.abs(gait)*.028;
   saelen.mesh.rotation.set(0,0,0);
   saelen.mesh.scale.y=1;
  }
  const visitor=saelenAtVisitor;
- cameraViewTarget=visitor?8.25:11.3;
+ cameraViewTarget=visitor?7.6:10.2;
  cameraLookTarget.set(visitor?0:0,0,visitor?2.55:0);
  }
  cameraViewH=THREE.MathUtils.damp(cameraViewH,cameraViewTarget,2.2,dt);
