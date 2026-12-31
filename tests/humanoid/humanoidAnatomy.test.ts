@@ -50,3 +50,18 @@ test('facial expression controls remain independent from body action poses', () 
   assert.notEqual(rig.bones['eye.L'].rotation.x, 0);
   assert.equal(rig.getExpression(), 'sleepy');
 });
+
+test('HumanoidRig exposes new poses without changing legacy sprite state', async () => {
+  const { HumanoidRig } = await import('../../src/engine/humanoid/HumanoidRig.ts');
+  const rig = new HumanoidRig({ id: 'api-review', texture: new THREE.Texture() });
+  rig.setPose('sit');
+  assert.equal(rig.getState(), 'idle');
+  rig.update(1 / 60);
+  assert.notEqual(rig.skeleton.bones['thigh.L'].rotation.x, 0);
+  rig.setExpression('joy');
+  assert.equal(rig.getExpression(), 'joy');
+  rig.clearPose();
+  assert.equal(rig.getState(), 'idle');
+  assert.equal(rig.getExpression(), 'joy');
+  rig.dispose();
+});
