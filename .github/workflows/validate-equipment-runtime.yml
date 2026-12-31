@@ -1,0 +1,24 @@
+name: Validate Project Aether equipment runtime
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/gameplay/equipment-runtime.js"
+      - "tests/equipment-runtime.test.mjs"
+      - "assets/specs/equipment-rigs.v1.json"
+      - "assets/specs/equipment-appearance-sets.v1.json"
+      - ".github/workflows/validate-equipment-runtime.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate canonical equipment specifications
+        run: |
+          python3 -m json.tool assets/specs/equipment-rigs.v1.json >/dev/null
+          python3 -m json.tool assets/specs/equipment-appearance-sets.v1.json >/dev/null
+      - name: Test equipment runtime
+        run: node --test tests/equipment-runtime.test.mjs
