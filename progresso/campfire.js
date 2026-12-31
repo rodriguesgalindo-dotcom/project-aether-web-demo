@@ -145,7 +145,9 @@ function addCampProp(x,z,color=0x5c4936){const seat=box('stool-seat',x,.45,z,.85
 addCampProp(-3.35,2.1,0x654a34);addCampProp(3.35,2.1,0x654a34);
 
 let saelen=null,disposed=false,raf=0;
-// Patrulha contorna os quatro bancos de tronco; nenhum waypoint cruza os assentos.\nconst saelenRoute=[{x:-4.8,z:-3.8},{x:-4.9,z:-.7},{x:-4.8,z:2.9},{x:-2.8,z:4.8},{x:0,z:5.05},{x:2.8,z:4.8},{x:4.8,z:2.9},{x:4.9,z:-.7},{x:4.8,z:-3.7},{x:2.5,z:-4.9},{x:0,z:-5.0},{x:-2.5,z:-4.9},{x:0,z:4.45}];
+// Patrulha contorna os quatro bancos de tronco; nenhum waypoint cruza os assentos.
+// Patrulha contorna os quatro bancos de tronco; nenhum waypoint cruza os assentos.
+const saelenRoute=[{x:2,z:5.05},{x:4.8,z:2.9},{x:4.9,z:-.7},{x:4.8,z:-3.7},{x:2.5,z:-4.9},{x:0,z:-5.0},{x:-2.5,z:-4.9},{x:-4.8,z:-3.8},{x:-4.9,z:-.7},{x:-4.8,z:2.9},{x:-2.8,z:4.8},{x:0,z:4.45}];
 let saelenGreetingTimer=0,saelenAtVisitor=false,lastWorldClockTick=0,daylight=0;
 async function initialize(){
  try{
@@ -163,13 +165,16 @@ async function initialize(){
 function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight),aspect=w/h;camera.left=-cameraViewH*aspect/2;camera.right=cameraViewH*aspect/2;camera.top=cameraViewH/2;camera.bottom=-cameraViewH/2;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,MAX_PIXEL_RATIO));renderer.setSize(w,h,false)}
 const clock=new THREE.Clock();
 function animate(){if(disposed)return;raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
- // Ciclo sincronizado ao relógio local real do dispositivo: amanhecer 06h, anoitecer 18h. Atualiza uma vez por segundo para poupar o Galaxy A15.\n const wallNow=Date.now();if(wallNow-lastWorldClockTick>=1000){lastWorldClockTick=wallNow;const now=new Date(wallNow),hour=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;daylight=THREE.MathUtils.clamp((Math.sin((hour-6)/12*Math.PI)+.12)/1.12,0,1);ambient.intensity=.20+daylight*.62;moon.intensity=.58*(1-daylight);sun.intensity=daylight*.95;skyColor.copy(nightSky).lerp(daySky,daylight);fogColor.copy(nightFog).lerp(dayFog,daylight);groundColor.copy(nightGround).lerp(dayGround,daylight);scene.background.copy(skyColor);scene.fog.color.copy(fogColor);groundMaterial.color.copy(groundColor);clearingMaterial.color.copy(groundColor).multiplyScalar(.94);if(worldClock)worldClock.textContent=now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · '+(daylight>.72?'Dia':daylight>.22?'Crepúsculo':'Noite');}\n for(const [i,f] of flames.entries()){f.material.uniforms.uTime.value=t;f.scale.set(1+Math.sin(t*8+i)*.07,1+Math.sin(t*9+i*1.7)*.1,1);f.rotation.z=Math.sin(t*2.4+i)*.045}
+ // Ciclo sincronizado ao relógio local real do dispositivo: amanhecer 06h, anoitecer 18h. Atualiza uma vez por segundo para poupar o Galaxy A15.
+ const wallNow=Date.now();if(wallNow-lastWorldClockTick>=1000){lastWorldClockTick=wallNow;const now=new Date(wallNow),hour=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;daylight=THREE.MathUtils.clamp((Math.sin((hour-6)/12*Math.PI)+.12)/1.12,0,1);const solarAngle=(hour-6)/12*Math.PI;sun.position.set(Math.cos(solarAngle)*8,Math.max(1,Math.sin(solarAngle)*10),Math.sin(solarAngle)*8);moon.position.copy(sun.position).multiplyScalar(-1);ambient.intensity=.20+daylight*.62;moon.intensity=.58*(1-daylight);sun.intensity=daylight*.95;skyColor.copy(nightSky).lerp(daySky,daylight);fogColor.copy(nightFog).lerp(dayFog,daylight);groundColor.copy(nightGround).lerp(dayGround,daylight);scene.background.copy(skyColor);scene.fog.color.copy(fogColor);groundMaterial.color.copy(groundColor);clearingMaterial.color.copy(groundColor).multiplyScalar(.94);if(worldClock)worldClock.textContent=now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · '+(daylight>.72?'Dia':daylight>.22?'Crepúsculo':'Noite');}
+ for(const [i,f] of flames.entries()){f.material.uniforms.uTime.value=t;f.scale.set(1+Math.sin(t*8+i)*.07,1+Math.sin(t*9+i*1.7)*.1,1);f.rotation.z=Math.sin(t*2.4+i)*.045}
  fireLight.intensity=3.2+Math.sin(t*7.3)*.25+Math.sin(t*13.7)*.15+Math.sin(t*2.1)*.2;fireLight.position.x=Math.sin(t*5)*.06;fireLight.position.z=Math.cos(t*4.3)*.06;
  for(const pine of pineTops){pine.group.rotation.z=Math.sin(t*.72+pine.phase)*.012;pine.group.rotation.x=Math.cos(t*.61+pine.phase)*.009}
  const p=emberGeo.attributes.position;for(let i=0;i<emberCount;i++){let y=p.getY(i)+velocities[i]*dt;if(y>2.8){y=.18+Math.random()*.25;p.setX(i,(Math.random()-.5)*.7);p.setZ(i,(Math.random()-.5)*.65)}p.setY(i,y)}p.needsUpdate=true;
  const sp=smokeGeo.attributes.position;for(let i=0;i<smokeCount;i++){const y=sp.getY(i)+smokeSpeeds[i]*dt;if(y>2.75){sp.setXYZ(i,(Math.random()-.5)*.28,.35,(Math.random()-.5)*.25)}else{sp.setY(i,y);sp.setX(i,sp.getX(i)+Math.sin(t*.8+smokePhases[i])*.0018);sp.setZ(i,sp.getZ(i)+Math.cos(t*.7+smokePhases[i])*.0015)}}sp.needsUpdate=true;
  if(saelen){
- if(saelenAtVisitor&&saelen.routeIndex!==saelenRoute.length-1){saelenAtVisitor=false;showSaelenGreeting(false)}\n const target=saelenRoute[saelen.routeIndex],dx=target.x-saelen.group.position.x,dz=target.z-saelen.group.position.z,dist=Math.hypot(dx,dz);
+ if(saelenAtVisitor&&saelen.routeIndex!==saelenRoute.length-1){saelenAtVisitor=false;showSaelenGreeting(false)}
+ const target=saelenRoute[saelen.routeIndex],dx=target.x-saelen.group.position.x,dz=target.z-saelen.group.position.z,dist=Math.hypot(dx,dz);
  const arriving=dist<.10;
  if(arriving){
   saelen.velocity=0;
