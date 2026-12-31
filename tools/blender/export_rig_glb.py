@@ -1,59 +1,119 @@
 #!/usr/bin/env python3
-"""Validate/export authored Blender scenes. Never generates placeholder geometry."""
-import argparse, json, os, sys
+"""Validate and export authored Blender scenes. Never creates geometry or placeholder meshes."""
+import argparse
+import json
+import os
+import sys
 import bpy
 from mathutils import Vector
 
-HUMANOID_BONES = {"root","pelvis","spine","chest","neck","head","shoulder.L","upperArm.L","forearm.L","hand.L","shoulder.R","upperArm.R","forearm.R","hand.R","thigh.L","shin.L","foot.L","thigh.R","shin.R","foot.R"}
-ACTIONS = {"Idle","Walk","Run","Attack","Hurt","Death"}
+FAMILY_KEYS = {
+    "humanoid": "HumanoidRig_3D",
+    "animal": "AnimalRig_3D",
+    "mount": "MountRig_3D",
+    "monster": "MonsterRig_3D",
+}
 
 def args_from_cli():
-    argv = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
-    p=argparse.ArgumentParser()
-    p.add_argument("--input",required=True); p.add_argument("--output",required=True)
-    p.add_argument("--armature",default="HumanoidRig_3D")
-    p.add_argument("--family",choices=["humanoid","animal","mount","monster"],default="humanoid")
-    p.add_argument("--height",type=float,default=1.8)
-    return p.parse_args(argv)
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input", required=True)
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--armature", required=True)
+    parser.add_argument("--family", choices=sorted(FAMILY_KEYS), required=True)
+    parser.add_argument("--spec", default="assets/specs/rigs.json")
+    parser.add_argument("--height", type=float, default=1.8)
+    return parser.parse_args(argv)
 
-def require(condition,message):
-    if not condition: raise RuntimeError(message)
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
 
 def main():
-    a=args_from_cli()
-    require(a.height>0,"Character height must be positive.")
-    require(os.path.isfile(a.input),"Authored .blend source is missing: "+a.input)
-    bpy.ops.wm.open_mainfile(filepath=a.input)
-    arm=bpy.data.objects.get(a.armature)
-    require(arm is not None and arm.type=="ARMATURE","Expected armature not found: "+a.armature)
-    required=HUMANOID_BONES if a.family=="humanoid" else {"root"}
-    missing=sorted(required-set(arm.data.bones.keys()))
-    require(not missing,"Missing required bones: "+", ".join(missing))
-    meshes=[o for o in bpy.context.scene.objects if o.type=="MESH"]
-    require(bool(meshes),"No authored meshes found; placeholders are forbidden.")
-    bound=[]
-    for mesh in meshes:
-        if any(m.type=="ARMATURE" and m.object==arm for m in mesh.modifiers):
-            require(bool(mesh.vertex_groups),"Skinned mesh has no vertex groups: "+mesh.name)
-            bound.append(mesh)
-    require(bool(bound),"No mesh is bound to the selected armature.")
-    if a.family=="humanoid":
-        missing_actions=sorted(ACTIONS-{x.name for x in bpy.data.actions})
-        require(not missing_actions,"Missing actions: "+", ".join(missing_actions))
-    bpy.context.view_layer.update()
-    min_z=None
-    for mesh in bound:
-        for corner in mesh.bound_box:
-            z=(mesh.matrix_world @ Vector(corner)).z
-            min_z=z if min_z is None else min(min_z,z)
-    require(min_z is not None and abs(min_z)<=0.025,"Feet/origin invalid: lowest skinned mesh point Z={:.4f}m; expected 0 +/- 0.025m.".format(min_z or 0))
-    os.makedirs(os.path.dirname(os.path.abspath(a.output)),exist_ok=True)
-    bpy.ops.object.select_all(action="DESELECT")
-    arm.select_set(True)
-    for mesh in bound: mesh.select_set(True)
-    bpy.context.view_layer.objects.active=arm
-    bpy.ops.export_scene.gltf(filepath=a.output,export_format="GLB",export_yup=True,export_skins=True,export_animations=True,export_apply=False,export_selected=True,export_materials="EXPORT",export_texcoords=True,export_normals=True)
-    require(os.path.isfile(a.output) and os.path.getsize(a.output)>=1024,"GLB export missing or unexpectedly small.")
-    print("GLB_EXPORT_OK "+json.dumps({"file":a.output,"armature":arm.name,"meshes":[m.name for m in bound],"heightMeters":a.height}))
+    args = args_from_cli()
+    require(args.height > 0, "Character height must be positive.")
+    require(os.path.isfile(args.input), "Authored .blend source is missing: " + args.input)
+    require(os.path.isfile(args.spec), "Rig specification is missing: " + args.spec)
 
-if __name__=="__main__": main()
+    with open(args.spec, "r", encoding="utf-8") as stream:
+        spec = json.load(stream)
+    family_key = FAMILY_KEYS[args.family]
+    family_spec = spec.get("rigFamilies", {}).get(family_key)
+    require(isinstance(family_spec, dict), "Rig family is not defined in the specification: " + family_key)
+
+    bpy.ops.wm.open_mainfile(filepath=args.input)
+    armature = bpy.data.objects.get(args.armature)
+    require(armature is not None and armature.type == "ARMATURE",
+            "Expected armature not found: " + args.armature)
+
+    required_bones = set(family_spec.get("requiredBones", []))
+    require(bool(required_bones), "Rig family has no required bone contract: " + family_key)
+    missing_bones = sorted(required_bones - set(armature.data.bones.keys()))
+    require(not missing_bones, "Missing required bones for {}: {}".format(
+        family_key, ", ".join(missing_bones)))
+
+    meshes = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"]
+    require(bool(meshes), "No authored meshes found; placeholder geometry is forbidden.")
+    bound_meshes = []
+    for mesh in meshes:
+        armature_modifiers = [
+            modifier for modifier in mesh.modifiers
+            if modifier.type == "ARMATURE" and modifier.object == armature
+        ]
+        if armature_modifiers:
+            require(bool(mesh.vertex_groups), "Skinned mesh has no vertex groups: " + mesh.name)
+            require(len(mesh.data.vertices) > 8,
+                    "Mesh is too simple to be accepted as an authored character: " + mesh.name)
+            bound_meshes.append(mesh)
+    require(bool(bound_meshes), "No mesh is bound to the selected armature.")
+
+    required_actions = set(family_spec.get("requiredActions", []))
+    available_actions = {action.name for action in bpy.data.actions}
+    missing_actions = sorted(required_actions - available_actions)
+    require(not missing_actions, "Missing required actions for {}: {}".format(
+        family_key, ", ".join(missing_actions)))
+
+    bpy.context.view_layer.update()
+    min_z = None
+    max_z = None
+    for mesh in bound_meshes:
+        for corner in mesh.bound_box:
+            z_value = (mesh.matrix_world @ Vector(corner)).z
+            min_z = z_value if min_z is None else min(min_z, z_value)
+            max_z = z_value if max_z is None else max(max_z, z_value)
+    require(min_z is not None and abs(min_z) <= 0.025,
+            "Ground origin invalid: lowest skinned mesh point Z={:.4f}m; expected 0 +/- 0.025m.".format(min_z or 0))
+    require(max_z is not None and max_z > min_z + 0.25,
+            "Skinned mesh has invalid vertical extent.")
+
+    output_dir = os.path.dirname(os.path.abspath(args.output))
+    os.makedirs(output_dir, exist_ok=True)
+    bpy.ops.object.select_all(action="DESELECT")
+    armature.select_set(True)
+    for mesh in bound_meshes:
+        mesh.select_set(True)
+    bpy.context.view_layer.objects.active = armature
+    bpy.ops.export_scene.gltf(
+        filepath=args.output,
+        export_format="GLB",
+        export_yup=True,
+        export_skins=True,
+        export_animations=True,
+        export_apply=False,
+        export_selected=True,
+        export_materials="EXPORT",
+        export_texcoords=True,
+        export_normals=True,
+    )
+    require(os.path.isfile(args.output) and os.path.getsize(args.output) >= 1024,
+            "GLB export missing or unexpectedly small.")
+    print("GLB_EXPORT_OK " + json.dumps({
+        "file": args.output,
+        "armature": armature.name,
+        "family": family_key,
+        "meshCount": len(bound_meshes),
+        "heightMeters": args.height,
+    }, sort_keys=True))
+
+if __name__ == "__main__":
+    main()
