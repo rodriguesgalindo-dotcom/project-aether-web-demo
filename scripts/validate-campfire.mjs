@@ -17,7 +17,7 @@ if (!js.includes("import { createSaelenVolumetricBody } from './saelen-volumetri
 if (!js.includes("createSaelenVolumetricBody({id:'saelen-veyrath'")) {
   throw new Error('Saelen must instantiate from the approved canonical-skin identity reference.');
 }
-for (const token of ['new THREE.CapsuleGeometry', 'new THREE.SphereGeometry', 'white-hair-cap', 'eye-white-', 'boneSegment', 'new THREE.Skeleton', 'setPose']) {
+for (const token of ['new THREE.CapsuleGeometry', 'new THREE.SphereGeometry', 'white-hair-cap', 'eye-white-', 'boneSegment', 'new THREE.Skeleton', "state === 'greet'", "bones['shoulder.R'].rotation.z = 2.18", "bones['thigh.L'].rotation.x = swing", 'setPose']) {
   if (!humanoid.includes(token)) throw new Error('Saelen volumetric character component missing: ' + token);
 }
 if (!js.includes('assets/sprites/skins/humanoids/npcs/saelen_veyrath/saelen_skin_humanoidrig.png')) {
@@ -32,6 +32,12 @@ if (js.includes("frameFor(map,'unarmed','S')") || js.includes('stage-9-progress.
 if (!js.includes('const saelenRoute=') || !js.includes('showSaelenGreeting(true)')) {
   throw new Error('Saelen camp route and fourth-wall greeting are required.');
 }
+if (!js.includes('lastWorldClockTick') || !js.includes('getHours()') || !js.includes('moon.position.copy(sun.position)') || !html.includes('campfire-world-clock')) {
+  throw new Error('Campfire must show a real-device clock and synchronized dynamic day/night lighting.');
+}
+if (!js.includes('Patrulha contorna os quatro bancos de tronco') || !js.includes('x:2,z:5.05')) {
+  throw new Error('Saelen patrol must use the collision-safe route around the log benches.');
+}
 if (!js.includes("document.querySelector('#campfire-chat-form')") || !js.includes("document.querySelector('#campfire-music')")) {
   throw new Error('Visitor text chat and optional camp music must be wired.');
 }
@@ -42,4 +48,4 @@ if (js.includes('createSeatedPlayer') || js.includes('loadSequence(appearance'))
   throw new Error('Unvalidated player sprites must not be rendered at the campfire.');
 }
 if (html.includes('O grupo compartilha histórias')) throw new Error('Campfire copy must not imply absent NPCs are currently present.');
-console.log('Campfire canonical Saelen skin, visitor chat, verified music asset, and presence-gated NPC dialogue verified.');
+console.log('Campfire volumetric Saelen articulation, greeting wave, bench-safe route, real-time day/night clock, visitor chat, music asset, and presence-gated NPC dialogue verified.');
