@@ -47,7 +47,7 @@ export class GelatinousCubeSolver {
 
 export class CreatureRigController {
   constructor(rig, mesh, solver = null) {
-    if (!rig?.root?.isBone || !rig?.skeleton?.isSkeleton) throw new TypeError('Rig de criatura inválido.');
+    if (!rig?.root?.isBone || !(rig.skeleton instanceof THREE.Skeleton)) throw new TypeError('Rig de criatura inválido.');
     if (!mesh?.isSkinnedMesh) throw new TypeError('O mesh da criatura deve ser um THREE.SkinnedMesh.');
     this.rig = rig; this.mesh = mesh; this.solver = solver;
     this.boneNames = rig.boneNames ?? new Set(Object.keys(rig.bones));
