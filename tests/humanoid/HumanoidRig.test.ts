@@ -32,7 +32,10 @@ test('heightScale changes only the visual skin and its head anchor', () => {
   assert.deepEqual(rig.root.scale.toArray(), [1.25, 1.25, 1.25]);
   assert.deepEqual(rig.skin.mesh.scale.toArray(), [1, 1, 1]);
   assert.equal(rig.root.position.y, 0);
-  assert.equal(rig.headAnchor.position.y, SPRITE_CONTRACT.baseHeight * 1.25 + 0.25);
+  rig.root.updateMatrixWorld(true);
+  const headAnchorWorld = new THREE.Vector3();
+  rig.headAnchor.getWorldPosition(headAnchorWorld);
+  assert.equal(headAnchorWorld.y, (SPRITE_CONTRACT.baseHeight + 0.25) * 1.25);
   rig.dispose();
 });
 
