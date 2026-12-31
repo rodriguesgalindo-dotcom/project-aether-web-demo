@@ -44,6 +44,7 @@ jobs:
           )
           total=0
           mkdir -p assets/glb
+          rm -f assets/glb/*.glb
           for directory in humanoids animals mounts monsters; do
             sources=(assets/models/blender/"$directory"/**/*.blend)
             for source in "${sources[@]}"; do
@@ -58,7 +59,7 @@ jobs:
             done
           done
           if [ "$total" -eq 0 ]; then
-            echo "No authored .blend source found. No placeholder model was generated."
+            echo "::notice::No authored .blend source found; export skipped and no placeholder model was generated."
           else
             echo "Validated and exported $total authored Blender source(s)."
           fi
