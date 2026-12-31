@@ -26,7 +26,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .card p{font-size:13px;line-height:1.55;color:#c5c5b5}
 .card button{width:100%;min-height:52px;padding:13px;margin-top:8px;border-radius:7px;background:#b18e50;color:#17170f;border:0;font-weight:900;letter-spacing:.08em}
 
-#sheetOpen{position:fixed;z-index:5;left:calc(var(--safe-left) + 10px);top:calc(var(--safe-top) + 58px);padding:9px 12px;border:1px solid #c5a66a;background:#20271d;color:#f0dfb8;border-radius:7px;font-size:clamp(10px,1.3vw,12px);font-weight:900;pointer-events:auto}
+#sheetOpen{position:fixed;z-index:5;left:calc(var(--safe-left) + 10px);top:calc(var(--safe-top) + 84px);padding:9px 12px;border:1px solid #c5a66a;background:#20271d;color:#f0dfb8;border-radius:7px;font-size:clamp(10px,1.3vw,12px);font-weight:900;pointer-events:auto}
 #safeLabel{position:fixed;left:50%;top:calc(var(--safe-top) + 48px);transform:translateX(-50%);z-index:3;padding:6px 10px;border:1px solid #c5a66a;background:#152018ed;color:#e8d5a7;border-radius:7px;font-size:clamp(9px,1.2vw,11px);font-weight:900;letter-spacing:.08em;pointer-events:none;white-space:nowrap}
 .sheet-overlay{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;padding:12px;background:#080d0bed}
 .sheet-card{width:min(720px,96vw);max-height:92dvh;overflow:auto;border:1px solid #b99b63;border-radius:12px;background:linear-gradient(145deg,#263027,#101712);padding:clamp(13px,2.5vw,22px);box-shadow:0 15px 50px #000}
@@ -42,7 +42,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #rotate{display:none;z-index:10;text-align:center}
 #rotate .card{max-width:360px}
 .hidden{display:none!important}
-@media(hover:none) and (pointer:coarse){#help{display:none}}\n@media(orientation:portrait){body.playing #rotate{display:flex}body.playing #hud,body.playing #controls,body.playing #help,body.playing #back,body.playing #log{visibility:hidden}}
+@media(hover:none) and (pointer:coarse){#help{display:none}}\n@media(orientation:portrait){body.playing #rotate{display:flex}body.playing #hud,body.playing #controls,body.playing #help,body.playing #back,body.playing #log,body.playing #sheetOpen,body.playing #safeLabel{visibility:hidden}}
 @media(hover:hover) and (pointer:fine){.stick{display:none}.actions{display:flex;right:18px;bottom:18px}.actions button{width:66px;height:66px}#help{bottom:12px}}
 @media(max-height:420px) and (orientation:landscape){#log{top:calc(var(--safe-top) + 82px);max-width:55vw;padding:5px 9px}.panel{font-size:10px;padding:5px 8px}.stick{width:104px;height:104px;bottom:calc(var(--safe-bottom) + 9px);left:calc(var(--safe-left) + 10px)}.nub{width:44px;height:44px;margin:-22px 0 0 -22px}.actions{grid-template-columns:repeat(2,64px);gap:6px;right:calc(var(--safe-right) + 10px);bottom:calc(var(--safe-bottom) + 9px)}.actions button{width:64px;height:64px}#back{top:calc(var(--safe-top) + 5px);padding:6px 9px}}
 </style></head><body>
@@ -97,7 +97,7 @@ const grid=new THREE.GridHelper(128,64,0x5d6654,0x3b463d);grid.position.y=-.1;sc
 const obstacles=[];function block(x,z,w,d,h=2.8,material=stone){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,h/2,z);scene.add(m);obstacles.push({x,z,rx:w/2+.7,rz:d/2+.7});return m}
 for(let i=-64;i<=64;i+=8){block(i,-65,7,3,4,dark);block(i,65,7,3,4,dark);block(-65,i,3,7,4,dark);block(65,i,3,7,4,dark)}
 // Long ruined partitions create a broad dungeon with connected lanes and open combat courts.
-for(const [x,z,w,d] of [[-35,-35,3,38],[-18,-49,28,3],[12,-38,3,34],[37,-24,28,3],[0,-14,34,3],[-43,5,3,35],[-24,28,32,3],[18,18,3,34],[43,39,30,3],[0,48,3,28],[-6,2,18,3],[32,5,3,18]])block(x,z,w,d,3.4);
+for(const [x,z,w,d] of [[-35,-35,3,38],[-18,-49,28,3],[12,-38,3,34],[37,-24,28,3],[0,-14,34,3],[-43,5,3,35],[-24,28,32,3],[18,18,3,34],[43,39,30,3],[0,48,3,28],[32,5,3,18]])block(x,z,w,d,3.4);
 for(let i=0;i<36;i++){const x=(Math.random()-.5)*116,z=(Math.random()-.5)*116;if(Math.abs(x)<9&&Math.abs(z)<9)continue;const p=new THREE.Mesh(new THREE.CylinderGeometry(.55,.8,1.5+Math.random()*2,6),dark);p.position.set(x,p.geometry.parameters.height/2,z);scene.add(p);obstacles.push({x,z,rx:1.1,rz:1.1})}
 const player=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.55,.8,3,7),mat(0xc1a36b));body.position.y=1.15;player.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.38,8,6),mat(0xd9c29a));head.position.y=2;player.add(head);const blade=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,1.6),gold);blade.position.set(.5,1.2,-.65);blade.rotation.x=.3;player.add(blade);scene.add(player);player.position.set(0,0,4);
 const safeRoom=new THREE.Group();scene.add(safeRoom);
