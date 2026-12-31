@@ -151,11 +151,9 @@ def main():
                 pb.rotation_euler = tuple(radians(v) for v in degrees)
             for bone in arm.pose.bones:
                 bone.keyframe_insert(data_path="rotation_euler", frame=frame, group=bone.name)
-        for fcurve in action.fcurves:
-            for point in fcurve.keyframe_points:
-                point.interpolation = "BEZIER"
-                point.handle_left_type = "AUTO_CLAMPED"
-                point.handle_right_type = "AUTO_CLAMPED"
+        # Blender 5.x uses layered Actions and no longer exposes the legacy
+        # Action.fcurves collection. Keyframe insertion uses Blender's default
+        # Bezier interpolation; do not access the removed legacy API.
         action["aether_clip"] = clip_name
         action["in_place"] = True
         action["fps"] = 24
