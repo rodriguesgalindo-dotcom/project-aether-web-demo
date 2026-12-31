@@ -110,3 +110,35 @@ test('GLB rig validator accepts normalized real skinning and rejects missing bon
   weights.setXYZW(0,.2,.2,0,0);
   assert.throws(()=>validateRigScene(scene,{requireSkinnedMesh:true}),/not normalized/i);
 });
+
+test('weighted humanoid mesh vertices follow articulated limb motion', async () => {
+  const { HumanoidRig } = await import('../../src/engine/humanoid/HumanoidRig.ts');
+  const rig = new HumanoidRig({ id: 'deformation-audit', texture: new THREE.Texture() });
+  const mesh = rig.skin.mesh;
+  const position = mesh.geometry.getAttribute('position') as THREE.BufferAttribute;
+  mesh.updateMatrixWorld(true);
+  mesh.skeleton.update();
+  const before = new THREE.Vector3();
+  const after = new THREE.Vector3();
+  let moved = false;
+  for (let i=0;i<position.count;i++) {
+    before.fromBufferAttribute(position,i);
+    after.copy(before);
+    mesh.applyBoneTransform(i,after);
+    if (after.distanceTo(before)>1e-5) { moved=true; break; }
+  }
+  rig.skeleton.updatePose({state:'walk',time:.37,speed:1});
+  rig.skeleton.root.updateMatrixWorld(true);
+  mesh.updateMatrixWorld(true);
+  mesh.skeleton.update();
+  let deformed = false;
+  for (let i=0;i<position.count;i++) {
+    before.fromBufferAttribute(position,i);
+    after.copy(before);
+    mesh.applyBoneTransform(i,after);
+    if (after.distanceTo(before)>1e-4) { deformed=true; break; }
+  }
+  assert.equal(moved,false,'bind pose should preserve original vertex positions');
+  assert.equal(deformed,true,'walking pose should deform weighted vertices');
+  rig.dispose();
+});
