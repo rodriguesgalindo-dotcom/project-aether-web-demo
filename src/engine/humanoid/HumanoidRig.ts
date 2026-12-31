@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { ANIM_CLIPS, AnimState, SPRITE_CONTRACT } from './animationContract';
 import { HumanoidSkin, SkinConfig } from './HumanoidSkin';
 import { HumanoidSkeleton } from './HumanoidSkeleton';
-import type { HumanoidAction, HumanoidExpression, HumanoidPose } from './HumanoidSkeleton';
+import type { HumanoidAction, HumanoidExpression } from './HumanoidSkeleton';
 export class HumanoidRig {
   public readonly root: THREE.Group;
   public readonly headAnchor: THREE.Group;
@@ -36,7 +36,7 @@ export class HumanoidRig {
   public setState(nextState: AnimState, forceRestart = false): void {
     this.assertActive();
     if (this.state === 'death' && nextState !== 'death') return;
-    if (this.state === nextState && !forceRestart) return;
+    if (this.state === nextState && !forceRestart && this.poseOverride === null) return;
     this.state = nextState; this.poseOverride = null; this.frameIndex = 0; this.elapsed = 0; this.applyCurrentFrame();
     this.skeleton.updatePose({ state: this.poseOverride ?? this.state, time: this.poseTime, speed: this.poseSpeed });
   }
