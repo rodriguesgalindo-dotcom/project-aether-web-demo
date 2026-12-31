@@ -17,7 +17,7 @@ if (!js.includes("import { createSaelenVolumetricBody } from './saelen-volumetri
 if (!js.includes("createSaelenVolumetricBody({id:'saelen-veyrath'")) {
   throw new Error('Saelen must instantiate from the approved canonical-skin identity reference.');
 }
-for (const token of ['new THREE.SkinnedMesh', 'new THREE.SphereGeometry', 'white-hair-cap', 'eye-white-', 'skinWeight', 'normalizeSkinWeights', 'new THREE.Skeleton', 'applyCanonicalSkinProjection', 'cellWidth: texture.image.width / 4', 'canonicalSkinMapped', 'layered-ranger-tunic-hem', 'left-shoulder-fur-tuft-', 'saelen-back-sword-and-scabbard', "state === 'greet'", "bones['shoulder.R'].rotation.z = 2.18", "bones['thigh.L'].rotation.x = swing", 'setPose']) {
+for (const token of ['new THREE.SkinnedMesh', 'createWeightedLoft', 'tailored-ranger-tunic-shell', 'overlapping-waist-tunic-layer', 'padded-upper-sleeve-', 'layered-forearm-sleeve-', 'ranger-glove-', 'high-leather-boot-shaft-', 'thick-wrapped-leather-belt', 'ranger-belt-pouch', 'white-hair-strand-', 'eye-socket-', 'lower-eyelid-', 'nostril-left', 'ear-inner-', 'ankle.L', 'toe.L', 'skinWeight', 'normalizeSkinWeights', 'new THREE.Skeleton', 'left-shoulder-fur-tuft-', 'saelen-back-sword-and-scabbard', "state === 'greet'", "bones['shoulder.R'].rotation.z = 2.18", "bones['thigh.L'].rotation.x = swing", 'setPose']) {
   if (!humanoid.includes(token)) throw new Error('Saelen volumetric character component missing: ' + token);
 }
 if (!js.includes('assets/sprites/skins/humanoids/npcs/saelen_veyrath/saelen_skin_humanoidrig.png')) {
