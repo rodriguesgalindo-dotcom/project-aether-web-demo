@@ -46,6 +46,51 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 @media(hover:hover) and (pointer:fine){.stick{display:none}.actions{display:flex;right:18px;bottom:18px}.actions button{width:66px;height:66px}#help{bottom:12px}}
 @media(max-height:420px) and (orientation:landscape){#log{top:calc(var(--safe-top) + 82px);max-width:55vw;padding:5px 9px}.panel{font-size:10px;padding:5px 8px}.stick{width:104px;height:104px;bottom:calc(var(--safe-bottom) + 9px);left:calc(var(--safe-left) + 10px)}.nub{width:44px;height:44px;margin:-22px 0 0 -22px}.actions{grid-template-columns:repeat(2,64px);gap:6px;right:calc(var(--safe-right) + 10px);bottom:calc(var(--safe-bottom) + 9px)}.actions button{width:64px;height:64px}#back{top:calc(var(--safe-top) + 5px);padding:6px 9px}}
 
+
+/* Controles de combate — distribuição radial, hierarquia visual e alvos táteis */
+#controls .actions{
+ position:absolute;right:calc(var(--safe-right) + 20px);bottom:calc(var(--safe-bottom) + 18px);
+ width:218px;height:190px;display:block;pointer-events:none;
+}
+#controls .actions button{
+ position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+ width:66px;height:66px;padding:5px;border-radius:50%;pointer-events:auto;
+ border:1px solid #a99770;background:radial-gradient(circle at 34% 24%,#354235 0%,#1a241c 62%,#101711 100%);
+ color:#eee1c2;box-shadow:inset 0 1px 0 #ffffff26,inset 0 -5px 12px #0007,0 5px 14px #000b;
+ font:700 9px/1.1 system-ui,sans-serif;letter-spacing:.035em;text-shadow:0 1px 3px #000;
+ touch-action:manipulation;user-select:none;-webkit-user-select:none;
+}
+#controls .actions button .glyph{font-size:23px;line-height:1;color:#dfc58d}
+#controls .actions button .action-name{font-size:9px;white-space:nowrap;color:#e7dcc1}
+#controls .actions #attack{
+ right:0;bottom:0;width:88px;height:88px;border:2px solid #d7a16e;
+ background:radial-gradient(circle at 34% 24%,#8a5038 0%,#51291f 56%,#241613 100%);
+ box-shadow:inset 0 2px 0 #ffffff35,inset 0 -8px 15px #160b09a8,0 0 0 4px #d5a16e22,0 6px 18px #000c;
+}
+#controls .actions #attack .glyph{font-size:31px;color:#ffe0ad}
+#controls .actions #attack .action-name{font-size:10px;color:#fff0d3}
+#controls .actions #dodge{right:99px;bottom:9px;border-color:#7eabb0;background:radial-gradient(circle at 34% 24%,#35575a,#182b2d 72%)}
+#controls .actions #dodge .glyph{color:#a9e2df}
+#controls .actions #skill{right:99px;bottom:105px;border-color:#9d8ac8;background:radial-gradient(circle at 34% 24%,#51436f,#211b35 72%)}
+#controls .actions #skill .glyph{color:#d0bdff}
+#controls .actions #use{right:5px;bottom:111px;width:58px;height:58px;border-color:#bba76e;background:radial-gradient(circle at 34% 24%,#555039,#282719 72%)}
+#controls .actions #use .glyph{font-size:20px;color:#f0dca4}
+#controls .actions #use .action-name{font-size:8px}
+#controls .actions button:active{transform:scale(.93);filter:brightness(1.35)}
+#controls .actions button:focus-visible{outline:2px solid #f2d69a;outline-offset:3px}
+@media(max-height:420px) and (orientation:landscape){
+ #controls .actions{width:190px;height:158px;right:calc(var(--safe-right) + 12px);bottom:calc(var(--safe-bottom) + 8px)}
+ #controls .actions button{width:56px;height:56px}
+ #controls .actions #attack{width:74px;height:74px}
+ #controls .actions #attack .glyph{font-size:26px}
+ #controls .actions #dodge{right:84px;bottom:5px}
+ #controls .actions #skill{right:84px;bottom:91px}
+ #controls .actions #use{right:0;bottom:96px;width:50px;height:50px}
+}
+@media(hover:hover) and (pointer:fine){
+ #controls .actions{right:22px;bottom:20px;transform:scale(.88);transform-origin:bottom right}
+}
+
 /* HUD cinematográfico e controles mobile */
 #hud{padding:calc(var(--safe-top) + 10px) calc(var(--safe-right) + 12px) calc(var(--safe-bottom) + 54px) calc(var(--safe-left) + 12px)}
 .top{align-items:flex-start}
@@ -97,7 +142,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 </style></head><body>
 <div id="hud"><div class="top"><div id="identity"><div id="portrait">A</div><div class="identity-main"><div class="identity-line"><span id="heroName">Aventureiro</span><span id="heroLevel">NV. 1</span></div><div id="heroClass">SEM CLASSE</div><div class="hp-track"><i id="hpbar"></i></div><span id="stats">PV 100/100</span></div></div><div id="worldInfo"><b id="mode">EXPLORAÇÃO</b><br><span id="zone">Setor 01 · Catacumbas</span><br><span id="coords">X 0 · Z 0</span><br><span id="wave">Ameaças: 0</span></div></div></div>
 <div id="log">Explore a masmorra. Teste movimento, esquiva, ataque e interação.</div>
-<div id="controls"><div class="stick" id="stick"><div class="nub" id="nub"></div></div><div class="actions"><button id="attack" aria-label="Atacar"><span class="glyph">⚔</span><span>ATACAR</span></button><button id="dodge" aria-label="Esquivar"><span class="glyph">➤</span><span>ESQUIVA</span></button><button id="skill" aria-label="Pulso de energia"><span class="glyph">✧</span><span>PULSO</span></button><button id="use" aria-label="Interagir"><span class="glyph">◇</span><span>USAR</span></button></div></div>
+<div id="controls"><div class="stick" id="stick"><div class="nub" id="nub"></div></div><div class="actions" aria-label="Comandos de combate"><button id="attack" class="action-main" type="button" aria-label="Ataque básico" title="Ataque básico"><span class="glyph">⚔</span><span class="action-name">Ataque</span></button><button id="dodge" type="button" aria-label="Esquiva" title="Esquiva"><span class="glyph">➤</span><span class="action-name">Esquiva</span></button><button id="skill" type="button" aria-label="Técnica especial" title="Técnica especial"><span class="glyph">✧</span><span class="action-name">Técnica</span></button><button id="use" class="action-context" type="button" aria-label="Interagir" title="Interagir"><span class="glyph">◇</span><span class="action-name">Interagir</span></button></div></div>
 <button id="back" type="button">VOLTAR AO BASTIÃO</button>
 <div id="topMenu"><button id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button><div id="menuPanel" class="hidden"><button id="menuSheet" type="button">◈ &nbsp; Ficha do personagem</button><button type="button" disabled>▣ &nbsp; Inventário · em integração</button><button type="button" disabled>✧ &nbsp; Habilidades · em integração</button><button id="menuReturn" type="button">↩ &nbsp; Voltar ao Bastião</button></div></div><div id="xpDock"><div id="xpMeta"><span>EXPERIÊNCIA</span><span id="xpText">0 / 100 XP</span></div><div id="xpTrack"><i id="xpFill"></i></div></div>
 <div id="safeLabel">SALA SEGURA · PREPARAÇÃO</div>
