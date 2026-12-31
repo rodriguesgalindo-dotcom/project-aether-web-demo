@@ -22,6 +22,8 @@ const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x0b1210);
 scene.fog=new THREE.FogExp2(0x0b1210,0.045);
 const camera=new THREE.OrthographicCamera(-9,9,5.65,-5.65,.1,80);
+const cameraLook=new THREE.Vector3(0,0,0),cameraLookTarget=new THREE.Vector3(0,0,0);
+let cameraViewH=11.3,cameraViewTarget=11.3;
 camera.position.set(0,9.2,15.5);
 camera.lookAt(0,0,0);
 const ambient=new THREE.HemisphereLight(0x3a5a78,0x0d1510,.62);scene.add(ambient);
@@ -149,11 +151,11 @@ async function initialize(){
   const group=new THREE.Group();group.position.set(saelenRoute[0].x,0,saelenRoute[0].z);group.add(mesh);
   const shadowGeo=new THREE.CircleGeometry(.52,24),shadowMat=new THREE.MeshBasicMaterial({color:0x050806,transparent:true,opacity:.38,depthWrite:false,toneMapped:false});
   const shadow=new THREE.Mesh(shadowGeo,shadowMat);shadow.rotation.x=-Math.PI/2;shadow.position.y=.014;shadow.scale.set(.95,.34,1);group.add(shadow);scene.add(group);
-  saelen={group,mesh,map,material,geometry,shadowGeo,shadowMat,routeIndex:1,wait:0,dispose(){scene.remove(group);geometry.dispose();material.dispose();map.dispose();shadowGeo.dispose();shadowMat.dispose()}};
+  saelen={group,mesh,map,material,geometry,shadowGeo,shadowMat,routeIndex:1,wait:0,velocity:0,dispose(){scene.remove(group);geometry.dispose();material.dispose();map.dispose();shadowGeo.dispose();shadowMat.dispose()}};
   sprites.push(saelen);if(status)status.textContent='Saelen entrou no acampamento usando sua skin canônica.';
  }catch(error){console.warn('[Aether] Skin canônica de Saelen não carregada.',error);if(status)status.textContent='Saelen aguarda o carregamento da skin canônica.'}
 }
-function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight),aspect=w/h,viewH=11.3;camera.left=-viewH*aspect/2;camera.right=viewH*aspect/2;camera.top=viewH/2;camera.bottom=-viewH/2;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,MAX_PIXEL_RATIO));renderer.setSize(w,h,false)}
+function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight),aspect=w/h;camera.left=-cameraViewH*aspect/2;camera.right=cameraViewH*aspect/2;camera.top=cameraViewH/2;camera.bottom=-cameraViewH/2;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,MAX_PIXEL_RATIO));renderer.setSize(w,h,false)}
 const clock=new THREE.Clock();
 function animate(){if(disposed)return;raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  for(const [i,f] of flames.entries()){f.material.uniforms.uTime.value=t;f.scale.set(1+Math.sin(t*8+i)*.07,1+Math.sin(t*9+i*1.7)*.1,1);f.rotation.z=Math.sin(t*2.4+i)*.045}
@@ -163,11 +165,32 @@ function animate(){if(disposed)return;raf=requestAnimationFrame(animate);const d
  const sp=smokeGeo.attributes.position;for(let i=0;i<smokeCount;i++){const y=sp.getY(i)+smokeSpeeds[i]*dt;if(y>2.75){sp.setXYZ(i,(Math.random()-.5)*.28,.35,(Math.random()-.5)*.25)}else{sp.setY(i,y);sp.setX(i,sp.getX(i)+Math.sin(t*.8+smokePhases[i])*.0018);sp.setZ(i,sp.getZ(i)+Math.cos(t*.7+smokePhases[i])*.0015)}}sp.needsUpdate=true;
  if(saelen){
  const target=saelenRoute[saelen.routeIndex],dx=target.x-saelen.group.position.x,dz=target.z-saelen.group.position.z,dist=Math.hypot(dx,dz);
- if(dist<.09){
+ const arriving=dist<.10;
+ if(arriving){
+  saelen.velocity=0;
   if(saelen.wait<=0){saelen.wait=saelen.routeIndex===saelenRoute.length-1?7:.35;if(saelen.routeIndex===saelenRoute.length-1){saelenAtVisitor=true;showSaelenGreeting(true)}else if(saelenAtVisitor){saelenAtVisitor=false;showSaelenGreeting(false)}}
   saelen.wait-=dt;if(saelen.wait<=0)saelen.routeIndex=(saelen.routeIndex+1)%saelenRoute.length;
- }else{const step=Math.min(dist,1.18*dt);saelen.group.position.x+=dx/dist*step;saelen.group.position.z+=dz/dist*step;saelen.mesh.position.y=1.125+Math.sin(t*8.5)*.018;saelen.group.rotation.y=0}
-}
+ }else{
+  const desired=Math.min(1.18,Math.sqrt(dist)*1.35);
+  saelen.velocity=THREE.MathUtils.damp(saelen.velocity||0,desired,3.8,dt);
+  const step=Math.min(dist,saelen.velocity*dt);
+  saelen.group.position.x+=dx/dist*step;saelen.group.position.z+=dz/dist*step;
+  saelen.group.rotation.y=Math.atan2(dx,dz);
+  const stride=t*saelen.velocity*7.2;
+  const gait=Math.sin(stride);
+  saelen.mesh.position.y=1.125+Math.abs(gait)*.045;
+  saelen.mesh.rotation.z=Math.sin(stride*.5)*.035;
+  saelen.mesh.scale.y=1+Math.cos(stride)*.018;
+ }
+ const visitor=saelenAtVisitor;
+ cameraViewTarget=visitor?8.25:11.3;
+ cameraLookTarget.set(visitor?0:0,0,visitor?2.55:0);
+ }
+ cameraViewH=THREE.MathUtils.damp(cameraViewH,cameraViewTarget,2.2,dt);
+ cameraLook.lerp(cameraLookTarget,1-Math.exp(-2.2*dt));
+ const aspect=Math.max(.1,stage.clientWidth/Math.max(1,stage.clientHeight));
+ camera.left=-cameraViewH*aspect/2;camera.right=cameraViewH*aspect/2;camera.top=cameraViewH/2;camera.bottom=-cameraViewH/2;camera.updateProjectionMatrix();
+ camera.position.set(cameraLook.x,9.2+cameraLook.y,cameraLook.z+15.5);camera.lookAt(cameraLook);
  renderer.render(scene,camera)}
 window.addEventListener('resize',resize,{passive:true});window.addEventListener('pagehide',cleanup,{once:true});
 function cleanup(){if(disposed)return;disposed=true;if(saelenGreetingTimer)window.clearTimeout(saelenGreetingTimer);cancelAnimationFrame(raf);window.removeEventListener('resize',resize);for(const s of sprites)s.dispose();renderer.dispose()}
