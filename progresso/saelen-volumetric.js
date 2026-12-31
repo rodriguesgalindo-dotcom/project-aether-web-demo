@@ -47,39 +47,6 @@ function ellipsoid(parent, name, position, scale, mat, segments = 16) {
   return mesh;
 }
 
-function capsuleBetween(parent, name, start, end, radius, mat) {
-  const direction = end.clone().sub(start);
-  const length = direction.length();
-  const profile = [
-    new THREE.Vector2(radius * .58, 0), new THREE.Vector2(radius * .84, length * .08),
-    new THREE.Vector2(radius, length * .30), new THREE.Vector2(radius * .94, length * .58),
-    new THREE.Vector2(radius * .76, length * .84), new THREE.Vector2(radius * .52, length)
-  ];
-  const geometry = new THREE.LatheGeometry(profile, 18);
-  geometry.translate(0, -length * .5, 0);
-  const mesh = new THREE.Mesh(geometry, mat);
-  mesh.name = name;
-  mesh.position.copy(start).add(end).multiplyScalar(.5);
-  mesh.quaternion.setFromUnitVectors(Y, direction.normalize());
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
-  parent.add(mesh);
-  applyCanonicalSkinProjection(mesh);
-  return mesh;
-}
-
-function boneSegment(parentBone, childBone, name, radius, mat, taper = 1) {
-  const end = childBone.position.clone();
-  const direction = end.clone();
-  const length = direction.length();
-  const group = new THREE.Group();
-  group.name = name;
-  parentBone.add(group);
-  capsuleBetween(group, name + ':volume', new THREE.Vector3(), end, radius, mat);
-  ellipsoid(group, name + ':joint', end, [radius * taper, radius * taper, radius * taper], mat, 12);
-  return group;
-}
-
 /**
  * Saelen's canonical skin is the identity/design reference. Runtime geometry is
  * genuinely volumetric and attached to the articulated humanoid bone hierarchy.
@@ -227,13 +194,14 @@ export function createSaelenVolumetricBody({ id = 'saelen-veyrath', texture, hei
   guard.position.set(-.10*s,.51*s,0);guard.rotation.z=-.12;swordRig.add(guard);
 
   const limbMaterials = { upper: tunic, lower: leather, skin };
+  const skinnedSegments = [];
   for (const [side, sign] of [['L',-1],['R',1]]) {
     const shoulder = B('shoulder.'+side, chest, sign*.34*s, .28*s, 0);
     const upperArm = B('upperArm.'+side, shoulder, sign*.035*s, -.22*s, 0);
     const forearm = B('forearm.'+side, upperArm, sign*.012*s, -.22*s, .015*s);
     const hand = B('hand.'+side, forearm, sign*.008*s, -.14*s, .025*s);
-    boneSegment(shoulder, upperArm, 'upper-arm-'+side, .105*s, limbMaterials.upper);
-    boneSegment(upperArm, forearm, 'forearm-'+side, .078*s, limbMaterials.lower);
+    skinnedSegments.push({ parent: shoulder, child: upperArm, name: 'upper-arm-'+side, radius: .105*s, material: limbMaterials.upper });
+    skinnedSegments.push({ parent: upperArm, child: forearm, name: 'forearm-'+side, radius: .078*s, material: limbMaterials.lower });
     ellipsoid(hand, 'hand-volume-'+side, new THREE.Vector3(0,0,0), [.075*s,.105*s,.065*s], skin);
     for (let finger=0; finger<3; finger++) {
       ellipsoid(hand, 'finger-'+side+'-'+finger, new THREE.Vector3(sign*(finger-1)*.035*s,-.09*s,.025*s), [.018*s,.065*s,.022*s], skin, 10);
@@ -247,10 +215,56 @@ export function createSaelenVolumetricBody({ id = 'saelen-veyrath', texture, hei
     const thigh = B('thigh.'+side, pelvis, sign*.145*s, -.10*s, 0);
     const shin = B('shin.'+side, thigh, 0, -.43*s, .005*s);
     const foot = B('foot.'+side, shin, 0, -.42*s, .075*s);
-    boneSegment(thigh, shin, 'thigh-volume-'+side, .125*s, tunic);
-    boneSegment(shin, foot, 'shin-volume-'+side, .085*s, leather);
+    skinnedSegments.push({ parent: thigh, child: shin, name: 'thigh-volume-'+side, radius: .125*s, material: tunic });
+    skinnedSegments.push({ parent: shin, child: foot, name: 'shin-volume-'+side, radius: .085*s, material: leather });
     ellipsoid(foot, 'boot-'+side, new THREE.Vector3(0,-.015*s,.085*s), [.105*s,.075*s,.19*s], darkLeather);
     ellipsoid(thigh, 'knee-'+side, new THREE.Vector3(0,-.40*s,.015*s), [.095*s,.09*s,.10*s], leather);
+  }
+
+  // Malhas de braços e pernas com pesos entre ossos vizinhos: a superfície
+  // dobra gradualmente nos cotovelos e joelhos, em vez de girar como cápsulas.
+  root.updateWorldMatrix(true, true);
+  const skeleton = new THREE.Skeleton(Object.values(bones));
+  skeleton.calculateInverses();
+  const boneIndex = bone => skeleton.bones.indexOf(bone);
+  for (const segment of skinnedSegments) {
+    const start = segment.parent.getWorldPosition(new THREE.Vector3());
+    const end = segment.child.getWorldPosition(new THREE.Vector3());
+    const axis = end.clone().sub(start);
+    const length = axis.length();
+    axis.normalize();
+    const reference = Math.abs(axis.y) < .92 ? new THREE.Vector3(0,1,0) : new THREE.Vector3(1,0,0);
+    const tangent = new THREE.Vector3().crossVectors(axis,reference).normalize();
+    const bitangent = new THREE.Vector3().crossVectors(axis,tangent).normalize();
+    const ringT = [0,.08,.28,.55,.80,.94,1];
+    const ringR = [.55,.78,1,.96,.84,.68,.48];
+    const radial = 16, vertices=[], indices=[], skinIndices=[], skinWeights=[];
+    for(let r=0;r<ringT.length;r++){
+      const t=ringT[r],center=start.clone().addScaledVector(axis,length*t),radius=segment.radius*ringR[r];
+      for(let j=0;j<radial;j++){
+        const angle=j/radial*Math.PI*2;
+        const point=center.clone()
+          .addScaledVector(tangent,Math.cos(angle)*radius)
+          .addScaledVector(bitangent,Math.sin(angle)*radius);
+        vertices.push(point.x,point.y,point.z);
+        skinIndices.push(boneIndex(segment.parent),boneIndex(segment.child),0,0);
+        skinWeights.push(1-t,t,0,0);
+      }
+    }
+    for(let r=0;r<ringT.length-1;r++)for(let j=0;j<radial;j++){
+      const a=r*radial+j,b=r*radial+(j+1)%radial,c=(r+1)*radial+(j+1)%radial,d=(r+1)*radial+j;
+      indices.push(a,b,d,b,c,d);
+    }
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+    geometry.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(skinIndices,4));
+    geometry.setAttribute('skinWeight',new THREE.Float32BufferAttribute(skinWeights,4));
+    geometry.setIndex(indices);geometry.computeVertexNormals();
+    const mesh=new THREE.SkinnedMesh(geometry,segment.material);
+    mesh.name=segment.name+':weighted-volume';
+    mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=false;
+    root.add(mesh);mesh.bind(skeleton);mesh.normalizeSkinWeights();
+    applyCanonicalSkinProjection(mesh);
   }
 
   // Add a subtle face rig: brows and mouth are separate meshes for expression
@@ -306,8 +320,6 @@ export function createSaelenVolumetricBody({ id = 'saelen-veyrath', texture, hei
   };
 
   root.updateMatrixWorld(true);
-  const skeleton = new THREE.Skeleton(Object.values(bones));
-  skeleton.calculateInverses();
   return {
     root, bones, skeleton, setPose, height, skinTexture: texture, skinProjection: 'canonical-atlas-front-back-profile',
     dispose() {
