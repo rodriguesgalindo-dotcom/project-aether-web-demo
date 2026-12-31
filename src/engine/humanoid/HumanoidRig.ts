@@ -1,10 +1,13 @@
 import * as THREE from 'three';
 import { ANIM_CLIPS, AnimState, SPRITE_CONTRACT } from './animationContract';
 import { HumanoidSkin, SkinConfig } from './HumanoidSkin';
+import { HumanoidSkeleton } from './HumanoidSkeleton';
 export class HumanoidRig {
   public readonly root: THREE.Group;
   public readonly headAnchor: THREE.Group;
   public readonly skin: HumanoidSkin;
+  public readonly skeleton: HumanoidSkeleton;
+  private poseTime = 0;
   private state: AnimState = 'idle';
   private frameIndex = 0;
   private elapsed = 0;
@@ -16,6 +19,9 @@ export class HumanoidRig {
     this.root.position.y = 0;
     this.skin = new HumanoidSkin(skinConfig);
     this.root.add(this.skin.mesh);
+    this.skeleton = new HumanoidSkeleton(skinConfig.id);
+    this.skeleton.root.scale.setScalar(skinConfig.heightScale ?? 1);
+    this.root.add(this.skeleton.root);
     this.headAnchor = new THREE.Group();
     this.headAnchor.name = `humanoid-head-anchor:${skinConfig.id}`;
     this.syncHeadAnchor();
@@ -27,6 +33,7 @@ export class HumanoidRig {
     if (this.state === 'death' && nextState !== 'death') return;
     if (this.state === nextState && !forceRestart) return;
     this.state = nextState; this.frameIndex = 0; this.elapsed = 0; this.applyCurrentFrame();
+    this.skeleton.updatePose({ state: this.state, time: this.poseTime });
   }
   public setFacingLeft(left: boolean): void {
     this.assertActive();
@@ -42,13 +49,15 @@ export class HumanoidRig {
     this.root.position.set(x, 0, z);
   }
   public setHeightScale(heightScale: number): void {
-    this.assertActive(); this.skin.setHeightScale(heightScale); this.syncHeadAnchor();
+    this.assertActive(); this.skin.setHeightScale(heightScale); this.skeleton.root.scale.setScalar(heightScale); this.syncHeadAnchor();
   }
   public update(deltaSeconds: number): void {
     this.assertActive();
     this.root.position.y = 0;
     if (!Number.isFinite(deltaSeconds) || deltaSeconds <= 0) return;
+    this.poseTime += deltaSeconds;
     const clip = ANIM_CLIPS[this.state], frameDuration = 1 / clip.fps;
+    this.skeleton.updatePose({ state: this.state, time: this.poseTime });
     this.elapsed += deltaSeconds;
     while (this.elapsed >= frameDuration) {
       this.elapsed -= frameDuration;
@@ -69,6 +78,6 @@ export class HumanoidRig {
   private assertActive(): void { if (this.disposed) throw new Error('HumanoidRig já foi descartado.'); }
   public dispose(): void {
     if (this.disposed) return;
-    this.disposed = true; this.skin.dispose(); this.root.removeFromParent();
+    this.disposed = true; this.skin.dispose(); this.skeleton.dispose(); this.root.removeFromParent();
   }
 }
