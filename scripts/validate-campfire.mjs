@@ -2,7 +2,7 @@ import { readFileSync, statSync } from 'node:fs';
 
 const html = readFileSync('progresso/index.html', 'utf8');
 const js = readFileSync('progresso/campfire.js', 'utf8');
-const humanoid = readFileSync('progresso/humanoid-skeleton.js', 'utf8');
+const humanoid = readFileSync('progresso/saelen-volumetric.js', 'utf8');
 
 for (const token of ['campfire-fallback', 'fallback-fire', 'aether-campfire-webgl', 'campfire-chat-form', 'campfire-chat-log', 'campfire-music-toggle', 'kings-feast.mp3']) {
   if (!html.includes(token)) throw new Error('Campfire interaction element missing: ' + token);
@@ -11,15 +11,14 @@ const musicPath = 'assets/audio/title/kings-feast.mp3';
 const music = statSync(musicPath);
 if (!music.isFile() || music.size < 100000) throw new Error('The selected camp music file is missing or unexpectedly small.');
 if (!js.includes('alpha:true')) throw new Error('Campfire renderer must preserve transparent WebGL.');
-if (!js.includes("import { createCampfireHumanoid } from './humanoid-skeleton.js'")) {
-  throw new Error('Campfire Saelen must use the weighted humanoid skeleton module.');
+if (!js.includes("import { createSaelenVolumetricBody } from './saelen-volumetric.js'")) {
+  throw new Error('Campfire Saelen must use the volumetric 3D character module.');
 }
-if (!js.includes("createCampfireHumanoid({id:'saelen-veyrath'")) {
-  throw new Error('Saelen canonical skin must instantiate through the skinned humanoid rig.');
+if (!js.includes("createSaelenVolumetricBody({id:'saelen-veyrath'")) {
+  throw new Error('Saelen must instantiate from the approved canonical-skin identity reference.');
 }
-if (!humanoid.includes('new THREE.SkinnedMesh') || !humanoid.includes('mesh.bind(skeleton, mesh.matrixWorld)') ||
-    !humanoid.includes('skinIndex') || !humanoid.includes('skinWeight') || !humanoid.includes('setPose')) {
-  throw new Error('Campfire humanoid must bind weighted vertices to animated bones.');
+for (const token of ['new THREE.CapsuleGeometry', 'new THREE.SphereGeometry', 'white-hair-cap', 'eye-white-', 'boneSegment', 'new THREE.Skeleton', 'setPose']) {
+  if (!humanoid.includes(token)) throw new Error('Saelen volumetric character component missing: ' + token);
 }
 if (!js.includes('assets/sprites/skins/humanoids/npcs/saelen_veyrath/saelen_skin_humanoidrig.png')) {
   throw new Error('Campfire must load Saelen from the canonical NPC skin.');
