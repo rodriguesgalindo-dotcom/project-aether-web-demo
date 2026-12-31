@@ -29,6 +29,11 @@ camera.position.set(0,9.2,15.5);
 camera.lookAt(0,0,0);
 const ambient=new THREE.HemisphereLight(0x3a5a78,0x0d1510,.62);scene.add(ambient);
 const moon=new THREE.DirectionalLight(0x8ba9c0,.48);moon.position.set(-5,9,5);moon.castShadow=false;scene.add(moon);
+const sun=new THREE.DirectionalLight(0xffd6a0,0);sun.position.set(7,10,-5);sun.castShadow=false;scene.add(sun);
+const daySky=new THREE.Color(0x8daeb7),nightSky=new THREE.Color(0x07101b),skyColor=new THREE.Color();
+const dayFog=new THREE.Color(0x829b91),nightFog=new THREE.Color(0x0b1210),fogColor=new THREE.Color();
+const dayGround=new THREE.Color(0xaaa58a),nightGround=new THREE.Color(0x777e69),groundColor=new THREE.Color();
+const worldClock=document.querySelector('#campfire-world-clock');
 const fireLight=new THREE.PointLight(0xff6b1a,3.2,14,1.5);
 fireLight.position.set(0,1.1,0);
 fireLight.castShadow=true;
@@ -58,7 +63,8 @@ const groundTexture=makeGroundTexture();
 const groundMaterial=new THREE.MeshStandardMaterial({color:0x777e69,map:groundTexture,roughness:.98});
 const ground=new THREE.Mesh(new THREE.CircleGeometry(11.5,96),groundMaterial);
 ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;scene.add(ground);
-const clearing=new THREE.Mesh(new THREE.CircleGeometry(7.1,96),new THREE.MeshStandardMaterial({color:0x77765c,map:groundTexture,roughness:1}));
+const clearingMaterial=new THREE.MeshStandardMaterial({color:0x77765c,map:groundTexture,roughness:1});
+const clearing=new THREE.Mesh(new THREE.CircleGeometry(7.1,96),clearingMaterial);
 clearing.rotation.x=-Math.PI/2;clearing.position.y=-.065;clearing.receiveShadow=true;scene.add(clearing);
 function box(name,x,y,z,sx,sy,sz,color,rz=0){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(color));m.name=name;m.position.set(x,y,z);m.rotation.z=rz;m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
 function cylinder(name,x,y,z,r1,r2,h,color,segments=8){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,Math.max(segments,16),2),mat(color));m.name=name;m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
@@ -139,7 +145,7 @@ function addCampProp(x,z,color=0x5c4936){const seat=box('stool-seat',x,.45,z,.85
 addCampProp(-3.35,2.1,0x654a34);addCampProp(3.35,2.1,0x654a34);
 
 let saelen=null,disposed=false,raf=0;
-const saelenRoute=[{x:-3.35,z:-3.1},{x:-2.6,z:-4.1},{x:-.6,z:-4.35},{x:1.8,z:-3.9},{x:3.2,z:-2.2},{x:3.35,z:.4},{x:2.45,z:2.7},{x:.55,z:3.35},{x:-1.8,z:2.85},{x:-3.15,z:.8},{x:-3.35,z:-3.1},{x:-1.9,z:-1.5},{x:0,z:4.45}];
+// Patrulha contorna os quatro bancos de tronco; nenhum waypoint cruza os assentos.\nconst saelenRoute=[{x:-4.8,z:-3.8},{x:-4.9,z:-.7},{x:-4.8,z:2.9},{x:-2.8,z:4.8},{x:0,z:5.05},{x:2.8,z:4.8},{x:4.8,z:2.9},{x:4.9,z:-.7},{x:4.8,z:-3.7},{x:2.5,z:-4.9},{x:0,z:-5.0},{x:-2.5,z:-4.9},{x:0,z:4.45}];
 let saelenGreetingTimer=0,saelenAtVisitor=false;
 async function initialize(){
  try{
@@ -157,7 +163,7 @@ async function initialize(){
 function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight),aspect=w/h;camera.left=-cameraViewH*aspect/2;camera.right=cameraViewH*aspect/2;camera.top=cameraViewH/2;camera.bottom=-cameraViewH/2;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,MAX_PIXEL_RATIO));renderer.setSize(w,h,false)}
 const clock=new THREE.Clock();
 function animate(){if(disposed)return;raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
- for(const [i,f] of flames.entries()){f.material.uniforms.uTime.value=t;f.scale.set(1+Math.sin(t*8+i)*.07,1+Math.sin(t*9+i*1.7)*.1,1);f.rotation.z=Math.sin(t*2.4+i)*.045}
+ // Ciclo sincronizado ao relógio local real do dispositivo: amanhecer 06h, anoitecer 18h.\n const now=new Date(),hour=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;\n const daylight=THREE.MathUtils.clamp((Math.sin((hour-6)/12*Math.PI)+.12)/1.12,0,1);\n ambient.intensity=.20+daylight*.62;moon.intensity=.58*(1-daylight);sun.intensity=daylight*.95;\n skyColor.copy(nightSky).lerp(daySky,daylight);fogColor.copy(nightFog).lerp(dayFog,daylight);groundColor.copy(nightGround).lerp(dayGround,daylight);\n scene.background.copy(skyColor);scene.fog.color.copy(fogColor);groundMaterial.color.copy(groundColor);clearingMaterial.color.copy(groundColor).multiplyScalar(.94);\n if(worldClock)worldClock.textContent=now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · '+(daylight>.72?'Dia':daylight>.22?'Crepúsculo':'Noite');\n for(const [i,f] of flames.entries()){f.material.uniforms.uTime.value=t;f.scale.set(1+Math.sin(t*8+i)*.07,1+Math.sin(t*9+i*1.7)*.1,1);f.rotation.z=Math.sin(t*2.4+i)*.045}
  fireLight.intensity=3.2+Math.sin(t*7.3)*.25+Math.sin(t*13.7)*.15+Math.sin(t*2.1)*.2;fireLight.position.x=Math.sin(t*5)*.06;fireLight.position.z=Math.cos(t*4.3)*.06;
  for(const pine of pineTops){pine.group.rotation.z=Math.sin(t*.72+pine.phase)*.012;pine.group.rotation.x=Math.cos(t*.61+pine.phase)*.009}
  const p=emberGeo.attributes.position;for(let i=0;i<emberCount;i++){let y=p.getY(i)+velocities[i]*dt;if(y>2.8){y=.18+Math.random()*.25;p.setX(i,(Math.random()-.5)*.7);p.setZ(i,(Math.random()-.5)*.65)}p.setY(i,y)}p.needsUpdate=true;
@@ -167,7 +173,7 @@ function animate(){if(disposed)return;raf=requestAnimationFrame(animate);const d
  const arriving=dist<.10;
  if(arriving){
   saelen.velocity=0;
-  saelen.setPose('idle',t,0);
+  saelen.setPose(saelenAtVisitor?'greet':'idle',t,0);
   if(saelen.wait<=0){saelen.wait=saelen.routeIndex===saelenRoute.length-1?7:.35;if(saelen.routeIndex===saelenRoute.length-1){saelenAtVisitor=true;showSaelenGreeting(true)}else if(saelenAtVisitor){saelenAtVisitor=false;showSaelenGreeting(false)}}
   saelen.wait-=dt;if(saelen.wait<=0)saelen.routeIndex=(saelen.routeIndex+1)%saelenRoute.length;
  }else{
@@ -175,10 +181,8 @@ function animate(){if(disposed)return;raf=requestAnimationFrame(animate);const d
   saelen.velocity=THREE.MathUtils.damp(saelen.velocity||0,desired,3.8,dt);
   const step=Math.min(dist,saelen.velocity*dt);
   saelen.group.position.x+=dx/dist*step;saelen.group.position.z+=dz/dist*step;
-  // A skin canônica é uma arte 2D frontal: manter o plano voltado à câmera
-  // evita que a rotação de direção o deixe de perfil, parecendo uma folha fina.
+  // Saelen mantém o rosto voltado à câmera durante a patrulha; braços e pernas articulam no rig.
   saelen.group.rotation.y=0;
-  const stride=t*saelen.velocity*7.2;
   saelen.setPose('walk',t,saelen.velocity);
   // A pose idle is restored below when the route waypoint is reached.
  }
