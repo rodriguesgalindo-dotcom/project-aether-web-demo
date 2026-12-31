@@ -1,4 +1,9 @@
 import {
+  createSerpentineRig, createArachnidRig, createCephalopodRig,
+  createAquaticRig, createColossalBipedRig
+} from './rigFactory.js';
+
+import {
   createTerrestrialRig, createWingedRig, createAmorphousRig,
   createGelatinousCubeRig, createHydraRig, createMimicRig
 } from './rigFactory.js';
@@ -15,7 +20,15 @@ export const RIG_PRESETS = Object.freeze({
   slime: { factory: createAmorphousRig, profile: { radius: 0.55, height: 0.7, lobeCount: 6, hasNucleus: true } },
   cubo_gelatinoso: { factory: createGelatinousCubeRig, profile: { size: 1.4 } },
   hidra_3: { factory: createHydraRig, profile: { headCount: 3, spineLen: 0.85, legHeight: 0.8, neckSegments: 4 } },
-  mimico: { factory: createMimicRig, profile: { width: 0.85, height: 0.65, depth: 0.55 } }
+  mimico: { factory: createMimicRig, profile: { width: 0.85, height: 0.65, depth: 0.55 } },
+  cobra_gigante: { factory: createSerpentineRig, profile: { segments: 14, segLen: 0.32 } },
+  centopeia: { factory: createSerpentineRig, profile: { segments: 16, segLen: 0.24, hasLegs: true, legPairs: 7 } },
+  aranha_cacadora: { factory: createArachnidRig, profile: { legPairs: 4, legSpan: 0.95, hasTailStinger: false } },
+  escorpiao_rei: { factory: createArachnidRig, profile: { legPairs: 4, legSpan: 1.0, hasTailStinger: true, tailSegments: 6 } },
+  kraken_jovem: { factory: createCephalopodRig, profile: { armCount: 8, armSegments: 4, armLength: 1.6 } },
+  tubarao: { factory: createAquaticRig, profile: { bodySegments: 5, segLen: 0.42, hasDorsal: true } },
+  arraia: { factory: createAquaticRig, profile: { bodySegments: 4, segLen: 0.3, hasDorsal: false } },
+  golem_anciao: { factory: createColossalBipedRig, profile: { height: 3.8, shoulderWidth: 1.9 } }
 });
 
 export function spawnRigFromPreset(presetKey) {
