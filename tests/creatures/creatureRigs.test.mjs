@@ -4,10 +4,11 @@ import * as THREE from 'three';
 import { addBone, attachSocket, finalizeRig, sanitizeClipForRig, filterClipToBones, buildPartialAdditiveClip } from '../../src/engine/creatures/rigCommon.js';
 import {
   createTerrestrialRig, createWingedRig, createAmorphousRig,
-  createGelatinousCubeRig, createHydraRig, createMimicRig
+  createGelatinousCubeRig, createHydraRig, createMimicRig,
+  createSerpentineRig, createArachnidRig, createCephalopodRig, createAquaticRig, createColossalBipedRig
 } from '../../src/engine/creatures/rigFactory.js';
 import { RIG_PRESETS, spawnRigFromPreset } from '../../src/engine/creatures/rigPresets.js';
-import { AmorphousMotionSolver, GelatinousCubeSolver, CreatureRigController } from '../../src/engine/creatures/creatureController.js';
+import { AmorphousMotionSolver, GelatinousCubeSolver, CreatureRigController, AxialWaveSolver, TentacleMotionSolver } from '../../src/engine/creatures/creatureController.js';
 
 test('six rig families produce ordered, connected bone hierarchies with positive scales', () => {
   const rigs = [
@@ -118,4 +119,52 @@ test('controller binds a SkinnedMesh, blends base movement and resolves sockets'
   controller.setLookTarget(new THREE.Vector3(0, 1, 3));
   controller.update(1 / 60);
   controller.dispose();
+});
+
+
+test('five additional rig families expose valid connected skeletons', () => {
+  const rigs = [
+    createSerpentineRig({ segments: 14 }),
+    createSerpentineRig({ segments: 16, hasLegs: true, legPairs: 7 }),
+    createArachnidRig({ legPairs: 4, hasTailStinger: true }),
+    createCephalopodRig({ armCount: 8, armSegments: 4 }),
+    createAquaticRig({ bodySegments: 5 }),
+    createColossalBipedRig({ height: 3.8 })
+  ];
+  for (const rig of rigs) {
+    assert.equal(rig.root, rig.skeleton.bones[0]);
+    for (const bone of rig.skeleton.bones) {
+      assert.ok(bone.isBone);
+      assert.ok(bone.scale.x > 0 && bone.scale.y > 0 && bone.scale.z > 0);
+      if (bone !== rig.root) assert.ok(bone.parent?.isBone);
+    }
+  }
+  assert.ok(rigs[0].bones.seg_13);
+  assert.ok(rigs[1].bones.leg_02_L_coxa);
+  assert.ok(rigs[2].bones.stinger);
+  assert.ok(rigs[3].root.getObjectByName('socket_arm_tip_7'));
+  assert.ok(rigs[4].bones.tail_fin && rigs[4].bones.pectoral_L);
+  assert.ok(rigs[5].root.getObjectByName('socket_weakpoint_core'));
+});
+
+test('axial wave and tentacle solvers animate their own bone chains', () => {
+  const snake = createSerpentineRig({ segments: 8 });
+  const axial = new AxialWaveSolver(snake, { count: 8, amp: 0.3 });
+  axial.update(0.2, { speed: 1 });
+  assert.notEqual(snake.bones.seg_03.rotation.y, 0);
+  const fish = createAquaticRig({ bodySegments: 5 });
+  const fishWave = new AxialWaveSolver(fish, { boneNames: ['body_00', 'body_01', 'body_02', 'body_03', 'body_04'], axis: 'y' });
+  fishWave.update(0.2);
+  assert.notEqual(fish.bones.body_03.rotation.y, 0);
+  const octopus = createCephalopodRig({ armCount: 8, armSegments: 4 });
+  const tentacles = new TentacleMotionSolver(octopus);
+  tentacles.update(0.2, { targetByArm: [0.2, 0, 0, 0, 0, 0, 0, 0] });
+  assert.notEqual(octopus.bones.arm_0_02.rotation.x, 0);
+  assert.notEqual(octopus.bones.arm_1_02.rotation.x, octopus.bones.arm_0_02.rotation.x);
+});
+
+test('preset catalog includes the new creature families', () => {
+  for (const key of ['cobra_gigante','centopeia','aranha_cacadora','escorpiao_rei','kraken_jovem','tubarao','arraia','golem_anciao']) {
+    assert.ok(spawnRigFromPreset(key).skeleton.isSkeleton, key);
+  }
 });
