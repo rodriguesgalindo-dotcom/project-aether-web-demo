@@ -89,3 +89,24 @@ test('weighted skin uses four normalized influences and applies height scale onc
   assert.equal(rig.skeleton.root.scale.x,1.5);
   rig.dispose();
 });
+
+test('GLB rig validator accepts normalized real skinning and rejects missing bones or invalid weights', async () => {
+  const { validateRigScene } = await import('../../src/three/RigLoader.ts');
+  const scene = new THREE.Group();
+  const root = new THREE.Bone(); root.name = 'root';
+  const pelvis = new THREE.Bone(); pelvis.name = 'pelvis'; pelvis.position.y = .5; root.add(pelvis);
+  scene.add(root); scene.updateMatrixWorld(true);
+  const skeleton = new THREE.Skeleton([root,pelvis]);
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0, .1,.2,0, .2,.3,0],3));
+  geometry.setAttribute('skinIndex',new THREE.Uint16BufferAttribute([0,1,0,0, 0,1,0,0, 0,1,0,0],4));
+  geometry.setAttribute('skinWeight',new THREE.Float32BufferAttribute([.5,.5,0,0, .25,.75,0,0, 1,0,0,0],4));
+  const mesh = new THREE.SkinnedMesh(geometry,new THREE.MeshBasicMaterial());
+  mesh.bind(skeleton);
+  scene.add(mesh);
+  validateRigScene(scene,{requiredBones:['root','pelvis'],requireSkinnedMesh:true});
+  assert.throws(()=>validateRigScene(scene,{requiredBones:['root','pelvis','head']}),/missing required rig bones/i);
+  const weights=geometry.getAttribute('skinWeight') as THREE.BufferAttribute;
+  weights.setXYZW(0,.2,.2,0,0);
+  assert.throws(()=>validateRigScene(scene,{requireSkinnedMesh:true}),/not normalized/i);
+});
