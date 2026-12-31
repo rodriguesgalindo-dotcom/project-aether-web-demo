@@ -45,3 +45,26 @@ blender --background --python tools/blender/export_rig_glb.py -- \
 ```
 
 Sem uma fonte .blend criada, o pipeline não exporta arquivos. Isso é intencional: nenhum placeholder será promovido a personagem. O workflow limpa GLBs antigos antes de exportar para impedir que um artifact obsoleto seja confundido com a saída da execução atual.
+
+## Templates de armature para animais, montarias e monstros
+
+Os scripts abaixo recriam os três templates de rig a partir dos contratos atuais:
+
+- `tools/blender/build_animal_rig.py` → `AnimalRig_3D`, quadrúpede.
+- `tools/blender/build_mount_rig.py` → `MountRig_3D`, quadrúpede com `Saddle_Socket`.
+- `tools/blender/build_monster_rig.py` → `MonsterRig_3D`, arquétipo bípede alado com cauda.
+
+Eles geram **somente armatures**, sem cubos, malhas genéricas ou animações inventadas. Por padrão, salvam em `assets/models/blender/_templates/`, diretório que não é lido pelo exportador de produção. O arquivo de destino não é sobrescrito sem `--force`.
+
+Exemplo:
+
+```bash
+blender --background --python tools/blender/build_animal_rig.py -- \
+  --output assets/models/blender/_templates/AnimalRig_3D_template.blend
+```
+
+O GitHub Actions executa os três builders em diretório temporário e valida seus ossos contra `assets/specs/rigs.json`. Isso testa os scripts sem adicionar templates ao jogo nem alterar modelos autorais.
+
+**Limite importante:** esses três templates não representam todas as anatomias de monstros. Serpentes/vermes/centopeias, aracnídeos, cefalópodes, aquáticos, amorfos, cubos gelatinosos, hidras e mímicos continuam usando os contratos especializados já implementados em `src/engine/creatures/rigFactory.js`. O template MonsterRig_3D é apenas um arquétipo bípede alado.
+
+Para liberar qualquer modelo para exportação GLB, ainda é obrigatório adicionar malha autoral, pesos de deformação reais, modificador Armature e ações exigidas pela família. Os templates são guias de autoria, não personagens prontos.
