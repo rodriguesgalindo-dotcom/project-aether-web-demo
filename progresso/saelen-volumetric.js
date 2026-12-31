@@ -207,6 +207,7 @@ export function createSaelenVolumetricBody({ id = 'saelen-veyrath', texture, hei
       ellipsoid(hand, 'finger-'+side+'-'+finger, new THREE.Vector3(sign*(finger-1)*.035*s,-.09*s,.025*s), [.018*s,.065*s,.022*s], skin, 10);
     }
     ellipsoid(shoulder, 'shoulder-joint-'+side, new THREE.Vector3(0,0,0), [.13*s,.14*s,.13*s], leather);
+    ellipsoid(upperArm, 'elbow-joint-'+side, new THREE.Vector3(0,0,0), [.082*s,.082*s,.082*s], leather, 12);
     const bracer = new THREE.Mesh(new THREE.TorusGeometry(.073*s,.022*s,8,16),darkLeather);
     bracer.name='forearm-wrap-'+side;bracer.rotation.x=Math.PI/2;bracer.position.set(0,-.11*s,.01*s);forearm.add(bracer);applyCanonicalSkinProjection(bracer);
     const wristWrap = new THREE.Mesh(new THREE.TorusGeometry(.068*s,.018*s,8,16),clothTrim);
