@@ -65,7 +65,7 @@ test('schema compartilhado declara Draft 2020-12 e enum oficial em português', 
 });
 
 test('exemplos da Ruptura preservam desacoplamento visual, stats e mecânicas', () => {
-  assert.equal(examples.length, 2);
+  assert.equal(examples.length, 5);
   for (const entity of examples) {
     assert.ok(rarityOrder.includes(entity.presentation.visual_rarity));
     assert.ok(rarityOrder.includes(entity.stat_profile.stat_tier_reference));
@@ -73,6 +73,21 @@ test('exemplos da Ruptura preservam desacoplamento visual, stats e mecânicas', 
     assert.ok(entity.progression_rules.min_zone_tier <= entity.progression_rules.max_zone_tier);
     for (const tradeOff of entity.stat_profile.trade_offs) assert.ok(tradeOff.delta_percent <= 0);
   }
+  const brigandine = examples.find(entity => entity.id === 'arm_rupture_brigandine_01');
+  assert.equal(brigandine.domain, 'armor');
+  assert.equal(brigandine.presentation.visual_rarity, 'comum');
+  assert.ok(brigandine.stat_profile.trade_offs.some(x => x.stat_key === 'move_speed' && x.delta_percent === -4));
+
+  const locket = examples.find(entity => entity.id === 'acc_rupture_sibling_locket_01');
+  assert.equal(locket.presentation.visual_rarity, 'raro');
+  assert.equal(locket.presentation.visual_override_reason, 'narrative_relic');
+  assert.equal(locket.stat_profile.stat_tier_reference, 'comum');
+  assert.equal(locket.effects_profile.mechanics_tier_reference, 'incomum');
+
+  const bat = examples.find(entity => entity.id === 'crt_rupture_cave_bat_01');
+  assert.equal(bat.domain_data.harvestable, true);
+  assert.deepEqual(bat.progression_rules.loot_source_tags, ['creature', 'destructible']);
+  assert.equal(bat.stat_profile.stat_tier_reference, 'comum');
   const elite = examples.find(entity => entity.id === 'mon_goblin_pyre_scout');
   assert.equal(elite.presentation.visual_rarity, 'raro');
   assert.equal(elite.stat_profile.stat_tier_reference, 'incomum');
