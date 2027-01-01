@@ -113,6 +113,27 @@ export class LootRuntime {
     this.resolved.set(sourceInstanceId, updated);
     return updated;
   }
+  restoreSnapshot(snapshot) {
+    this.resolved.clear();
+    for (const raw of arr(snapshot)) {
+      assert(raw && typeof raw.sourceInstanceId === 'string' && raw.sourceInstanceId, 'Snapshot de loot sem fonte.');
+      assert(this.regions.has(raw.regionId) && this.tables.has(raw.tableId), 'Snapshot de loot aponta para região/tabela desconhecida.');
+      const table = this.tables.get(raw.tableId);
+      assert(arr(table.sourceKinds).includes(raw.sourceKind), 'Snapshot de loot tem tipo de fonte incompatível.');
+      const drops = arr(raw.drops).map(drop => {
+        assert(drop && typeof drop.itemId === 'string' && raritySet.has(drop.rarity), 'Drop inválido no snapshot.');
+        assert(Number.isInteger(drop.itemLevel) && drop.itemLevel > 0 && Number.isInteger(drop.quantity) && drop.quantity > 0, 'Nível/quantidade inválidos no snapshot.');
+        return Object.freeze({ itemId: drop.itemId, category: drop.category ?? 'material', rarity: drop.rarity, itemLevel: drop.itemLevel, quantity: drop.quantity, sourceInstanceId: raw.sourceInstanceId });
+      });
+      const collected = [...new Set(arr(raw.collected).filter(i => Number.isInteger(i) && i >= 0 && i < drops.length))].sort((a,b) => a-b);
+      this.resolved.set(raw.sourceInstanceId, Object.freeze({
+        sourceInstanceId: raw.sourceInstanceId, regionId: raw.regionId, sourceKind: raw.sourceKind,
+        tableId: raw.tableId, resolved: true, seed: String(raw.seed ?? 'restored'),
+        drops: Object.freeze(drops), collected: Object.freeze(collected)
+      }));
+    }
+    return this.getSnapshot();
+  }
   getSnapshot() {
     return [...this.resolved.values()].map(record => ({ ...record, drops: record.drops.map(drop => ({ ...drop })), collected: [...record.collected] }));
   }
