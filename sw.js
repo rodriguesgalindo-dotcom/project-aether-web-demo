@@ -1,4 +1,4 @@
-const CACHE_NAME='aether-web-v074';
+const CACHE_NAME='aether-web-v075';
 const APP_SHELL=[
   './','./index.html','./arena/','./manifest.webmanifest','./assets/aether-icon.svg',
   './assets/sprites/title_screen/1798422238288.jpg',
