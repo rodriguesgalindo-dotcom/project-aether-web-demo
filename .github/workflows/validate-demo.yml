@@ -69,6 +69,9 @@ jobs:
         run: |
           node --input-type=module --check < src/gameplay/character-physics.mjs
           node --test tests/character-physics.test.mjs
+      - name: Validate class and weapon combat progression
+        run: |
+          node --test tests/combat-content.test.mjs
       - name: Audit RGBA alpha coverage for character and world PNG sources
         run: node tools/asset_pipeline/audit-png-alpha.mjs
       - name: Audit Adventurer PNG integrity and atlas manifests
