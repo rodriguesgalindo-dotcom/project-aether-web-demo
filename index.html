@@ -68,7 +68,7 @@ let lastPerfHudUpdate = 0;
 const worldClock=createWorldClock((()=>{try{return JSON.parse(localStorage.getItem('aether.worldClock')||'null')||{}}catch(e){return {}}})());
 let lastClockHudUpdate=0;
 function saveWorldClock(){try{localStorage.setItem('aether.worldClock',JSON.stringify(worldClock.snapshot()))}catch(e){}}
-function updateWorldClockHud(){const el=document.getElementById('worldClockHud');if(!el)return;const state=worldClock.getState();const names={dawn:'AMANHECER',day:'DIA',dusk:'CREPÚSCULO',night:'NOITE'};el.textContent=(state.isNight?'☾ ':'☀ ')+names[state.phase]+' · '+state.time;el.dataset.phase=state.phase;el.title='Ciclo mundial · '+state.time+' · '+names[state.phase]+' (um dia completo a cada 24 minutos)'}
+function updateWorldClockHud(){const el=document.getElementById('worldClockHud');if(!el)return;const state=worldClock.getState();const names={dawn:'AMANHECER',day:'DIA',dusk:'CREPÚSCULO',night:'NOITE'};el.textContent=(state.isNight?'☾ ':'☀ ')+names[state.phase]+' · '+state.time;el.dataset.phase=state.phase;el.title='Ciclo mundial · '+state.time+' · '+names[state.phase]+' (um dia completo a cada 2 horas)'}
 window.addEventListener('pagehide',saveWorldClock);
 updateWorldClockHud();
 window.addEventListener('error',event=>{
