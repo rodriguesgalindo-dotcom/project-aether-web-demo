@@ -140,5 +140,200 @@
       "role": "elite",
       "is_boss": false
     }
+  },
+  {
+    "schema_version": "1.0.0",
+    "domain": "armor",
+    "id": "arm_rupture_brigandine_01",
+    "name": "Brigantina Rachada da Ruptura",
+    "presentation": {
+      "visual_rarity": "comum",
+      "visual_override_reason": "aligned",
+      "shader_preset": "iron_plates_worn_common",
+      "aura_or_trim_id": "trim_common_slate",
+      "drop_sound_id": "sfx_drop_armor_medium"
+    },
+    "stat_profile": {
+      "stat_tier_reference": "comum",
+      "attributes": [
+        {
+          "key": "armor_rating",
+          "value": 95,
+          "unit": "flat"
+        },
+        {
+          "key": "max_hp",
+          "value": 35,
+          "unit": "flat"
+        }
+      ],
+      "trade_offs": [
+        {
+          "stat_key": "move_speed",
+          "delta_percent": -4,
+          "note": "Talas de ferro rebitadas limitam levemente o passo."
+        }
+      ]
+    },
+    "effects_profile": {
+      "mechanics_tier_reference": "comum",
+      "affixes": [],
+      "triggers": []
+    },
+    "progression_rules": {
+      "min_zone_tier": 0,
+      "max_zone_tier": 2,
+      "recommended_level": 1,
+      "loot_source_tags": [
+        "destructible",
+        "chest",
+        "monster"
+      ]
+    },
+    "domain_data": {
+      "slot": "chest",
+      "weight_class": "medium",
+      "set_id": null
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "domain": "accessory",
+    "id": "acc_rupture_sibling_locket_01",
+    "name": "Medalhão Trincado do Irmão",
+    "presentation": {
+      "visual_rarity": "raro",
+      "visual_override_reason": "narrative_relic",
+      "shader_preset": "brass_locket_rare_glint",
+      "aura_or_trim_id": "trim_rare_amber_faint",
+      "drop_sound_id": "sfx_drop_relic_chime"
+    },
+    "stat_profile": {
+      "stat_tier_reference": "comum",
+      "attributes": [
+        {
+          "key": "flask_charge_gain",
+          "value": 12,
+          "unit": "percent"
+        },
+        {
+          "key": "resist_physical",
+          "value": 4,
+          "unit": "rating"
+        }
+      ],
+      "trade_offs": [
+        {
+          "stat_key": "crit_damage",
+          "delta_percent": -10,
+          "note": "Peso emocional e foco defensivo reduzem o ímpeto letal."
+        }
+      ]
+    },
+    "effects_profile": {
+      "mechanics_tier_reference": "incomum",
+      "affixes": [
+        {
+          "id": "aff_lantern_echo",
+          "category": "utility",
+          "magnitude": 1,
+          "tags": [
+            "quest",
+            "healing"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "event": "on_low_hp",
+          "chance_percent": 35,
+          "effect_id": "fx_brief_ward_pulse",
+          "cooldown_sec": 18
+        }
+      ]
+    },
+    "progression_rules": {
+      "min_zone_tier": 0,
+      "max_zone_tier": 1,
+      "recommended_level": 1,
+      "loot_source_tags": [
+        "chest"
+      ]
+    },
+    "domain_data": {
+      "slot": "amulet",
+      "socket_count": 1
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "domain": "creature",
+    "id": "crt_rupture_cave_bat_01",
+    "name": "Morcego-Faísca das Fendas",
+    "presentation": {
+      "visual_rarity": "incomum",
+      "visual_override_reason": "regional_mutation",
+      "shader_preset": "chitin_spark_uncommon",
+      "aura_or_trim_id": "aura_uncommon_low",
+      "drop_sound_id": "sfx_creature_chitter"
+    },
+    "stat_profile": {
+      "stat_tier_reference": "comum",
+      "attributes": [
+        {
+          "key": "max_hp",
+          "value": 52,
+          "unit": "flat"
+        },
+        {
+          "key": "evasion_rating",
+          "value": 24,
+          "unit": "rating"
+        }
+      ],
+      "trade_offs": [
+        {
+          "stat_key": "max_hp",
+          "delta_percent": -30,
+          "note": "Ossatura leve facilita o abate em área."
+        }
+      ]
+    },
+    "effects_profile": {
+      "mechanics_tier_reference": "incomum",
+      "affixes": [
+        {
+          "id": "ai_erratic_flutter",
+          "category": "ai_behavior",
+          "magnitude": 1,
+          "tags": [
+            "evasive",
+            "ambush"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "event": "on_harvest",
+          "chance_percent": 100,
+          "effect_id": "drop_table_resin_spark",
+          "cooldown_sec": 0
+        }
+      ]
+    },
+    "progression_rules": {
+      "min_zone_tier": 0,
+      "max_zone_tier": 2,
+      "recommended_level": 1,
+      "loot_source_tags": [
+        "creature",
+        "destructible"
+      ]
+    },
+    "domain_data": {
+      "habitat": "rupture_caverns",
+      "temperament": "skittish",
+      "harvestable": true
+    }
   }
 ]
