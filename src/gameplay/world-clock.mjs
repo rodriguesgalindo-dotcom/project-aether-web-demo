@@ -8,8 +8,8 @@ const smooth = (a, b, value) => {
   return t * t * (3 - 2 * t);
 };
 const clockText = minutes => {
-  const hour = Math.floor(minutes / WORLD_DAY_SECONDS) % 24;
-  const minute = Math.floor((minutes % WORLD_DAY_SECONDS) / 60);
+  const hour = Math.floor(minutes / 60) % 24;
+  const minute = Math.floor(minutes % 60);
   return String(hour).padStart(2, '0') + ':' + String(minute).padStart(2, '0');
 };
 
