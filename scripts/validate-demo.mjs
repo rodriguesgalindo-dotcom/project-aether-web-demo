@@ -9,7 +9,7 @@ for (const token of ['assets/illustrations/aether-new-year-2027.webp','newyear-a
 const arenaHtml = fs.readFileSync('arena/index.html', 'utf8');
 
 if (!html.includes('id="creatorArmor"') || !html.includes('id="creatorLeather"') ||
-    !html.includes('ARRASTE PARA GIRAR') || !html.includes('boot-market') ||
+    !html.includes('ARRASTE PARA EXPLORAR AS DIREÇÕES') || !html.includes('boot-market') ||
     !html.includes('boot-dialogue-b') || !html.includes('WORLD_RENDER_SCALE=1.5')) {
   throw new Error('Customização ampliada, abertura viva ou escala do Bastião ausente');
 }
