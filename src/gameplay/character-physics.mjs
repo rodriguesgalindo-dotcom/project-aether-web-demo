@@ -26,8 +26,9 @@ export function createCharacterPhysics({walkSpeed=178,sprintMultiplier=1.32,dodg
       return {x,y,vx,vy,stamina,moving:Math.hypot(vx,vy)>8,sprinting:wantsSprint,directionX:ix,directionY:iy};
     },
     beginDodge(state,angle) {
-      if((Number(state.stamina)||0)<c.dodgeCost)return false;
-      state.stamina=Math.max(0,(Number(state.stamina)||0)-c.dodgeCost);
+      const cost=this.config.dodgeCost;
+      if((Number(state.stamina)||0)<cost)return false;
+      state.stamina=Math.max(0,(Number(state.stamina)||0)-cost);
       state.dodgeAngle=Number.isFinite(angle)?angle:0;state.dodgeTime=.24;
       return true;
     }
