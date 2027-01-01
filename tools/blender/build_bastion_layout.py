@@ -80,12 +80,24 @@ for layer in ARCH["layers"]:
     empty("RING_OUTER_" + layer["id"].upper(), [0, 0, layer["elevation_m"]], "00_PRACA_ANCHORS", "CIRCLE", layer["outer_radius_m"])
 
 for location in DATA.get("locations", []):
-    target = "01_TIJOLO_MODULAR" if location.get("layer") == "layer_1" else "02_TERRA_MODULAR"
+    target = "00_PRACA_ANCHORS" if location.get("layer") == "layer_0" else ("01_TIJOLO_MODULAR" if location.get("layer") == "layer_1" else "02_TERRA_MODULAR")
     anchor = empty("LOCATION_" + location["id"].upper(), [*location["position"], 0], target, "CUBE", 1.0)
     anchor["service_id"] = location["id"]
     anchor["layer"] = location.get("layer", "unassigned")
+    socket_offsets = {
+        "socket_N": (0.0, -1.0, 0.0),
+        "socket_S": (0.0, 1.0, 0.0),
+        "socket_E": (1.0, 0.0, 0.0),
+        "socket_W": (-1.0, 0.0, 0.0),
+        "door_pivot": (0.0, 0.0, 0.0),
+        "roof_cut_height": (0.0, 0.0, 3.0),
+    }
     for socket in ARCH["modular_kit"]["sockets"]:
-        empty("SOCKET_" + location["id"].upper() + "_" + socket.upper(), [*location["position"], 0], target, "PLAIN_AXES", 0.25)
+        offset = socket_offsets.get(socket, (0.0, 0.0, 0.0))
+        socket_location = [location["position"][0] + offset[0], location["position"][1] + offset[1], offset[2]]
+        socket_obj = empty("SOCKET_" + location["id"].upper() + "_" + socket.upper(), socket_location, target, "PLAIN_AXES", 0.25)
+        socket_obj["snap_grid_m"] = ARCH["modular_kit"]["grid_m"]
+        socket_obj["socket_type"] = socket
 
 empty("PROP_MEDIUM_BRAZIER_ORIGIN", [0, 0, 0], "03_PROPS_CAMPFIRE", "SPHERE", 0.9)
 empty("PROP_BRAZIER_LIGHT_ORIGIN", [0, 0, 1.8], "03_PROPS_CAMPFIRE", "SPHERE", 0.25)
@@ -113,6 +125,8 @@ scene = bpy.context.scene
 scene["aether_map_id"] = DATA["map_id"]
 scene["aether_layout_schema"] = DATA["schema_version"]
 scene["aether_art_policy"] = "No placeholder render meshes; approved RGBA assets remain authoritative."
+scene["aether_modular_grid_m"] = ARCH["modular_kit"]["grid_m"]
+scene["aether_layout_source"] = "assets/sprites/world/maps/bastion_of_aether.json"
 scene.render.engine = "BLENDER_EEVEE_NEXT"
 bpy.ops.wm.save_as_mainfile(filepath=OUTPUT_PATH)
 print("Bastiao Aether layout scaffold saved:", OUTPUT_PATH)
