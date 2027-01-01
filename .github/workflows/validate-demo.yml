@@ -100,3 +100,14 @@ jobs:
           retention-days: 14
       - name: Validate Bastion of Aether map layout and rules
         run: node tools/asset_pipeline/validate_bastion_map.mjs
+      - name: Analyze world atlas alpha regions for visual review (read-only)
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow
+          python3 tools/asset_pipeline/analyze_world_atlas_regions.py
+      - name: Upload world atlas region review
+        uses: actions/upload-artifact@v4
+        with:
+          name: world-atlas-region-review
+          path: artifacts/world-atlas-review/
+          if-no-files-found: error
+          retention-days: 14
