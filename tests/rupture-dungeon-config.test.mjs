@@ -88,3 +88,21 @@ test('instâncias de exemplo validam contra o JSON Schema Draft 2020-12', () => 
     assert.equal(valid, true, JSON.stringify(validate.errors));
   }
 });
+
+test('lint de progressão e anti-power-creep rejeita combinações inválidas', () => {
+  const rank = new Map(rarityOrder.map((rarity, index) => [rarity, index]));
+  for (const entity of examples) {
+    const rules = entity.progression_rules;
+    assert.ok(rules.min_zone_tier <= rules.max_zone_tier, entity.id + ': faixa de zona invertida');
+    assert.ok(rules.recommended_level >= 1, entity.id + ': nível recomendado inválido');
+    const visualRank = rank.get(entity.presentation.visual_rarity);
+    const statRank = rank.get(entity.stat_profile.stat_tier_reference);
+    const cosmeticOnly = ['cosmetic_tier', 'narrative_relic'].includes(entity.presentation.visual_override_reason);
+    if (visualRank > statRank && !cosmeticOnly) {
+      assert.ok(entity.stat_profile.trade_offs.length > 0, entity.id + ': raridade visual acima do perfil numérico exige trade-off auditável');
+    }
+    if (rules.min_zone_tier === 0) {
+      assert.ok(visualRank <= rank.get('raro') || (entity.presentation.visual_rarity === 'excepcional' && rules.loot_source_tags.includes('chest')), entity.id + ': raridade acima do teto padrão do Ato 0');
+    }
+  }
+});
