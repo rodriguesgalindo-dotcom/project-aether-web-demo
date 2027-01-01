@@ -95,6 +95,25 @@ export class SkillAuraProgression {
     for (const row of rows) for (const [key, value] of Object.entries(row.resonanceBonus)) if (Number.isFinite(value)) totals[key] = (totals[key] ?? 0) + value;
     return { equippedCount: rows.length, auras: rows, passiveTotals: totals };
   }
+  restoreSnapshot(snapshot = {}) {
+    need(snapshot && typeof snapshot === 'object', 'Save inválido.');
+    if (snapshot.skills && typeof snapshot.skills === 'object') {
+      for (const [id, saved] of Object.entries(snapshot.skills)) {
+        const state = this.skillState.get(id);
+        if (!state || !saved || typeof saved !== 'object') continue;
+        state.uses = Math.max(0, Math.floor(Number(saved.uses) || 0));
+        state.xp = Math.max(0, Math.floor(Number(saved.xp) || 0));
+        state.rank = Math.max(0, Math.min(50, Math.floor(Number(saved.rank) || 0)));
+      }
+    }
+    this.totalUses = [...this.skillState.values()].reduce((sum, state) => sum + state.uses, 0);
+    this.talentPoints = Math.max(0, Math.floor(Number(snapshot.talentPoints) || 0));
+    this.unlockedTalents.clear();
+    for (const id of list(snapshot.unlockedTalents)) if (this.talents.has(id)) this.unlockedTalents.add(id);
+    this.equippedAuras.clear();
+    for (const id of list(snapshot.equippedAuras)) if (this.auras.has(id)) this.equippedAuras.add(id);
+    return this.getSnapshot();
+  }
   getSnapshot() {
     return {
       talentPoints: this.talentPoints,
