@@ -126,6 +126,24 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #controls .actions #use{right:5px;bottom:111px;width:58px;height:58px;border-color:#bba76e;background:radial-gradient(circle at 34% 24%,#555039,#282719 72%)}
 #controls .actions #use .glyph{font-size:20px;color:#f0dca4}
 #controls .actions #use .action-name{font-size:8px}
+.skill-fan-overlay{position:fixed;z-index:7;right:calc(var(--safe-right) + 14px);bottom:calc(var(--safe-bottom) + 190px);width:min(330px,76vw);padding:10px;border:1px solid #c9aa6d;border-radius:12px;background:linear-gradient(145deg,#202b23f7,#0d1411f5);box-shadow:0 12px 34px #000b;pointer-events:auto;text-shadow:0 1px 3px #000}
+.skill-fan-overlay[hidden]{display:none}
+.skill-fan-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#e9d19a;font-size:11px;letter-spacing:.1em}
+.skill-fan-head button{width:28px;height:28px;border:1px solid #9e895e;border-radius:50%;background:#172019;color:#f4dfb0;font-size:20px}
+.skill-fan-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:9px}
+.skill-fan-slot{min-width:0;min-height:65px;padding:5px 2px;border:1px solid #8b7957;border-radius:9px;background:linear-gradient(160deg,#303b30,#151d17);color:#e9dfc6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.skill-fan-slot .fan-icon{font-size:19px;color:#e8c982;line-height:1}
+.skill-fan-slot .fan-name{font-size:8px;line-height:1.1;text-align:center;overflow-wrap:anywhere}
+.skill-fan-slot .fan-state{font-size:7px;color:#c2b69b;text-align:center}
+.skill-fan-slot.active{border:2px solid #e8c982;background:linear-gradient(160deg,#59482b,#25251b)}
+.skill-fan-slot.locked{opacity:.48;filter:saturate(.5)}
+.skill-fan-slot:disabled{cursor:not-allowed}
+#fanHint{margin:8px 2px 0;color:#c9c0aa;font-size:9px;line-height:1.35}
+#fanToggle{position:fixed;z-index:6;right:calc(var(--safe-right) + 112px);bottom:calc(var(--safe-bottom) + 25px);min-width:66px;height:34px;padding:0 9px;border:1px solid #bda36d;border-radius:18px;background:#18231deF;color:#ead7aa;font-weight:900;font-size:9px;letter-spacing:.05em;pointer-events:auto}
+#skill{position:relative}
+#skill .action-name{font-size:8px}
+@media(max-height:420px) and (orientation:landscape){.skill-fan-overlay{bottom:calc(var(--safe-bottom) + 145px);width:min(310px,62vw)}#fanToggle{right:calc(var(--safe-right) + 85px);bottom:calc(var(--safe-bottom) + 12px);height:30px}}
+
 #controls .actions button:active{transform:scale(.93);filter:brightness(1.35)}
 #controls .actions button:focus-visible{outline:2px solid #f2d69a;outline-offset:3px}
 @media(max-height:420px) and (orientation:landscape){
@@ -145,7 +163,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #campaignOverlay .card{border-color:#d8bd7d;background:radial-gradient(ellipse at 50% 0%,#4a3925,#202b23 58%,#101712)}#campaignOverlay h1{color:#f0d7a2}#campaignOverlay button{background:linear-gradient(90deg,#a07c42,#d9bd7d)}\n</style></head><body>
 <div id="hud"><div class="top"><div id="identity"><div id="portrait">A</div><div class="identity-main"><div class="identity-line"><span id="heroName">Aventureiro</span><span id="heroLevel">NV. 1</span></div><div id="heroClass">SEM CLASSE</div><div class="hp-track"><i id="hpbar"></i></div><span id="stats">PV 100/100</span></div></div><div id="worldInfo"><b id="mode">EXPLORAÇÃO</b><br><span id="zone">Setor 01 · Catacumbas</span><br><span id="coords">X 0 · Z 0</span><br><span id="wave">Ameaças: 0</span></div></div></div>
 <div id="log">Explore a masmorra. Teste movimento, esquiva, ataque e interação.</div>
-<div id="controls"><div class="stick" id="stick"><div class="nub" id="nub"></div></div><div class="actions" aria-label="Comandos de combate"><button id="attack" class="action-main" type="button" aria-label="Ataque básico" title="Ataque básico"><span class="glyph">⚔</span><span class="action-name">Ataque</span></button><button id="dodge" type="button" aria-label="Esquiva" title="Esquiva"><span class="glyph">➤</span><span class="action-name">Esquiva</span></button><button id="skill" type="button" aria-label="Técnica especial" title="Técnica especial"><span class="glyph">✧</span><span class="action-name">Técnica</span></button><button id="use" class="action-context" type="button" aria-label="Interagir" title="Interagir"><span class="glyph">◇</span><span class="action-name">Interagir</span></button></div></div>
+<div id="controls"><div class="stick" id="stick"><div class="nub" id="nub"></div></div><button id="fanToggle" type="button" aria-expanded="false">LEQUE · 0/5</button><div class="actions" aria-label="Comandos de combate"><button id="attack" class="action-main" type="button" aria-label="Ataque básico" title="Ataque básico"><span class="glyph">⚔</span><span class="action-name">Ataque</span></button><button id="dodge" type="button" aria-label="Esquiva" title="Esquiva"><span class="glyph">➤</span><span class="action-name">Esquiva</span></button><button id="skill" type="button" aria-label="Técnica especial" title="Técnica especial"><span class="glyph">✧</span><span class="action-name">Técnica</span></button><button id="use" class="action-context" type="button" aria-label="Interagir" title="Interagir"><span class="glyph">◇</span><span class="action-name">Interagir</span></button></div></div>
+<div id="skillFan" class="skill-fan-overlay" aria-label="Leque de habilidades" hidden><div class="skill-fan-head"><b id="fanWeapon">GRAVETO · LEQUE</b><button id="fanClose" type="button" aria-label="Fechar leque">×</button></div><div id="fanSlots" class="skill-fan-slots"></div><p id="fanHint">Golpe comum no centro. Técnicas avançadas são treinadas pelo uso e equipadas após 25 utilizações.</p></div>
 <button id="back" type="button">VOLTAR AO BASTIÃO</button>
 <div id="topMenu"><button id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button><div id="menuPanel" class="hidden"><button id="menuSheet" type="button">◈ &nbsp; Ficha do personagem</button><button type="button" disabled>▣ &nbsp; Inventário · em integração</button><button type="button" disabled>✧ &nbsp; Habilidades · em integração</button><button id="menuReturn" type="button">↩ &nbsp; Voltar ao Bastião</button></div></div><div id="xpDock"><div id="xpMeta"><span>EXPERIÊNCIA</span><span id="xpText">0 / 100 XP</span></div><div id="xpTrack"><i id="xpFill"></i></div></div>
 <div id="safeLabel">SALA SEGURA · PREPARAÇÃO</div><div id="blenderStatus" style="position:fixed;z-index:3;left:50%;top:calc(var(--safe-top) + 110px);transform:translateX(-50%);padding:6px 10px;border:1px solid #b99b63;background:#101712eF;border-radius:7px;color:#e8d5a7;font-size:10px;letter-spacing:.08em;pointer-events:none;white-space:nowrap">BLENDER · aguardando rig 3D</div>
@@ -163,12 +182,53 @@ import { AdventurerSpriteSheetManager } from '../src/three/adventurerSprites.js'
 import { AdventurerBillboard } from '../src/three/AdventurerBillboard.js';
 import { loadDungeonModel } from '../src/three/dungeon-model-runtime.js';
 import { createLootRuntime } from '../src/gameplay/loot-runtime.mjs';
+import { WEAPON_SKILL_CONSOLES, getWeaponSkillConsole } from '../src/gameplay/weapon-skill-console.mjs';
+import { createWeaponSkillLoadout } from '../src/gameplay/weapon-skill-loadout.mjs';
 import { createCanonicalPrologue, transitionCanonicalPrologue, validateCanonicalPrologue } from '../src/gameplay/canonical-prologue.mjs';
 
 const sheetOverlay=document.querySelector('#characterSheet'),sheetContent=document.querySelector('#sheetContent');
 const profile=readCampaignSave('aether.playerProfile');
 function readCampaignSave(key){try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}}
 let prologue=readCampaignSave('aether.campaign.prologue');
+const weaponId=profile?.weaponId&&['stick','sword','bow','staff'].includes(profile.weaponId)?profile.weaponId:'stick';
+const weaponConsole=getWeaponSkillConsole(weaponId);
+let weaponLoadout=createWeaponSkillLoadout(WEAPON_SKILL_CONSOLES,readCampaignSave('aether.weaponSkillLoadout')||{});
+let activeFanSkill='basic';
+function saveArenaWeaponLoadout(){try{localStorage.setItem('aether.weaponSkillLoadout',JSON.stringify(weaponLoadout.snapshot()))}catch(error){console.warn('[Aether] Não foi possível salvar o leque.',error)}}
+function fanSkillState(){return weaponLoadout.getWeapon(weaponId)}
+function renderSkillFan(){
+ const row=fanSkillState(),slots=document.querySelector('#fanSlots'),toggle=document.querySelector('#fanToggle');
+ if(!row||!slots||!toggle)return;
+ const equipped=row.equipped.slice(0,5),advanced=weaponConsole.advanced;
+ document.querySelector('#fanWeapon').textContent=weaponConsole.weaponName.toUpperCase()+' · LEQUE';
+ toggle.textContent='LEQUE · '+equipped.length+'/5';
+ toggle.setAttribute('aria-expanded',String(!document.querySelector('#skillFan').hidden));
+ slots.replaceChildren();
+ for(let i=0;i<5;i++){
+  const id=equipped[i],skill=advanced.find(v=>v.id===id),candidate=advanced[i],unlocked=row.unlocked.includes(candidate.id),trained=row.training[candidate.id]||0;
+  const button=document.createElement('button');button.type='button';button.className='skill-fan-slot'+(id===activeFanSkill?' active':'')+(!id&&!unlocked?' locked':'');
+  if(skill){button.innerHTML='<span class="fan-icon"></span><span class="fan-name"></span><span class="fan-state">EQUIPADA</span>';button.querySelector('.fan-icon').textContent=skill.icon;button.querySelector('.fan-name').textContent=skill.name;button.onclick=()=>{activeFanSkill=skill.id;weaponLoadout.select(weaponId,skill.id);saveArenaWeaponLoadout();renderSkillFan();say('TÉCNICA SELECIONADA · '+skill.name.toUpperCase())};}
+  else if(unlocked){button.innerHTML='<span class="fan-icon"></span><span class="fan-name"></span><span class="fan-state"></span>';button.querySelector('.fan-icon').textContent=candidate.icon;button.querySelector('.fan-name').textContent=candidate.name;button.querySelector('.fan-state').textContent='TREINO '+trained+'/25';button.onclick=()=>{activeFanSkill=candidate.id;weaponLoadout.select(weaponId,candidate.id);renderSkillFan();say('TREINE '+candidate.name.toUpperCase()+' · USE TÉCNICA PARA PRATICAR')};}
+  else{button.disabled=true;button.classList.add('locked');button.innerHTML='<span class="fan-icon">◇</span><span class="fan-name"></span><span class="fan-state">BLOQUEADA</span>';button.querySelector('.fan-name').textContent=candidate.name;button.title='Desbloqueie com maestria da arma.'}
+  slots.append(button);
+ }
+ if(activeFanSkill!=='basic'&&!row.unlocked.includes(activeFanSkill))activeFanSkill=row.equipped[0]||'basic';
+ document.querySelector('#skill').querySelector('.action-name').textContent=activeFanSkill==='basic'?'Técnica':(weaponConsole.advanced.find(v=>v.id===activeFanSkill)?.name||'Técnica');
+ document.querySelector('#skill').setAttribute('aria-label',activeFanSkill==='basic'?'Treinar técnica':'Usar '+(weaponConsole.advanced.find(v=>v.id===activeFanSkill)?.name||'técnica'));
+}
+function toggleSkillFan(force){const panel=document.querySelector('#skillFan'),open=typeof force==='boolean'?force:panel.hidden;panel.hidden=!open;document.querySelector('#fanToggle').setAttribute('aria-expanded',String(open));renderSkillFan()}
+function useSelectedWeaponSkill(){
+ if(activeFanSkill==='basic'){attack();return}
+ if(!active||attackCd>0)return;
+ const skill=weaponConsole.advanced.find(v=>v.id===activeFanSkill),row=fanSkillState();if(!skill||!row?.unlocked.includes(skill.id)){say('TÉCNICA BLOQUEADA');return}
+ attackCd=.9;let hits=0;const radius=skill.id.includes('thrust')||skill.id.includes('piercing')?4.8:skill.id.includes('sweep')?4.2:3.5;
+ effect(player.position.clone(),skill.id.includes('fire')||weaponId==='staff'?0xe77742:0xe9c77d,radius);
+ for(const enemy of [...enemies])if(enemy.mesh.position.distanceTo(player.position)<radius){damageEnemy(enemy,skill.id.includes('bone_breaker')?3:2);hits++}
+ const progress=weaponLoadout.recordUse(weaponId,skill.id,1);
+ if(progress&&progress.xp>=25&&!row.equipped.includes(skill.id)&&row.equipped.length<5){weaponLoadout.equip(weaponId,skill.id);say('TÉCNICA TREINADA E EQUIPADA · '+skill.name.toUpperCase())}
+ else say(skill.name.toUpperCase()+' · '+hits+' ALVO(S) · TREINO '+(progress?.xp||0)+'/25');
+ saveArenaWeaponLoadout();renderSkillFan();
+}
 const campaignMode=new URLSearchParams(location.search).get('campaign')==='canonical';
 if(campaignMode&&(!validateCanonicalPrologue(prologue))){prologue=createCanonicalPrologue({appearance:profile?.appearance==='female'?'female':'male',playerName:profile?.name||'Aventureiro'});localStorage.setItem('aether.campaign.prologue',JSON.stringify(prologue))}
 const campaignOverlay=document.querySelector('#campaignOverlay');
@@ -309,8 +369,8 @@ function attack(){if(!active||attackCd>0)return;attackCd=.55;effect(player.posit
 function dodge(){if(!active||dodgeCd>0||(inSafeRoom()&&!campaignMode))return;dodgeCd=1.1;dodgeTime=.32;player.userData.invuln=.48;dodgeDir=(player.userData.dir||new THREE.Vector3(0,0,-1)).clone().normalize();effect(player.position.clone(),0x65a9b6,1.4);say('Esquiva executada.');}
 function pulse(){if(!active||pulseCd>0)return;pulseCd=4;effect(player.position.clone(),0x65c7db,4.5);let n=0;for(const e of [...enemies])if(e.mesh.position.distanceTo(player.position)<7){damageEnemy(e,2);n++}say('Pulso de energia: '+n+' alvo(s) atingido(s).')}
 function interact(){const lootable=dungeonLootables.find(v=>!v.collected&&Math.hypot(v.model.root.position.x-player.position.x,v.model.root.position.z-player.position.z)<3.4);if(lootable){collectDungeonLoot(lootable);return}const near=traps.find(t=>Math.hypot(t.x-player.position.x,t.z-player.position.z)<3.2);if(near){near.cool=4;near.active=false;near.mesh.material=blue;say('Armadilha desativada temporariamente.')}else{hp=Math.min(100,hp+12);say('Cristal de suporte: +12 PV.')} }
-document.querySelector('#attack').onclick=attack;document.querySelector('#dodge').onclick=dodge;document.querySelector('#skill').onclick=pulse;document.querySelector('#use').onclick=interact;
-window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.code==='Space'){e.preventDefault();attack()}if(e.key==='Shift')dodge();if(e.key.toLowerCase()==='e')interact();if(e.key.toLowerCase()==='q')pulse()});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+document.querySelector('#attack').onclick=attack;document.querySelector('#dodge').onclick=dodge;document.querySelector('#skill').onclick=useSelectedWeaponSkill;document.querySelector('#use').onclick=interact;document.querySelector('#fanToggle').onclick=()=>toggleSkillFan();document.querySelector('#fanClose').onclick=()=>toggleSkillFan(false);renderSkillFan();
+window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.code==='Space'){e.preventDefault();attack()}if(e.key==='Shift')dodge();if(e.key.toLowerCase()==='e')interact();if(e.key.toLowerCase()==='q')useSelectedWeaponSkill();if(e.key.toLowerCase()==='tab'){e.preventDefault();toggleSkillFan()}});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 const stick=document.querySelector('#stick'),nub=document.querySelector('#nub');let pointer=null;stick.addEventListener('pointerdown',e=>{pointer=e.pointerId;stick.setPointerCapture(pointer);moveJoy(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===pointer)moveJoy(e)});function moveJoy(e){const r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),scale=Math.min(1,42/Math.max(1,len));joy={x:dx/42*scale,y:dy/42*scale};nub.style.transform='translate('+joy.x*32+'px,'+joy.y*32+'px)'}function resetJoy(){pointer=null;joy={x:0,y:0};nub.style.transform=''}stick.addEventListener('pointerup',resetJoy);stick.addEventListener('pointercancel',resetJoy);
 document.querySelector('#back').onclick=()=>{if(campaignMode&&prologue.phase!=='complete'){say('Conclua o resgate para voltar ao Bastião.');return}location.href='../'};
 document.querySelector('#start').onclick=async()=>{const intro=document.querySelector('#intro');const start=document.querySelector('#start');start.disabled=true;start.textContent='PREPARANDO MASMORRA…';try{const request=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;if(request&&!document.fullscreenElement){const p=request.call(document.documentElement);if(p&&p.catch)p.catch(()=>{})}if(screen.orientation?.lock){try{await screen.orientation.lock('landscape')}catch(error){console.info('[Aether Arena] Orientação automática indisponível; aguardando rotação manual.')}}}catch(error){console.info('[Aether Arena] Modo imersivo indisponível.',error)}intro.classList.add('hidden');document.body.classList.add('playing');active=true;start.textContent='COMEÇAR O RESGATE';start.disabled=false;if(campaignMode)prepareCanonicalDungeon();say(campaignMode?'Encontre os goblins e liberte seu irmão.':'Sala segura: confira sua ficha. Atravesse o portal para iniciar o combate.')};
