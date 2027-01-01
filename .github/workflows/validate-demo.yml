@@ -63,6 +63,10 @@ jobs:
           node --test tests/loot-runtime.test.mjs
       - name: Validate Rupture Act 0 generation and rarity contract
         run: node --test tests/rupture-dungeon-config.test.mjs
+      - name: Validate entity schemas and audit rarity caps by zone
+        run: |
+          python3 -m pip install --disable-pip-version-check jsonschema
+          python3 tools/asset_pipeline/validate_aether_entities.py --schema assets/schemas/project_aether_entities.schema.json --data-dir assets/data/entities --strict
       - name: Validate Skill mastery, talent tree and unlimited Aura resonance
         run: |
           node --input-type=module --check < src/gameplay/skill-aura-runtime.mjs
