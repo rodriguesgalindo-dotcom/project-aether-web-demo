@@ -271,15 +271,14 @@ const stick=document.querySelector('#stick'),nub=document.querySelector('#nub');
 document.querySelector('#back').onclick=()=>{if(campaignMode&&prologue.phase!=='complete'){say('Conclua o resgate para voltar ao Bastião.');return}location.href='../'};
 document.querySelector('#start').onclick=async()=>{const intro=document.querySelector('#intro');const start=document.querySelector('#start');start.disabled=true;start.textContent='PREPARANDO MASMORRA…';try{const request=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;if(request&&!document.fullscreenElement){const p=request.call(document.documentElement);if(p&&p.catch)p.catch(()=>{})}if(screen.orientation?.lock){try{await screen.orientation.lock('landscape')}catch(error){console.info('[Aether Arena] Orientação automática indisponível; aguardando rotação manual.')}}}catch(error){console.info('[Aether Arena] Modo imersivo indisponível.',error)}intro.classList.add('hidden');document.body.classList.add('playing');active=true;start.textContent='COMEÇAR O RESGATE';start.disabled=false;if(campaignMode)prepareCanonicalDungeon();say(campaignMode?'Encontre os goblins e liberte seu irmão.':'Sala segura: confira sua ficha. Atravesse o portal para iniciar o combate.')};
 
-let captive=null,cage=null,siblingActor=null,siblingFreed=false,rescueActors=[];
-function storyActor(color,scale=1){const g=new THREE.Group(),body=new THREE.Mesh(new THREE.CapsuleGeometry(.48,.9,3,7),mat(color));body.position.y=1.05;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.34,8,6),mat(0xcbb18a));head.position.y=1.95;g.add(head);g.scale.setScalar(scale);scene.add(g);return g}
+let cage=null,siblingActor=null,siblingFreed=false,rescueSigils=[];
 async function loadSiblingSprite(){try{const record=await arenaSpriteManager.loadSequence(prologue.sibling.appearance,'idle');siblingActor=new AdventurerBillboard(arenaSpriteManager,record,{heightMeters:1.68,pixelScale:50,billboardYOnly:false,contactShadow:false});siblingActor.root.position.set(-20,0,0);siblingActor.root.visible=siblingFreed;scene.add(siblingActor.root)}catch(error){console.warn('[Aether prologue] Sprite do irmão resgatado indisponível.',error)}}
 
 function prepareCanonicalDungeon(){
  for(const e of [...enemies]){scene.remove(e.mesh);enemies.splice(enemies.indexOf(e),1)}
  for(const t of traps){scene.remove(t.mesh)}traps.length=0;
  player.position.set(18,0,0);hp=100;
- captive=storyActor(prologue.sibling.appearance==='female'?0x9b8068:0x6b8290,.9);captive.position.set(-20,0,0);captive.visible=false;loadSiblingSprite();
+ siblingFreed=false;loadSiblingSprite();
  cage=new THREE.Group();const iron=mat(0x697269),barGeo=new THREE.CylinderGeometry(.07,.07,3.3,6);for(let i=0;i<6;i++){const bar=new THREE.Mesh(barGeo,iron);bar.position.set(-1.5+i*.6,1.65,0);cage.add(bar)}for(const z of [-1.6,1.6]){const beam=new THREE.Mesh(new THREE.BoxGeometry(3.4,.12,.12),iron);beam.position.set(0,.15,z);cage.add(beam);const top=beam.clone();top.position.y=3.15;cage.add(top)}cage.position.set(-20,0,0);scene.add(cage);
  for(const p of [[-23,-3],[-17,-3],[-23,3],[-17,3]])creature('goblin',false,new THREE.Vector3(p[0],0,p[1]));
  document.querySelector('#campaignIntro').textContent=prologue.player.name+', você entrou nas Catacumbas para resgatar '+(prologue.sibling.role==='sister'?'sua irmã':'seu irmão')+'. '+(prologue.sibling.role==='sister'?'Ela':'Ele')+' está preso por goblins. Vocês precisam sair juntos.';
@@ -289,7 +288,7 @@ function prepareCanonicalDungeon(){
 function freeSiblingAndSummonBoss(){
  if(prologue.phase!=='dungeon_infiltration')return;
  prologue=transitionCanonicalPrologue(prologue,'free_sibling');savePrologue();
- if(cage){scene.remove(cage);cage=null}if(captive){scene.remove(captive);captive=null}siblingFreed=true;if(siblingActor)siblingActor.root.visible=true;
+ if(cage){scene.remove(cage);cage=null}siblingFreed=true;if(siblingActor)siblingActor.root.visible=true;
  say(prologue.sibling.role==='sister'?'Você libertou sua irmã!':'Você libertou seu irmão!');
  setTimeout(()=>{if(prologue.phase!=='sibling_freed')return;prologue=transitionCanonicalPrologue(prologue,'face_hobgoblin');savePrologue();creature('hobgoblin',false,new THREE.Vector3(-32,0,0));say('HOBGOBLIN · Muito acima da força dos dois irmãos!')},1300);
 }
@@ -298,8 +297,8 @@ function finishCanonicalRescue(){
  prologue=transitionCanonicalPrologue(prologue,'player_defeated');
  prologue=transitionCanonicalPrologue(prologue,'rescuers_arrive');savePrologue();
  for(const e of [...enemies]){scene.remove(e.mesh);enemies.splice(enemies.indexOf(e),1)}
- const roster=[['saelen',0x718b62,-4,0],['ilyria',0x8b5148,0,-4],['celene',0xc6bea4,4,0],['camile',0x8b70ad,0,4]];
- for(const [id,color,x,z] of roster){const actor=storyActor(color,id==='ilyria'?1.08:1);actor.position.set(player.position.x+x,0,player.position.z+z);rescueActors.push(actor)}
+ const roster=[['Saelen',0x9bc77d,-4,0],['Ilyria',0xd17b62,0,-4],['Celene',0xf0dfb8,4,0],['Camile',0xb99ae6,0,4]];
+ for(const [name,color,x,z] of roster){const sigil=new THREE.Mesh(new THREE.CylinderGeometry(.12,.8,5,12,1,true),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.42,depthWrite:false}));sigil.position.set(player.position.x+x,2.5,player.position.z+z);scene.add(sigil);rescueSigils.push(sigil)}
  showCampaignCard('RESGATE · OS QUATRO PROTETORES','O Hobgoblin caiu', 'Quando o Hobgoblin ergueu a arma para o golpe final, Saelen, Ilyria, Celene e Camile chegaram juntos. Os quatro derrotaram o Hobgoblin e todo o bando que o servia. Os irmãos foram retirados vivos das Catacumbas.', 'IR PARA A TENDA MÉDICA',()=>{
   prologue=transitionCanonicalPrologue(prologue,'rescue_complete');savePrologue();
   showCampaignCard('BASTIÃO DE AETHER · ENFERMARIA','Sob os cuidados do Bastião','Os dois irmãos foram levados à tenda médica do Bastião de Aether. Outros cidadãos e aventureiros feridos também recebem cuidados ali. A escuridão da masmorra ficou para trás; a jornada continua quando vocês acordarem.', 'ACORDAR NO BASTIÃO',()=>{
