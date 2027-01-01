@@ -49,6 +49,22 @@ Geração procedural por rooms & corridors, com set-pieces fixos, duração-alvo
 
 O Aventureiro desce em busca do irmão ou irmã, conforme o gênero escolhido na criação. O texto-base evita pronomes fixos. Após o resgate e o confronto, Saelen, Ilyria, Celene e Camile levam o Aventureiro ao Bastião; o despertar acontece na enfermaria.
 
+
+## Fontes de arte existentes
+
+O repositório já contém oito atlas ilustrados PNG RGBA 756×1344; não vou substituí-los por arte gerada nem tratá-los como grids regulares:
+
+- `terrain/terrain_atlas_dark_forest_stone_sand_snow.png` — pisos, rochas e transições.
+- `vegetation/vegetation_atlas_trees_bushes_flora.png` — árvores, arbustos e flora.
+- `structures/structures_atlas_houses_ruins_bridges_fortifications.png` — casas, ruínas, pontes, paliçadas, portões e torres.
+- `props/props_atlas_barrels_crates_rocks_camp_gear.png` — barris, caixas, equipamento de acampamento, fogueiras e carroças.
+- `props/props_atlas_traps_targets_and_forest_debris.png` — armadilhas, alvos e detritos.
+- `water/water_atlas_rivers_lakes_waterfalls_shoreline.png` — água, margens e barcos.
+- `environment/environment_atlas_fog_weather_lighting_biomes.png` — clima, névoa e overlays.
+- `environment/scenery_atlas_camps_shrines_landscapes.png` — acampamentos, santuários, torres e caminhos.
+
+O manifesto atual declara que as oito pranchas são fontes compostas com objetos de tamanhos irregulares. Os recortes semânticos, pivôs, footprints, colisões e tilesets ainda precisam de medição e revisão manual; por isso, nenhuma prancha inteira será carregada como sprite individual.
+
 ## Estado honesto
 
 A planta JSON v2 e o gerador do esqueleto Blender estão no repositório. Isso **não** significa que a cena visual Three.js já foi reconstruída: assets finais, montagem modular renderizada, navegação/colliders no jogo, cutaway, HUD e validação no Galaxy A15 ainda precisam ser implementados e testados.
