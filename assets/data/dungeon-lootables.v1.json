@@ -5,17 +5,78 @@
   "singleUse": true,
   "lootTable": "tutorial_exploration_cache",
   "placements": [
-    { "id": "sealed_supply_chest_a", "kind": "container", "visual": "wooden_chest", "position": [-31, 0, -12], "table": "tutorial_exploration_cache" },
-    { "id": "sealed_supply_chest_b", "kind": "container", "visual": "wooden_chest", "position": [27, 0, 24], "table": "tutorial_exploration_cache" },
-    { "id": "fallen_adventurer_01", "kind": "exploration", "visual": "adventurer_remains", "position": [-7, 0, 31], "table": "tutorial_exploration_cache" },
-    { "id": "fallen_adventurer_02", "kind": "exploration", "visual": "adventurer_remains", "position": [38, 0, -39], "table": "tutorial_exploration_cache" },
-    { "id": "broken_satchel_01", "kind": "container", "visual": "torn_satchel", "position": [-43, 0, 18], "table": "tutorial_exploration_cache" }
+    {
+      "id": "sealed_supply_chest_a",
+      "kind": "container",
+      "visual": "wooden_chest",
+      "position": [
+        -31,
+        0,
+        -12
+      ],
+      "table": "tutorial_exploration_cache"
+    },
+    {
+      "id": "sealed_supply_chest_b",
+      "kind": "container",
+      "visual": "wooden_chest",
+      "position": [
+        27,
+        0,
+        24
+      ],
+      "table": "tutorial_exploration_cache"
+    },
+    {
+      "id": "fallen_adventurer_01",
+      "kind": "exploration",
+      "visual": "adventurer_remains",
+      "position": [
+        -7,
+        0,
+        31
+      ],
+      "table": "tutorial_exploration_cache"
+    },
+    {
+      "id": "fallen_adventurer_02",
+      "kind": "exploration",
+      "visual": "adventurer_remains",
+      "position": [
+        38,
+        0,
+        -39
+      ],
+      "table": "tutorial_exploration_cache"
+    },
+    {
+      "id": "broken_satchel_01",
+      "kind": "container",
+      "visual": "torn_satchel",
+      "position": [
+        -43,
+        0,
+        18
+      ],
+      "table": "tutorial_exploration_cache"
+    }
   ],
   "lootPolicy": {
-    "allowedRarities": ["common", "uncommon"],
+    "allowedRarities": [
+      "common",
+      "uncommon"
+    ],
     "bossReward": "none",
-    "items": ["explorer_supply", "old_map_scrap", "dungeon_coin"],
+    "items": [
+      "explorer_supply",
+      "old_map_scrap",
+      "dungeon_coin"
+    ],
     "respectPlayerAndRegionLevel": true,
     "persistCollectedSourceIds": true
+  },
+  "models": {
+    "wooden_chest": "assets/glb/lootables/wooden_chest.glb",
+    "adventurer_remains": "assets/glb/lootables/adventurer_remains.glb"
   }
 }
