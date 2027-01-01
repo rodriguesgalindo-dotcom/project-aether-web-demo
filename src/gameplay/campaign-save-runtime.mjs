@@ -69,9 +69,11 @@ export function commitBastionArrival(storage, {
 export function restoreBastionArrival(storage) {
   if (!storage || storage.getItem(CAMPAIGN_SAVE_KEYS.completed) !== 'true') return null;
   const prologue = parse(storage, CAMPAIGN_SAVE_KEYS.prologue);
+  const rawCheckpoint = storage.getItem(CAMPAIGN_SAVE_KEYS.checkpoint);
   let checkpoint = parse(storage, CAMPAIGN_SAVE_KEYS.checkpoint);
   // Upgrade saves created by the previous completion flag, which had no arrival checkpoint.
-  if (!checkpoint && validateCanonicalPrologue(prologue) && prologue.phase === 'complete') {
+  // A malformed checkpoint is corruption, not a legacy save eligible for migration.
+  if (rawCheckpoint === null && validateCanonicalPrologue(prologue) && prologue.phase === 'complete') {
     commitBastionArrival(storage, {
       prologue,
       playerProfile: parse(storage, 'aether.playerProfile'),
