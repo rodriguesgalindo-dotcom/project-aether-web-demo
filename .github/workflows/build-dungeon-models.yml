@@ -70,7 +70,8 @@ jobs:
             assets/models/blender/animals/dungeon_rat.blend \
             assets/glb/humanoids-player_male.glb assets/glb/humanoids-player_female.glb \
             assets/glb/monsters-goblin.glb assets/glb/monsters-hobgoblin.glb \
-            assets/glb/animals-dungeon_rat.glb
+            assets/glb/animals-dungeon_rat.glb assets/glb/lootables/wooden_chest.glb \\
+            assets/glb/lootables/adventurer_remains.glb
           if git diff --cached --quiet; then
             echo "No generated model changes."
           else
@@ -87,5 +88,7 @@ jobs:
             assets/glb/monsters-goblin.glb
             assets/glb/monsters-hobgoblin.glb
             assets/glb/animals-dungeon_rat.glb
+            assets/glb/lootables/wooden_chest.glb
+            assets/glb/lootables/adventurer_remains.glb
           if-no-files-found: error
           retention-days: 30
