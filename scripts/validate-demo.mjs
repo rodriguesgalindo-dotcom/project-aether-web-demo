@@ -16,6 +16,7 @@ fs.writeFileSync(temp, inline[1], 'utf8');
 execFileSync(process.execPath, ['--check', temp], { stdio: 'inherit' });
 
 for (const token of ['id="touchSkillFan"', 'id="skillFanToggle"', 'function renderTouchSkillFan()', "weaponSkillLoadout.select(weapon.id,id)", 'id="touchFanSlots"']) { if (!html.includes(token)) throw new Error('Leque móvel do mundo principal ausente ou desconectado: ' + token); }
+for (const token of ["profile?.classId?(weaponLoadout.getWeapon(weaponId)?.active||'basic'):'basic'", "if(!profile?.classId)", "Escolha uma classe conversando com seu instrutor no Bastião."]) { if (!arenaHtml.includes(token)) throw new Error('Bloqueio de habilidades antes da classe ausente: ' + token); }
 for (const token of ["location.replace('../?prologue=complete')", "location.href='../?prologue=complete'", "aether.campaign.prologueCompleted"]) { if (!arenaHtml.includes(token)) throw new Error('Retorno persistente do prólogo ausente: ' + token); }
 for (const token of ["if(!playerProfile.classId)return false", "SEM CLASSE · USE O ATAQUE COMUM", "A CAMPANHA JÁ FOI INICIADA"]) { if (!html.includes(token)) throw new Error('Regra de classe/progressão ausente: ' + token); }
 const arenaHtml = fs.readFileSync('arena/index.html', 'utf8');
@@ -51,7 +52,7 @@ for (const file of required) {
 if (html.includes('cityGuardAtlas') || html.includes('drawCityGuard')) {
   throw new Error('Prancha de guarda com fundo/numeração não pode ser carregada como sprite de jogo');
 }
-if (!sw.includes('aether-web-v066')) throw new Error('Cache do service worker não corresponde à build 0.59');
+if (!sw.includes('aether-web-v067')) throw new Error('Cache do service worker não corresponde à build 0.59');
 if (!sw.includes("./src/gameplay/loot-runtime.mjs") || !sw.includes("./assets/data/loot-tables.v1.json")) throw new Error('Service worker não armazena o runtime e o catálogo de loot');
 if (!html.includes('lootRuntime.resolve') || !html.includes('lootRuntime.collect') || !html.includes("localStorage.getItem('aether.loot')")) throw new Error('Loot regional não está conectado a morte, coleta e persistência do inventário');
 if (!html.includes("createCanonicalPrologue") || !html.includes("location.href='./arena/?campaign=canonical'")) throw new Error('A criação de personagem não inicia o prólogo canônico na masmorra');
