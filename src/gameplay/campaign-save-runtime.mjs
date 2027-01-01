@@ -7,7 +7,7 @@ export const CAMPAIGN_SAVE_KEYS = Object.freeze({
   arrivalSeen: 'aether.campaign.arrivalSeen'
 });
 
-const DEFAULT_POSITION = Object.freeze({ x: -95, y: 190 });
+const DEFAULT_POSITION = Object.freeze({ x: -44, y: 30 });
 
 function parse(storage, key) {
   try { return JSON.parse(storage.getItem(key) || 'null'); }
