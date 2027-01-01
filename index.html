@@ -123,6 +123,28 @@
  .creator-actions .primary{min-width:64%}
 }
 
+
+@media(orientation:landscape) and (max-height:520px){
+ .creator-window{max-height:98dvh;padding:10px 16px}
+ .creator-topline{padding-bottom:6px}
+ .creator-heading{padding:8px 0}
+ .creator-heading h2{font-size:25px;margin-bottom:3px}
+ .creator-heading .sub{font-size:9px;line-height:1.35}
+ .creator-layout{grid-template-columns:minmax(250px,.86fr) minmax(0,1.14fr);gap:12px}
+ .creator-preview{min-height:245px;padding:9px}
+ .creator-stage-backdrop{min-height:145px;max-height:160px}
+ .creator-preview canvas{min-height:145px;max-height:160px}
+ .creator-editor{gap:7px}
+ .creator-section{padding:8px}
+ .creator-section-title{margin-bottom:6px}
+ .creator-section-title>b{width:23px;height:23px}
+ .creator-genders button{min-height:34px}
+ .creator-field input,.creator-field select{min-height:34px;padding:6px 8px}
+ .creator-color-chip{width:18px;height:18px}
+ .creator-actions{margin-top:5px;padding-top:6px}
+ .creator-actions button{min-height:36px}
+}
+
 </style><script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
 </script>
