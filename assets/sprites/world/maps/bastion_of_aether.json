@@ -767,7 +767,7 @@
         "services": [
           "barracks",
           "supply_depot",
-          "cargo_stable"
+          "stable"
         ]
       },
       {
