@@ -54,7 +54,7 @@
         -105.3,
         29.25
       ],
-      "width": 86,
+      "width": 12,
       "interactable": true
     },
     "watchtowers": [
@@ -137,14 +137,14 @@
         ],
         "to": [
           -105.3,
-          17.55
+          23.25
         ]
       },
       {
         "id": "west_wall_south_of_gate",
         "from": [
           -105.3,
-          40.95
+          35.25
         ],
         "to": [
           -105.3,
@@ -798,7 +798,8 @@
       "corner_buttresses": "chamfered",
       "parapets": "low",
       "minimap_outline": "stepped_square",
-      "keep_playable_frustum_clear": true
+      "keep_playable_frustum_clear": true,
+      "gate_opening_width_m": 12
     },
     "camera": {
       "projection": "orthographic",
