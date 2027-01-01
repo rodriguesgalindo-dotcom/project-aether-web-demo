@@ -1,5 +1,5 @@
 export const WORLD_DAY_MINUTES = 1440;
-export const WORLD_CYCLE_SECONDS = 1440; // 24 minutos reais; um minuto de jogo por segundo real.
+export const WORLD_CYCLE_SECONDS = 2 * 60 * 60; // 2 horas reais por dia completo.
 export const DEFAULT_WORLD_TIME = 8 * 60;
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -49,7 +49,7 @@ export function createWorldClock(saved = {}) {
 
   function advance(realSeconds) {
     if (Number.isFinite(realSeconds) && realSeconds > 0) {
-      elapsed = (elapsed + realSeconds) % WORLD_DAY_MINUTES;
+      elapsed = (elapsed + realSeconds * (WORLD_DAY_MINUTES / WORLD_CYCLE_SECONDS)) % WORLD_DAY_MINUTES;
       sinceSave += realSeconds;
     }
     const state = getState();
