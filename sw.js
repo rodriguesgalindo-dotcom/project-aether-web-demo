@@ -1,4 +1,4 @@
-const CACHE_NAME='aether-web-v052';
+const CACHE_NAME='aether-web-v053';
 const APP_SHELL=[
   './','./index.html','./manifest.webmanifest','./assets/aether-icon.svg',
   './assets/sprites/title_screen/1798422238288.jpg',
@@ -6,6 +6,7 @@ const APP_SHELL=[
   './src/debug/frame_profiler.js','./src/effects/screen_shake.js','./src/render/damage_numbers.js',
   './src/render/depth_sorter.js','./src/render/shadows.js','./src/render/lighting.js',
   './src/gameplay/weapon-skill-console.mjs',
+  './src/gameplay/weapon-skill-loadout.mjs',
   './three-npc-preview.html','./src/three/main.js','./src/three/npc-runtime.js',
   './src/three/npcSprites.js','./src/three/NpcBillboard.js',
   './three-adventurer-preview.html','./adventurer-preview.js','./creator-adventurer-preview.js',
