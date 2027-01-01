@@ -1,0 +1,50 @@
+name: Validate Project Aether Data
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "tools/asset_pipeline/validate_aether_entities.py"
+      - "assets/schemas/**/*.json"
+      - "assets/data/entities/**/*.json"
+      - "assets/config/zone_caps*.json"
+      - ".github/workflows/validate-aether.yml"
+
+concurrency:
+  group: validate-aether-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  audit-entities:
+    name: Validate Schemas & Zone Caps
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check jsonschema
+
+      - name: Run strict Aether validation
+        run: |
+          caps_arg=()
+          if [ -f "assets/config/zone_caps.json" ]; then
+            caps_arg=(--zone-caps assets/config/zone_caps.json)
+          fi
+
+          python tools/asset_pipeline/validate_aether_entities.py \
+            --schema assets/schemas/project_aether_entities.schema.json \
+            --data-dir assets/data/entities \
+            "${caps_arg[@]}" \
+            --strict
