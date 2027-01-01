@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import Ajv2020 from 'ajv/dist/2020.js';
 import config from '../assets/data/rupture-dungeon.v1.json' with { type: 'json' };
 import entitySchema from '../assets/schemas/project_aether_entities.schema.json' with { type: 'json' };
 import examples from '../assets/data/entities/rupture-act-0-examples.v1.json' with { type: 'json' };
@@ -77,4 +78,13 @@ test('exemplos da Ruptura preservam desacoplamento visual, stats e mecânicas', 
   assert.equal(elite.stat_profile.stat_tier_reference, 'incomum');
   assert.equal(elite.effects_profile.mechanics_tier_reference, 'raro');
   assert.ok(elite.stat_profile.trade_offs.some(x => x.stat_key === 'armor_rating' && x.delta_percent < 0));
+});
+
+test('instâncias de exemplo validam contra o JSON Schema Draft 2020-12', () => {
+  const ajv = new Ajv2020({ allErrors: true, strict: false });
+  const validate = ajv.compile(entitySchema);
+  for (const entity of examples) {
+    const valid = validate(entity);
+    assert.equal(valid, true, JSON.stringify(validate.errors));
+  }
 });
