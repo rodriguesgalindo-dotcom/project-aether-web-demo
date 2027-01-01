@@ -1,15 +1,84 @@
 {
   "version": 1,
   "models": [
-    { "id": "goblin", "path": "assets/glb/monsters-goblin.glb", "rig": "MonsterRig_3D", "heightMeters": 1.28, "role": "tutorial_enemy", "rarity": "common", "animations": ["Idle"] },
-    { "id": "hobgoblin", "path": "assets/glb/monsters-hobgoblin.glb", "rig": "MonsterRig_3D", "heightMeters": 2.28, "role": "tutorial_boss", "rarity": "uncommon", "animations": ["Idle"] },
-    { "id": "dungeon_rat", "path": "assets/glb/animals-dungeon_rat.glb", "rig": "AnimalRig_3D", "heightMeters": 0.42, "role": "ambient_fauna", "rarity": "common", "animations": ["Idle"] }
+    {
+      "id": "goblin",
+      "path": "assets/glb/monsters-goblin.glb",
+      "rig": "MonsterRig_3D",
+      "heightMeters": 1.28,
+      "role": "tutorial_enemy",
+      "rarity": "common",
+      "animations": [
+        "Idle"
+      ]
+    },
+    {
+      "id": "hobgoblin",
+      "path": "assets/glb/monsters-hobgoblin.glb",
+      "rig": "MonsterRig_3D",
+      "heightMeters": 2.28,
+      "role": "tutorial_boss",
+      "rarity": "uncommon",
+      "animations": [
+        "Idle"
+      ]
+    },
+    {
+      "id": "dungeon_rat",
+      "path": "assets/glb/animals-dungeon_rat.glb",
+      "rig": "AnimalRig_3D",
+      "heightMeters": 0.42,
+      "role": "ambient_fauna",
+      "rarity": "common",
+      "animations": [
+        "Idle"
+      ]
+    },
+    {
+      "id": "dungeon_bat",
+      "path": "assets/glb/animals/dungeon_bat.glb",
+      "rig": "static-winged",
+      "heightMeters": 0.36,
+      "role": "ambient_fauna",
+      "rarity": "common",
+      "animations": [
+        "flap-runtime"
+      ]
+    },
+    {
+      "id": "dungeon_spider",
+      "path": "assets/glb/animals/dungeon_spider.glb",
+      "rig": "static-arachnid",
+      "heightMeters": 0.48,
+      "role": "ambient_fauna",
+      "rarity": "common",
+      "animations": [
+        "scuttle-runtime"
+      ]
+    }
   ],
   "spawnRules": {
     "tutorial_dungeon": {
       "goblin_captive_guards": 4,
-      "ambient_fauna": { "dungeon_rat": { "min": 2, "max": 4 }, "behavior": "scurry_hide_avoid_player" },
-      "hobgoblin": { "spawnAfterSiblingFreed": true, "mustWin": false }
+      "ambient_fauna": {
+        "dungeon_rat": {
+          "min": 2,
+          "max": 3
+        },
+        "dungeon_bat": {
+          "min": 2,
+          "max": 4
+        },
+        "dungeon_spider": {
+          "min": 1,
+          "max": 2
+        },
+        "behavior": "rats_scurry_bats_flutter_spiders_scuttle_avoid_player"
+      },
+      "hobgoblin": {
+        "spawnAfterSiblingFreed": true,
+        "mustWin": false
+      }
     }
   }
 }
