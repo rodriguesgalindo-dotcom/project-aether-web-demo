@@ -76,7 +76,6 @@ def actions(armature, names, bone_names):
                 pose.keyframe_insert(data_path="rotation_euler", frame=20, group=bone_name)
                 pose.rotation_euler = (0,0,0)
                 pose.keyframe_insert(data_path="rotation_euler", frame=40, group=bone_name)
-        action.frame_range = (1, 40 if action_name == "Idle" else 24)
         armature.animation_data.action = None
         track = armature.animation_data.nla_tracks.new()
         track.name = action_name
