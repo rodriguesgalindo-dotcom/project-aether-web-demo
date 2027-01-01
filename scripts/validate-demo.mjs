@@ -35,7 +35,7 @@ for (const file of required) {
 if (html.includes('cityGuardAtlas') || html.includes('drawCityGuard')) {
   throw new Error('Prancha de guarda com fundo/numeração não pode ser carregada como sprite de jogo');
 }
-if (!sw.includes('aether-web-v059')) throw new Error('Cache do service worker não corresponde à build 0.59');
+if (!sw.includes('aether-web-v060')) throw new Error('Cache do service worker não corresponde à build 0.59');
 if (!sw.includes("./src/gameplay/loot-runtime.mjs") || !sw.includes("./assets/data/loot-tables.v1.json")) throw new Error('Service worker não armazena o runtime e o catálogo de loot');
 if (!html.includes('lootRuntime.resolve') || !html.includes('lootRuntime.collect') || !html.includes("localStorage.getItem('aether.loot')")) throw new Error('Loot regional não está conectado a morte, coleta e persistência do inventário');
 if (!html.includes("createCanonicalPrologue") || !html.includes("location.href='./arena/?campaign=canonical'")) throw new Error('A criação de personagem não inicia o prólogo canônico na masmorra');
@@ -46,6 +46,7 @@ execFileSync(process.execPath, ['--check', prologueCheck], { stdio: 'inherit' })
 execFileSync(process.execPath, ['--test', 'tests/canonical-prologue.test.mjs'], { stdio: 'inherit' });
 const arena = fs.readFileSync('arena/index.html', 'utf8');
 if (!arena.includes("createCanonicalPrologue") || !arena.includes("freeSiblingAndSummonBoss") || !arena.includes("finishCanonicalRescue") || !arena.includes("aether.campaign.prologueCompleted")) throw new Error('O prólogo jogável não contém libertação do irmão, derrota canônica, resgate e transição para o Bastião');
+if (!html.includes('arrival-dialog') || !html.includes('portrait/injured.png')) throw new Error('A chegada à tenda médica não apresenta o despertar dos irmãos feridos');
 
 if (!sw.includes('three-adventurer-preview.html') || !sw.includes("cache:isModule?'no-cache':'default'")) throw new Error('Service worker não preserva a navegação específica da prévia Three.js');
 
