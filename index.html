@@ -1010,4 +1010,14 @@ else{count.textContent='A virada em '+String(h).padStart(2,'0')+':'+String(m).pa
 .touch .dodge-control{right:82px;bottom:102px;border-color:#78aeb1;color:#a7e1df}
 .touch .skill-control{right:15px;bottom:102px;border-color:#9d8ac8;color:#d3c3ff}
 @media(max-width:520px){.touch .combat-extra{width:54px;height:45px;bottom:98px}.touch .dodge-control{right:76px}.touch .skill-control{right:12px}}
+/* O aviso da virada permanece dentro do jogo sem apagar a cena comemorativa. */
+.newyear-panel{background:#05090738;backdrop-filter:none;align-items:flex-start;justify-content:flex-end;padding:12px;pointer-events:none}
+.newyear-sheet{pointer-events:auto;width:min(390px,94vw);max-height:min(78dvh,560px);margin-top:48px;padding:14px;background:linear-gradient(145deg,#33291feF,#111a15f2);box-shadow:0 8px 32px #0009}
+.newyear-sheet h2{font-size:clamp(21px,4vw,29px);margin:6px 0}
+.newyear-message{font-size:11px}
+.newyear-roster{gap:6px;margin:9px 0}
+.newyear-voice{padding:7px}
+.newyear-voice b{font-size:14px}
+.newyear-voice span{font-size:9px}
+.newyear-close{padding:9px}
 </style>
