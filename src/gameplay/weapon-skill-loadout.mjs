@@ -13,7 +13,7 @@ export function createWeaponSkillLoadout(definitions, saved = {}) {
       active: 'basic',
       training: Object.fromEntries(skills.map(skill => [skill.id, Math.max(0, Number(prior.training?.[skill.id]) || 0)]))
     };
-    state[weaponId].active = prior.active === 'basic' || state[weaponId].equipped.includes(prior.active) ? (prior.active || 'basic') : (state[weaponId].equipped[0] || 'basic');
+    state[weaponId].active = prior.active === 'basic' || state[weaponId].unlocked.includes(prior.active) ? (prior.active || 'basic') : (state[weaponId].equipped[0] || 'basic');
   }
   function unlockByWeaponRank(weaponId, rank) {
     const skills = definitions[weaponId]?.advanced || [];
@@ -53,7 +53,7 @@ export function createWeaponSkillLoadout(definitions, saved = {}) {
   function select(weaponId, skillId = 'basic') {
     const row = state[weaponId];
     if (!row) return { ok: false, reason: 'unknown-weapon' };
-    if (skillId !== 'basic' && !row.equipped.includes(skillId)) return { ok: false, reason: 'not-equipped' };
+    if (skillId !== 'basic' && !row.unlocked.includes(skillId)) return { ok: false, reason: 'locked' };
     row.active = skillId;
     return { ok: true, active: row.active };
   }
