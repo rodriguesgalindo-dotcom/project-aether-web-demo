@@ -44,3 +44,15 @@ Fontes de loot compartilham a mesma enumeração de raridade, com pesos próprio
 ## Validação
 
 `tests/rupture-dungeon-config.test.mjs` verifica parâmetros de grade, ordem de construção, hierarquia, bloqueios, pesos, desacoplamento visual/atributos e regras de respiro. Esses testes validam o contrato de dados, não comprovam ainda geração procedural, navmesh, combate ou desempenho no Galaxy A15.
+
+
+## Contrato compartilhado de entidades
+
+O schema canônico Draft 2020-12 está em `assets/schemas/project_aether_entities.schema.json`. Ele é compartilhado por armas, armaduras, acessórios, monstros e criaturas e fixa o enum oficial em português: `comum`, `incomum`, `raro`, `excepcional`, `ultra_raro`, `lendario`, `epico`.
+
+Cada entidade mantém três eixos distintos:
+- `presentation.visual_rarity`: identidade visual, shader, aura/trim e som de drop.
+- `stat_profile.stat_tier_reference`: atributos numéricos e trade-offs.
+- `effects_profile.mechanics_tier_reference`: afixos, comportamentos, gatilhos e efeitos.
+
+Os exemplos versionados em `assets/data/entities/rupture-act-0-examples.v1.json` demonstram uma adaga Incomum e um goblin com visual Raro, perfil numérico Incomum e mecânica Rara. O teste CI compila o schema com Ajv Draft 2020-12, valida os exemplos e audita a faixa de zona e a exigência de trade-off quando a raridade visual supera o tier numérico. Isso é validação de contrato em CI, não uma alegação de que todos os spawns runtime já consultam o schema.
