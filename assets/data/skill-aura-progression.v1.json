@@ -1,22 +1,222 @@
 {
   "version": 1,
   "skills": [
-    {"id":"basic_attack","name":"Ataque básico","family":"combat","trainingWeight":1,"tags":["weapon","combat"]},
-    {"id":"dodge","name":"Esquiva","family":"mobility","trainingWeight":1,"tags":["mobility","survival"]},
-    {"id":"focused_strike","name":"Golpe concentrado","family":"combat","trainingWeight":1,"tags":["weapon","precision"]},
-    {"id":"fire_bolt","name":"Projétil ígneo","family":"arcane","trainingWeight":1,"tags":["fire","arcane"]},
-    {"id":"healing_light","name":"Luz restauradora","family":"support","trainingWeight":1,"tags":["healing","light"]},
-    {"id":"ranger_mark","name":"Marca do patrulheiro","family":"ranged","trainingWeight":1,"tags":["ranged","precision"]}
+    {
+      "id": "basic_attack",
+      "name": "Ataque básico",
+      "family": "combat",
+      "trainingWeight": 1,
+      "tags": [
+        "weapon",
+        "combat"
+      ]
+    },
+    {
+      "id": "dodge",
+      "name": "Esquiva",
+      "family": "mobility",
+      "trainingWeight": 1,
+      "tags": [
+        "mobility",
+        "survival"
+      ]
+    },
+    {
+      "id": "focused_strike",
+      "name": "Golpe concentrado",
+      "family": "combat",
+      "trainingWeight": 1,
+      "tags": [
+        "weapon",
+        "precision"
+      ]
+    },
+    {
+      "id": "fire_bolt",
+      "name": "Projétil ígneo",
+      "family": "arcane",
+      "trainingWeight": 1,
+      "tags": [
+        "fire",
+        "arcane"
+      ]
+    },
+    {
+      "id": "healing_light",
+      "name": "Luz restauradora",
+      "family": "support",
+      "trainingWeight": 1,
+      "tags": [
+        "healing",
+        "light"
+      ]
+    },
+    {
+      "id": "ranger_mark",
+      "name": "Marca do patrulheiro",
+      "family": "ranged",
+      "trainingWeight": 1,
+      "tags": [
+        "ranged",
+        "precision"
+      ]
+    }
   ],
   "talents": [
-    {"id":"combat_foundation","name":"Fundamentos de combate","cost":1,"requires":[],"tags":["combat","weapon"]},
-    {"id":"measured_footwork","name":"Passos calculados","cost":1,"requires":[],"requiresSkill":"dodge","requiredSkillRank":1,"tags":["mobility","survival"]},
-    {"id":"flame_control","name":"Controle das chamas","cost":1,"requires":["combat_foundation"],"requiresSkill":"fire_bolt","requiredSkillRank":1,"tags":["fire","arcane"]}
+    {
+      "id": "combat_foundation",
+      "name": "Fundamentos de combate",
+      "cost": 1,
+      "requires": [],
+      "tags": [
+        "combat",
+        "weapon"
+      ]
+    },
+    {
+      "id": "measured_footwork",
+      "name": "Passos calculados",
+      "cost": 1,
+      "requires": [],
+      "requiresSkill": "dodge",
+      "requiredSkillRank": 1,
+      "tags": [
+        "mobility",
+        "survival"
+      ]
+    },
+    {
+      "id": "flame_control",
+      "name": "Controle das chamas",
+      "cost": 1,
+      "requires": [
+        "combat_foundation"
+      ],
+      "requiresSkill": "fire_bolt",
+      "requiredSkillRank": 1,
+      "tags": [
+        "fire",
+        "arcane"
+      ]
+    }
   ],
   "auras": [
-    {"id":"aura_vitality","name":"Vigor","requiresSkills":["healing_light"],"resonatesWith":["survival"],"effects":{"maxHealth":0.03},"resonanceBonus":{"healingPower":0.05}},
-    {"id":"aura_precision","name":"Precisão","requiresSkills":["focused_strike","ranger_mark"],"resonatesWith":["precision"],"effects":{"criticalChance":0.01},"resonanceBonus":{"criticalDamage":0.04}},
-    {"id":"aura_ember","name":"Brasa","requiresSkills":["fire_bolt"],"resonatesWith":["fire"],"effects":{"fireDamage":0.02},"resonanceBonus":{"fireDamage":0.05}},
-    {"id":"aura_wayfarer","name":"Caminhante","requiresSkills":["dodge"],"resonatesWith":["mobility"],"effects":{"moveSpeed":0.01},"resonanceBonus":{"dodgeRecovery":0.04}}
+    {
+      "id": "aura_vitality",
+      "name": "Vigor",
+      "requiresSkills": [
+        "healing_light"
+      ],
+      "resonatesWith": [
+        "survival"
+      ],
+      "effects": {
+        "maxHealth": 0.03
+      },
+      "resonanceBonus": {
+        "healingPower": 0.05
+      }
+    },
+    {
+      "id": "aura_precision",
+      "name": "Precisão",
+      "requiresSkills": [
+        "focused_strike",
+        "ranger_mark"
+      ],
+      "resonatesWith": [
+        "precision"
+      ],
+      "effects": {
+        "criticalChance": 0.01
+      },
+      "resonanceBonus": {
+        "criticalDamage": 0.04
+      }
+    },
+    {
+      "id": "aura_ember",
+      "name": "Brasa",
+      "requiresSkills": [
+        "fire_bolt"
+      ],
+      "resonatesWith": [
+        "fire"
+      ],
+      "effects": {
+        "fireDamage": 0.02
+      },
+      "resonanceBonus": {
+        "fireDamage": 0.05
+      }
+    },
+    {
+      "id": "aura_wayfarer",
+      "name": "Caminhante",
+      "requiresSkills": [
+        "dodge"
+      ],
+      "resonatesWith": [
+        "mobility"
+      ],
+      "effects": {
+        "moveSpeed": 0.01
+      },
+      "resonanceBonus": {
+        "dodgeRecovery": 0.04
+      }
+    },
+    {
+      "id": "igneous",
+      "name": "Ígnea",
+      "requiresSkills": [
+        "fire_bolt"
+      ],
+      "resonatesWith": [
+        "fire",
+        "arcane"
+      ],
+      "effects": {
+        "fireDamage": 0.02
+      },
+      "resonanceBonus": {
+        "fireDamage": 0.05
+      }
+    },
+    {
+      "id": "glacial",
+      "name": "Glacial",
+      "requiresSkills": [
+        "dodge"
+      ],
+      "resonatesWith": [
+        "mobility",
+        "survival"
+      ],
+      "effects": {
+        "slowPower": 0.02
+      },
+      "resonanceBonus": {
+        "slowPower": 0.05
+      }
+    },
+    {
+      "id": "electric",
+      "name": "Elétrica",
+      "requiresSkills": [
+        "ranger_mark",
+        "focused_strike"
+      ],
+      "resonatesWith": [
+        "precision",
+        "combat"
+      ],
+      "effects": {
+        "chainDamage": 0.02
+      },
+      "resonanceBonus": {
+        "chainDamage": 0.05
+      }
+    }
   ]
 }
