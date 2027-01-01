@@ -145,6 +145,12 @@
  .creator-actions button{min-height:36px}
 }
 
+
+.creator-genders button{display:flex;align-items:center;justify-content:center;gap:10px}
+.creator-genders button img{width:34px;height:34px;object-fit:contain;border:1px solid #a68b5a66;border-radius:50%;background:radial-gradient(circle,#5b624c,#18231c);image-rendering:auto}
+.creator-genders button.selected img{border-color:#e1c583;box-shadow:0 0 12px #d2b57844}
+@media(orientation:landscape) and (max-height:520px){.creator-genders button img{width:26px;height:26px}}
+
 </style><script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
 </script>
@@ -181,7 +187,7 @@
    </aside>
    <div class="creator-editor">
     <section class="creator-section"><div class="creator-section-title"><b>01</b><div><h3>IDENTIDADE</h3><small>Quem você será neste mundo?</small></div></div>
-     <div class="creator-genders" role="group" aria-label="Aparência do aventureiro"><button type="button" data-gender="male" class="selected"><span>♂</span>MASCULINA</button><button type="button" data-gender="female"><span>♀</span>FEMININA</button></div>
+     <div class="creator-genders" role="group" aria-label="Aparência do aventureiro"><button type="button" data-gender="male" class="selected"><img src="./assets/sprites/characters/adventurer/male/portrait/neutral.png" alt="">MASCULINA</button><button type="button" data-gender="female"><img src="./assets/sprites/characters/adventurer/female/portrait/neutral.png" alt="">FEMININA</button></div>
      <div class="creator-field full"><label for="creatorName">NOME DO AVENTUREIRO</label><input id="creatorName" maxlength="24" value="Aventureiro" placeholder="Como será lembrado?"></div>
     </section>
     <section class="creator-section"><div class="creator-section-title"><b>02</b><div><h3>APARÊNCIA</h3><small>Defina os traços e as cores da sua presença.</small></div></div>
