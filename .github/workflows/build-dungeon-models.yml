@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: aether-dungeon-models-v3
+  group: aether-dungeon-models-v4
   cancel-in-progress: false
 
 jobs:
@@ -24,6 +24,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            assets/models/blender
+            assets/specs/rigs.json
+            tools/blender
+            assets/glb
+          sparse-checkout-cone-mode: true
       - name: Install Blender
         run: |
           sudo apt-get update
