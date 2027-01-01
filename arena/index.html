@@ -193,7 +193,7 @@ let prologue=readCampaignSave('aether.campaign.prologue');
 const weaponId=profile?.weaponId&&['stick','sword','bow','staff'].includes(profile.weaponId)?profile.weaponId:'stick';
 const weaponConsole=getWeaponSkillConsole(weaponId);
 let weaponLoadout=createWeaponSkillLoadout(WEAPON_SKILL_CONSOLES,readCampaignSave('aether.weaponSkillLoadout')||{});
-let activeFanSkill='basic';
+let activeFanSkill=weaponLoadout.getWeapon(weaponId)?.active||'basic';
 function saveArenaWeaponLoadout(){try{localStorage.setItem('aether.weaponSkillLoadout',JSON.stringify(weaponLoadout.snapshot()))}catch(error){console.warn('[Aether] Não foi possível salvar o leque.',error)}}
 function fanSkillState(){return weaponLoadout.getWeapon(weaponId)}
 function renderSkillFan(){
