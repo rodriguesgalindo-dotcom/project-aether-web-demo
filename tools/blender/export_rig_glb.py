@@ -139,7 +139,7 @@ def main():
         export_nla_strips=True,
         export_force_sampling=True,
         export_apply=False,
-        export_selected=True,
+        use_selection=True,
         export_materials="EXPORT",
         export_texcoords=True,
         export_normals=True,
