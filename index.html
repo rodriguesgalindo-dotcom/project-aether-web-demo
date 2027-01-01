@@ -763,8 +763,8 @@ function drawNewYearCampfire(){
  c.restore();
 }
 function drawTown(){
- drawRoad(0,35,-175,-135,42);drawRoad(0,35,175,-135,42);drawRoad(0,35,-175,155,42);drawRoad(0,35,175,155,42);
- drawRoad(0,0,0,-210,34);drawRoad(0,0,210,0,34);drawRoad(0,0,-210,0,34);drawRoad(0,0,0,210,34);
+ drawRoad(0,45,-210,-160,48);drawRoad(0,45,210,-160,48);drawRoad(0,45,-210,195,48);drawRoad(0,45,210,190,48);
+ drawRoad(0,0,0,-250,40);drawRoad(0,0,250,0,40);drawRoad(0,0,-250,0,40);drawRoad(0,0,0,250,40);
  drawFortressWalls();
  if(window.aetherNewYearGathering||window.aetherNewYearActive)drawNewYearCampfire();
  const q=iso(0,0);c.save();c.translate(q.x,q.y);ell(0,0,112,54,'#aa956c');ell(0,0,99,47,'#776e58');ell(0,0,85,40,'#a59673');c.strokeStyle='#d7c79a';c.lineWidth=2;c.beginPath();c.ellipse(0,0,100,47,0,0,Math.PI*2);c.stroke();c.fillStyle='#d9c69b';c.font='bold 10px Georgia';c.textAlign='center';c.fillText('BASTIÃO DE AETHER',0,-5);c.fillStyle='#6a5337';c.fillRect(-4,-34,8,28);for(let i=0;i<5;i++){ell(Math.sin(i*2.2)*15,-48-i*6,20-i*2,13-i,'#38533a');ell(Math.sin(i*2.2)*15-5,-51-i*6,10,7,'#64734a')}c.restore();
@@ -938,22 +938,22 @@ function draw(now=performance.now()){
  ctx.save();ctx.translate(W*.5-camera.x+screenShake.offsetX,H*.53-camera.y+screenShake.offsetY);ctx.scale(WORLD_RENDER_SCALE,WORLD_RENDER_SCALE);ground();drawTown();
  // Fila global: árvores/rochas, construções, NPCs, inimigos, fauna e jogador.
  // Trilhas internas do acampamento: conectam a fogueira de Saelen aos serviços sem cruzar os edifícios.
- drawRoad(-72,-34,-126,-88,22); // forja
- drawRoad(-72,-34,42,-116,22); // comando e alojamento
- drawRoad(-72,-34,-132,112,22); // armas e enfermaria
- drawRoad(-72,-34,145,104,22); // estábulo
- drawRoad(-72,-34,42,36,18); // mercado e baú de suprimentos
+ drawRoad(-112,-58,-155,-110,26); // forja
+ drawRoad(-112,-58,45,-150,26); // comando e alojamento
+ drawRoad(-112,-58,-155,175,26); // armas e enfermaria
+ drawRoad(-112,-58,205,165,26); // estábulo
+ drawRoad(-112,-58,140,95,22); // mercado e baú de suprimentos
  const buckets=[];
  const add=(item,render)=>buckets.push([{...item,render}]);
  for(const p of props){if(p.dead||p.type==='building')continue;add({kind:p.type==='tree'?'tree':'rock',x:p.x,y:p.y,footY:iso(p.x,p.y).y+(p.type==='tree'?7:7),renderOrder:p.type==='tree'?1:0},()=>{const q=iso(p.x,p.y);drawContactShadow(ctx,q.x,q.y+7,{radiusX:p.type==='tree'?29:23,radiusY:p.type==='tree'?9:10,heightZ:p.type==='tree'?42:0});if(p.type==='tree')tree(p.x,p.y);else{ell(q.x,q.y+7,23,10,'#090f0c');poly([{x:q.x-19,y:q.y+4},{x:q.x-12,y:q.y-17},{x:q.x+5,y:q.y-23},{x:q.x+22,y:q.y-5},{x:q.x+13,y:q.y+9}],'#68695b','#aaa080')}})}
  const buildings=[[-210,-160,120,90,76,'#6e4936','FORJA','#d68c52'],[210,-160,120,90,76,'#38515a','ESTALAGEM','#8bbac0'],[-210,195,124,94,80,'#554b3b','ARMAS E EQUIP.','#c5a66a'],[0,-220,138,100,92,'#4b5945','COMANDO DO BASTIÃO','#c6b47f']];
  for(const b of buildings){const [x,y,w,depth]=b;add({kind:'building',x,y,footY:iso(x,y).y+depth*.55+12,renderOrder:-2},()=>drawBuilding(...b))}
- add({kind:'building',x:-125,y:-250,footY:iso(-95,-190).y+20,renderOrder:-2},()=>drawMercenaryTent(-125,-250));
- add({kind:'building',x:-125,y:250,footY:iso(-95,190).y+20,renderOrder:-2},()=>drawServiceTent(-125,250,'ENFERMARIA','#827b69','#d7c7a1'));
- add({kind:'building',x:190,y:145,footY:iso(190,145).y+20,renderOrder:-2},()=>drawServiceTent(235,190,'ESTÁBULO','#6b6548','#c7b37b'));
- add({kind:'building',x:125,y:-250,footY:iso(95,-190).y+20,renderOrder:-2},()=>drawServiceTent(125,-250,'ALOJAMENTO','#74604a','#d2b27b'));
- add({kind:'building',x:140,y:95,footY:iso(110,72).y+12,renderOrder:-1},()=>drawMarketStall(140,95));
- add({kind:'building',x:-140,y:95,footY:iso(-110,72).y+12,renderOrder:-1},()=>drawSupplyChest(-140,95));
+ add({kind:'building',x:-125,y:-250,footY:iso(-125,-250).y+20,renderOrder:-2},()=>drawMercenaryTent(-125,-250));
+ add({kind:'building',x:-125,y:250,footY:iso(-125,250).y+20,renderOrder:-2},()=>drawServiceTent(-125,250,'ENFERMARIA','#827b69','#d7c7a1'));
+ add({kind:'building',x:235,y:190,footY:iso(235,190).y+20,renderOrder:-2},()=>drawServiceTent(235,190,'ESTÁBULO','#6b6548','#c7b37b'));
+ add({kind:'building',x:125,y:-250,footY:iso(125,-250).y+20,renderOrder:-2},()=>drawServiceTent(125,-250,'ALOJAMENTO','#74604a','#d2b27b'));
+ add({kind:'building',x:140,y:95,footY:iso(140,95).y+12,renderOrder:-1},()=>drawMarketStall(140,95));
+ add({kind:'building',x:-140,y:95,footY:iso(-140,95).y+12,renderOrder:-1},()=>drawSupplyChest(-140,95));
  for(const n of townNpcs)add({kind:'npc',x:n.x,y:n.y,footY:iso(n.x,n.y).y,renderOrder:2},()=>{const q=iso(n.x,n.y);drawContactShadow(ctx,q.x,q.y+3,{radiusX:20,radiusY:7});drawTownNPC(n)});
  for(const [x,y] of [[-105,-10],[105,-10],[-105,95],[105,95]])add({kind:'torch',x,y,footY:iso(x,y).y+5,renderOrder:-1},()=>{const p=iso(x,y);drawContactShadow(ctx,p.x,p.y+5,{radiusX:8,radiusY:3});ctx.fillStyle='#514331';ctx.fillRect(p.x-2,p.y-23,4,25);ctx.fillStyle='#d8bd7e';ctx.fillRect(p.x-5,p.y-29,10,7);ctx.fillStyle='#f4d99b';ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(p.x,p.y-26,13,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1});
  for(const e of enemies){if(!e.dead&&Math.hypot(e.x,e.y)>=565)add({kind:'enemy',x:e.x,y:e.y,footY:iso(e.x,e.y).y,renderOrder:3},()=>{const q=iso(e.x,e.y);drawContactShadow(ctx,q.x,q.y+6,{radiusX:e.monster==='orc'?30:23,radiusY:8,heightZ:e.z||0});drawEnemy(e)})}
