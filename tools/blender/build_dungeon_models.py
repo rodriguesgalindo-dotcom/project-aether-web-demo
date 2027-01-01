@@ -80,6 +80,8 @@ def actions(armature, names, bone_names):
                     if bone_name in ("Thigh_R","thigh.R"): pose.rotation_euler.x = -swing
                     if bone_name in ("UpperArm_L","upperArm.L"): pose.rotation_euler.x = -swing*.7
                     if bone_name in ("UpperArm_R","upperArm.R"): pose.rotation_euler.x = swing*.7
+                    if bone_name in ("UpperLeg_Front_L","UpperLeg_Back_R"): pose.rotation_euler.x = swing*.65
+                    if bone_name in ("UpperLeg_Front_R","UpperLeg_Back_L"): pose.rotation_euler.x = -swing*.65
                 elif action_name == "Attack":
                     if bone_name in ("UpperArm_R","upperArm.R"): pose.rotation_euler.x = -1.0 if frame == 8 else (0.45 if frame == 16 else 0)
                     if bone_name in ("Forearm_R","forearm.R"): pose.rotation_euler.x = -0.65 if frame == 8 else 0
@@ -192,7 +194,7 @@ def rat(path):
             y= .20 if front=="Front" else -.28
             ellipsoid("Leg_"+front+"_"+side,(x,y,z),(.055,.10,.10),rig,bone,fur)
             ellipsoid("Paw_"+front+"_"+side,(x,y+.06,z-.14),(.07,.12,.05),rig,paw,belly)
-    actions(rig,["Idle"],["Root","Pelvis","Spine","Neck","Head","Tail_01"])
+    actions(rig,["Idle","Walk"],["Root","Pelvis","Spine","Neck","Head","Tail_01","UpperLeg_Front_L","UpperLeg_Front_R","UpperLeg_Back_L","UpperLeg_Back_R"])
     bpy.context.scene.frame_set(1)
     os.makedirs(os.path.dirname(path),exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=path)
