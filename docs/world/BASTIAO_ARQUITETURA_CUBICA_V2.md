@@ -65,6 +65,15 @@ O repositório já contém oito atlas ilustrados PNG RGBA 756×1344; não vou su
 
 O manifesto atual declara que as oito pranchas são fontes compostas com objetos de tamanhos irregulares. Os recortes semânticos, pivôs, footprints, colisões e tilesets ainda precisam de medição e revisão manual; por isso, nenhuma prancha inteira será carregada como sprite individual.
 
+
+## Auditoria dos oito atlas de mundo
+
+O inventário em `assets/sprites/world/atlas_manifest.json` contém oito fontes PNG RGBA originais (756×1344). Foi adicionado `tools/asset_pipeline/analyze_world_atlas_regions.py`, executado pelo workflow de validação, para gerar o artefato `world-atlas-region-review`.
+
+A análise mede ilhas conectadas de alpha (8-conectividade), cria pranchas anotadas com caixas e IDs e registra os limites candidatos em pixels. **Esses componentes não são automaticamente sprites:** sombras pintadas, elementos encostados, títulos e texturas ambientais podem se conectar. Nenhum recorte é aprovado nem copiado para o runtime por esse processo. A extração continua bloqueada até a revisão visual de cada objeto e a aprovação explícita de bbox, pivô, footprint e categoria.
+
+O gerador Blender também foi refinado: serviços da praça ficam na coleção de âncoras, sockets N/S/E/W têm offsets distintos na grade de 2 m e os sockets de porta/telhado registram seus metadados. O portão sudoeste agora tem vão de 12 m, coincidente com a abertura dos dois segmentos da paliçada.
+
 ## Estado honesto
 
 A planta JSON v2 e o gerador do esqueleto Blender estão no repositório. Isso **não** significa que a cena visual Three.js já foi reconstruída: assets finais, montagem modular renderizada, navegação/colliders no jogo, cutaway, HUD e validação no Galaxy A15 ainda precisam ser implementados e testados.
