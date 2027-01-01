@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 
 const html = fs.readFileSync('index.html', 'utf8');
 const sw = fs.readFileSync('sw.js', 'utf8');
+for (const token of ['assets/illustrations/aether-new-year-2027.jpg','newyear-art','Feliz Ano Novo, aventureiros!','aether.newyear.2027.seen','@keyframes newyear-art-breathe']) { if (!html.includes(token)) throw new Error('Comunicado de Ano Novo ausente ou sem animação: '+token); }
 const arenaHtml = fs.readFileSync('arena/index.html', 'utf8');
 if (!html.includes('"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"') || !html.includes('<script type="importmap">')) throw new Error('Mapa de importação do Three.js ausente na página principal');
 const arenaHtmlForImports = fs.readFileSync('arena/index.html', 'utf8');
@@ -53,7 +54,7 @@ for (const file of required) {
 if (html.includes('cityGuardAtlas') || html.includes('drawCityGuard')) {
   throw new Error('Prancha de guarda com fundo/numeração não pode ser carregada como sprite de jogo');
 }
-if (!sw.includes('aether-web-v069')) throw new Error('Cache do service worker não corresponde à build 0.59');
+if (!sw.includes('aether-web-v070')) throw new Error('Cache do service worker não corresponde à build 0.59');
 if (!sw.includes("./src/gameplay/loot-runtime.mjs") || !sw.includes("./assets/data/loot-tables.v1.json")) throw new Error('Service worker não armazena o runtime e o catálogo de loot');
 if (!html.includes('lootRuntime.resolve') || !html.includes('lootRuntime.collect') || !html.includes("localStorage.getItem('aether.loot')")) throw new Error('Loot regional não está conectado a morte, coleta e persistência do inventário');
 if (!html.includes("createCanonicalPrologue") || !html.includes("location.href='./arena/?campaign=canonical'")) throw new Error('A criação de personagem não inicia o prólogo canônico na masmorra');
