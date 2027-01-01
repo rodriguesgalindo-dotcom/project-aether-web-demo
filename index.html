@@ -173,11 +173,40 @@ async function initThreeCharacterLayer(){
 const $=id=>document.getElementById(id),keys={},joy={x:0,y:0};
 const sprites={}; // Sprites finais do Adventurer aguardam extração e validação dos quadros.
 
-const AURAS=[
-{id:'igneous',name:'Ígnea',icon:'♨',desc:'Calor: amplia dano e incendeia alvos atingidos.',color:'#f18a4e'},
-{id:'glacial',name:'Glacial',icon:'❄',desc:'Frio: reduz temporariamente a velocidade dos inimigos.',color:'#8bd8e8'},
-{id:'electric',name:'Elétrica',icon:'ϟ',desc:'Energia: salta para um segundo alvo próximo após acerto.',color:'#d7c5ff'}
-];
+const AURA_PRESENTATION={
+ igneous:['Ígnea','♨','Amplifica o fogo e pode incendiar inimigos.','#f18a4e'],
+ glacial:['Glacial','❄','Enfraquece e retarda inimigos atingidos.','#8bd8e8'],
+ electric:['Elétrica','ϟ','A energia salta entre alvos próximos.','#d7c5ff'],
+ aura_vitality:['Vitalidade','✚','Aumenta a reserva máxima de vida.','#8ed9a7'],
+ aura_precision:['Precisão','⌖','Favorece acertos críticos e golpes precisos.','#e6d18b'],
+ aura_ember:['Brasa','♨','Fortalece dano ígneo e efeitos de fogo.','#f18a4e'],
+ aura_wayfarer:['Viajante','➶','Melhora deslocamento e recuperação após esquivas.','#9bd2b0'],
+ aura_fortitude:['Fortitude','⛨','Amplia vida máxima e resistência a dano.','#9ac49d'],
+ aura_bulwark:['Baluarte','⬟','Reforça resistência física e bloqueios.','#b9b8a5'],
+ aura_renewal:['Renovação','✚','Favorece regeneração e poder de cura.','#8ed9a7'],
+ aura_mana_well:['Fonte Arcana','◉','Acelera a recuperação de energia mágica.','#8bb9ed'],
+ aura_spark:['Centelha','ϟ','Aprimora velocidade de conjuração e críticos mágicos.','#d7c5ff'],
+ aura_inferno:['Inferno','♨','Aumenta dano de fogo e duração de queimaduras.','#ff875d'],
+ aura_frost_guard:['Égide Glacial','❄','Protege contra frio e efeitos de lentidão.','#8bd8e8'],
+ aura_storm:['Tempestade','ϟ','Amplifica relâmpagos e encadeamento elemental.','#c4b4ff'],
+ aura_thorn:['Espinhos','✥','Retalia contra inimigos que ferem o aventureiro.','#b6ce86'],
+ aura_shadowstep:['Passo Sombrio','◈','Aprimora mobilidade e recuperação da esquiva.','#a99bd1'],
+ aura_swiftness:['Agilidade','➤','Melhora velocidade de movimento e ataque.','#a8d5ba'],
+ aura_hawkeye:['Olho de Falcão','◎','Aprimora ataques à distância e precisão crítica.','#d6c58e'],
+ aura_hunt:['Caçador','♧','Aumenta eficácia contra alvos marcados.','#a8c58b'],
+ aura_executioner:['Executor','⚔','Aprimora golpes contra inimigos feridos.','#d88c7b'],
+ aura_resolve:['Determinação','⬢','Resiste a interrupções e fortalece tenacidade.','#c8b78d'],
+ aura_focus:['Concentração','✧','Aumenta precisão e aprendizado de Skills.','#b5a4e8'],
+ aura_sanctuary:['Santuário','✚','Melhora cura recebida e resistência a estados.','#e1d7aa'],
+ aura_lumen:['Luminância','☼','Fortalece luz e poderes restauradores.','#f1df9b'],
+ aura_wayfinder:['Desbravador','⌖','Favorece descobertas e reduz gasto de vigor.','#9bd2b0'],
+ aura_endurance:['Resistência','⛨','Acelera recuperação de vigor e reduz seu consumo.','#86c6a4'],
+ aura_siphon:['Drenagem','◉','Recupera vida ao causar dano.','#c77e9b'],
+ aura_ward:['Proteção Elemental','⬡','Reduz dano recebido de elementos.','#8eb9c8'],
+ aura_vengeance:['Vingança','⚔','Fortalece contra-ataques após receber dano.','#d88c7b'],
+ aura_tranquility:['Serenidade','❋','Favorece recarga de habilidades e energia.','#b7c6d4']
+};
+const AURAS=skillAuraCatalog.auras.map(row=>{const p=AURA_PRESENTATION[row.id]||[row.name||row.id,'✧','Aura passiva em ressonância com Skills.','#c5b78d'];return {...row,name:p[0],icon:p[1],desc:p[2],color:p[3]}});
 const WEAPONS=[
 {id:'stick',name:'Graveto',icon:'⌁',desc:'Arma improvisada: pouco alcance e dano.',damage:12,range:66,guard:0},
 {id:'sword',name:'Espada e escudo',icon:'⚔',desc:'Equilíbrio entre alcance, dano e defesa.',damage:34,range:112,guard:.10},
