@@ -10,6 +10,20 @@ const rarityOrder = ['comum', 'incomum', 'raro', 'excepcional', 'ultra_raro', 'l
 test('Ruptura Ato 0 declara pipeline determinístico e grade de leitura isométrica', () => {
   assert.equal(config.regionId, 'tutorial_dungeon');
   assert.equal(config.zoneTier, 0);
+  assert.equal(config.instance_mode, 'tutorial_linear');
+  assert.equal(config.is_tutorial_only, true);
+  assert.equal(config.replayable, false);
+  assert.equal(config.completion.destination, 'bastion_medical_tent');
+  assert.equal(config.completion.seal_instance, true);
+  assert.equal(config.completion.item_reward, false);
+  assert.equal(config.completion.equipment_reward, false);
+  assert.equal('EXIT_PORTAL' in config.generation.room_archetypes, false);
+  assert.equal(config.generation.graph_constraints.tutorial_ends_after_npc_extraction, true);
+  assert.equal(config.pacing.rooms.ARENA_BOSS.player_victory_required, false);
+  assert.deepEqual(config.pacing.rooms.ARENA_BOSS.npc_intervention, ['saelen', 'ilyria', 'celene', 'camile']);
+  assert.equal(config.pacing.rooms.ARENA_BOSS.boss_loot_enabled, false);
+  assert.equal(config.loot_sources.forbidden_source_kinds.includes('boss'), true);
+  assert.equal(config.validation.boss_loot_must_be_disabled, true);
   assert.deepEqual(config.generation.inputs, ['seed', 'player_level', 'sibling_gender']);
   assert.deepEqual(config.generation.room_count, { min: 7, max: 10 });
   assert.deepEqual(config.generation.shortcuts, { min: 1, max: 2 });
@@ -65,7 +79,8 @@ test('schema compartilhado declara Draft 2020-12 e enum oficial em português', 
 });
 
 test('exemplos da Ruptura preservam desacoplamento visual, stats e mecânicas', () => {
-  assert.equal(examples.length, 5);
+  assert.equal(examples.length, 4);
+  assert.equal(examples.some(entity => entity.name === 'Adaga da Fenda'), false);
   for (const entity of examples) {
     assert.ok(rarityOrder.includes(entity.presentation.visual_rarity));
     assert.ok(rarityOrder.includes(entity.stat_profile.stat_tier_reference));
