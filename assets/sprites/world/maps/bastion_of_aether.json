@@ -205,8 +205,8 @@
       "name": "Baú Pessoal",
       "kind": "storage",
       "position": [
-        13.65,
-        -1.95
+        8,
+        0
       ],
       "interaction": "personal_storage",
       "visual_form": "reinforced_personal_storage_chest_near_supply_canopy",
@@ -217,80 +217,80 @@
       "name": "Loja de Armas Simples",
       "kind": "shop",
       "position": [
-        79.95,
-        -13.65
+        22,
+        5
       ],
       "interaction": "basic_weapons",
       "visual_form": "open_roofed_weapon_stall_with_canvas_awning_and_crates",
-      "layer": "layer_3"
+      "layer": "layer_1"
     },
     {
       "id": "forge",
       "name": "Forja Simples",
       "kind": "crafting",
       "position": [
-        60.45,
-        25.35
+        25,
+        -10
       ],
       "interaction": "repair_and_basic_crafting",
       "visual_form": "rough_timber_workshop_with_small_stone_forge_and_visible_warm_embers",
-      "layer": "layer_3"
+      "layer": "layer_1"
     },
     {
       "id": "stable",
       "name": "Estábulo Simples",
       "kind": "stable",
       "position": [
-        85.8,
-        46.8
+        44,
+        12
       ],
       "interaction": "mount_registration",
       "visual_form": "open_palisade_stable_with_simple_shed_roof_and_feed_storage",
-      "layer": "layer_3"
+      "layer": "layer_2"
     },
     {
       "id": "inn",
       "name": "Hospedaria Simples",
       "kind": "inn",
       "position": [
-        -56.55,
-        -52.65
+        -40,
+        -20
       ],
       "interaction": "rest_and_recovery",
       "visual_form": "large_low_timber_longhouse_with_weathered_shingle_roof",
-      "layer": "layer_3"
+      "layer": "layer_2"
     },
     {
       "id": "infirmary",
       "name": "Barracão de Atendimento",
       "kind": "infirmary",
       "position": [
-        -1.95,
-        64.35
+        -44,
+        30
       ],
       "interaction": "healing_survivors_dialogue",
       "visual_form": "low_improvised_medical_barrack_with_canvas_extension_and_beds",
-      "layer": "layer_3"
+      "layer": "layer_2"
     },
     {
       "id": "arcane_tent",
       "name": "Tenda de Pesquisa Arcana",
       "kind": "arcane_research",
       "position": [
-        60.45,
-        -56.55
+        42,
+        -22
       ],
       "interaction": "camile_class_quest",
       "visual_form": "patched_canvas_research_tent_with_subtle_arcane_marks_no_large_magic_fx",
-      "layer": "layer_3"
+      "layer": "layer_2"
     },
     {
       "id": "market_square",
       "name": "Praça de Trocas",
       "kind": "market",
       "position": [
-        7,
-        -33
+        20,
+        -18
       ],
       "interaction": "visiting_merchants_and_trade",
       "visual_form": "expanded_frontier_market_with_multiple_canvas_stalls_crates_and_lanterns",
@@ -302,8 +302,8 @@
       "name": "Alojamento dos Sobreviventes",
       "kind": "quarters",
       "position": [
-        -82.5,
-        -75
+        -64,
+        -58
       ],
       "interaction": "survivor_dialogue_and_recovery",
       "visual_form": "several_low_patched_tents_and_shared_fire",
@@ -314,20 +314,20 @@
       "name": "Área de Treinamento",
       "kind": "training",
       "position": [
-        90,
-        5
+        44,
+        0
       ],
       "interaction": "weapon_practice_and_guard_drills",
       "visual_form": "open_compacted_dirt_clearing_with_targets_and_weapon_racks",
-      "layer": "layer_3"
+      "layer": "layer_2"
     },
     {
       "id": "southwest_supply_extension",
       "name": "Pátio de Suprimentos",
       "kind": "logistics",
       "position": [
-        -90,
-        55
+        -70,
+        40
       ],
       "interaction": "supply_delivery_and_storage",
       "visual_form": "wagon_crates_sacks_and_rope_canopies",
@@ -338,8 +338,8 @@
       "name": "Alquimista",
       "kind": "alchemy",
       "position": [
-        24,
-        -22
+        26,
+        -20
       ],
       "layer": "layer_1",
       "interaction": "potions_and_flask_refill",
@@ -350,8 +350,8 @@
       "name": "Mercador de Relíquias",
       "kind": "shop",
       "position": [
-        29,
-        8
+        28,
+        5
       ],
       "layer": "layer_1",
       "interaction": "relic_trade",
@@ -374,7 +374,7 @@
       "name": "Capela",
       "kind": "chapel",
       "position": [
-        -27,
+        -28,
         -8
       ],
       "layer": "layer_1",
@@ -410,7 +410,7 @@
       "name": "Entrada da Ruptura",
       "kind": "dungeon_entrance",
       "position": [
-        -62,
+        -65,
         52
       ],
       "layer": "layer_3",
