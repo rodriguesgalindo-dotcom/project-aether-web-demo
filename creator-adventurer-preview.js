@@ -107,7 +107,7 @@ async function setAppearance(profile) {
   if (adventurerRig) {
     adventurerRig.setAppearance({
       skin: profile.skin, hair: profile.hair, eye: profile.eye,
-      outfit: profile.outfit, hairStyle: profile.hairStyle, accessory: profile.accessory
+      outfit: profile.outfit, armor: profile.armor, leather: profile.leather, hairStyle: profile.hairStyle, accessory: profile.accessory
     });
     adventurerRig.setAction('Idle');
     adventurerRig.root.rotation.y = creatorYaw;
