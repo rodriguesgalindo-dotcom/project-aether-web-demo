@@ -1,6 +1,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
 import { AdventurerSpriteSheetManager } from './src/three/adventurerSprites.js';
 import { AdventurerBillboard } from './src/three/AdventurerBillboard.js';
+import { loadDungeonModel } from './src/three/dungeon-model-runtime.js';
 
 const canvas = document.getElementById('creatorAdventurerCanvas');
 const status = document.getElementById('creatorSpriteStatus');
@@ -14,6 +15,9 @@ camera.lookAt(0, 0.95, 0);
 const clock = new THREE.Clock();
 let renderer = null;
 let adventurer = null;
+let adventurerRig = null;
+let adventurerRigVariant = null;
+let rigFailed = false;
 let createPromise = null;
 let resizeObserver = null;
 let appearanceRequest = 0;
@@ -41,13 +45,50 @@ function profileFromForm() {
     skin: document.getElementById('creatorSkin')?.value || '#b89570',
     hair: document.getElementById('creatorHair')?.value || '#302a24',
     eye: document.getElementById('creatorEye')?.value || '#493629',
-    outfit: document.getElementById('creatorOutfit')?.value || '#b7a58a'
+    outfit: document.getElementById('creatorOutfit')?.value || '#b7a58a',
+    hairStyle: document.getElementById('creatorHairStyle')?.value || 'medium',
+    accessory: document.getElementById('creatorAccessory')?.value || 'none'
   };
 }
 
-async function setAppearance(appearance) {
+async function setAppearance(profile) {
   const request = ++appearanceRequest;
-  const variant = appearance === 'female' ? 'female' : 'male';
+  const variant = profile.appearance === 'female' ? 'female' : 'male';
+  if (adventurerRig && adventurerRigVariant !== variant) {
+    adventurerRig.dispose();
+    adventurerRig = null;
+    adventurerRigVariant = null;
+  }
+  if (!rigFailed && !adventurerRig) {
+    try {
+      const rig = await loadDungeonModel('./assets/glb/humanoids-player_' + variant + '.glb', {
+        heightMeters: 1.72,
+        appearance: {
+          skin: profile.skin, hair: profile.hair, eye: profile.eye,
+          outfit: profile.outfit, hairStyle: profile.hairStyle, accessory: profile.accessory
+        },
+        clip: 'Idle'
+      });
+      if (request !== appearanceRequest || disposed) { rig.dispose(); return; }
+      adventurerRig = rig;
+      adventurerRigVariant = variant;
+      scene.add(rig.root);
+    } catch (error) {
+      rigFailed = true;
+      console.warn('[Aether creator] Modelo 3D ainda indisponível; usando sprite RGBA.', error);
+    }
+  }
+  if (request !== appearanceRequest || disposed) return;
+  if (adventurerRig) {
+    adventurerRig.setAppearance({
+      skin: profile.skin, hair: profile.hair, eye: profile.eye,
+      outfit: profile.outfit, hairStyle: profile.hairStyle, accessory: profile.accessory
+    });
+    adventurerRig.setAction('Idle');
+    status.textContent = 'MODELO 3D RIGADO · APARÊNCIA PERSONALIZÁVEL';
+    status.dataset.state = 'ready';
+    return;
+  }
   try {
     if (!adventurer) {
       if (!createPromise) {
@@ -55,6 +96,7 @@ async function setAppearance(appearance) {
           appearance: variant,
           sequence: 'idle',
           heightMeters: 1.72,
+          palette: { skin: profile.skin, hair: profile.hair, eye: profile.eye, outfit: profile.outfit },
           billboardYOnly: false,
           contactShadow: true
         }).then(instance => {
@@ -68,18 +110,17 @@ async function setAppearance(appearance) {
     if (request !== appearanceRequest || disposed) return;
     if (adventurer.appearance !== variant) await adventurer.setAppearance(variant);
     if (request !== appearanceRequest || disposed) return;
-    status.textContent = 'SPRITE ARTÍSTICO ORIGINAL · RGBA';
+    status.textContent = 'SPRITE ARTÍSTICO ORIGINAL · RGBA · FALLBACK';
     status.dataset.state = 'ready';
   } catch (error) {
     console.error('[Aether creator sprite]', error);
-    status.textContent = 'NÃO FOI POSSÍVEL CARREGAR O SPRITE';
+    status.textContent = 'NÃO FOI POSSÍVEL CARREGAR O MODELO';
     status.dataset.state = 'error';
   }
 }
-
 function sync() {
   const profile = profileFromForm();
-  setAppearance(profile.appearance);
+  setAppearance(profile);
 }
 
 async function init() {
@@ -98,7 +139,7 @@ async function init() {
   fit();
   resizeObserver = new ResizeObserver(fit);
   resizeObserver.observe(canvas.parentElement);
-  await setAppearance(profileFromForm().appearance);
+  await setAppearance(profileFromForm());
   renderer.setAnimationLoop(() => {
     if (disposed) return;
     const delta = Math.min(clock.getDelta(), 0.05);
@@ -113,6 +154,7 @@ window.addEventListener('pagehide', () => {
   renderer?.setAnimationLoop(null);
   resizeObserver?.disconnect();
   adventurer?.dispose();
+  adventurerRig?.dispose();
   manager.dispose();
   renderer?.dispose();
 }, { once: true });
