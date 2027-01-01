@@ -1,7 +1,16 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
 import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js';
+import { clone as cloneSkeleton } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/utils/SkeletonUtils.js';
 
 const loader = new GLTFLoader();
+const gltfCache = new Map();
+async function cachedGLTF(url) {
+  if (!gltfCache.has(url)) {
+    const pending = loader.loadAsync(url).catch(error => { gltfCache.delete(url); throw error; });
+    gltfCache.set(url, pending);
+  }
+  return gltfCache.get(url);
+}
 
 export async function loadDungeonModel(url, {
   heightMeters = null,
@@ -9,8 +18,9 @@ export async function loadDungeonModel(url, {
   clip = 'Idle',
   loop = true,
 } = {}) {
-  const gltf = await loader.loadAsync(url);
-  const model = gltf.scene;
+  const source = await cachedGLTF(url);
+  const model = cloneSkeleton(source.scene);
+  const animations = source.animations;
   model.updateMatrixWorld(true);
   const bounds = new THREE.Box3().setFromObject(model);
   const sourceHeight = bounds.max.y - bounds.min.y;
@@ -67,9 +77,9 @@ export async function loadDungeonModel(url, {
   }
   if (appearance) setAppearance(appearance);
 
-  const mixer = gltf.animations.length ? new THREE.AnimationMixer(model) : null;
+  const mixer = animations.length ? new THREE.AnimationMixer(model) : null;
   const actions = new Map();
-  for (const actionClip of gltf.animations) actions.set(actionClip.name, mixer.clipAction(actionClip));
+  for (const actionClip of animations) actions.set(actionClip.name, mixer.clipAction(actionClip));
   let activeAction = null;
   function setAction(name, { fade = 0.12, repeat = loop } = {}) {
     if (!mixer || !actions.has(name)) return false;
@@ -94,12 +104,8 @@ export async function loadDungeonModel(url, {
     dispose() {
       mixer?.stopAllAction();
       root.removeFromParent();
-      model.traverse(object => {
-        if (!object.isMesh) return;
-        object.geometry?.dispose();
-        const list = Array.isArray(object.material) ? object.material : [object.material];
-        list.forEach(mat => mat?.dispose());
-      });
+      // Geometry/materials are shared by SkeletonUtils clones through gltfCache.
+      // Do not dispose shared GPU resources while another creature still uses them.
     },
   };
 }
