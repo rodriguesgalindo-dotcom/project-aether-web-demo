@@ -19,6 +19,9 @@ if (bastionMap.expansion?.scale_factor !== 1.55 || bastionMap.locations?.length 
   throw new Error('Planta expandida do Bastião incompleta');
 }
 execFileSync(process.execPath,['--check','creator-adventurer-preview.js'],{stdio:'inherit'});
+execFileSync(process.execPath,['--check','src/three/main-character-layer.js'],{stdio:'inherit'});
+const mainCharacterLayer = fs.readFileSync('src/three/main-character-layer.js','utf8');
+if (!mainCharacterLayer.includes("loadDungeonModel('./assets/glb/humanoids-player_") || !mainCharacterLayer.includes("desiredAction=moving?'Walk':'Idle'")) throw new Error('Personagem principal não está usando rig GLB 3D com animação Walk/Idle');
 
 
 for (const token of ["function confirmPlayerProfile()", "location.href='./arena/?campaign=canonical'", "aether.campaign.prologueCompleted", "boot-walker-lane", "boot-world-drift", "boot-walk-frames", "assets/sprites/characters/adventurer/male/directional/south_southeast.png", "assets/sprites/characters/adventurer/female/directional/northeast_east.png"]) {
@@ -75,7 +78,7 @@ for (const file of required) {
 if (html.includes('cityGuardAtlas') || html.includes('drawCityGuard')) {
   throw new Error('Prancha de guarda com fundo/numeração não pode ser carregada como sprite de jogo');
 }
-if (!sw.includes('aether-web-v075')) throw new Error('Cache do service worker não corresponde à build 0.59');
+if (!sw.includes('aether-web-v076')) throw new Error('Cache do service worker não corresponde à build 0.59');
 if (!sw.includes("./src/gameplay/loot-runtime.mjs") || !sw.includes("./assets/data/loot-tables.v1.json")) throw new Error('Service worker não armazena o runtime e o catálogo de loot');
 if (!html.includes('lootRuntime.resolve') || !html.includes('lootRuntime.collect') || !html.includes("localStorage.getItem('aether.loot')")) throw new Error('Loot regional não está conectado a morte, coleta e persistência do inventário');
 if (!html.includes("createCanonicalPrologue") || !html.includes("location.href='./arena/?campaign=canonical'")) throw new Error('A criação de personagem não inicia o prólogo canônico na masmorra');
