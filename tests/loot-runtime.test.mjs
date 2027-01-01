@@ -63,3 +63,12 @@ test('snapshot persiste fontes resolvidas e itens já coletados sem permitir dup
   assert.deepEqual(after.collected, [0]);
   assert.throws(() => restored.collect(args.sourceInstanceId, 0), /já coletado/);
 });
+
+test('separa loot de monstros e humanoides hostis do Bastião', () => {
+  const runtime = makeRuntime();
+  const monster = runtime.resolve({ sourceInstanceId:'bastion-goblin-01', regionId:'bastion_outskirts', sourceKind:'monster', tableId:'bastion_outskirts_monster', sourceLevel:2, playerLevel:2, seed:'frontier' });
+  const humanoid = runtime.resolve({ sourceInstanceId:'bastion-raider-01', regionId:'bastion_outskirts', sourceKind:'humanoid', tableId:'bastion_outskirts_humanoid', sourceLevel:2, playerLevel:2, seed:'frontier' });
+  assert.ok(monster.drops.some(drop => drop.itemId === 'monster_essence_faint'));
+  assert.ok(humanoid.drops.some(drop => drop.itemId === 'salvaged_gear'));
+  assert.notEqual(monster.tableId, humanoid.tableId);
+});
