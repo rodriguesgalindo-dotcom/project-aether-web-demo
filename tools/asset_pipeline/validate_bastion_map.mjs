@@ -32,4 +32,16 @@ if (!['modular_layout_v2_specified_blender_scaffold_pending_visual_assets_and_th
 for (const point of [...map.locations, ...map.npc_roster]) {
   if (!Array.isArray(point.position) || point.position.length !== 2 || point.position[0] < map.bounds.min_x || point.position[0] > map.bounds.max_x || point.position[1] < map.bounds.min_y || point.position[1] > map.bounds.max_y) fail('coordenada fora dos limites: ' + point.id);
 }
+const layerById = new Map(arch.layers.map(layer => [layer.id, layer]));
+for (const point of [...map.locations, ...map.npc_roster]) {
+  const radius = Math.hypot(point.position[0], point.position[1]);
+  const layer = layerById.get(point.layer);
+  if (!layer) fail('camada arquitetônica inexistente: ' + point.id);
+  if (radius < layer.inner_radius_m - 0.01 || radius > layer.outer_radius_m + 0.01) {
+    fail('posição não pertence ao anel declarado: ' + point.id + ' (' + point.layer + ', raio ' + radius.toFixed(1) + ' m)');
+  }
+}
+for (const tower of towers) {
+  if (Math.hypot(...tower.position) > arch.layers[3].outer_radius_m) fail('torre fora da camada periférica: ' + tower.id);
+}
 console.log('Bastião v2: quatro camadas, praça 15 m, serviços, 4 torres, 11 NPCs e Ato 0 validados.');
