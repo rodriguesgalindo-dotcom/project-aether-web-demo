@@ -17,6 +17,10 @@ for (const id of requiredServices) if (!locations.has(id)) fail('serviço/área 
 const towers = map.perimeter?.watchtowers ?? [];
 if (towers.length !== 4 || new Set(towers.map(t => t.corner)).size !== 4) fail('devem existir exatamente quatro torres, uma por canto');
 if (!map.perimeter?.gate?.interactable || map.perimeter?.gate?.side !== 'southwest') fail('portão sudoeste interativo ausente');
+if (map.perimeter.gate.width < 10 || map.perimeter.gate.width > 14) fail('abertura do portão sudoeste deve medir aproximadamente 12 m');
+const westGap = Math.abs(map.perimeter.wall_segments.find(x => x.id === 'west_wall_south_of_gate').from[1] - map.perimeter.wall_segments.find(x => x.id === 'west_wall_north_of_gate').to[1]);
+if (Math.abs(westGap - map.perimeter.gate.width) > 0.1) fail('abertura da paliçada não corresponde à largura do portão');
+if (arch.layers[3].outer_radius_m < 137) fail('anel externo não contém os quatro cantos da planta e as torres');
 if (map.npc_roster?.length !== 11) fail('o Bastião deve listar os 11 NPCs residentes atuais');
 const npcUnlocks = new Map((map.npc_roster ?? []).map(n => [n.id,n.unlocks]));
 for (const [npc, klass] of [['saelen','ranger'],['ilyria','warrior'],['celene','cleric'],['camile','arcanist']]) if (npcUnlocks.get(npc) !== klass) fail('NPC/quest/classe inicial incorretos: ' + npc);
