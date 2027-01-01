@@ -10,14 +10,15 @@ const arenaHtml = fs.readFileSync('arena/index.html', 'utf8');
 
 if (!html.includes('id="creatorArmor"') || !html.includes('id="creatorLeather"') ||
     !html.includes('ARRASTE PARA EXPLORAR AS DIREÇÕES') || !html.includes('boot-market') ||
-    !html.includes('boot-dialogue-b') || !html.includes('WORLD_RENDER_SCALE=1.5')) {
-  throw new Error('Customização ampliada, abertura viva ou escala do Bastião ausente');
+    !html.includes('boot-dialogue-b')) {
+  throw new Error('Customização ampliada ou abertura viva ausente');
 }
 const bastionMap = JSON.parse(fs.readFileSync('assets/sprites/world/maps/bastion_of_aether.json','utf8'));
-if (bastionMap.expansion?.scale_factor !== 1.55 || bastionMap.locations?.length < 11 ||
-    bastionMap.npc_roster?.length !== 11 || bastionMap.locations.some(x => !Array.isArray(x.position))) {
-  throw new Error('Planta expandida do Bastião incompleta');
+if (bastionMap.schema_version !== 2 || bastionMap.architecture?.layout_model !== 'concentric_stepped_cube' ||
+    bastionMap.architecture?.layers?.length !== 4 || bastionMap.locations?.length < 19 || bastionMap.npc_roster?.length !== 11) {
+  throw new Error('Planta cúbica escalonada v2 do Bastião incompleta');
 }
+execFileSync(process.execPath,['tools/asset_pipeline/validate_bastion_map.mjs'],{stdio:'inherit'});
 execFileSync(process.execPath,['--check','creator-adventurer-preview.js'],{stdio:'inherit'});
 execFileSync(process.execPath,['--check','src/three/main-character-layer.js'],{stdio:'inherit'});
 const creatorPreview = fs.readFileSync('creator-adventurer-preview.js','utf8');
@@ -70,7 +71,7 @@ for (const ref of refs) {
 }
 
 if (!html.includes("stickOrigin={x:e.clientX,y:e.clientY}") || !html.includes("stick.setPointerCapture(pointer)") || !html.includes("e.clientX>innerWidth*.72") || !html.includes("addEventListener('blur',resetStick)") || !html.includes("document.hidden)resetStick()")) throw new Error('Joystick flutuante por toque não está corretamente conectado ao movimento');
-if (!html.includes('ctx.scale(WORLD_RENDER_SCALE,WORLD_RENDER_SCALE)') || !html.includes('const WORLD_RENDER_SCALE=1.5')) throw new Error('Escala de mundo e personagem não está sincronizada');
+// Legacy Canvas 2D scale is not accepted as evidence of Bastion world scale; the v2 map is authoritative.
 const required = [
   'assets/sprites/characters/adventurer/asset_manifest.json',
   'assets/sprites/characters/adventurer/source/1798334710551.png',
