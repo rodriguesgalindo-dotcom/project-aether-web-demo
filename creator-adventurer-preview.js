@@ -17,6 +17,8 @@ let renderer = null;
 let adventurer = null;
 let adventurerRig = null;
 let adventurerRigVariant = null;
+let rigPromise = null;
+let rigPromiseVariant = null;
 let rigFailed = false;
 let createPromise = null;
 let resizeObserver = null;
@@ -60,22 +62,30 @@ async function setAppearance(profile) {
     adventurerRigVariant = null;
   }
   if (!rigFailed && !adventurerRig) {
-    try {
-      const rig = await loadDungeonModel('./assets/glb/humanoids-player_' + variant + '.glb', {
+    if (!rigPromise || rigPromiseVariant !== variant) {
+      rigPromiseVariant = variant;
+      rigPromise = loadDungeonModel('./assets/glb/humanoids-player_' + variant + '.glb', {
         heightMeters: 1.72,
         appearance: {
           skin: profile.skin, hair: profile.hair, eye: profile.eye,
           outfit: profile.outfit, hairStyle: profile.hairStyle, accessory: profile.accessory
         },
         clip: 'Idle'
+      }).catch(error => {
+        rigFailed = true;
+        console.warn('[Aether creator] Modelo 3D ainda indisponível; usando sprite RGBA.', error);
+        return null;
       });
-      if (request !== appearanceRequest || disposed) { rig.dispose(); return; }
+    }
+    const rig = await rigPromise;
+    if (request !== appearanceRequest || disposed) {
+      if (rig && rigPromiseVariant !== variant) rig.dispose();
+      return;
+    }
+    if (rig) {
       adventurerRig = rig;
       adventurerRigVariant = variant;
       scene.add(rig.root);
-    } catch (error) {
-      rigFailed = true;
-      console.warn('[Aether creator] Modelo 3D ainda indisponível; usando sprite RGBA.', error);
     }
   }
   if (request !== appearanceRequest || disposed) return;
