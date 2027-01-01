@@ -193,7 +193,7 @@ def rat(path):
             bone=("UpperLeg_"+front+"_"+side)
             lower=("LowerLeg_"+front+"_"+side)
             paw=("Paw_"+front+"_"+side)
-            z= .20
+            z= .245
             y= .20 if front=="Front" else -.28
             ellipsoid("Leg_"+front+"_"+side,(x,y,z),(.055,.10,.10),rig,bone,fur)
             ellipsoid("Paw_"+front+"_"+side,(x,y+.06,z-.14),(.07,.12,.05),rig,paw,belly)
@@ -220,6 +220,8 @@ def static_lootables(out):
         os.makedirs(os.path.dirname(path),exist_ok=True)
         bpy.ops.object.select_all(action="SELECT")
         bpy.ops.export_scene.gltf(filepath=path,export_format="GLB",use_selection=True,export_apply=True)
+        if not os.path.isfile(path) or os.path.getsize(path) < 1024:
+            raise RuntimeError("Static dungeon GLB export failed: " + path)
     cube("Chest_Body",(0,0,.28),(.95,.62,.50),wood,.07)
     cube("Chest_Lid",(0,0,.59),(.99,.66,.20),wood,.08)
     cube("Chest_Front_Band",(0,.316,.30),(.11,.025,.56),iron,.012)
@@ -270,7 +272,9 @@ def static_dungeon_fauna(out):
         wing_mesh("Bat_Wing_"+side,side)
     os.makedirs(os.path.join(out,"animals"),exist_ok=True)
     bpy.ops.object.select_all(action="SELECT")
-    bpy.ops.export_scene.gltf(filepath=os.path.join(out,"animals","dungeon_bat.glb"),export_format="GLB",use_selection=True,export_apply=True)
+    bat_path=os.path.join(out,"animals","dungeon_bat.glb")
+    bpy.ops.export_scene.gltf(filepath=bat_path,export_format="GLB",use_selection=True,export_apply=True)
+    if not os.path.isfile(bat_path) or os.path.getsize(bat_path)<1024: raise RuntimeError("Bat GLB export failed.")
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
     shell=material("Spider_Chitin",(0.10,0.12,0.11),.22,.48)
@@ -293,7 +297,9 @@ def static_dungeon_fauna(out):
         x=(i-1.5)*.07
         sphere("Spider_Eye_"+str(i),(x,.31,.43),(.025,.025,.025),eyes)
     bpy.ops.object.select_all(action="SELECT")
-    bpy.ops.export_scene.gltf(filepath=os.path.join(out,"animals","dungeon_spider.glb"),export_format="GLB",use_selection=True,export_apply=True)
+    spider_path=os.path.join(out,"animals","dungeon_spider.glb")
+    bpy.ops.export_scene.gltf(filepath=spider_path,export_format="GLB",use_selection=True,export_apply=True)
+    if not os.path.isfile(spider_path) or os.path.getsize(spider_path)<1024: raise RuntimeError("Spider GLB export failed.")
 
 def main():
     parser=argparse.ArgumentParser()
