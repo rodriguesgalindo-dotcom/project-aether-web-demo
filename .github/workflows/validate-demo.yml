@@ -100,6 +100,8 @@ jobs:
           retention-days: 14
       - name: Validate Bastion of Aether map layout and rules
         run: node tools/asset_pipeline/validate_bastion_map.mjs
+      - name: Compile Bastion and atlas review tools
+        run: python3 -m py_compile tools/blender/build_bastion_layout.py tools/asset_pipeline/analyze_world_atlas_regions.py
       - name: Analyze world atlas alpha regions for visual review (read-only)
         run: |
           python3 -m pip install --disable-pip-version-check Pillow
