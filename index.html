@@ -273,22 +273,22 @@ const player={x:0,y:55,vx:0,vy:0,stamina:100,hp:120,max:120,level:1,xp:0,next:10
 const characterPhysics=createCharacterPhysics();const enemies=[];const projectiles=[];const drops=[];const wildlife=[];
 const rescuePoint={x:300,y:300};
 const townNpcs=[
- {id:'saelen',name:'Saelen',role:'Batedor',x:-72,y:-34,color:'#526d4e',detail:'A trilha além do portão exige atenção. Observe as marcas antes de avançar.'},
- {id:'ilyria',name:'Ilyria',role:'Capitã da Guarda',x:72,y:-34,color:'#8a4c42',detail:'A cidade está protegida. Não deixarei criaturas cruzarem os portões.'},
- {id:'celene',name:'Celene',role:'Clériga do Éter',x:0,y:142,color:'#b9b39a',detail:'O santuário está seguro. Posso ajudar a restaurar suas forças quando necessário.'},
- {id:'camile',name:'Camile',role:'Maga do Bastião',x:185,y:-55,color:'#8d79ad',detail:'Os vestígios arcanos estão contaminando a fronteira. Recupere três fragmentos e traga-os até mim.'}
+ {id:'saelen',name:'Saelen',role:'Batedor',x:-112,y:-58,color:'#526d4e',detail:'A trilha além do portão exige atenção. Observe as marcas antes de avançar.'},
+ {id:'ilyria',name:'Ilyria',role:'Capitã da Guarda',x:112,y:-58,color:'#8a4c42',detail:'A cidade está protegida. Não deixarei criaturas cruzarem os portões.'},
+ {id:'celene',name:'Celene',role:'Clériga do Éter',x:-20,y:190,color:'#b9b39a',detail:'O santuário está seguro. Posso ajudar a restaurar suas forças quando necessário.'},
+ {id:'camile',name:'Camile',role:'Maga do Bastião',x:225,y:-72,color:'#8d79ad',detail:'Os vestígios arcanos estão contaminando a fronteira. Recupere três fragmentos e traga-os até mim.'}
 ];
 window.aetherNewYearActive=window.aetherNewYearActive||false;window.aetherNewYearGathering=window.aetherNewYearGathering||false;
 function updateNpcSchedules(dt){
  const targets={
-  saelen:{scout:[-122,-8],camp:[-72,-34]},
-  ilyria:{patrol:[88,-12],rest:[52,-58]},
-  celene:{treat_wounded:[-18,148],rest:[28,122]},
-  camile:{study:[185,-55],rest:[150,-48]}
+  saelen:{scout:[-175,-20],camp:[-112,-58]},
+  ilyria:{patrol:[145,-8],rest:[82,-92]},
+  celene:{treat_wounded:[-55,205],rest:[45,165]},
+  camile:{study:[235,-78],rest:[190,-68]}
  };
  for(const npc of townNpcs){
   const role={saelen:'ranger',ilyria:'guard',celene:'healer',camile:'mage'}[npc.id];
-  const party={saelen:[-72,-76],ilyria:[-20,-34],celene:[-72,12],camile:[-124,-34]};
+  const party={saelen:[-145,-112],ilyria:[-18,-92],celene:[-112,42],camile:[-205,-74]};
   const activity=worldClock.getActivity(role),target=(window.aetherNewYearGathering||window.aetherNewYearActive)?party[npc.id]:((targets[npc.id]||{})[activity]||[npc.homeX??npc.x,npc.homeY??npc.y]);
   if(npc.homeX===undefined){npc.homeX=npc.x;npc.homeY=npc.y}
   npc.targetX=target[0];npc.targetY=target[1];
@@ -562,7 +562,7 @@ function progressClassQuest(event){
  saveClassQuests();updateQuestObjective();
 }
 function interact(){
- const stable={x:190,y:145},stableDistance=Math.hypot(player.x-stable.x,player.y-stable.y);
+ const stable={x:235,y:190},stableDistance=Math.hypot(player.x-stable.x,player.y-stable.y);
  if(stableDistance<105){if(player.mountOwned){toast('MONTARIA REGISTRADA · CAVALO DISPONÍVEL NO ESTÁBULO');return}const price=120;if((player.coins||0)<price){toast('ESTÁBULO · CAVALO POR 120 MOEDAS · SALDO INSUFICIENTE');return}player.coins-=price;player.mountOwned=true;try{localStorage.setItem('aether.mountOwned','true');localStorage.setItem('aether.coins',String(player.coins))}catch(e){}if(typeof renderBag==='function'&&bagOpen)renderBag();toast('MONTARIA ADQUIRIDA · CAVALO REGISTRADO NO ESTÁBULO');return}
  const nearest=townNpcs.map(n=>({npc:n,d:Math.hypot(player.x-n.x,player.y-n.y)})).sort((a,b)=>a.d-b.d)[0];
  if(!nearest||nearest.d>=105){toast('APROXIME-SE DE SAELEN, ILYRIA, CELENE OU CAMILE');return}
@@ -716,7 +716,7 @@ function drawWallTower(x,y){
  for(let k=-1;k<=1;k++){c.fillStyle='#8e8772';c.fillRect(p.x+k*13-4,p.y-h-12,8,9)}
 }
 function drawFortressWalls(){
- const radius=270,segments=48,gap=.16;
+ const radius=310,segments=48,gap=.16;
  for(let i=0;i<segments;i++){
   const a=i/segments*Math.PI*2,b=(i+1)/segments*Math.PI*2,mid=(a+b)/2;
   const nearGate=[0,Math.PI/2,Math.PI,Math.PI*1.5].some(g=>{let d=Math.abs(mid-g);d=Math.min(d,Math.PI*2-d);return d<gap});
@@ -724,10 +724,10 @@ function drawFortressWalls(){
   drawFortressWall(Math.cos(a)*radius,Math.sin(a)*radius,Math.cos(b)*radius,Math.sin(b)*radius);
  }
  // Quatro pontes radiais conectam os portões ao cinturão natural externo.
- drawRoad(258,0,430,0,38);drawRoad(-258,0,-430,0,38);
- drawRoad(0,258,0,430,38);drawRoad(0,-258,0,-430,38);
+ drawRoad(298,0,470,0,38);drawRoad(-298,0,-470,0,38);
+ drawRoad(0,298,0,470,38);drawRoad(0,-298,0,-470,38);
  // Torres em pares, flanqueando cada travessia.
- for(const [x,y] of [[0,-264],[0,264],[-264,0],[264,0]]){
+ for(const [x,y] of [[0,-304],[0,304],[-304,0],[304,0]]){
   const horizontal=x===0;
   const offsets=horizontal?[[-48,y],[48,y]]:[[x,-48],[x,48]];
   for(const p of offsets)drawWallTower(p[0],p[1]);
@@ -927,7 +927,7 @@ function drawNewYearFireworks(){
  for(let i=0;i<64;i++){const x=(i*83.7+t*(14+(i%5)*8))%(W+20)-10,y=(i*47.3+t*(25+(i%4)*7))%(H+20)-10;c.globalAlpha=.35+.45*(.5+.5*Math.sin(t*3+i));c.fillStyle=['#f5d58b','#d68c83','#a7d7c0','#d8c3f2'][i%4];c.save();c.translate(x,y);c.rotate(t+i);c.fillRect(-1.5,-3,3,6);c.restore()}
  c.restore();c.globalAlpha=1;
 }
-const WORLD_RENDER_SCALE=1.42;
+const WORLD_RENDER_SCALE=1.5;
 function worldToScreen(x,y){const p=iso(x-player.x,y-player.y);return{x:W*.5+p.x*WORLD_RENDER_SCALE+screenShake.offsetX,y:H*.53+p.y*WORLD_RENDER_SCALE+screenShake.offsetY}}
 function draw(now=performance.now()){
  initProps();
@@ -946,14 +946,14 @@ function draw(now=performance.now()){
  const buckets=[];
  const add=(item,render)=>buckets.push([{...item,render}]);
  for(const p of props){if(p.dead||p.type==='building')continue;add({kind:p.type==='tree'?'tree':'rock',x:p.x,y:p.y,footY:iso(p.x,p.y).y+(p.type==='tree'?7:7),renderOrder:p.type==='tree'?1:0},()=>{const q=iso(p.x,p.y);drawContactShadow(ctx,q.x,q.y+7,{radiusX:p.type==='tree'?29:23,radiusY:p.type==='tree'?9:10,heightZ:p.type==='tree'?42:0});if(p.type==='tree')tree(p.x,p.y);else{ell(q.x,q.y+7,23,10,'#090f0c');poly([{x:q.x-19,y:q.y+4},{x:q.x-12,y:q.y-17},{x:q.x+5,y:q.y-23},{x:q.x+22,y:q.y-5},{x:q.x+13,y:q.y+9}],'#68695b','#aaa080')}})}
- const buildings=[[-175,-135,100,76,68,'#6e4936','FORJA','#d68c52'],[175,-135,100,76,68,'#38515a','ESTALAGEM','#8bbac0'],[-175,155,104,78,70,'#554b3b','ARMAS E EQUIP.','#c5a66a'],[0,-165,116,86,82,'#4b5945','COMANDO DO BASTIÃO','#c6b47f']];
+ const buildings=[[-210,-160,120,90,76,'#6e4936','FORJA','#d68c52'],[210,-160,120,90,76,'#38515a','ESTALAGEM','#8bbac0'],[-210,195,124,94,80,'#554b3b','ARMAS E EQUIP.','#c5a66a'],[0,-220,138,100,92,'#4b5945','COMANDO DO BASTIÃO','#c6b47f']];
  for(const b of buildings){const [x,y,w,depth]=b;add({kind:'building',x,y,footY:iso(x,y).y+depth*.55+12,renderOrder:-2},()=>drawBuilding(...b))}
- add({kind:'building',x:-95,y:-190,footY:iso(-95,-190).y+20,renderOrder:-2},()=>drawMercenaryTent(-95,-190));
- add({kind:'building',x:-95,y:190,footY:iso(-95,190).y+20,renderOrder:-2},()=>drawServiceTent(-95,190,'ENFERMARIA','#827b69','#d7c7a1'));
- add({kind:'building',x:190,y:145,footY:iso(190,145).y+20,renderOrder:-2},()=>drawServiceTent(190,145,'ESTÁBULO','#6b6548','#c7b37b'));
- add({kind:'building',x:95,y:-190,footY:iso(95,-190).y+20,renderOrder:-2},()=>drawServiceTent(95,-190,'ALOJAMENTO','#74604a','#d2b27b'));
- add({kind:'building',x:110,y:72,footY:iso(110,72).y+12,renderOrder:-1},()=>drawMarketStall(110,72));
- add({kind:'building',x:-110,y:72,footY:iso(-110,72).y+12,renderOrder:-1},()=>drawSupplyChest(-110,72));
+ add({kind:'building',x:-125,y:-250,footY:iso(-95,-190).y+20,renderOrder:-2},()=>drawMercenaryTent(-125,-250));
+ add({kind:'building',x:-125,y:250,footY:iso(-95,190).y+20,renderOrder:-2},()=>drawServiceTent(-125,250,'ENFERMARIA','#827b69','#d7c7a1'));
+ add({kind:'building',x:190,y:145,footY:iso(190,145).y+20,renderOrder:-2},()=>drawServiceTent(235,190,'ESTÁBULO','#6b6548','#c7b37b'));
+ add({kind:'building',x:125,y:-250,footY:iso(95,-190).y+20,renderOrder:-2},()=>drawServiceTent(125,-250,'ALOJAMENTO','#74604a','#d2b27b'));
+ add({kind:'building',x:140,y:95,footY:iso(110,72).y+12,renderOrder:-1},()=>drawMarketStall(140,95));
+ add({kind:'building',x:-140,y:95,footY:iso(-110,72).y+12,renderOrder:-1},()=>drawSupplyChest(-140,95));
  for(const n of townNpcs)add({kind:'npc',x:n.x,y:n.y,footY:iso(n.x,n.y).y,renderOrder:2},()=>{const q=iso(n.x,n.y);drawContactShadow(ctx,q.x,q.y+3,{radiusX:20,radiusY:7});drawTownNPC(n)});
  for(const [x,y] of [[-105,-10],[105,-10],[-105,95],[105,95]])add({kind:'torch',x,y,footY:iso(x,y).y+5,renderOrder:-1},()=>{const p=iso(x,y);drawContactShadow(ctx,p.x,p.y+5,{radiusX:8,radiusY:3});ctx.fillStyle='#514331';ctx.fillRect(p.x-2,p.y-23,4,25);ctx.fillStyle='#d8bd7e';ctx.fillRect(p.x-5,p.y-29,10,7);ctx.fillStyle='#f4d99b';ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(p.x,p.y-26,13,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1});
  for(const e of enemies){if(!e.dead&&Math.hypot(e.x,e.y)>=565)add({kind:'enemy',x:e.x,y:e.y,footY:iso(e.x,e.y).y,renderOrder:3},()=>{const q=iso(e.x,e.y);drawContactShadow(ctx,q.x,q.y+6,{radiusX:e.monster==='orc'?30:23,radiusY:8,heightZ:e.z||0});drawEnemy(e)})}
