@@ -34,6 +34,8 @@ if (html.includes('cityGuardAtlas') || html.includes('drawCityGuard')) {
   throw new Error('Prancha de guarda com fundo/numeração não pode ser carregada como sprite de jogo');
 }
 if (!sw.includes('aether-web-v055')) throw new Error('Cache do service worker não corresponde à build 0.50');
+if (!sw.includes("./src/gameplay/loot-runtime.mjs") || !sw.includes("./assets/data/loot-tables.v1.json")) throw new Error('Service worker não armazena o runtime e o catálogo de loot');
+if (!html.includes('lootRuntime.resolve') || !html.includes('lootRuntime.collect') || !html.includes("localStorage.getItem('aether.loot')")) throw new Error('Loot regional não está conectado a morte, coleta e persistência do inventário');
 if (!sw.includes('three-adventurer-preview.html') || !sw.includes("cache:isModule?'no-cache':'default'")) throw new Error('Service worker não preserva a navegação específica da prévia Three.js');
 
 
