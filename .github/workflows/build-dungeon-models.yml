@@ -78,7 +78,8 @@ jobs:
             echo "No generated model changes."
           else
             git commit -m "Build rigged player and dungeon creature models"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
       - name: Upload model bundle
         uses: actions/upload-artifact@v4
