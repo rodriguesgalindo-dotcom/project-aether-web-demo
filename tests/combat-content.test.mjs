@@ -24,3 +24,12 @@ test('Auras equipadas treinam por uso das Skills compatíveis',()=>{
  assert.match(html,/spec\?\.requiresSkills\?\.includes\(id\)/);
  assert.ok(catalog.auras.length>=30);
 });
+
+test('magias e Auras possuem evolucoes escolhidas por maestria',()=>{
+ assert.match(html,/const SKILL_EVOLUTIONS=/);
+ assert.match(html,/function chooseSkillEvolution/);
+ assert.match(html,/const AURA_EVOLUTION_CHOICES=/);
+ assert.match(html,/function chooseAuraEvolution/);
+ assert.match(html,/mastery\.skillEvolutions\.fire_bolt==='searing'/);
+ assert.match(html,/m\.evolution==='potency'\?1\.2/);
+});
