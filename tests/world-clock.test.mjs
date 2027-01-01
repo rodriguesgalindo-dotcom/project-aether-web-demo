@@ -37,6 +37,8 @@ test('lighting responds to night and NPC activity follows daily schedules', () =
   const day = createWorldClock({ elapsed: 10 * 60 });
   assert.equal(day.getActivity('guard'), 'patrol');
   assert.equal(day.getActivity('merchant'), 'trade');
+  assert.equal(day.getActivity('mage'), 'study');
+  assert.equal(clock.getActivity('mage'), 'rest');
 });
 
 test('cycle wraps cleanly after one full world day', () => {
