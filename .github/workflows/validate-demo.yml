@@ -65,6 +65,10 @@ jobs:
         run: |
           node --input-type=module --check < src/gameplay/skill-aura-runtime.mjs
           node --test tests/skill-aura-runtime.test.mjs
+      - name: Validate character movement physics, stamina and dodge
+        run: |
+          node --input-type=module --check < src/gameplay/character-physics.mjs
+          node --test tests/character-physics.test.mjs
       - name: Audit RGBA alpha coverage for character and world PNG sources
         run: node tools/asset_pipeline/audit-png-alpha.mjs
       - name: Audit Adventurer PNG integrity and atlas manifests
