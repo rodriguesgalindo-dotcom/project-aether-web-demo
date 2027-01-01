@@ -1,0 +1,92 @@
+import { CANONICAL_PROLOGUE, validateCanonicalPrologue } from './canonical-prologue.mjs';
+
+export const CAMPAIGN_SAVE_KEYS = Object.freeze({
+  prologue: 'aether.campaign.prologue',
+  completed: 'aether.campaign.prologueCompleted',
+  checkpoint: 'aether.campaign.checkpoint',
+  arrivalSeen: 'aether.campaign.arrivalSeen'
+});
+
+const DEFAULT_POSITION = Object.freeze({ x: -95, y: 190 });
+
+function parse(storage, key) {
+  try { return JSON.parse(storage.getItem(key) || 'null'); }
+  catch { return null; }
+}
+
+function safePosition(position) {
+  const x = Number(position?.x), y = Number(position?.y);
+  return Number.isFinite(x) && Number.isFinite(y)
+    ? { x, y }
+    : { ...DEFAULT_POSITION };
+}
+
+/**
+ * Commits the canonical tutorial completion as a recoverable campaign checkpoint.
+ * The completion marker is written last so a partial storage failure cannot
+ * falsely mark the tutorial as completed.
+ */
+export function commitBastionArrival(storage, {
+  prologue,
+  playerProfile,
+  progression,
+  position = DEFAULT_POSITION
+} = {}) {
+  if (!storage || typeof storage.setItem !== 'function' || !validateCanonicalPrologue(prologue) ||
+      prologue.phase !== 'complete' || prologue.instance?.sealed !== true ||
+      prologue.completion?.destination !== CANONICAL_PROLOGUE.medicalLocation) {
+    throw new TypeError('Não é possível concluir a campanha sem o despertar canônico na tenda médica.');
+  }
+
+  const checkpoint = {
+    schemaVersion: 1,
+    campaignId: CANONICAL_PROLOGUE.id,
+    status: 'bastion_arrival',
+    location: CANONICAL_PROLOGUE.medicalLocation,
+    world: 'bastion_of_aether',
+    player: {
+      name: String(playerProfile?.name || prologue.player.name || 'Aventureiro').slice(0, 24),
+      appearance: playerProfile?.appearance === 'female' ? 'female' : 'male',
+      hpRatio: 0.68,
+      position: safePosition(position)
+    },
+    progression: {
+      level: Math.max(1, Math.floor(Number(progression?.level) || 1)),
+      xp: Math.max(0, Math.floor(Number(progression?.xp) || 0)),
+      next: Math.max(1, Math.floor(Number(progression?.next) || 100))
+    },
+    arrivalSeen: false
+  };
+
+  storage.setItem(CAMPAIGN_SAVE_KEYS.prologue, JSON.stringify(prologue));
+  storage.setItem(CAMPAIGN_SAVE_KEYS.checkpoint, JSON.stringify(checkpoint));
+  storage.setItem(CAMPAIGN_SAVE_KEYS.arrivalSeen, 'false');
+  storage.setItem(CAMPAIGN_SAVE_KEYS.completed, 'true');
+  return checkpoint;
+}
+
+export function restoreBastionArrival(storage) {
+  if (!storage || storage.getItem(CAMPAIGN_SAVE_KEYS.completed) !== 'true') return null;
+  const prologue = parse(storage, CAMPAIGN_SAVE_KEYS.prologue);
+  const checkpoint = parse(storage, CAMPAIGN_SAVE_KEYS.checkpoint);
+  if (!validateCanonicalPrologue(prologue) || prologue.phase !== 'complete' ||
+      checkpoint?.schemaVersion !== 1 ||
+      checkpoint?.campaignId !== CANONICAL_PROLOGUE.id ||
+      checkpoint?.status !== 'bastion_arrival' ||
+      checkpoint?.location !== CANONICAL_PROLOGUE.medicalLocation ||
+      checkpoint?.world !== 'bastion_of_aether') return null;
+  return {
+    prologue,
+    checkpoint,
+    arrivalSeen: storage.getItem(CAMPAIGN_SAVE_KEYS.arrivalSeen) === 'true'
+  };
+}
+
+export function markBastionArrivalSeen(storage) {
+  const restored = restoreBastionArrival(storage);
+  if (!restored) return false;
+  storage.setItem(CAMPAIGN_SAVE_KEYS.arrivalSeen, 'true');
+  const checkpoint = { ...restored.checkpoint, arrivalSeen: true };
+  storage.setItem(CAMPAIGN_SAVE_KEYS.checkpoint, JSON.stringify(checkpoint));
+  return true;
+}
