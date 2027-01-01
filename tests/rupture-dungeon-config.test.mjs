@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import config from '../assets/data/rupture-dungeon.v1.json' with { type: 'json' };
+import entitySchema from '../assets/schemas/project_aether_entities.schema.json' with { type: 'json' };
+import examples from '../assets/data/entities/rupture-act-0-examples.v1.json' with { type: 'json' };
 
-const rarityOrder = ['common', 'uncommon', 'rare', 'exceptional', 'ultra-rare', 'legendary', 'epic'];
+const rarityOrder = ['comum', 'incomum', 'raro', 'excepcional', 'ultra_raro', 'lendario', 'epico'];
 
 test('Ruptura Ato 0 declara pipeline determinístico e grade de leitura isométrica', () => {
   assert.equal(config.regionId, 'tutorial_dungeon');
@@ -20,9 +22,9 @@ test('todos os sete tiers oficiais existem e tiers bloqueados têm peso zero', (
   assert.deepEqual(config.rarity.official_order, rarityOrder);
   const cap = config.rarity.zone_tier_caps['0'];
   for (const rarity of rarityOrder) assert.ok(cap[rarity], 'tier ausente: ' + rarity);
-  for (const rarity of ['ultra-rare', 'legendary', 'epic']) assert.equal(cap[rarity].weight, 0);
-  assert.ok(cap.exceptional.weight > 0 && cap.exceptional.weight < 0.5);
-  assert.equal(cap.exceptional.requires_secret_cache, true);
+  for (const rarity of ['ultra_raro', 'lendario', 'epico']) assert.equal(cap[rarity].weight, 0);
+  assert.ok(cap.excepcional.weight > 0 && cap.excepcional.weight < 0.5);
+  assert.equal(cap.excepcional.requires_secret_cache, true);
 });
 
 test('perfis de fonte usam pesos válidos e não liberam tiers bloqueados', () => {
@@ -30,11 +32,11 @@ test('perfis de fonte usam pesos válidos e não liberam tiers bloqueados', () =
     const total = rarityOrder.reduce((sum, rarity) => sum + (weights[rarity] ?? 0), 0);
     assert.ok(Math.abs(total - 100) < 1e-9, source + ' precisa somar 100');
     for (const rarity of rarityOrder) assert.ok((weights[rarity] ?? 0) >= 0, source + ': peso negativo');
-    for (const rarity of ['ultra-rare', 'legendary', 'epic']) assert.equal(weights[rarity], 0);
+    for (const rarity of ['ultra_raro', 'lendario', 'epico']) assert.equal(weights[rarity], 0);
   }
-  assert.equal(config.rarity.source_profiles.secret_cache.exceptional, 0.4);
-  assert.equal(config.rarity.source_profiles.destructible.rare, 0);
-  assert.ok(config.rarity.source_profiles.ossuary_cache.rare > config.rarity.source_profiles.container.rare);
+  assert.equal(config.rarity.source_profiles.secret_cache.excepcional, 0.4);
+  assert.equal(config.rarity.source_profiles.destructible.raro, 0);
+  assert.ok(config.rarity.source_profiles.ossuary_cache.raro > config.rarity.source_profiles.container.raro);
 });
 
 test('raridade visual e perfil de combate permanecem desacoplados', () => {
@@ -49,4 +51,30 @@ test('salas de combate exigem respiro e adds do chefe não reaparecem', () => {
   assert.ok(config.pacing.every_combat_room_requires.includes('one_flask_charge_jar_or_equivalent_respite'));
   assert.equal(config.pacing.rooms.ARENA_BOSS.goblin_adds.respawn, false);
   assert.equal(config.pacing.rooms.ENTRY.enemy_count, 0);
+});
+
+
+test('schema compartilhado declara Draft 2020-12 e enum oficial em português', () => {
+  assert.equal(entitySchema.$schema, 'https://json-schema.org/draft/2020-12/schema');
+  assert.deepEqual(entitySchema.$defs.rarity_enum.enum, rarityOrder);
+  assert.deepEqual(entitySchema.properties.domain.enum, ['weapon', 'armor', 'accessory', 'monster', 'creature']);
+  assert.ok(entitySchema.properties.presentation.properties.visual_rarity.$ref.endsWith('/rarity_enum'));
+  assert.ok(entitySchema.properties.stat_profile.properties.stat_tier_reference.$ref.endsWith('/rarity_enum'));
+  assert.ok(entitySchema.properties.effects_profile.properties.mechanics_tier_reference.$ref.endsWith('/rarity_enum'));
+});
+
+test('exemplos da Ruptura preservam desacoplamento visual, stats e mecânicas', () => {
+  assert.equal(examples.length, 2);
+  for (const entity of examples) {
+    assert.ok(rarityOrder.includes(entity.presentation.visual_rarity));
+    assert.ok(rarityOrder.includes(entity.stat_profile.stat_tier_reference));
+    assert.ok(rarityOrder.includes(entity.effects_profile.mechanics_tier_reference));
+    assert.ok(entity.progression_rules.min_zone_tier <= entity.progression_rules.max_zone_tier);
+    for (const tradeOff of entity.stat_profile.trade_offs) assert.ok(tradeOff.delta_percent <= 0);
+  }
+  const elite = examples.find(entity => entity.id === 'mon_goblin_pyre_scout');
+  assert.equal(elite.presentation.visual_rarity, 'raro');
+  assert.equal(elite.stat_profile.stat_tier_reference, 'incomum');
+  assert.equal(elite.effects_profile.mechanics_tier_reference, 'raro');
+  assert.ok(elite.stat_profile.trade_offs.some(x => x.stat_key === 'armor_rating' && x.delta_percent < 0));
 });
