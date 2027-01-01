@@ -647,6 +647,29 @@ function drawMercenaryTent(x,y){
  poly([{x:-14,y:7},{x:0,y:-33},{x:14,y:7}],'#171b17','#c2a36d');
  c.fillStyle='#e1c994';c.font='bold 9px system-ui';c.textAlign='center';c.fillText('MERCENÁRIOS',0,-82);c.restore();
 }
+function drawServiceTent(x,y,label,cloth='#7b6242',accent='#d2b77d'){
+ const q=iso(x,y);c.save();c.translate(q.x,q.y);ell(0,8,53,18,'#080e0b99');
+ poly([{x:-53,y:8},{x:0,y:-66},{x:53,y:8},{x:0,y:24}], '#514532','#b49a69');
+ poly([{x:-53,y:8},{x:0,y:-66},{x:0,y:24}],cloth,accent);
+ poly([{x:0,y:-66},{x:53,y:8},{x:0,y:24}],shadeColor(cloth,-24),accent);
+ poly([{x:-16,y:10},{x:0,y:-29},{x:16,y:10}],'#171b17','#c2a36d');
+ c.fillStyle='#e1c994';c.font='bold 9px system-ui';c.textAlign='center';c.fillText(label,0,-77);
+ c.strokeStyle=accent;c.lineWidth=2;c.beginPath();c.moveTo(-28,3);c.lineTo(-28,15);c.moveTo(28,3);c.lineTo(28,15);c.stroke();c.restore();
+}
+function shadeColor(hex,amount){const n=parseInt(hex.slice(1),16),r=Math.max(0,Math.min(255,(n>>16)+amount)),g=Math.max(0,Math.min(255,((n>>8)&255)+amount)),b=Math.max(0,Math.min(255,(n&255)+amount));return '#'+(1<<24|r<<16|g<<8|b).toString(16).slice(1)}
+function drawMarketStall(x,y){
+ const q=iso(x,y);c.save();c.translate(q.x,q.y);ell(0,7,39,12,'#080e0b88');
+ c.fillStyle='#634a30';c.fillRect(-31,-17,62,24);c.fillStyle='#a88753';c.fillRect(-34,-20,68,6);
+ c.fillStyle='#8d5543';c.beginPath();c.moveTo(-35,-20);c.lineTo(-25,-38);c.lineTo(25,-38);c.lineTo(35,-20);c.closePath();c.fill();
+ for(let k=0;k<4;k++){c.fillStyle=k%2?'#d1b67b':'#e1d2a7';c.fillRect(-25+k*14,-37,7,16)}
+ for(let k=0;k<5;k++){c.fillStyle=['#b75b43','#d7b75f','#6e9b68','#b75b43','#d7b75f'][k];c.beginPath();c.arc(-20+k*10,-7,4,0,Math.PI*2);c.fill()}
+ c.restore();
+}
+function drawSupplyChest(x,y){
+ const q=iso(x,y);c.save();c.translate(q.x,q.y);ell(0,5,21,7,'#080e0b88');
+ c.fillStyle='#76502e';c.fillRect(-15,-17,30,19);c.fillStyle='#b38a4e';c.fillRect(-16,-20,32,7);c.strokeStyle='#e0c17d';c.lineWidth=2;c.strokeRect(-15,-17,30,19);c.fillStyle='#e4d2a0';c.fillRect(-2,-13,4,7);c.restore();
+}
+
 function drawFortressWall(x1,y1,x2,y2){
  const a=iso(x1,y1),b=iso(x2,y2),h=39,cap=8;
  poly([{x:a.x,y:a.y},{x:b.x,y:b.y},{x:b.x,y:b.y-h},{x:a.x,y:a.y-h}],'#4c5148','#202820');
@@ -886,9 +909,14 @@ function draw(now=performance.now()){
  const buckets=[];
  const add=(item,render)=>buckets.push([{...item,render}]);
  for(const p of props){if(p.dead||p.type==='building')continue;add({kind:p.type==='tree'?'tree':'rock',x:p.x,y:p.y,footY:iso(p.x,p.y).y+(p.type==='tree'?7:7),renderOrder:p.type==='tree'?1:0},()=>{const q=iso(p.x,p.y);drawContactShadow(ctx,q.x,q.y+7,{radiusX:p.type==='tree'?29:23,radiusY:p.type==='tree'?9:10,heightZ:p.type==='tree'?42:0});if(p.type==='tree')tree(p.x,p.y);else{ell(q.x,q.y+7,23,10,'#090f0c');poly([{x:q.x-19,y:q.y+4},{x:q.x-12,y:q.y-17},{x:q.x+5,y:q.y-23},{x:q.x+22,y:q.y-5},{x:q.x+13,y:q.y+9}],'#68695b','#aaa080')}})}
- const buildings=[[-175,-135,92,70,62,'#6e4936','FORJA','#d68c52'],[175,-135,92,70,62,'#38515a','PEIXARIA','#8bbac0'],[-175,155,96,72,66,'#554b3b','ARMAS E EQUIP.','#c5a66a'],[0,-165,112,82,78,'#4b5945','CASA DA PRAÇA','#c6b47f']];
+ const buildings=[[-175,-135,100,76,68,'#6e4936','FORJA','#d68c52'],[175,-135,100,76,68,'#38515a','ESTALAGEM','#8bbac0'],[-175,155,104,78,70,'#554b3b','ARMAS E EQUIP.','#c5a66a'],[0,-165,116,86,82,'#4b5945','COMANDO DO BASTIÃO','#c6b47f']];
  for(const b of buildings){const [x,y,w,depth]=b;add({kind:'building',x,y,footY:iso(x,y).y+depth*.55+12,renderOrder:-2},()=>drawBuilding(...b))}
  add({kind:'building',x:175,y:155,footY:iso(175,155).y+20,renderOrder:-2},()=>drawMercenaryTent(175,155));
+ add({kind:'building',x:-95,y:190,footY:iso(-95,190).y+20,renderOrder:-2},()=>drawServiceTent(-95,190,'ENFERMARIA','#827b69','#d7c7a1'));
+ add({kind:'building',x:95,y:190,footY:iso(95,190).y+20,renderOrder:-2},()=>drawServiceTent(95,190,'ESTÁBULO','#6b6548','#c7b37b'));
+ add({kind:'building',x:-95,y:-190,footY:iso(-95,-190).y+20,renderOrder:-2},()=>drawServiceTent(-95,-190,'ALOJAMENTO','#74604a','#d2b27b'));
+ add({kind:'building',x:110,y:72,footY:iso(110,72).y+12,renderOrder:-1},()=>drawMarketStall(110,72));
+ add({kind:'building',x:-110,y:72,footY:iso(-110,72).y+12,renderOrder:-1},()=>drawSupplyChest(-110,72));
  for(const n of townNpcs)add({kind:'npc',x:n.x,y:n.y,footY:iso(n.x,n.y).y,renderOrder:2},()=>{const q=iso(n.x,n.y);drawContactShadow(ctx,q.x,q.y+3,{radiusX:20,radiusY:7});drawTownNPC(n)});
  for(const [x,y] of [[-105,-10],[105,-10],[-105,95],[105,95]])add({kind:'torch',x,y,footY:iso(x,y).y+5,renderOrder:-1},()=>{const p=iso(x,y);drawContactShadow(ctx,p.x,p.y+5,{radiusX:8,radiusY:3});ctx.fillStyle='#514331';ctx.fillRect(p.x-2,p.y-23,4,25);ctx.fillStyle='#d8bd7e';ctx.fillRect(p.x-5,p.y-29,10,7);ctx.fillStyle='#f4d99b';ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(p.x,p.y-26,13,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1});
  for(const e of enemies){if(!e.dead&&Math.hypot(e.x,e.y)>=565)add({kind:'enemy',x:e.x,y:e.y,footY:iso(e.x,e.y).y,renderOrder:3},()=>{const q=iso(e.x,e.y);drawContactShadow(ctx,q.x,q.y+6,{radiusX:e.monster==='orc'?30:23,radiusY:8,heightZ:e.z||0});drawEnemy(e)})}
