@@ -33,3 +33,9 @@ test('magias e Auras possuem evolucoes escolhidas por maestria',()=>{
  assert.match(html,/mastery\.skillEvolutions\.fire_bolt==='searing'/);
  assert.match(html,/m\.evolution==='potency'\?1\.2/);
 });
+
+test('Arcanista e Clerigo treinam linhas magicas distintas',()=>{
+ assert.match(html,/playerProfile\.classId==='cleric'\?'cleric_radiant_smite':'fire_bolt'/);
+ assert.match(html,/holy\?'lightDamage':'fireDamage'/);
+ assert.match(html,/function defense\(e\).*RIPOSTA/);
+});
