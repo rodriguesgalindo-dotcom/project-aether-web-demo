@@ -6,18 +6,107 @@
     "female": "assets/glb/humanoids-player_female.glb"
   },
   "customization": {
-    "skin": { "material": "Skin_Base", "presets": ["porcelain", "sand", "bronze", "umber", "deep"] },
-    "hair": { "material": "Hair_Base", "presets": ["black", "brown", "auburn", "blond", "white", "silver", "red"] },
-    "eyes": { "material": "Eye_Base", "presets": ["brown", "hazel", "green", "blue", "gray"] },
-    "outfit": { "material": "Cloth_Base", "presets": ["forest", "navy", "burgundy", "sand", "charcoal", "violet"] },
-    "armor": { "material": "Armor_Metal", "presets": ["iron", "steel", "bronze", "dark_iron"] },
-    "leather": { "material": "Leather_Base", "presets": ["brown", "black", "oxblood"] }
+    "skin": {
+      "material": "Skin_Base",
+      "presets": [
+        "porcelain",
+        "sand",
+        "bronze",
+        "umber",
+        "deep"
+      ]
+    },
+    "hair": {
+      "material": "Hair_Base",
+      "presets": [
+        "black",
+        "brown",
+        "auburn",
+        "blond",
+        "white",
+        "silver",
+        "red"
+      ]
+    },
+    "eyes": {
+      "material": "Eye_Base",
+      "presets": [
+        "brown",
+        "hazel",
+        "green",
+        "blue",
+        "gray"
+      ]
+    },
+    "outfit": {
+      "material": "Cloth_Base",
+      "presets": [
+        "forest",
+        "navy",
+        "burgundy",
+        "sand",
+        "charcoal",
+        "violet"
+      ]
+    },
+    "armor": {
+      "material": "Armor_Metal",
+      "presets": [
+        "iron",
+        "steel",
+        "bronze",
+        "dark_iron"
+      ]
+    },
+    "leather": {
+      "material": "Leather_Base",
+      "presets": [
+        "brown",
+        "black",
+        "oxblood"
+      ]
+    },
+    "hairStyles": [
+      "short",
+      "medium",
+      "long",
+      "tied",
+      "braid"
+    ],
+    "accessories": [
+      "none",
+      "headband",
+      "hood"
+    ]
   },
-  "equipmentLayers": ["base_body", "hair", "outfit", "armor", "leather", "weapon", "aura_fx"],
-  "animationClips": ["Idle", "Walk", "Run", "Attack", "Hurt", "Death"],
+  "equipmentLayers": [
+    "base_body",
+    "hair",
+    "outfit",
+    "armor",
+    "leather",
+    "weapon",
+    "aura_fx"
+  ],
+  "animationClips": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Attack",
+    "Hurt",
+    "Death"
+  ],
   "notes": [
     "Both playable appearances share HumanoidRig_3D and animation clips.",
     "The appearance palette is applied to named material slots; equipment remains a separate visual layer.",
     "Original player sprite sheets remain available as fallback and portrait sources, not as 3D body geometry."
+  ],
+  "equipmentArmorTiers": [
+    "starter",
+    "light",
+    "medium",
+    "heavy",
+    "arcane",
+    "divine"
   ]
 }
