@@ -61,3 +61,14 @@ test('ignora marcador legado ou checkpoint ausente/corrompido em vez de teleport
   storage.setItem(CAMPAIGN_SAVE_KEYS.checkpoint,'{broken');
   assert.equal(restoreBastionArrival(storage),null);
 });
+
+test('migra campanha concluída antiga sem repetir a apresentação já reconhecida',()=>{
+  const storage=storageMock();
+  storage.setItem(CAMPAIGN_SAVE_KEYS.completed,'true');
+  storage.setItem(CAMPAIGN_SAVE_KEYS.prologue,JSON.stringify(completedPrologue()));
+  storage.setItem(CAMPAIGN_SAVE_KEYS.arrivalSeen,'true');
+  const restored=restoreBastionArrival(storage);
+  assert.ok(restored);
+  assert.equal(restored.arrivalSeen,true);
+  assert.equal(restored.checkpoint.status,'bastion_arrival');
+});
