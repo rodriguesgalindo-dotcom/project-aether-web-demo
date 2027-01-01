@@ -49,6 +49,7 @@ const dungeonModelCheck = path.join(os.tmpdir(), 'project-aether-dungeon-model-r
 fs.writeFileSync(dungeonModelCheck, dungeonModelRuntime, 'utf8');
 execFileSync(process.execPath, ['--check', dungeonModelCheck], { stdio: 'inherit' });
 for (const file of ['assets/data/player-appearance.v1.json','assets/data/dungeon-creatures.v1.json','assets/data/dungeon-lootables.v1.json']) JSON.parse(fs.readFileSync(file,'utf8'));
+execFileSync(process.execPath, ['--test', 'tests/dungeon-lootables.test.mjs'], { stdio: 'inherit' });
 const arena = fs.readFileSync('arena/index.html', 'utf8');
 if (!arena.includes('loadDungeonModel') || !arena.includes('spawnDungeonFauna') || !arena.includes('collectDungeonLoot')) throw new Error('Prólogo sem integração de modelos 3D, fauna ambiente e saque de baús/restos');
 if (!arena.includes("createCanonicalPrologue") || !arena.includes("freeSiblingAndSummonBoss") || !arena.includes("finishCanonicalRescue") || !arena.includes("aether.campaign.prologueCompleted")) throw new Error('O prólogo jogável não contém libertação do irmão, derrota canônica, resgate e transição para o Bastião');
