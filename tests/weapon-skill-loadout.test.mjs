@@ -15,6 +15,7 @@ test('an advanced skill must be trained before it can be equipped', () => {
   const loadout = createWeaponSkillLoadout(WEAPON_SKILL_CONSOLES);
   const id = 'stick_sweeping_strike';
   assert.equal(loadout.equip('stick', id).reason, 'untrained');
+  assert.equal(loadout.select('stick', id).ok, true, 'unlocked skill can be selected for training');
   loadout.recordUse('stick', id, 24);
   assert.equal(loadout.equip('stick', id).reason, 'untrained');
   loadout.recordUse('stick', id, 1);
@@ -56,5 +57,5 @@ test('equipped skill selection is personal, active and persistent', () => {
   loadout.select('sword', 'sword_diagonal_cut');
   const restored = createWeaponSkillLoadout(WEAPON_SKILL_CONSOLES, loadout.snapshot());
   assert.equal(restored.getWeapon('sword').active, 'sword_diagonal_cut');
-  assert.equal(restored.select('sword', 'bow_piercing_shot').reason, 'not-equipped');
+  assert.equal(restored.select('sword', 'bow_piercing_shot').reason, 'locked');
 });
