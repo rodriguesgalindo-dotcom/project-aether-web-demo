@@ -233,7 +233,7 @@ function useSelectedWeaponSkill(){
  saveArenaWeaponLoadout();renderSkillFan();
 }
 const campaignMode=new URLSearchParams(location.search).get('campaign')==='canonical';
-if(campaignMode&&localStorage.getItem('aether.campaign.prologueCompleted')==='true'){location.replace('../?prologue=complete');throw new Error('Prólogo concluído: retorno ao Bastião.');}
+if(campaignMode&&localStorage.getItem('aether.campaign.prologueCompleted')==='true'){location.replace('../?prologue=complete');}
 if(campaignMode&&(!validateCanonicalPrologue(prologue))){prologue=createCanonicalPrologue({appearance:profile?.appearance==='female'?'female':'male',playerName:profile?.name||'Aventureiro'});localStorage.setItem('aether.campaign.prologue',JSON.stringify(prologue))}
 const campaignOverlay=document.querySelector('#campaignOverlay');
 function savePrologue(){localStorage.setItem('aether.campaign.prologue',JSON.stringify(prologue))}
