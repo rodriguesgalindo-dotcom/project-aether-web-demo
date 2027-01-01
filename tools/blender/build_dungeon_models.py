@@ -125,11 +125,15 @@ def humanoid(path, female=False):
         ellipsoid("Boot_"+side,(x*.68,.07,.09),(.09,.17,.075),rig,"foot."+side,leather)
         ellipsoid("Eye_"+side,(x*.43,.135,1.77),(.018,.012,.022),rig,"eye."+side,eye,12,8)
         ellipsoid("Brow_"+side,(x*.43,.13,1.805),(.035,.018,.012),rig,"brow."+side,hair,12,8)
-    if female:
-        ellipsoid("Hair_Back",(0,-.10,1.70),(.15,.10,.22),rig,"head",hair)
-        ellipsoid("Hair_Front",(0,.10,1.84),(.13,.06,.075),rig,"head",hair)
-    else:
-        ellipsoid("Hair_Lock",(0,.105,1.87),(.06,.045,.11),rig,"head",hair)
+    # All hairstyle variants are separate head-weighted meshes; runtime selects one.
+    ellipsoid("HairStyle_short",(0,-.105,1.78),(.145,.085,.15),rig,"head",hair)
+    ellipsoid("HairStyle_medium",(0,-.115,1.70),(.15,.095,.22),rig,"head",hair)
+    ellipsoid("HairStyle_long",(0,-.12,1.58),(.15,.10,.34),rig,"head",hair)
+    ellipsoid("HairStyle_tied",(0,-.22,1.76),(.085,.13,.085),rig,"head",hair)
+    for braid_index in range(4):
+        ellipsoid("HairStyle_braid_"+str(braid_index),(0,-.18,1.72-braid_index*.075),(.055,.07,.07),rig,"head",hair,12,8)
+    ellipsoid("Accessory_Headband",(0,.005,1.83),(.155,.145,.025),rig,"head",leather,20,10)
+    ellipsoid("Accessory_Hood",(0,-.11,1.77),(.19,.15,.18),rig,"head",cloth,20,12)
     bpy.context.scene.frame_set(1)
     os.makedirs(os.path.dirname(path),exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=path)
