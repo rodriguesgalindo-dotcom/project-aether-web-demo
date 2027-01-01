@@ -30,7 +30,8 @@ export function commitBastionArrival(storage, {
   prologue,
   playerProfile,
   progression,
-  position = DEFAULT_POSITION
+  position = DEFAULT_POSITION,
+  arrivalSeen = false
 } = {}) {
   if (!storage || typeof storage.setItem !== 'function' || !validateCanonicalPrologue(prologue) ||
       prologue.phase !== 'complete' || prologue.instance?.sealed !== true ||
@@ -55,12 +56,12 @@ export function commitBastionArrival(storage, {
       xp: Math.max(0, Math.floor(Number(progression?.xp) || 0)),
       next: Math.max(1, Math.floor(Number(progression?.next) || 100))
     },
-    arrivalSeen: false
+    arrivalSeen: arrivalSeen === true
   };
 
   storage.setItem(CAMPAIGN_SAVE_KEYS.prologue, JSON.stringify(prologue));
   storage.setItem(CAMPAIGN_SAVE_KEYS.checkpoint, JSON.stringify(checkpoint));
-  storage.setItem(CAMPAIGN_SAVE_KEYS.arrivalSeen, 'false');
+  storage.setItem(CAMPAIGN_SAVE_KEYS.arrivalSeen, arrivalSeen === true ? 'true' : 'false');
   storage.setItem(CAMPAIGN_SAVE_KEYS.completed, 'true');
   return checkpoint;
 }
@@ -74,7 +75,8 @@ export function restoreBastionArrival(storage) {
     commitBastionArrival(storage, {
       prologue,
       playerProfile: parse(storage, 'aether.playerProfile'),
-      progression: parse(storage, 'aether.characterProgression')
+      progression: parse(storage, 'aether.characterProgression'),
+      arrivalSeen: storage.getItem(CAMPAIGN_SAVE_KEYS.arrivalSeen) === 'true'
     });
     checkpoint = parse(storage, CAMPAIGN_SAVE_KEYS.checkpoint);
   }
