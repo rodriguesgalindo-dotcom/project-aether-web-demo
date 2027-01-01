@@ -16,11 +16,20 @@ export async function createMainCharacterLayer({ pixelScale = 48, onStatus = nul
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene();
-  scene.add(new THREE.HemisphereLight(0xe8dfc9, 0x344036, 1.65));
-  const key = new THREE.DirectionalLight(0xffe5bd, 2.3);
-  key.position.set(-3,5,5); key.castShadow = true; scene.add(key);
-  const fill = new THREE.DirectionalLight(0x9db8d1,.85);
-  fill.position.set(3,2,-4); scene.add(fill);
+  scene.add(new THREE.HemisphereLight(0xe8dfc9, 0x202b25, 1.45));
+  const key = new THREE.DirectionalLight(0xffdfb1, 2.25);
+  key.position.set(-180, 260, 240); scene.add(key);
+  const fill = new THREE.DirectionalLight(0x9db8d1, .95);
+  fill.position.set(220, 80, 120); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0x7e9fc4, 1.2);
+  rim.position.set(0, 160, -180); scene.add(rim);
+  const shadowMaterial = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    vertexShader: 'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader: 'varying vec2 vUv; void main(){vec2 p=(vUv-0.5)*2.0;float d=dot(p,p);float a=(1.0-smoothstep(0.12,1.0,d))*0.34;gl_FragColor=vec4(0.008,0.014,0.011,a);}'
+  });
+  const contactShadow = new THREE.Mesh(new THREE.PlaneGeometry(76, 22), shadowMaterial);
+  contactShadow.position.set(0, -3, -0.2); contactShadow.renderOrder = 0; scene.add(contactShadow);
   const camera = new THREE.OrthographicCamera(-1,1,1,-1,.1,100);
   camera.position.set(0,1.15,7); camera.lookAt(0,.9,0);
   let actor=null, currentAppearance=null, pendingAppearance=null, requestedToken=0, disposed=false, width=0, height=0, currentAction='Idle', currentYaw=0;
@@ -60,8 +69,10 @@ export async function createMainCharacterLayer({ pixelScale = 48, onStatus = nul
       const screenX = Number.isFinite(state.screenX) ? state.screenX : width * .5;
       const screenY = Number.isFinite(state.screenY) ? state.screenY : height * .53;
       actor.root.position.set(screenX - width * .5 + (Number(state.shakeX)||0), height * .5 - screenY - (Number(state.shakeY)||0), 0);
+      contactShadow.position.x = actor.root.position.x;
+      contactShadow.position.y = actor.root.position.y - 3;
       actor.update(Math.min(.05,Math.max(0,deltaSeconds||0)));renderer.render(scene,camera);
     },
-    dispose(){if(disposed)return;disposed=true;requestedToken++;window.removeEventListener('resize',resize);actor?.dispose();renderer.dispose();canvas.remove();}
+    dispose(){if(disposed)return;disposed=true;requestedToken++;window.removeEventListener('resize',resize);actor?.dispose();scene.remove(contactShadow);contactShadow.geometry.dispose();shadowMaterial.dispose();renderer.dispose();canvas.remove();}
   };
 }
