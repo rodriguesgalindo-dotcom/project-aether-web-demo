@@ -225,7 +225,7 @@ const PROGRESS_SKILL_META={
  ranger_mark:{name:'PATRULHA',icon:'➶',color:'#9bc98e'}
 };
 function saveSkillAuraProgression(){try{localStorage.setItem('aether.skillAuraProgression',JSON.stringify(skillAuraProgression.getSnapshot()))}catch(e){}}
-function loadSkillAuraProgression(){try{const saved=JSON.parse(localStorage.getItem('aether.skillAuraProgression')||'null');if(saved)skillAuraProgression.restoreSnapshot(saved)}catch(e){console.warn('[Aether] Progressão de Skills/Auras iniciada sem save válido.',e)}}
+function loadSkillAuraProgression(){try{const saved=JSON.parse(localStorage.getItem('aether.skillAuraProgression')||'null');if(saved){skillAuraProgression.restoreSnapshot(saved);equipped.length=0;for(const id of saved.equippedAuras||[]){const aura=AURAS.find(v=>v.id===id);if(aura)equipped.push(aura)}}}catch(e){console.warn('[Aether] Progressão de Skills/Auras iniciada sem save válido.',e)}}
 function recordProgressSkill(id,amount=1){try{const state=skillAuraProgression.recordUse(id,amount);saveSkillAuraProgression();renderSkillProgress();if(state.ranksGained)toast('MAESTRIA · '+(PROGRESS_SKILL_META[id]?.name||id.toUpperCase())+' · GRAU '+state.rank);return state}catch(e){console.warn('[Aether] Treino de Skill ignorado:',e);return null}}
 function syncProgressAura(id,active){try{if(active)skillAuraProgression.equipAura(id);else skillAuraProgression.unequipAura(id);saveSkillAuraProgression()}catch(e){console.warn('[Aether] Ressonância da Aura não sincronizada:',e)}}
 function getAuraResonanceBonus(id,stat){const row=skillAuraProgression.getResonance().auras.find(v=>v.id===id);return row?.resonant&&Number.isFinite(row.resonanceBonus[stat])?row.resonanceBonus[stat]:0}
