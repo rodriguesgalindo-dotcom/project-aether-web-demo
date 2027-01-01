@@ -12,7 +12,8 @@
 O workflow `Build player and dungeon creature models` constrói fontes Blender e GLBs validados:
 - jogador masculino e feminino, com materiais separados para pele, cabelo, olhos, roupa, metal e couro;
 - goblin e Hobgoblin, com escala de jogo distinta;
-- rato de masmorra como fauna ambiente.
+- rato, morcego e aranha de masmorra como fauna ambiente; os morcegos têm asas articuladas no runtime e os demais animais fogem/rastejam conforme a proximidade do jogador.
+- baús de madeira e restos de aventureiros como objetos 3D de exploração com saque de raridade comum/incomum.
 
 As duas aparências de jogador compartilham o mesmo contrato ósseo. A customização altera materiais nomeados; futuras peças de equipamento são camadas separadas, não alterações destrutivas do corpo-base.
 
