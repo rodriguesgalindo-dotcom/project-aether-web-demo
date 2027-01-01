@@ -15,8 +15,10 @@ test('clock advances continuously through dusk, night and dawn', () => {
   const clock = createWorldClock({ elapsed: 17 * 60 + 30 });
   assert.equal(clock.getState().phase, 'dusk');
   clock.advance(150);
+  assert.equal(clock.getState().phase, 'dusk');
+  clock.advance(600);
   assert.equal(clock.getState().phase, 'night');
-  clock.advance(9 * 60);
+  clock.advance(2700);
   assert.equal(clock.getState().phase, 'dawn');
 });
 
