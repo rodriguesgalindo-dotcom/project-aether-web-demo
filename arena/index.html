@@ -161,6 +161,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.m
 import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js';
 import { AdventurerSpriteSheetManager } from '../src/three/adventurerSprites.js';
 import { AdventurerBillboard } from '../src/three/AdventurerBillboard.js';
+import { loadDungeonModel } from '../src/three/dungeon-model-runtime.js';
+import { createLootRuntime } from '../src/gameplay/loot-runtime.mjs';
 import { createCanonicalPrologue, transitionCanonicalPrologue, validateCanonicalPrologue } from '../src/gameplay/canonical-prologue.mjs';
 
 const sheetOverlay=document.querySelector('#characterSheet'),sheetContent=document.querySelector('#sheetContent');
@@ -239,7 +241,25 @@ for(let i=0;i<36;i++){const x=(Math.random()-.5)*116,z=(Math.random()-.5)*116;if
 const player=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.55,.8,3,7),mat(0xc1a36b));body.position.y=1.15;player.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.38,8,6),mat(0xd9c29a));head.position.y=2;player.add(head);const blade=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,1.6),gold);blade.position.set(.5,1.2,-.65);blade.rotation.x=.3;player.add(blade);body.visible=false;head.visible=false;blade.visible=false;scene.add(player);player.position.set(0,0,4);
 const arenaSpriteManager=new AdventurerSpriteSheetManager();let playerBillboard=null,playerSequence='',pendingPlayerSequence='';let spriteRequest=0;
 function arenaDirection(angle){let a=angle;if(a< -Math.PI*.75)a+=Math.PI*2;if(a>=Math.PI*.75)return 'west_northwest';if(a< -Math.PI*.25)return 'north';if(a<Math.PI*.25)return 'northeast_east';return 'south_southeast'}
-async function setPlayerSprite(sequence){if((playerSequence===sequence&&playerBillboard)||pendingPlayerSequence===sequence)return;const token=++spriteRequest;pendingPlayerSequence=sequence;const appearance=profile?.appearance==='female'?'female':'male';try{const record=await arenaSpriteManager.loadSequence(appearance,sequence);if(token!==spriteRequest)return;const next=new AdventurerBillboard(arenaSpriteManager,record,{heightMeters:1.75,pixelScale:1,palette:{skin:profile?.skin,hair:profile?.hair,eye:profile?.eye,outfit:profile?.outfit},billboardYOnly:false,contactShadow:false});if(playerBillboard){scene.remove(playerBillboard.root);playerBillboard.dispose()}playerBillboard=next;playerSequence=sequence;pendingPlayerSequence='';scene.add(next.root);next.root.position.set(player.position.x,0,player.position.z)}catch(error){if(token===spriteRequest)pendingPlayerSequence='';console.warn('[Aether prologue] Sprite do aventureiro indisponível; mantendo fallback visual.',error)}}
+let playerRig=null,playerRigPromise=null,playerRigFailed=false;
+async function setPlayerSprite(sequence){
+ const appearance=profile?.appearance==='female'?'female':'male';
+ if(playerRig){playerRig.setAction(sequence==='idle'?'Idle':'Walk');return}
+ if(!playerRigPromise&&!playerRigFailed){
+  playerRigPromise=loadDungeonModel('../assets/glb/humanoids-player_'+appearance+'.glb',{heightMeters:1.75,appearance:{skin:profile?.skin,hair:profile?.hair,eyes:profile?.eye,outfit:profile?.outfit},clip:'Idle'}).then(model=>{
+   playerRig=model;player.add(model.root);model.root.position.set(0,0,0);
+   if(playerBillboard){scene.remove(playerBillboard.root);playerBillboard.dispose();playerBillboard=null}
+   document.querySelector('#blenderStatus').textContent='BLENDER · PERSONAGEM 3D RIGADO ATIVO';
+   document.querySelector('#blenderStatus').style.borderColor='#7da77a';
+   return model;
+  }).catch(error=>{playerRigFailed=true;console.warn('[Aether] Modelo 3D do jogador indisponível; usando sprite RGBA validado.',error);return null});
+ }
+ const loaded=await playerRigPromise;
+ if(loaded){loaded.setAction(sequence==='idle'?'Idle':'Walk');return}
+ if((playerSequence===sequence&&playerBillboard)||pendingPlayerSequence===sequence)return;
+ const token=++spriteRequest;pendingPlayerSequence=sequence;
+ try{const record=await arenaSpriteManager.loadSequence(appearance,sequence);if(token!==spriteRequest)return;const next=new AdventurerBillboard(arenaSpriteManager,record,{heightMeters:1.75,pixelScale:1,palette:{skin:profile?.skin,hair:profile?.hair,eye:profile?.eye,outfit:profile?.outfit},billboardYOnly:false,contactShadow:false});if(playerBillboard){scene.remove(playerBillboard.root);playerBillboard.dispose()}playerBillboard=next;playerSequence=sequence;pendingPlayerSequence='';scene.add(next.root);next.root.position.set(player.position.x,0,player.position.z)}catch(error){if(token===spriteRequest)pendingPlayerSequence='';console.warn('[Aether] Sprite RGBA do aventureiro indisponível.',error)}
+}
 setPlayerSprite('idle');
 
 const safeRoom=new THREE.Group();scene.add(safeRoom);const safeObstacleStart=obstacles.length;
@@ -251,12 +271,30 @@ const exitPath=new THREE.Mesh(new THREE.PlaneGeometry(12,12),mat(0x465247));exit
 const portal=new THREE.Mesh(new THREE.TorusGeometry(2.2,.16,8,24),blue);portal.position.set(0,1,-9.15);portal.rotation.y=0;safeRoom.add(portal);
 function inSafeRoom(x=player.position.x,z=player.position.z){return Math.abs(x)<9.15&&Math.abs(z)<9.15}
 
-const enemies=[],traps=[],effects=[];let hp=100,kills=0,invaders=0,active=false,last=performance.now(),attackCd=0,dodgeCd=0,dodgeTime=0,dodgeDir=new THREE.Vector3(0,0,-1),pulseCd=0,trapTimer=0,spawnTimer=0,invaderTimer=0,keys={},joy={x:0,y:0},messageTimer=0;
+const enemies=[],traps=[],effects=[],ambientFauna=[],dungeonLootables=[];let dungeonLootRuntime=null;let hp=100,kills=0,invaders=0,active=false,last=performance.now(),attackCd=0,dodgeCd=0,dodgeTime=0,dodgeDir=new THREE.Vector3(0,0,-1),pulseCd=0,trapTimer=0,spawnTimer=0,invaderTimer=0,keys={},joy={x:0,y:0},messageTimer=0;
 function say(s){document.querySelector('#log').textContent=s;messageTimer=2.8}
 function blocked(x,z,r=.65){return obstacles.some(o=>Math.abs(x-o.x)<o.rx+r&&Math.abs(z-o.z)<o.rz+r)}
 function movePlayer(dx,dz){const distance=Math.hypot(dx,dz),steps=Math.max(1,Math.ceil(distance/.22)),sx=dx/steps,sz=dz/steps;for(let i=0;i<steps;i++){const nx=player.position.x+sx;if(!blocked(nx,player.position.z))player.position.x=nx;const nz=player.position.z+sz;if(!blocked(player.position.x,nz))player.position.z=nz;}}
 function point(){for(let n=0;n<120;n++){const x=(Math.random()-.5)*112,z=(Math.random()-.5)*112;if(Math.hypot(x-player.position.x,z-player.position.z)>13&&!blocked(x,z)&&!inSafeRoom(x,z)&&!(Math.abs(x)<6.5&&z<-8&&z>-22))return new THREE.Vector3(x,0,z)}return new THREE.Vector3(48,0,48)}
-function creature(kind='aleatorio',invader=false,spawn=null){const g=new THREE.Group();let color=kind==='hobgoblin'?0x744039:kind==='goblin'?0x718b4b:kind==='bruto'?0x8d5545:kind==='espectro'?0x5d9eaa:0x89936b;const size=kind==='hobgoblin'?1.45:kind==='goblin'?.72:kind==='bruto'?.95:.7;const core=new THREE.Mesh(new THREE.IcosahedronGeometry(size,1),mat(color,.8,kind==='espectro'?0x17465b:0));core.position.y=kind==='hobgoblin'?1.35:kind==='rastejante'?.55:.9;g.add(core);for(let i=0;i<(kind==='hobgoblin'?4:kind==='bruto'?4:2);i++){const limb=new THREE.Mesh(new THREE.CapsuleGeometry(kind==='hobgoblin'?.24:.17,kind==='hobgoblin'?.8:.55,2,5),mat(color));limb.position.set((i%2?1:-1)*(kind==='hobgoblin'?.9:.62),kind==='hobgoblin'?.8:.55,(i<2?-.45:.45));limb.rotation.z=(i%2?-.5:.5);g.add(limb)}const eye=new THREE.Mesh(new THREE.SphereGeometry(kind==='hobgoblin'?.17:.12,6,5),mat(invader?0xff5d40:0xe8c56b,0.5,0x6d2915));eye.position.set(0,kind==='hobgoblin'?1.8:1.12,-.62);g.add(eye);g.position.copy(spawn||point());scene.add(g);enemies.push({mesh:g,hp:kind==='hobgoblin'?9999:invader?5:kind==='goblin'?3:kind==='bruto'?4:2,speed:kind==='hobgoblin'?10.5:invader?3.6:kind==='goblin'?2.1:kind==='rastejante'?2.8:1.8,kind,invader,boss:kind==='hobgoblin',attack:0});if(invader){invaders++;say('INVASÃO SIMULADA: um jogador hostil entrou na masmorra!')}}
+function creature(kind='aleatorio',invader=false,spawn=null){
+ const g=new THREE.Group();g.position.copy(spawn||point());scene.add(g);
+ const enemy={mesh:g,hp:kind==='hobgoblin'?9999:invader?5:kind==='goblin'?3:kind==='bruto'?4:2,speed:kind==='hobgoblin'?10.5:invader?3.6:kind==='goblin'?2.1:kind==='rastejante'?2.8:1.8,kind,invader,boss:kind==='hobgoblin',attack:0,rig:null};
+ enemies.push(enemy);
+ if(kind==='goblin'||kind==='hobgoblin'){
+  const heightMeters=kind==='hobgoblin'?2.28:1.28;
+  loadDungeonModel('../assets/glb/monsters-'+kind+'.glb',{heightMeters,clip:'Idle'}).then(model=>{
+   if(!enemies.includes(enemy)){model.dispose();return}
+   for(const child of [...g.children]){g.remove(child);if(child.geometry)child.geometry.dispose();const ms=Array.isArray(child.material)?child.material:[child.material];ms.forEach(m=>m?.dispose())}
+   enemy.rig=model;g.add(model.root);model.setAction('Idle');
+  }).catch(error=>console.warn('[Aether] Modelo 3D de '+kind+' indisponível; mantendo fallback de combate.',error));
+ }else{
+  const color=kind==='bruto'?0x8d5545:kind==='espectro'?0x5d9eaa:0x89936b;
+  const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.7,1),mat(color,.8,kind==='espectro'?0x17465b:0));core.position.y=.9;g.add(core);
+  for(let i=0;i<2;i++){const limb=new THREE.Mesh(new THREE.CapsuleGeometry(.17,.55,2,5),mat(color));limb.position.set(i%2?-.62:.62,.55,i<1?-.45:.45);g.add(limb)}
+  const eye=new THREE.Mesh(new THREE.SphereGeometry(.12,6,5),mat(invader?0xff5d40:0xe8c56b,.5,0x6d2915));eye.position.set(0,1.12,-.62);g.add(eye);
+ }
+ if(invader){invaders++;say('INVASÃO SIMULADA: um jogador hostil entrou na masmorra!')}
+}
 function makeTrap(){const p=point();const base=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.5,.15,8),dark);base.position.set(p.x,.05,p.z);scene.add(base);const ring=new THREE.Mesh(new THREE.TorusGeometry(1.15,.09,5,12),lava);ring.rotation.x=Math.PI/2;ring.position.set(p.x,.2,p.z);scene.add(ring);traps.push({x:p.x,z:p.z,mesh:ring,phase:Math.random()*4,active:false,cool:2})}
 for(let i=0;i<9;i++)makeTrap();for(let i=0;i<5;i++)creature(['aleatorio','bruto','rastejante','espectro'][i%4]);
 function effect(pos,color=0xe6c77c,r=1){const m=new THREE.Mesh(new THREE.RingGeometry(r*.7,r,16),mat(color,.6,color));m.rotation.x=-Math.PI/2;m.position.set(pos.x,.08,pos.z);scene.add(m);effects.push({mesh:m,t:0})}
@@ -264,7 +302,7 @@ function damageEnemy(e,damage){if(e.boss&&campaignMode){effect(e.mesh.position.c
 function attack(){if(!active||attackCd>0)return;attackCd=.55;effect(player.position.clone().add(new THREE.Vector3(0,0,-1.5)),0xe9c77d,2.1);let hit=0;for(const e of [...enemies])if(e.mesh.position.distanceTo(player.position)<3.3){damageEnemy(e,2);hit++}if(!hit)say('Ataque executado · nenhum alvo no alcance.')}
 function dodge(){if(!active||dodgeCd>0||(inSafeRoom()&&!campaignMode))return;dodgeCd=1.1;dodgeTime=.32;player.userData.invuln=.48;dodgeDir=(player.userData.dir||new THREE.Vector3(0,0,-1)).clone().normalize();effect(player.position.clone(),0x65a9b6,1.4);say('Esquiva executada.');}
 function pulse(){if(!active||pulseCd>0)return;pulseCd=4;effect(player.position.clone(),0x65c7db,4.5);let n=0;for(const e of [...enemies])if(e.mesh.position.distanceTo(player.position)<7){damageEnemy(e,2);n++}say('Pulso de energia: '+n+' alvo(s) atingido(s).')}
-function interact(){const near=traps.find(t=>Math.hypot(t.x-player.position.x,t.z-player.position.z)<3.2);if(near){near.cool=4;near.active=false;near.mesh.material=blue;say('Armadilha desativada temporariamente.')}else{hp=Math.min(100,hp+12);say('Cristal de suporte: +12 PV.')} }
+function interact(){const lootable=dungeonLootables.find(v=>!v.collected&&Math.hypot(v.model.root.position.x-player.position.x,v.model.root.position.z-player.position.z)<3.4);if(lootable){collectDungeonLoot(lootable);return}const near=traps.find(t=>Math.hypot(t.x-player.position.x,t.z-player.position.z)<3.2);if(near){near.cool=4;near.active=false;near.mesh.material=blue;say('Armadilha desativada temporariamente.')}else{hp=Math.min(100,hp+12);say('Cristal de suporte: +12 PV.')} }
 document.querySelector('#attack').onclick=attack;document.querySelector('#dodge').onclick=dodge;document.querySelector('#skill').onclick=pulse;document.querySelector('#use').onclick=interact;
 window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.code==='Space'){e.preventDefault();attack()}if(e.key==='Shift')dodge();if(e.key.toLowerCase()==='e')interact();if(e.key.toLowerCase()==='q')pulse()});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 const stick=document.querySelector('#stick'),nub=document.querySelector('#nub');let pointer=null;stick.addEventListener('pointerdown',e=>{pointer=e.pointerId;stick.setPointerCapture(pointer);moveJoy(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===pointer)moveJoy(e)});function moveJoy(e){const r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),scale=Math.min(1,42/Math.max(1,len));joy={x:dx/42*scale,y:dy/42*scale};nub.style.transform='translate('+joy.x*32+'px,'+joy.y*32+'px)'}function resetJoy(){pointer=null;joy={x:0,y:0};nub.style.transform=''}stick.addEventListener('pointerup',resetJoy);stick.addEventListener('pointercancel',resetJoy);
@@ -274,10 +312,60 @@ document.querySelector('#start').onclick=async()=>{const intro=document.querySel
 let cage=null,siblingActor=null,siblingFreed=false,rescueSigils=[];
 async function loadSiblingSprite(){try{const record=await arenaSpriteManager.loadSequence(prologue.sibling.appearance,'idle');siblingActor=new AdventurerBillboard(arenaSpriteManager,record,{heightMeters:1.68,pixelScale:1,billboardYOnly:false,contactShadow:false});siblingActor.root.position.set(-20,0,0);siblingActor.root.visible=true;scene.add(siblingActor.root)}catch(error){console.warn('[Aether prologue] Sprite do irmão resgatado indisponível.',error)}}
 
+async function spawnDungeonFauna(){
+ if(ambientFauna.length)return;
+ const points=[[-12,18],[11,27],[34,-12],[-38,35]];
+ for(let i=0;i<points.length;i++){
+  try{const rig=await loadDungeonModel('../assets/glb/animals-dungeon_rat.glb',{heightMeters:.42,clip:'Idle'});rig.root.position.set(points[i][0],0,points[i][1]);scene.add(rig.root);ambientFauna.push({rig,phase:i*1.7,speed:2.4})}
+  catch(error){console.warn('[Aether] Fauna de masmorra indisponível.',error);return}
+ }
+}
+async function loadDungeonLootables(){
+ if(dungeonLootables.length)return;
+ try{
+  const [placementResponse,tableResponse]=await Promise.all([fetch('../assets/data/dungeon-lootables.v1.json'),fetch('../assets/data/loot-tables.v1.json')]);
+  if(!placementResponse.ok||!tableResponse.ok)throw new Error('Catálogo de loot da masmorra indisponível.');
+  const config=await placementResponse.json(),tables=await tableResponse.json();
+  dungeonLootRuntime=createLootRuntime(tables);
+  const snapshot=readCampaignSave('aether.dungeonLoot.snapshot');if(Array.isArray(snapshot))dungeonLootRuntime.restoreSnapshot(snapshot);
+  for(const entry of config.placements){
+   const modelKey=entry.visual==='wooden_chest'?'wooden_chest':entry.visual==='adventurer_remains'?'adventurer_remains':null;
+   const path=modelKey&&config.models?.[modelKey];if(!path)continue;
+   const model=await loadDungeonModel('../'+path,{clip:null});
+   model.root.position.set(entry.position[0],entry.position[1],entry.position[2]);
+   model.root.rotation.y=(entry.id.length%5)*.32;scene.add(model.root);
+   const prior=dungeonLootRuntime.getSnapshot().find(v=>v.sourceInstanceId===entry.id);
+   const collected=Boolean(prior&&prior.collected.length===prior.drops.length&&prior.drops.length);
+   model.root.visible=!collected;dungeonLootables.push({entry,model,collected});
+  }
+ }catch(error){console.warn('[Aether] Baús/restos looteáveis ainda indisponíveis.',error)}
+}
+function collectDungeonLoot(target){
+ if(!dungeonLootRuntime){say('O catálogo de saque ainda está carregando.');return}
+ const {entry}=target;
+ try{
+  const record=dungeonLootRuntime.resolve({sourceInstanceId:entry.id,regionId:'tutorial_dungeon',sourceKind:entry.kind,tableId:entry.table,sourceLevel:1,playerLevel:1,seed:'aether-canonical-prologue'});
+  const inventory=readCampaignSave('aether.inventory')||[];
+  const names={explorer_supply:'Suprimentos de explorador',old_map_scrap:'Fragmento de mapa antigo',dungeon_coin:'Moeda de masmorra'};
+  const icons={explorer_supply:'✚',old_map_scrap:'▤',dungeon_coin:'◈'};
+  for(let i=0;i<record.drops.length;i++){
+   if(record.collected.includes(i))continue;
+   const drop=record.drops[i];
+   if(drop.itemId==='dungeon_coin'){const coins=Number(localStorage.getItem('aether.coins'))||0;localStorage.setItem('aether.coins',String(coins+drop.quantity))}
+   else{const item=inventory.find(v=>v.id===drop.itemId);if(item)item.amount+=drop.quantity;else inventory.push({id:drop.itemId,name:names[drop.itemId]||drop.itemId,icon:icons[drop.itemId]||'◇',amount:drop.quantity})}
+   dungeonLootRuntime.collect(entry.id,i);
+  }
+  localStorage.setItem('aether.inventory',JSON.stringify(inventory));
+  localStorage.setItem('aether.dungeonLoot.snapshot',JSON.stringify(dungeonLootRuntime.getSnapshot()));
+  target.collected=true;target.model.root.visible=false;
+  const summary=record.drops.map(v=>(v.quantity>1?v.quantity+'× ':'')+(names[v.itemId]||v.itemId)+' · '+(v.rarity==='common'?'comum':'incomum')).join(' / ');
+  say('SAQUE RECOLHIDO: '+summary);
+ }catch(error){console.warn('[Aether] Falha ao recolher loot.',error);say('Não foi possível recolher este saque.')}
+}
 function prepareCanonicalDungeon(){
  for(const e of [...enemies]){scene.remove(e.mesh);enemies.splice(enemies.indexOf(e),1)}
  for(const t of traps){scene.remove(t.mesh)}traps.length=0;obstacles.splice(safeObstacleStart,5);safeRoom.visible=false;exitPath.visible=false;
- player.position.set(18,0,0);hp=100;
+ player.position.set(18,0,0);hp=100;spawnDungeonFauna();loadDungeonLootables();
  siblingFreed=prologue.phase!=='dungeon_infiltration';loadSiblingSprite();
  if(prologue.phase==='dungeon_infiltration'){
   cage=new THREE.Group();const iron=mat(0x697269),barGeo=new THREE.CylinderGeometry(.07,.07,3.3,6);for(let i=0;i<6;i++){const bar=new THREE.Mesh(barGeo,iron);bar.position.set(-1.5+i*.6,1.65,0);cage.add(bar)}for(const z of [-1.6,1.6]){const beam=new THREE.Mesh(new THREE.BoxGeometry(3.4,.12,.12),iron);beam.position.set(0,.15,z);cage.add(beam);const top=beam.clone();top.position.y=3.15;cage.add(top)}cage.position.set(-20,0,0);scene.add(cage);
@@ -331,11 +419,11 @@ function finishCanonicalRescue(){
 }
 function update(dt){refreshHeroHud();attackCd=Math.max(0,attackCd-dt);dodgeCd=Math.max(0,dodgeCd-dt);pulseCd=Math.max(0,pulseCd-dt);spawnTimer+=dt;invaderTimer+=dt;if(!campaignMode)trapTimer+=dt;if(!campaignMode&&spawnTimer>8&&enemies.filter(e=>!e.invader).length<9){spawnTimer=0;creature(['aleatorio','bruto','rastejante','espectro'][Math.floor(Math.random()*4)])}if(!campaignMode&&invaderTimer>38&&!enemies.some(e=>e.invader)){invaderTimer=0;creature('invasor',true)}if(!campaignMode&&trapTimer>3.5){trapTimer=0;const t=traps[Math.floor(Math.random()*traps.length)];t.active=true;t.cool=2.1;t.mesh.material=lava}
 if(dodgeTime>0){movePlayer(dodgeDir.x*14*dt,dodgeDir.z*14*dt);dodgeTime=Math.max(0,dodgeTime-dt)}else{const x=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x,z=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joy.y;const v=new THREE.Vector3(x,0,z);if(v.lengthSq()>1)v.normalize();if(v.lengthSq()>.01){player.userData.dir=v.clone();movePlayer(v.x*dt*8,v.z*dt*8);player.rotation.y=Math.atan2(v.x,v.z);if(campaignMode)setPlayerSprite(arenaDirection(Math.atan2(v.x,v.z)))}else if(campaignMode)setPlayerSprite('idle')}
-for(const e of [...enemies]){const d=e.mesh.position.distanceTo(player.position);if(inSafeRoom()&&!campaignMode){continue}if(d>1.7){const v=player.position.clone().sub(e.mesh.position).setY(0).normalize();const nx=e.mesh.position.x+v.x*e.speed*dt,nz=e.mesh.position.z+v.z*e.speed*dt;if(!blocked(nx,e.mesh.position.z,.5))e.mesh.position.x=nx;if(!blocked(e.mesh.position.x,nz,.5))e.mesh.position.z=nz;e.mesh.rotation.y=Math.atan2(v.x,v.z)}else{e.attack-=dt;if(e.attack<=0&&!(player.userData.invuln>0)){e.attack=1.15;hp=Math.max(0,hp-(e.boss&&campaignMode?38:e.invader?12:7));say(e.boss?'O Hobgoblin é forte demais!':'Você sofreu dano de uma criatura!');if(hp<=0){if(campaignMode&&prologue.phase==='hobgoblin_encounter'){finishCanonicalRescue();hp=1}else{hp=100;player.position.set(0,0,0);say('Você foi derrotado e retornou ao início. A simulação continua.')}}}}}
+for(const e of [...enemies]){e.rig?.update(dt);const d=e.mesh.position.distanceTo(player.position);if(inSafeRoom()&&!campaignMode){continue}if(d>1.7){e.rig?.setAction('Walk');const v=player.position.clone().sub(e.mesh.position).setY(0).normalize();const nx=e.mesh.position.x+v.x*e.speed*dt,nz=e.mesh.position.z+v.z*e.speed*dt;if(!blocked(nx,e.mesh.position.z,.5))e.mesh.position.x=nx;if(!blocked(e.mesh.position.x,nz,.5))e.mesh.position.z=nz;e.mesh.rotation.y=Math.atan2(v.x,v.z)}else{e.rig?.setAction('Attack');e.attack-=dt;if(e.attack<=0&&!(player.userData.invuln>0)){e.attack=1.15;hp=Math.max(0,hp-(e.boss&&campaignMode?38:e.invader?12:7));say(e.boss?'O Hobgoblin é forte demais!':'Você sofreu dano de uma criatura!');if(hp<=0){if(campaignMode&&prologue.phase==='hobgoblin_encounter'){finishCanonicalRescue();hp=1}else{hp=100;player.position.set(0,0,0);say('Você foi derrotado e retornou ao início. A simulação continua.')}}}}}
 player.userData.invuln=Math.max(0,(player.userData.invuln||0)-dt);
 for(const t of traps){t.phase+=dt;t.cool-=dt;if(t.cool<=0&&t.active){t.active=false;t.mesh.material=blue}if(t.active&&!inSafeRoom()&&Math.hypot(t.x-player.position.x,t.z-player.position.z)<2&&player.userData.invuln<=0){hp=Math.max(0,hp-9*dt);if(hp<=0){hp=100;player.position.set(0,0,0);player.userData.invuln=1.5;say('Armadilha fatal. Reinício no átrio.');break}}}
 for(const e of effects){e.t+=dt;e.mesh.scale.setScalar(1+e.t*2);e.mesh.material.opacity=Math.max(0,1-e.t);e.mesh.material.transparent=true;if(e.t>0.55){scene.remove(e.mesh);effects.splice(effects.indexOf(e),1)}}
-const target=player.position.clone().add(new THREE.Vector3(0,0,0));camera.position.set(target.x+24,30,target.z+24);camera.lookAt(target);if(playerBillboard){playerBillboard.root.position.set(player.position.x,0,player.position.z);playerBillboard.update(dt,camera)}document.querySelector('#hpbar').style.width=hp+'%';document.querySelector('#stats').textContent='PV '+Math.ceil(hp)+'/100';document.querySelector('#coords').textContent='X '+player.position.x.toFixed(0)+' · Z '+player.position.z.toFixed(0);document.querySelector('#wave').textContent='Ameaças: '+enemies.length;document.querySelector('#mode').textContent=inSafeRoom()&&!campaignMode?'SALA SEGURA':enemies.some(e=>e.invader)?'INVASÃO SIMULADA':'EXPLORAÇÃO';safeLabel.classList.toggle('hidden',!inSafeRoom()||campaignMode);document.querySelector('#zone').textContent='Setor '+(1+Math.floor(Math.hypot(player.position.x,player.position.z)/18)).toString().padStart(2,'0')+' · Catacumbas';refreshHeroHud();}
+const target=player.position.clone().add(new THREE.Vector3(0,0,0));camera.position.set(target.x+24,30,target.z+24);camera.lookAt(target);if(playerBillboard){playerBillboard.root.position.set(player.position.x,0,player.position.z);playerBillboard.update(dt,camera)}if(playerRig)playerRig.update(dt);for(const fauna of ambientFauna){fauna.rig.update(dt);const dx=fauna.rig.root.position.x-player.position.x,dz=fauna.rig.root.position.z-player.position.z,dist=Math.hypot(dx,dz);if(dist<7){const nx=fauna.rig.root.position.x+(dx/Math.max(.01,dist))*fauna.speed*dt,nz=fauna.rig.root.position.z+(dz/Math.max(.01,dist))*fauna.speed*dt;if(!blocked(nx,nz,.2)){fauna.rig.root.position.x=nx;fauna.rig.root.position.z=nz;fauna.rig.root.rotation.y=Math.atan2(-dx,-dz);fauna.rig.setAction('Walk')}}else fauna.rig.setAction('Idle')}document.querySelector('#hpbar').style.width=hp+'%';document.querySelector('#stats').textContent='PV '+Math.ceil(hp)+'/100';document.querySelector('#coords').textContent='X '+player.position.x.toFixed(0)+' · Z '+player.position.z.toFixed(0);document.querySelector('#wave').textContent='Ameaças: '+enemies.length;document.querySelector('#mode').textContent=inSafeRoom()&&!campaignMode?'SALA SEGURA':enemies.some(e=>e.invader)?'INVASÃO SIMULADA':'EXPLORAÇÃO';safeLabel.classList.toggle('hidden',!inSafeRoom()||campaignMode);document.querySelector('#zone').textContent='Setor '+(1+Math.floor(Math.hypot(player.position.x,player.position.z)/18)).toString().padStart(2,'0')+' · Catacumbas';refreshHeroHud();}
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(active)update(dt);if(blenderMixer)blenderMixer.update(dt);renderer.render(scene,camera)}requestAnimationFrame(frame);
 function resizeArena(){const w=innerWidth,h=innerHeight,aspect=w/Math.max(1,h);camera.left=-22*Math.max(1,aspect/1.5);camera.right=22*Math.max(1,aspect/1.5);camera.top=15*Math.max(1,1.5/aspect);camera.bottom=-15*Math.max(1,1.5/aspect);camera.updateProjectionMatrix();renderer.setSize(w,h);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35))}addEventListener('resize',resizeArena);addEventListener('orientationchange',()=>setTimeout(resizeArena,180));document.addEventListener('fullscreenchange',()=>setTimeout(resizeArena,80));resizeArena();
 </script></body></html>
