@@ -1,0 +1,61 @@
+name: Deploy Project Aether to GitHub Pages
+
+on:
+  workflow_run:
+    workflows: ["Validate Project Aether Web Demo"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout validated revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Stage the browser game
+        run: |
+          mkdir -p _site
+          rsync -a ./ _site/ \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='node_modules/' \
+            --exclude='tests/' \
+            --exclude='tools/' \
+            --exclude='scripts/' \
+            --exclude='docs/' \
+            --exclude='colab/' \
+            --exclude='notebooks/' \
+            --exclude='progresso/' \
+            --exclude='artifacts/' \
+            --exclude='_site/' \
+            --exclude='*.zip' \
+            --exclude='*.blend'
+          test -s _site/index.html
+          test -s _site/arena/index.html
+          test -s _site/sw.js
+          touch _site/.nojekyll
+      - name: Upload static site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Publish GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
