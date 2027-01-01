@@ -755,7 +755,7 @@
         "name": "Anel Intermediário — Pedra e Madeira",
         "elevation_m": 0.7,
         "inner_radius_m": 34,
-        "outer_radius_m": 53,
+        "outer_radius_m": 54,
         "ground": "rough_stone_and_compacted_earth",
         "grade": "middle_utility_ring",
         "features": [
@@ -774,7 +774,7 @@
         "id": "layer_3",
         "name": "Periferia — Terra Batida e Paliçada",
         "elevation_m": 1.05,
-        "inner_radius_m": 53,
+        "inner_radius_m": 54,
         "outer_radius_m": 140,
         "ground": "compacted_dirt_gravel_and_sparse_grass",
         "grade": "frontier_perimeter",
