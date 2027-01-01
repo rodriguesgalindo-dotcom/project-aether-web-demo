@@ -101,6 +101,7 @@ async function setAppearance(profile) {
   }
   try {
     if (!adventurer) {
+      await manager.loadManifest();
       if (!createPromise) {
         createPromise = AdventurerBillboard.create(manager, {
           appearance: variant,
@@ -145,7 +146,6 @@ async function init() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.setClearColor(0x000000, 0);
-  await manager.loadManifest();
   fit();
   resizeObserver = new ResizeObserver(fit);
   resizeObserver.observe(canvas.parentElement);
