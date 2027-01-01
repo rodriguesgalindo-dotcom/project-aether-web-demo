@@ -1,0 +1,144 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "domain": "weapon",
+    "id": "wpn_rupture_dagger_01",
+    "name": "Adaga da Fenda",
+    "presentation": {
+      "visual_rarity": "incomum",
+      "visual_override_reason": "aligned",
+      "shader_preset": "steel_edge_uncommon",
+      "aura_or_trim_id": "trim_uncommon_jade",
+      "drop_sound_id": "sfx_drop_blade_light"
+    },
+    "stat_profile": {
+      "stat_tier_reference": "incomum",
+      "attributes": [
+        {
+          "key": "physical_damage",
+          "value": 14,
+          "unit": "flat"
+        },
+        {
+          "key": "crit_chance",
+          "value": 8.5,
+          "unit": "percent"
+        }
+      ],
+      "trade_offs": [
+        {
+          "stat_key": "block_or_parry_rating",
+          "delta_percent": -15,
+          "note": "Lâmina estreita reduz defesa manual."
+        }
+      ]
+    },
+    "effects_profile": {
+      "mechanics_tier_reference": "incomum",
+      "affixes": [
+        {
+          "id": "aff_bleed_stack",
+          "category": "offensive",
+          "magnitude": 1,
+          "tags": [
+            "bleed",
+            "melee"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "event": "on_crit",
+          "chance_percent": 25,
+          "effect_id": "fx_mini_dash_reset",
+          "cooldown_sec": 4
+        }
+      ]
+    },
+    "progression_rules": {
+      "min_zone_tier": 0,
+      "max_zone_tier": 2,
+      "recommended_level": 1,
+      "loot_source_tags": [
+        "chest",
+        "boss"
+      ]
+    },
+    "domain_data": {
+      "slot": "main_or_off_hand",
+      "weapon_class": "dagger",
+      "attack_speed": 1.45,
+      "handedness": "one_handed"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "domain": "monster",
+    "id": "mon_goblin_pyre_scout",
+    "name": "Batedor de Brasa",
+    "presentation": {
+      "visual_rarity": "raro",
+      "visual_override_reason": "set_piece",
+      "shader_preset": "goblin_ember_outline",
+      "aura_or_trim_id": "aura_rare_amber_low",
+      "drop_sound_id": "sfx_elite_cue"
+    },
+    "stat_profile": {
+      "stat_tier_reference": "incomum",
+      "attributes": [
+        {
+          "key": "max_hp",
+          "value": 165,
+          "unit": "flat"
+        },
+        {
+          "key": "move_speed",
+          "value": 122,
+          "unit": "percent"
+        }
+      ],
+      "trade_offs": [
+        {
+          "stat_key": "armor_rating",
+          "delta_percent": -20,
+          "note": "Carrega brasas expostas; mais frágil a acertos diretos."
+        }
+      ]
+    },
+    "effects_profile": {
+      "mechanics_tier_reference": "raro",
+      "affixes": [
+        {
+          "id": "ai_telegraphed_bomb_toss",
+          "category": "ai_behavior",
+          "magnitude": 1,
+          "tags": [
+            "telegraph",
+            "aoe"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "event": "on_death",
+          "chance_percent": 100,
+          "effect_id": "fx_small_ember_pool",
+          "cooldown_sec": 0
+        }
+      ]
+    },
+    "progression_rules": {
+      "min_zone_tier": 0,
+      "max_zone_tier": 1,
+      "recommended_level": 2,
+      "loot_source_tags": [
+        "monster"
+      ]
+    },
+    "domain_data": {
+      "faction": "rupture_goblins",
+      "role": "elite",
+      "is_boss": false
+    }
+  }
+]
