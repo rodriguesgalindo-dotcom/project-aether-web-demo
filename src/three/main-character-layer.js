@@ -30,16 +30,15 @@ export async function createMainCharacterLayer({ pixelScale = 48, onStatus = nul
   });
   const contactShadow = new THREE.Mesh(new THREE.PlaneGeometry(76, 22), shadowMaterial);
   contactShadow.position.set(0, -3, -0.2); contactShadow.renderOrder = 0; scene.add(contactShadow);
-  const camera = new THREE.OrthographicCamera(-1,1,1,-1,.1,100);
-  camera.position.set(0,1.15,7); camera.lookAt(0,.9,0);
+  const camera = new THREE.OrthographicCamera(-1,1,1,-1,.1,500);
+  camera.position.set(0,0,120); camera.lookAt(0,0,0);
   let actor=null, currentAppearance=null, pendingAppearance=null, requestedToken=0, disposed=false, width=0, height=0, currentAction='Idle', currentYaw=0;
   function resize(){
     const w=Math.max(1,window.innerWidth),h=Math.max(1,window.innerHeight);
     if(w===width&&h===height)return;
     width=w;height=h;renderer.setSize(w,h,false);
-    const viewHeight=h/pixelScale,aspect=w/h;
-    camera.left=-viewHeight*aspect/2;camera.right=viewHeight*aspect/2;
-    camera.top=viewHeight/2;camera.bottom=-viewHeight/2;camera.updateProjectionMatrix();
+    camera.left=-w/2;camera.right=w/2;
+    camera.top=h/2;camera.bottom=-h/2;camera.updateProjectionMatrix();
   }
   window.addEventListener('resize',resize,{passive:true});resize();
   async function replaceActor(appearance){
@@ -49,7 +48,7 @@ export async function createMainCharacterLayer({ pixelScale = 48, onStatus = nul
     catch(error){if(token===requestedToken)pendingAppearance=null;throw error;}
     if(disposed||token!==requestedToken){next.dispose();return;}
     actor?.dispose();actor=next;currentAppearance=appearance;pendingAppearance=null;currentAction='Idle';
-    actor.root.scale.multiplyScalar(pixelScale);actor.root.position.set(width*.5,height*.47,0);actor.root.rotation.y=currentYaw;
+    actor.root.scale.multiplyScalar(pixelScale);actor.root.position.set(0,0,0);actor.root.rotation.y=currentYaw;
     scene.add(actor.root);onStatus?.({state:'ready',appearance,renderer:'threejs-skinned-glb'});
   }
   try{await replaceActor('male');}
