@@ -1,12 +1,12 @@
-const CACHE_NAME='aether-web-v058';
+const CACHE_NAME='aether-web-v059';
 const APP_SHELL=[
-  './','./index.html','./manifest.webmanifest','./assets/aether-icon.svg',
+  './','./index.html','./arena/','./manifest.webmanifest','./assets/aether-icon.svg',
   './assets/sprites/title_screen/1798422238288.jpg',
   './src/effects/hitstop.js','./src/effects/particles.js','./src/effects/performance_governor.js',
   './src/debug/frame_profiler.js','./src/effects/screen_shake.js','./src/render/damage_numbers.js',
   './src/render/depth_sorter.js','./src/render/shadows.js','./src/render/lighting.js',
   './src/gameplay/weapon-skill-console.mjs',
-  './src/gameplay/weapon-skill-loadout.mjs','./src/gameplay/world-clock.mjs','./src/gameplay/loot-runtime.mjs','./assets/data/loot-tables.v1.json',
+  './src/gameplay/weapon-skill-loadout.mjs','./src/gameplay/world-clock.mjs','./src/gameplay/loot-runtime.mjs','./src/gameplay/canonical-prologue.mjs','./assets/data/loot-tables.v1.json',
   './three-npc-preview.html','./src/three/main.js','./src/three/npc-runtime.js',
   './src/three/npcSprites.js','./src/three/NpcBillboard.js',
   './three-adventurer-preview.html','./adventurer-preview.js','./creator-adventurer-preview.js',
