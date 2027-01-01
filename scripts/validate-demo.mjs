@@ -8,6 +8,19 @@ const sw = fs.readFileSync('sw.js', 'utf8');
 for (const token of ['assets/illustrations/aether-new-year-2027.webp','newyear-art','Feliz Ano Novo, aventureiros!','aether.newyear.2027.seen','@keyframes newyear-art-breathe']) { if (!html.includes(token)) throw new Error('Comunicado de Ano Novo ausente ou sem animação: '+token); }
 const arenaHtml = fs.readFileSync('arena/index.html', 'utf8');
 
+if (!html.includes('id="creatorArmor"') || !html.includes('id="creatorLeather"') ||
+    !html.includes('ARRASTE PARA GIRAR') || !html.includes('boot-market') ||
+    !html.includes('boot-dialogue-b') || !html.includes('WORLD_RENDER_SCALE=1.5')) {
+  throw new Error('Customização ampliada, abertura viva ou escala do Bastião ausente');
+}
+const bastionMap = JSON.parse(fs.readFileSync('assets/sprites/world/maps/bastion_of_aether.json','utf8'));
+if (bastionMap.expansion?.scale_factor !== 1.55 || bastionMap.locations?.length < 11 ||
+    bastionMap.npc_roster?.length !== 11 || bastionMap.locations.some(x => !Array.isArray(x.position))) {
+  throw new Error('Planta expandida do Bastião incompleta');
+}
+execFileSync(process.execPath,['--check','creator-adventurer-preview.js'],{stdio:'inherit'});
+
+
 for (const token of ["function confirmPlayerProfile()", "location.href='./arena/?campaign=canonical'", "aether.campaign.prologueCompleted", "boot-walker-lane", "boot-world-drift", "boot-walk-frames", "assets/sprites/characters/adventurer/male/directional/south_southeast.png", "assets/sprites/characters/adventurer/female/directional/northeast_east.png"]) {
   if (!html.includes(token)) throw new Error('Fluxo de criação direta ou abertura animada ausente: ' + token);
 }
@@ -62,7 +75,7 @@ for (const file of required) {
 if (html.includes('cityGuardAtlas') || html.includes('drawCityGuard')) {
   throw new Error('Prancha de guarda com fundo/numeração não pode ser carregada como sprite de jogo');
 }
-if (!sw.includes('aether-web-v074')) throw new Error('Cache do service worker não corresponde à build 0.59');
+if (!sw.includes('aether-web-v075')) throw new Error('Cache do service worker não corresponde à build 0.59');
 if (!sw.includes("./src/gameplay/loot-runtime.mjs") || !sw.includes("./assets/data/loot-tables.v1.json")) throw new Error('Service worker não armazena o runtime e o catálogo de loot');
 if (!html.includes('lootRuntime.resolve') || !html.includes('lootRuntime.collect') || !html.includes("localStorage.getItem('aether.loot')")) throw new Error('Loot regional não está conectado a morte, coleta e persistência do inventário');
 if (!html.includes("createCanonicalPrologue") || !html.includes("location.href='./arena/?campaign=canonical'")) throw new Error('A criação de personagem não inicia o prólogo canônico na masmorra');
