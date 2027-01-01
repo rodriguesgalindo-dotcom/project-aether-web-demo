@@ -24,10 +24,11 @@ export class PerformanceGovernor {
 
     if (nowMs - this.lastTierChangeMs < 5000) return;
 
-    if (avgMs > 24 && this.tier < 2) {
+    // The Galaxy A15 target is a stable 30 FPS floor, not a 60 FPS chase.
+    if (avgMs > 30 && this.tier < 2) {
       this.lowLoadSinceMs = null;
       this.applyTier(this.tier + 1, nowMs);
-    } else if (avgMs < 14 && this.tier > 0 && this.samples.length >= 45) {
+    } else if (avgMs < 18 && this.tier > 0 && this.samples.length >= 45) {
       if (this.lowLoadSinceMs === null) this.lowLoadSinceMs = nowMs;
       if (nowMs - this.lowLoadSinceMs >= 6000) {
         this.lowLoadSinceMs = null;
