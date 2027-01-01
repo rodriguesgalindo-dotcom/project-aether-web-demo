@@ -41,6 +41,23 @@ export async function loadDungeonModel(url, {
   };
   function setAppearance(values = {}) {
     for (const [key, value] of Object.entries(values)) {
+      if (key === 'hairStyle') {
+        const style = ['short','medium','long','tied','braid'].includes(value) ? value : 'medium';
+        model.traverse(object => {
+          if (!object.name.startsWith('HairStyle_')) return;
+          object.visible = style === 'braid'
+            ? object.name.startsWith('HairStyle_braid_')
+            : object.name === 'HairStyle_' + style;
+        });
+        continue;
+      }
+      if (key === 'accessory') {
+        model.traverse(object => {
+          if (object.name === 'Accessory_Headband') object.visible = value === 'headband';
+          if (object.name === 'Accessory_Hood') object.visible = value === 'hood';
+        });
+        continue;
+      }
       const name = colorMap[key] || key;
       const target = materials.get(name);
       if (!target || !value) continue;
