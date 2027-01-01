@@ -775,7 +775,7 @@
         "name": "Periferia — Terra Batida e Paliçada",
         "elevation_m": 1.05,
         "inner_radius_m": 53,
-        "outer_radius_m": 78,
+        "outer_radius_m": 140,
         "ground": "compacted_dirt_gravel_and_sparse_grass",
         "grade": "frontier_perimeter",
         "features": [
@@ -788,7 +788,8 @@
         "services": [
           "frontier_camp",
           "rift_entrance"
-        ]
+        ],
+        "notes": "Limite radial inclui os quatro cantos da planta cúbica, torres e residentes periféricos; a silhueta externa é retangular escalonada, não um muro circular."
       }
     ],
     "cube_silhouette": {
