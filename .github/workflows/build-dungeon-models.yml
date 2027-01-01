@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: aether-dungeon-models-v4
+  group: aether-dungeon-models-v5
   cancel-in-progress: false
 
 jobs:
@@ -27,7 +27,7 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             assets/models/blender
-            assets/specs/rigs.json
+            assets/specs
             tools/blender
             assets/glb
           sparse-checkout-cone-mode: true
