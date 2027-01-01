@@ -41,7 +41,7 @@ jobs:
           node --input-type=module --check < progresso/saelen-volumetric.js
           node scripts/validate-campfire.mjs
       - name: Install isolated HumanoidRig test dependencies
-        run: npm install --no-save --no-package-lock three tsx typescript @types/three @types/node
+        run: npm install --no-save --no-package-lock three tsx typescript @types/three @types/node ajv
       - name: Type-check canonical HumanoidRig modules
         run: npx tsc --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --skipLibCheck src/engine/humanoid/animationContract.ts src/engine/humanoid/HumanoidSkeleton.ts src/engine/humanoid/HumanoidSkin.ts src/engine/humanoid/HumanoidRig.ts src/engine/humanoid/index.ts src/three/RigLoader.ts
       - name: Run HumanoidRig unit tests without sprite assets
