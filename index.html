@@ -388,13 +388,13 @@ function useTechnique(){
   skillId='stick_sweeping_strike';label='VARREDURA';
   const max=wm.evolution==='wide_sweep'?4:3;
   const hits=enemies.filter(e=>!e.dead&&Math.hypot(e.x-player.x,e.y-player.y)<weapon.range+30).map(e=>({e,a:Math.atan2(e.y-player.y,e.x-player.x)})).filter(v=>Math.abs(Math.atan2(Math.sin(v.a-angle),Math.cos(v.a-angle)))<.95).sort((a,b)=>Math.hypot(a.e.x-player.x,a.e.y-player.y)-Math.hypot(b.e.x-player.x,b.e.y-player.y)).slice(0,max);
-  for(const v of hits){damageEnemy(v.e,Math.round(damage*(wm.evolution==='bone_crusher'&&v.e.slow>0?1.14:1)),{fromPlayer:true});masteryGain('attack',3);weaponMasteryGain(id,9)}
+  for(const v of hits){damageEnemy(v.e,Math.round(damage*(wm.evolution==='bone_crusher'&&v.e.slow>0?1.14:1)),{fromPlayer:true});masteryGain('attack',3);weaponMasteryGain(id,9)}if(hits.length)recordProgressSkill(skillId);
  }else if(id==='sword'){
   skillId=classId==='warrior'||classId==='vanguard'?'warrior_riposte':'sword_shield_bash';
   label=classId==='warrior'||classId==='vanguard'?'RIPOSTA MARCIAL':'IMPACTO DE ESCUDO';
   damageEnemy(target,Math.round(damage*(wm.evolution==='counter_edge'?1.12:1)),{fromPlayer:true});
   target.slow=Math.max(target.slow||0,.85);target.slowFactor=Math.min(target.slowFactor||1,.42);
-  player.guard=Math.max(player.guard,(classId==='vanguard'?1.25:.8)+(wm.evolution==='shield_wall'?.35:0));weaponMasteryGain(id,12);masteryGain('attack',4);
+  player.guard=Math.max(player.guard,(classId==='vanguard'?1.25:.8)+(wm.evolution==='shield_wall'?.35:0));recordProgressSkill(skillId);weaponMasteryGain(id,12);masteryGain('attack',4);
  }else if(id==='bow'){
   skillId=classId==='ranger'?'ranger_pin':'bow_piercing_shot';
   label=classId==='ranger'?'TIRO IMOBILIZADOR':'DISPARO PERFURANTE';
@@ -408,7 +408,7 @@ function useTechnique(){
   projectiles.push({x:player.x+Math.cos(angle)*28,y:player.y+Math.sin(angle)*28,vx:Math.cos(angle)*410,vy:Math.sin(angle)*410,life:1.4,style:'magic',damage:d,kind:'arcane',hit:false,technique:true,weaponId:id,explodeRadius:classId==='arcanist'?(spellEvolution==='wide_flame'?136:105):72,healOnHit:classId==='cleric'?(spellEvolution==='mercy'?.13:.07):0,skillId});
   weaponMasteryGain(id,12);masteryGain('attack',3);
  }
- recordProgressSkill(skillId);recordProgressSkill('basic_attack');masteryStyleGain(style,10);
+ recordProgressSkill('basic_attack');masteryStyleGain(style,10);
  toast(label+' · '+weapon.name.toUpperCase());
 }
 function attack(){
