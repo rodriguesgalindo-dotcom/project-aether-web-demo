@@ -64,12 +64,13 @@ export class LootRuntime {
   }
   resolve({ sourceInstanceId, regionId, sourceKind, tableId, sourceLevel, playerLevel = 1, seed = 'aether' }) {
     assert(typeof sourceInstanceId === 'string' && sourceInstanceId, 'sourceInstanceId obrigatório.');
-    if (this.resolved.has(sourceInstanceId)) return this.resolved.get(sourceInstanceId);
     const region = this.regions.get(regionId);
     const table = this.tables.get(tableId);
     assert(region, 'Região desconhecida: ' + regionId + '.');
     assert(table, 'Tabela desconhecida: ' + tableId + '.');
+    assert(!arr(region.forbiddenSourceKinds).includes(sourceKind), 'Fonte ' + sourceKind + ' proibida na região ' + regionId + '.');
     assert(arr(table.sourceKinds).includes(sourceKind), 'Tabela ' + tableId + ' não atende fonte ' + sourceKind + '.');
+    if (this.resolved.has(sourceInstanceId)) return this.resolved.get(sourceInstanceId);
     const level = Math.max(1, int(playerLevel, 1));
     const source = {
       ...table,
@@ -118,6 +119,8 @@ export class LootRuntime {
     for (const raw of arr(snapshot)) {
       assert(raw && typeof raw.sourceInstanceId === 'string' && raw.sourceInstanceId, 'Snapshot de loot sem fonte.');
       assert(this.regions.has(raw.regionId) && this.tables.has(raw.tableId), 'Snapshot de loot aponta para região/tabela desconhecida.');
+      const region = this.regions.get(raw.regionId);
+      assert(!arr(region.forbiddenSourceKinds).includes(raw.sourceKind), 'Snapshot contém fonte ' + raw.sourceKind + ' proibida na região ' + raw.regionId + '.');
       const table = this.tables.get(raw.tableId);
       assert(arr(table.sourceKinds).includes(raw.sourceKind), 'Snapshot de loot tem tipo de fonte incompatível.');
       const drops = arr(raw.drops).map(drop => {

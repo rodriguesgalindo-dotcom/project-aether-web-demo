@@ -32,6 +32,8 @@ export function createCanonicalPrologue({ appearance, playerName = 'Aventureiro'
     rescuers: [...CANONICAL_PROLOGUE.rescuers],
     locationAfterRescue: CANONICAL_PROLOGUE.medicalLocation,
     tutorialComplete: false,
+    instance: { mode: 'tutorial_linear', isTutorialOnly: true, replayable: false, sealed: false },
+    completion: { destination: CANONICAL_PROLOGUE.medicalLocation, rewardType: 'survival_and_rescue_only', itemReward: false, equipmentReward: false },
     history: [{ phase: 'dungeon_infiltration', event: 'campaign_started' }]
   };
 }
@@ -52,6 +54,7 @@ export function transitionCanonicalPrologue(state, event) {
     ...state,
     phase: next,
     tutorialComplete: next === 'complete',
+    instance: { ...state.instance, sealed: next === 'complete' },
     history: [...state.history, { phase: next, event }]
   };
 }
@@ -63,6 +66,10 @@ export function validateCanonicalPrologue(state) {
   if (state.sibling?.captiveFaction !== 'goblin') return false;
   if (state.boss?.id !== CANONICAL_PROLOGUE.boss || state.boss.canonicallyOverpowered !== true) return false;
   if (JSON.stringify(state.rescuers) !== JSON.stringify(CANONICAL_PROLOGUE.rescuers)) return false;
-  if (state.phase === 'complete' && (!state.tutorialComplete || !state.sibling.rescued || !Array.isArray(state.boss.defeatedBy))) return false;
+  if (state.instance?.mode !== 'tutorial_linear' || state.instance.isTutorialOnly !== true || state.instance.replayable !== false) return false;
+  if (state.completion?.destination !== CANONICAL_PROLOGUE.medicalLocation || state.completion.rewardType !== 'survival_and_rescue_only' || state.completion.itemReward !== false || state.completion.equipmentReward !== false) return false;
+  if (state.tutorialComplete !== (state.phase === 'complete')) return false;
+  if (state.instance.sealed !== (state.phase === 'complete')) return false;
+  if (state.phase === 'complete' && (!state.sibling.rescued || JSON.stringify(state.boss.defeatedBy) !== JSON.stringify(CANONICAL_PROLOGUE.rescuers))) return false;
   return true;
 }
