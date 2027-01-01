@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: aether-dungeon-models-v5
+  group: aether-dungeon-models-v6
   cancel-in-progress: false
 
 jobs:
@@ -34,11 +34,15 @@ jobs:
       - name: Install Blender
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender
+          sudo apt-get install -y blender python3-numpy
           blender --version
       - name: Generate rigged meshes on compatible armatures
         run: |
           blender --background --python tools/blender/build_dungeon_models.py -- --output-root assets/models/blender
+          test -s assets/glb/lootables/wooden_chest.glb
+          test -s assets/glb/lootables/adventurer_remains.glb
+          test -s assets/glb/animals/dungeon_bat.glb
+          test -s assets/glb/animals/dungeon_spider.glb
       - name: Validate and export player models
         run: |
           set -euo pipefail
@@ -47,10 +51,12 @@ jobs:
             --input assets/models/blender/humanoids/player_male.blend \
             --output assets/glb/humanoids-player_male.glb \
             --armature HumanoidRig_3D --family humanoid --spec assets/specs/rigs.json
+          test -s assets/glb/humanoids-player_male.glb
           blender --background --python tools/blender/export_rig_glb.py -- \
             --input assets/models/blender/humanoids/player_female.blend \
             --output assets/glb/humanoids-player_female.glb \
             --armature HumanoidRig_3D --family humanoid --spec assets/specs/rigs.json
+          test -s assets/glb/humanoids-player_female.glb
       - name: Validate and export dungeon creatures
         run: |
           set -euo pipefail
@@ -58,14 +64,17 @@ jobs:
             --input assets/models/blender/monsters/goblin.blend \
             --output assets/glb/monsters-goblin.glb \
             --armature MonsterRig_3D --family monster --spec assets/specs/rigs.json
+          test -s assets/glb/monsters-goblin.glb
           blender --background --python tools/blender/export_rig_glb.py -- \
             --input assets/models/blender/monsters/hobgoblin.blend \
             --output assets/glb/monsters-hobgoblin.glb \
             --armature MonsterRig_3D --family monster --spec assets/specs/rigs.json
+          test -s assets/glb/monsters-hobgoblin.glb
           blender --background --python tools/blender/export_rig_glb.py -- \
             --input assets/models/blender/animals/dungeon_rat.blend \
             --output assets/glb/animals-dungeon_rat.glb \
             --armature AnimalRig_3D --family animal --spec assets/specs/rigs.json
+          test -s assets/glb/animals-dungeon_rat.glb
       - name: Commit generated source and runtime GLB assets
         run: |
           set -euo pipefail
