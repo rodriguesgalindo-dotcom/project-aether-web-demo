@@ -51,8 +51,8 @@
       "id": "main_gate",
       "side": "southwest",
       "center": [
-        -421.2,
-        117
+        -105.3,
+        29.25
       ],
       "width": 86,
       "interactable": true
@@ -62,8 +62,8 @@
         "id": "watchtower_nw",
         "corner": "northwest",
         "position": [
-          -421.2,
-          -351
+          -105.3,
+          -87.75
         ],
         "facing": "northwest"
       },
@@ -71,8 +71,8 @@
         "id": "watchtower_ne",
         "corner": "northeast",
         "position": [
-          421.2,
-          -351
+          105.3,
+          -87.75
         ],
         "facing": "northeast"
       },
@@ -80,8 +80,8 @@
         "id": "watchtower_se",
         "corner": "southeast",
         "position": [
-          421.2,
-          351
+          105.3,
+          87.75
         ],
         "facing": "southeast"
       },
@@ -89,8 +89,8 @@
         "id": "watchtower_sw",
         "corner": "southwest",
         "position": [
-          -421.2,
-          351
+          -105.3,
+          87.75
         ],
         "facing": "southwest"
       }
@@ -99,103 +99,103 @@
       {
         "id": "north_wall",
         "from": [
-          -421.2,
-          -351
+          -105.3,
+          -87.75
         ],
         "to": [
-          421.2,
-          -351
+          105.3,
+          -87.75
         ]
       },
       {
         "id": "east_wall",
         "from": [
-          421.2,
-          -351
+          105.3,
+          -87.75
         ],
         "to": [
-          421.2,
-          351
+          105.3,
+          87.75
         ]
       },
       {
         "id": "south_wall",
         "from": [
-          421.2,
-          351
+          105.3,
+          87.75
         ],
         "to": [
-          -421.2,
-          351
+          -105.3,
+          87.75
         ]
       },
       {
         "id": "west_wall_north_of_gate",
         "from": [
-          -421.2,
-          -351
+          -105.3,
+          -87.75
         ],
         "to": [
-          -421.2,
-          70.2
+          -105.3,
+          17.55
         ]
       },
       {
         "id": "west_wall_south_of_gate",
         "from": [
-          -421.2,
-          163.8
+          -105.3,
+          40.95
         ],
         "to": [
-          -421.2,
-          351
+          -105.3,
+          87.75
         ]
       }
     ],
     "silhouette": "stepped_cube"
   },
   "central_area": {
-    "id": "survivor_yard",
+    "id": "brazier_plaza",
     "position": [
       0,
       0
     ],
     "features": [
-      "communal_brazier",
-      "open_survivor_yard",
-      "supply_crates",
-      "notice_board",
-      "meeting_space",
-      "winding_cobblestone_path_from_southwest_gate"
+      "medium_brazier",
+      "worn_stone_octagon",
+      "stash",
+      "return_portal",
+      "rift_waypoint",
+      "open_clearance"
     ],
     "path": [
       [
-        -421.2,
-        117
+        -105.3,
+        29.25
       ],
       [
-        -343.2,
-        85.8
+        -85.8,
+        21.45
       ],
       [
-        -257.4,
-        46.8
+        -64.35,
+        11.7
       ],
       [
-        -163.8,
-        12.5
+        -40.95,
+        3.125
       ],
       [
-        -70.2,
-        -18.7
+        -17.55,
+        -4.675
       ],
       [
-        15.6,
-        -39
+        3.9,
+        -9.75
       ],
       [
-        85.8,
-        -62.4
+        21.45,
+        -15.6
       ]
     ]
   },
@@ -205,122 +205,229 @@
       "name": "Baú Pessoal",
       "kind": "storage",
       "position": [
-        54.6,
-        -7.8
+        13.65,
+        -1.95
       ],
       "interaction": "personal_storage",
-      "visual_form": "reinforced_personal_storage_chest_near_supply_canopy"
+      "visual_form": "reinforced_personal_storage_chest_near_supply_canopy",
+      "layer": "layer_0"
     },
     {
       "id": "weapon_shop",
       "name": "Loja de Armas Simples",
       "kind": "shop",
       "position": [
-        319.8,
-        -54.6
+        79.95,
+        -13.65
       ],
       "interaction": "basic_weapons",
-      "visual_form": "open_roofed_weapon_stall_with_canvas_awning_and_crates"
+      "visual_form": "open_roofed_weapon_stall_with_canvas_awning_and_crates",
+      "layer": "layer_3"
     },
     {
       "id": "forge",
       "name": "Forja Simples",
       "kind": "crafting",
       "position": [
-        241.8,
-        101.4
+        60.45,
+        25.35
       ],
       "interaction": "repair_and_basic_crafting",
-      "visual_form": "rough_timber_workshop_with_small_stone_forge_and_visible_warm_embers"
+      "visual_form": "rough_timber_workshop_with_small_stone_forge_and_visible_warm_embers",
+      "layer": "layer_3"
     },
     {
       "id": "stable",
       "name": "Estábulo Simples",
       "kind": "stable",
       "position": [
-        343.2,
-        187.2
+        85.8,
+        46.8
       ],
       "interaction": "mount_registration",
-      "visual_form": "open_palisade_stable_with_simple_shed_roof_and_feed_storage"
+      "visual_form": "open_palisade_stable_with_simple_shed_roof_and_feed_storage",
+      "layer": "layer_3"
     },
     {
       "id": "inn",
       "name": "Hospedaria Simples",
       "kind": "inn",
       "position": [
-        -226.2,
-        -210.6
+        -56.55,
+        -52.65
       ],
       "interaction": "rest_and_recovery",
-      "visual_form": "large_low_timber_longhouse_with_weathered_shingle_roof"
+      "visual_form": "large_low_timber_longhouse_with_weathered_shingle_roof",
+      "layer": "layer_3"
     },
     {
       "id": "infirmary",
       "name": "Barracão de Atendimento",
       "kind": "infirmary",
       "position": [
-        -7.8,
-        257.4
+        -1.95,
+        64.35
       ],
       "interaction": "healing_survivors_dialogue",
-      "visual_form": "low_improvised_medical_barrack_with_canvas_extension_and_beds"
+      "visual_form": "low_improvised_medical_barrack_with_canvas_extension_and_beds",
+      "layer": "layer_3"
     },
     {
       "id": "arcane_tent",
       "name": "Tenda de Pesquisa Arcana",
       "kind": "arcane_research",
       "position": [
-        241.8,
-        -226.2
+        60.45,
+        -56.55
       ],
       "interaction": "camile_class_quest",
-      "visual_form": "patched_canvas_research_tent_with_subtle_arcane_marks_no_large_magic_fx"
+      "visual_form": "patched_canvas_research_tent_with_subtle_arcane_marks_no_large_magic_fx",
+      "layer": "layer_3"
     },
     {
       "id": "market_square",
       "name": "Praça de Trocas",
       "kind": "market",
       "position": [
-        28,
-        -132
+        7,
+        -33
       ],
       "interaction": "visiting_merchants_and_trade",
       "visual_form": "expanded_frontier_market_with_multiple_canvas_stalls_crates_and_lanterns",
-      "schedule": "daylight_and_evening"
+      "schedule": "daylight_and_evening",
+      "layer": "layer_1"
     },
     {
       "id": "northwest_survivor_quarters",
       "name": "Alojamento dos Sobreviventes",
       "kind": "quarters",
       "position": [
-        -330,
-        -300
+        -82.5,
+        -75
       ],
       "interaction": "survivor_dialogue_and_recovery",
-      "visual_form": "several_low_patched_tents_and_shared_fire"
+      "visual_form": "several_low_patched_tents_and_shared_fire",
+      "layer": "layer_3"
     },
     {
       "id": "east_training_clearing",
       "name": "Área de Treinamento",
       "kind": "training",
       "position": [
-        360,
-        20
+        90,
+        5
       ],
       "interaction": "weapon_practice_and_guard_drills",
-      "visual_form": "open_compacted_dirt_clearing_with_targets_and_weapon_racks"
+      "visual_form": "open_compacted_dirt_clearing_with_targets_and_weapon_racks",
+      "layer": "layer_3"
     },
     {
       "id": "southwest_supply_extension",
       "name": "Pátio de Suprimentos",
       "kind": "logistics",
       "position": [
-        -360,
-        220
+        -90,
+        55
       ],
       "interaction": "supply_delivery_and_storage",
-      "visual_form": "wagon_crates_sacks_and_rope_canopies"
+      "visual_form": "wagon_crates_sacks_and_rope_canopies",
+      "layer": "layer_3"
+    },
+    {
+      "id": "alchemy",
+      "name": "Alquimista",
+      "kind": "alchemy",
+      "position": [
+        24,
+        -22
+      ],
+      "layer": "layer_1",
+      "interaction": "potions_and_flask_refill",
+      "visual_form": "low_brick_alchemy_shop_with_bottle_shelves"
+    },
+    {
+      "id": "relic_merchant",
+      "name": "Mercador de Relíquias",
+      "kind": "shop",
+      "position": [
+        29,
+        8
+      ],
+      "layer": "layer_1",
+      "interaction": "relic_trade",
+      "visual_form": "brick_counter_with_relic_display"
+    },
+    {
+      "id": "contracts_board",
+      "name": "Quadro de Contratos",
+      "kind": "notice_board",
+      "position": [
+        18,
+        18
+      ],
+      "layer": "layer_1",
+      "interaction": "bounties",
+      "visual_form": "iron_framed_contract_board"
+    },
+    {
+      "id": "chapel",
+      "name": "Capela",
+      "kind": "chapel",
+      "position": [
+        -27,
+        -8
+      ],
+      "layer": "layer_1",
+      "interaction": "blessings_and_lore",
+      "visual_form": "small_stone_chapel_low_roof"
+    },
+    {
+      "id": "barracks",
+      "name": "Quartel",
+      "kind": "barracks",
+      "position": [
+        -45,
+        5
+      ],
+      "layer": "layer_2",
+      "interaction": "guard_lore_and_training",
+      "visual_form": "reinforced_oak_light_barracks"
+    },
+    {
+      "id": "supply_depot",
+      "name": "Depósito de Suprimentos",
+      "kind": "logistics",
+      "position": [
+        -35,
+        37
+      ],
+      "layer": "layer_2",
+      "interaction": "supply_storage",
+      "visual_form": "stone_base_oak_beam_storehouse"
+    },
+    {
+      "id": "rift_entrance",
+      "name": "Entrada da Ruptura",
+      "kind": "dungeon_entrance",
+      "position": [
+        -62,
+        52
+      ],
+      "layer": "layer_3",
+      "interaction": "enter_rift_breach",
+      "visual_form": "dark_stone_rift_well_with_chains"
+    },
+    {
+      "id": "frontier_camp",
+      "name": "Acampamento de Fronteira",
+      "kind": "refugee_camp",
+      "position": [
+        64,
+        -48
+      ],
+      "layer": "layer_3",
+      "interaction": "survivor_dialogue",
+      "visual_form": "patched_refugee_tents_and_guard_fire"
     }
   ],
   "npc_roster": [
@@ -328,117 +435,128 @@
       "id": "saelen",
       "role": "batedor",
       "position": [
-        -150,
-        -95
+        -37.5,
+        -23.75
       ],
       "duty": "perimeter_scouting_and_rescue",
       "quest_id": "prova_da_bussola_de_eter",
-      "unlocks": "ranger"
+      "unlocks": "ranger",
+      "layer": "layer_2"
     },
     {
       "id": "ilyria",
       "role": "capita_da_guarda",
       "position": [
-        155,
-        -92
+        38.75,
+        -23
       ],
       "duty": "defense_and_training",
       "quest_id": "defesa_do_portao",
-      "unlocks": "warrior"
+      "unlocks": "warrior",
+      "layer": "layer_2"
     },
     {
       "id": "celene",
       "role": "cleriga",
       "position": [
-        -42,
-        266
+        -10.5,
+        66.5
       ],
       "duty": "infirmary_healing_and_spiritual_care",
       "quest_id": "fragmentos_de_aether_puro",
-      "unlocks": "cleric"
+      "unlocks": "cleric",
+      "layer": "layer_3"
     },
     {
       "id": "camile",
       "role": "maga",
       "position": [
-        246,
-        -235
+        61.5,
+        -58.75
       ],
       "duty": "arcane_research_and_survivor_assessment",
       "quest_id": "vestigios_arcanos_do_bastiao",
       "unlocks": "arcanist",
       "advanced_form": "camile_archmage",
-      "advanced_zone_only": true
+      "advanced_zone_only": true,
+      "layer": "layer_3"
     },
     {
       "id": "faelen",
       "role": "guardiao",
       "position": [
-        -330,
-        150
+        -82.5,
+        37.5
       ],
       "duty": "rescue_defense_and_survivor_protection",
-      "presence": "bastion_resident"
+      "presence": "bastion_resident",
+      "layer": "layer_3"
     },
     {
       "id": "rurik",
       "role": "berserker",
       "position": [
-        305,
-        120
+        76.25,
+        30
       ],
       "duty": "perimeter_reinforcement_and_combat_training",
-      "presence": "bastion_resident"
+      "presence": "bastion_resident",
+      "layer": "layer_3"
     },
     {
       "id": "ysoria",
       "role": "cavaleira_de_guerra",
       "position": [
-        -405,
-        -70
+        -101.25,
+        -17.5
       ],
       "duty": "guard_training_and_gate_defense",
-      "presence": "bastion_resident"
+      "presence": "bastion_resident",
+      "layer": "layer_3"
     },
     {
       "id": "othmar",
       "role": "hierofante",
       "position": [
-        -215,
-        -315
+        -53.75,
+        -78.75
       ],
       "duty": "spiritual_care_and_survivor_blessings",
-      "presence": "bastion_resident"
+      "presence": "bastion_resident",
+      "layer": "layer_3"
     },
     {
       "id": "taren",
       "role": "sentinela",
       "position": [
-        425,
-        35
+        106.25,
+        8.75
       ],
       "duty": "watch_rotation_and_ranged_defense",
-      "presence": "bastion_resident"
+      "presence": "bastion_resident",
+      "layer": "layer_3"
     },
     {
       "id": "maelis",
       "role": "exorcista",
       "position": [
-        82,
-        355
+        20.5,
+        88.75
       ],
       "duty": "corruption_assessment_and_ritual_protection",
-      "presence": "bastion_resident"
+      "presence": "bastion_resident",
+      "layer": "layer_3"
     },
     {
       "id": "nym",
       "role": "cacadora",
       "position": [
-        350,
-        -335
+        87.5,
+        -83.75
       ],
       "duty": "hunting_supply_and_frontier_tracking",
-      "presence": "bastion_resident"
+      "presence": "bastion_resident",
+      "layer": "layer_3"
     }
   ],
   "infirmary": {
@@ -489,27 +607,26 @@
   },
   "art_requirements": {
     "required_rgba_assets": [
-      "palisade_straight_segments",
-      "palisade_corner_segments",
-      "reinforced_double_gate",
-      "four_watchtower_instances_from_one_approved_asset",
-      "large_inn_longhouse",
-      "small_weapon_stall",
-      "simple_forge_shed",
-      "open_stable",
-      "infirmary_barrack",
-      "patched_arcane_research_tent",
-      "central_supply_canopy",
-      "camp_brazier",
-      "personal_chest",
-      "crates_barrels_benches",
-      "cobblestone_path_tiles",
-      "ground_vegetation_and_rocks",
-      "survivor_npc_sprites",
-      "expanded_market_stalls_and_merchant_counter",
-      "survivor_quarters_tents_and_wagons",
-      "training_targets_and_weapon_racks",
-      "supply_yard_wagons_and_crates"
+      "stepped_masonry_wall_modules",
+      "chamfered_corner_buttresses",
+      "low_parapet_modules",
+      "brick_street_tiles",
+      "worn_stone_plaza_tiles",
+      "medium_brazier",
+      "forge",
+      "alchemy_shop",
+      "relic_merchant_counter",
+      "contracts_board",
+      "chapel",
+      "barracks",
+      "supply_depot",
+      "cargo_stable",
+      "rift_entrance_arch",
+      "refugee_tents",
+      "guard_fires",
+      "iron_lampposts",
+      "service_props",
+      "npc_sprite_assets"
     ],
     "existing_world_atlases_are_presentation_sheets": true,
     "extraction_requires_manually_measured_bounds_and_visual_review": true,
@@ -523,6 +640,13 @@
       "use muted sepia-gray earth palette with restrained warm firelight",
       "generate each structure and prop as an independent transparent RGBA asset with measured pivot and footprint",
       "preserve source image and all existing original sprite sheets unchanged"
+    ],
+    "production_rules": [
+      "Do not flatten the hub into a single texture.",
+      "No procedural or primitive placeholder geometry in the final visual scene.",
+      "Use existing approved RGBA art where it matches; preserve source files.",
+      "Keep roofs and parapets as separable cutaway meshes.",
+      "Use simplified collision proxies and a navmesh margin around the brazier."
     ]
   },
   "status": "modular_layout_v2_specified_blender_scaffold_pending_visual_assets_and_threejs_integration",
