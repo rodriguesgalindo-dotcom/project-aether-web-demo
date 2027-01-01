@@ -260,6 +260,24 @@ const townNpcs=[
  {id:'celene',name:'Celene',role:'Clériga do Éter',x:0,y:142,color:'#b9b39a',detail:'O santuário está seguro. Posso ajudar a restaurar suas forças quando necessário.'},
  {id:'camile',name:'Camile',role:'Maga do Bastião',x:185,y:-55,color:'#8d79ad',detail:'Os vestígios arcanos estão contaminando a fronteira. Recupere três fragmentos e traga-os até mim.'}
 ];
+function updateNpcSchedules(dt){
+ const targets={
+  saelen:{scout:[-122,-8],camp:[-72,-34]},
+  ilyria:{patrol:[88,-12],rest:[52,-58]},
+  celene:{treat_wounded:[-18,148],rest:[28,122]},
+  camile:{study:[185,-55],rest:[150,-48]}
+ };
+ for(const npc of townNpcs){
+  const role={saelen:'ranger',ilyria:'guard',celene:'healer',camile:'mage'}[npc.id];
+  const activity=worldClock.getActivity(role),target=(targets[npc.id]||{})[activity]||[npc.homeX??npc.x,npc.homeY??npc.y];
+  if(npc.homeX===undefined){npc.homeX=npc.x;npc.homeY=npc.y}
+  npc.targetX=target[0];npc.targetY=target[1];
+  const dx=npc.targetX-npc.x,dy=npc.targetY-npc.y,d=Math.hypot(dx,dy);
+  npc.moving=d>2;
+  if(npc.moving){const step=Math.min(1,dt*1.15);npc.x+=dx*step;npc.y+=dy*step}
+  npc.anim=(npc.anim||0)+dt*(npc.moving?7:1.4);
+ }
+}
 const companion={rescued:false,x:rescuePoint.x,y:rescuePoint.y,anim:0,moving:false,running:false,action:'idle',actionTime:0,healCd:0,blessingCd:0,blessing:0};
 // Uma única presença visual de guarda até que as quatro folhas recoloridas sejam produzidas.
 const townGuards=[{id:'city_guard_base',name:'GUARDA DA PRAÇA',x:-150,y:82}];
@@ -647,8 +665,8 @@ function drawFortressWalls(){
  }
 }
 function drawTownNPC(n){const q=iso(n.x,n.y);c.save();c.translate(q.x,q.y);ell(0,3,20,7,'#070d0a99');let rendered=false;
-  if(n.id==='saelen'&&saelenAtlas.complete&&saelenAtlas.naturalWidth===756){const frame=Math.floor(performance.now()/420)%4;const frameW=189,frameH=210,drawH=96,drawW=(frameW/frameH)*drawH;c.drawImage(saelenAtlas,frame*frameW,0,frameW,frameH,-drawW/2,-drawH,drawW,drawH);rendered=true}
-  else if(n.id==='celene'&&clericAtlas.complete&&clericAtlas.naturalWidth===756){const frame=Math.floor(performance.now()/460)%6;const frameW=126,frameH=168,drawH=88,drawW=(frameW/frameH)*drawH;c.drawImage(clericAtlas,frame*frameW,0,frameW,frameH,-drawW/2,-drawH,drawW,drawH);rendered=true}
+  if(n.id==='saelen'&&saelenAtlas.complete&&saelenAtlas.naturalWidth===756){const frame=Math.floor((n.anim||0)*(n.moving?5:1.5))%4;const frameW=189,frameH=210,drawH=96,drawW=(frameW/frameH)*drawH;c.drawImage(saelenAtlas,frame*frameW,0,frameW,frameH,-drawW/2,-drawH,drawW,drawH);rendered=true}
+  else if(n.id==='celene'&&clericAtlas.complete&&clericAtlas.naturalWidth===756){const frame=Math.floor((n.anim||0)*(n.moving?5:1.2))%6;const frameW=126,frameH=168,drawH=88,drawW=(frameW/frameH)*drawH;c.drawImage(clericAtlas,frame*frameW,0,frameW,frameH,-drawW/2,-drawH,drawW,drawH);rendered=true}
   if(!rendered&&n.id==='ilyria'){poly([{x:-13,y:-47},{x:-12,y:-17},{x:12,y:-17},{x:13,y:-47},{x:0,y:-57}],n.color,'#c39a77');poly([{x:-12,y:-49},{x:-9,y:-63},{x:0,y:-68},{x:10,y:-61},{x:12,y:-48}],'#49352e','#c39a77');ell(0,-52,8,9,'#c69b7d');limb(-12,-42,-17,-19,7,'#9b8b70');limb(12,-42,17,-19,7,'#9b8b70');limb(-7,-17,-9,0,7,'#41352e');limb(7,-17,9,0,7,'#41352e');limb(15,-35,24,-11,4,'#9d9d91')}
   else if(!rendered){poly([{x:-12,y:-48},{x:-10,y:-16},{x:10,y:-16},{x:12,y:-48},{x:0,y:-58}],n.color,'#9caa7d');ell(0,-53,8,9,'#b58e6b');limb(-9,-42,-14,-21,6,n.color);limb(9,-42,14,-21,6,n.color);limb(-7,-16,-9,0,7,'#3b342a');limb(7,-16,9,0,7,'#3b342a')}
   c.fillStyle='#e6d5b1';c.font='bold 10px system-ui';c.textAlign='center';c.fillText(n.name,0,-105);const scheduleRole={saelen:'ranger',ilyria:'guard',celene:'healer',camile:'mage'}[n.id]||'ambient',activity=worldClock.getActivity(scheduleRole),activityLabel={scout:'PATRULHA DIURNA',patrol:'GUARDA ATIVA',treat_wounded:'ATENDIMENTO',study:'ESTUDO ARCANO',rest:'REPOUSO',camp:'NO ACAMPAMENTO'}[activity]||'NO BASTIÃO';c.fillStyle='#c5b895';c.font='8px system-ui';c.fillText(activityLabel,0,-94);c.restore();
@@ -841,7 +859,7 @@ function draw(now=performance.now()){
  ctx.restore();
 }
 function restart(){props.forEach(p=>{p.dead=false;p.hp=p.max});wildlife.length=0;companion.rescued=false;companion.x=rescuePoint.x;companion.y=rescuePoint.y;companion.healCd=0;companion.blessingCd=0;companion.blessing=0;$('companionHud').hidden=true;$('blessingBtn').disabled=true;weapon=WEAPONS[0];ownedWeapons.length=0;ownedWeapons.push(weapon);player.weapon=weapon;particles.length=0;damageNumbers.pool.forEach(p=>p.active=false);projectiles.length=0;drops.length=0;ecologyTimer=0;player.hp=player.max;player.x=0;player.y=55;player.cd=0;player.burns=[];enemies.length=0;kills=0;applyPlayerProfile();populateFrontier();spawnWildlife();renderSkillTree();refresh();toast('DE VOLTA AO BASTIÃO DE AETHER')}
-canvas.addEventListener('pointerdown',()=>{if(player.hp<=0)restart()});function frame(now){if(!running)return;const rawDt=Math.max(0,(now-lastFrameNow)/1000);const realDt=Math.min(0.04,rawDt);lastFrameNow=now;if(started){const clockState=worldClock.advance(realDt);if(clockState.shouldSave)saveWorldClock();if(now-lastClockHudUpdate>=1000){updateWorldClockHud();lastClockHudUpdate=now}}perfGov.recordFrame(rawDt,now);syncContextualHud();frameProfiler.record(rawDt,perfGov.tier,particles.activeCount,lighting.maxLights,now);screenShake.update(realDt);damageNumbers.update(realDt);if(started&&player.hp>0){const simDt=hitstop.update(realDt);if(simDt>0){update(simDt);particles.update(simDt)}}if(DEBUG_PERF&&now-lastPerfHudUpdate>=500){const el=document.getElementById('perf-debug');if(el){const m=frameProfiler.summary();el.hidden=false;el.textContent=`FPS ${perfGov.fps} · T${perfGov.tier} · P ${particles.activeCount} · L ${lighting.maxLights}\nAVG ${m.avg} · P95 ${m.p95} · MAX ${m.max} ms · >33ms ${m.spikes} · TIERS ${m.tierChanges}\nINPUT ${joy.x.toFixed(2)},${joy.y.toFixed(2)} · PTR ${pointer===null?'UP':'DOWN'} · START ${started?'ON':'OFF'} · MOVE ${player.moving?'ON':'OFF'} · POS ${Math.round(player.x)},${Math.round(player.y)}`;}lastPerfHudUpdate=now;}draw(now);presentWebGL(now);if(threeCharacterLayer)threeCharacterLayer.update({appearance:playerProfile.appearance,moving:player.moving,face:player.face,shakeX:screenShake.offsetX,shakeY:screenShake.offsetY},realDt);requestAnimationFrame(frame)}
+canvas.addEventListener('pointerdown',()=>{if(player.hp<=0)restart()});function frame(now){if(!running)return;const rawDt=Math.max(0,(now-lastFrameNow)/1000);const realDt=Math.min(0.04,rawDt);lastFrameNow=now;if(started){const clockState=worldClock.advance(realDt);updateNpcSchedules(realDt);if(clockState.shouldSave)saveWorldClock();if(now-lastClockHudUpdate>=1000){updateWorldClockHud();lastClockHudUpdate=now}}perfGov.recordFrame(rawDt,now);syncContextualHud();frameProfiler.record(rawDt,perfGov.tier,particles.activeCount,lighting.maxLights,now);screenShake.update(realDt);damageNumbers.update(realDt);if(started&&player.hp>0){const simDt=hitstop.update(realDt);if(simDt>0){update(simDt);particles.update(simDt)}}if(DEBUG_PERF&&now-lastPerfHudUpdate>=500){const el=document.getElementById('perf-debug');if(el){const m=frameProfiler.summary();el.hidden=false;el.textContent=`FPS ${perfGov.fps} · T${perfGov.tier} · P ${particles.activeCount} · L ${lighting.maxLights}\nAVG ${m.avg} · P95 ${m.p95} · MAX ${m.max} ms · >33ms ${m.spikes} · TIERS ${m.tierChanges}\nINPUT ${joy.x.toFixed(2)},${joy.y.toFixed(2)} · PTR ${pointer===null?'UP':'DOWN'} · START ${started?'ON':'OFF'} · MOVE ${player.moving?'ON':'OFF'} · POS ${Math.round(player.x)},${Math.round(player.y)}`;}lastPerfHudUpdate=now;}draw(now);presentWebGL(now);if(threeCharacterLayer)threeCharacterLayer.update({appearance:playerProfile.appearance,moving:player.moving,face:player.face,shakeX:screenShake.offsetX,shakeY:screenShake.offsetY},realDt);requestAnimationFrame(frame)}
 let bootStarted=false,transferLoaded=0,transferTotal=0,transferUnknown=0,transferComplete=0,transferHeaderCount=0;
 function bootStatus(message){const el=$('boot-status');if(el)el.textContent=message}
 function formatBytes(value){return value<1048576?(value/1024).toFixed(0)+' KB':(value/1048576).toFixed(2)+' MB'}
