@@ -4,8 +4,8 @@ O mundo usa um único relógio persistente, compartilhado entre regiões e cenas
 
 ## Ritmo
 
-- Um segundo real avança um minuto no mundo.
-- Um dia completo dura 24 minutos reais.
+- Um segundo real avança 0,2 minuto no mundo (12 minutos de jogo por hora real).
+- Um dia completo dura 2 horas reais, mantendo o ciclo suficientemente lento para explorar e acompanhar as rotinas.
 - O relógio inicial de uma instalação nova começa às 08:00.
 - O progresso é salvo no armazenamento local periodicamente e ao sair da página.
 
