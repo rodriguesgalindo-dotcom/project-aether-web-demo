@@ -15,7 +15,7 @@ const temp = path.join(os.tmpdir(), 'project-aether-inline.mjs');
 fs.writeFileSync(temp, inline[1], 'utf8');
 execFileSync(process.execPath, ['--check', temp], { stdio: 'inherit' });
 
-for (const token of ['id="touchSkillFan"', 'id="skillFanToggle"', 'function renderTouchSkillFan()', "weaponSkillLoadout.select(weapon.id,id)", "id='touchFanSlots'"]) { if (!html.includes(token)) throw new Error('Leque móvel do mundo principal ausente ou desconectado: ' + token); }
+for (const token of ['id="touchSkillFan"', 'id="skillFanToggle"', 'function renderTouchSkillFan()', "weaponSkillLoadout.select(weapon.id,id)", 'id="touchFanSlots"']) { if (!html.includes(token)) throw new Error('Leque móvel do mundo principal ausente ou desconectado: ' + token); }
 const arenaHtml = fs.readFileSync('arena/index.html', 'utf8');
 for (const token of ['id="skillFan"', 'id="fanToggle"', 'useSelectedWeaponSkill', 'weaponLoadout.recordUse', 'weaponLoadout.equip', "import { WEAPON_SKILL_CONSOLES, getWeaponSkillConsole }"]) {
   if (!arenaHtml.includes(token)) throw new Error('Leque de habilidades ausente ou desconectado: ' + token);
