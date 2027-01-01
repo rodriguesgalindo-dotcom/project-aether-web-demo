@@ -71,7 +71,7 @@ jobs:
           node --test tests/character-physics.test.mjs
       - name: Validate class and weapon combat progression
         run: |
-          node --test tests/combat-content.test.mjs tests/weapon-skill-console.test.mjs
+          node --test tests/combat-content.test.mjs tests/weapon-skill-console.test.mjs tests/weapon-skill-loadout.test.mjs
           sed -n '/^import { HitstopController/,/<\/script>/p' index.html | sed 's#</script>.*##' | node --input-type=module --check
       - name: Audit RGBA alpha coverage for character and world PNG sources
         run: node tools/asset_pipeline/audit-png-alpha.mjs
