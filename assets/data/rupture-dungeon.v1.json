@@ -91,7 +91,7 @@
         "loot": [
           {
             "source_type": "container",
-            "rarity": "common",
+            "rarity": "comum",
             "count": 1
           }
         ]
@@ -131,8 +131,8 @@
           "skeleton_guard"
         ],
         "rarity_guarantee": {
-          "minimum": "uncommon",
-          "maximum": "rare",
+          "minimum": "incomum",
+          "maximum": "raro",
           "count": 1
         },
         "rare_set_piece_low_chance": true
@@ -152,13 +152,13 @@
   },
   "rarity": {
     "official_order": [
-      "common",
-      "uncommon",
-      "rare",
-      "exceptional",
-      "ultra-rare",
-      "legendary",
-      "epic"
+      "comum",
+      "incomum",
+      "raro",
+      "excepcional",
+      "ultra_raro",
+      "lendario",
+      "epico"
     ],
     "visual_and_stats_decoupled": true,
     "visual_rarity_controls": [
@@ -179,32 +179,32 @@
     "stat_profile_may_trade_off": true,
     "zone_tier_caps": {
       "0": {
-        "common": {
+        "comum": {
           "weight": 720,
           "role": "baseline"
         },
-        "uncommon": {
+        "incomum": {
           "weight": 29.6,
           "role": "frequent_tactical_variation"
         },
-        "rare": {
+        "raro": {
           "weight": 29.5,
           "role": "rare_or_set_piece"
         },
-        "exceptional": {
+        "excepcional": {
           "weight": 0.4,
           "role": "below_0_5_percent_secret_cache_only",
           "requires_secret_cache": true
         },
-        "ultra-rare": {
+        "ultra_raro": {
           "weight": 0,
           "role": "blocked"
         },
-        "legendary": {
+        "lendario": {
           "weight": 0,
           "role": "blocked"
         },
-        "epic": {
+        "epico": {
           "weight": 0,
           "role": "blocked"
         }
@@ -212,71 +212,71 @@
     },
     "source_profiles": {
       "creature": {
-        "common": 88,
-        "uncommon": 11,
-        "rare": 1,
-        "exceptional": 0,
-        "ultra-rare": 0,
-        "legendary": 0,
-        "epic": 0
+        "comum": 88,
+        "incomum": 11,
+        "raro": 1,
+        "excepcional": 0,
+        "ultra_raro": 0,
+        "lendario": 0,
+        "epico": 0
       },
       "monster": {
-        "common": 72,
-        "uncommon": 24,
-        "rare": 4,
-        "exceptional": 0,
-        "ultra-rare": 0,
-        "legendary": 0,
-        "epic": 0
+        "comum": 72,
+        "incomum": 24,
+        "raro": 4,
+        "excepcional": 0,
+        "ultra_raro": 0,
+        "lendario": 0,
+        "epico": 0
       },
       "boss": {
-        "common": 45,
-        "uncommon": 40,
-        "rare": 15,
-        "exceptional": 0,
-        "ultra-rare": 0,
-        "legendary": 0,
-        "epic": 0
+        "comum": 45,
+        "incomum": 40,
+        "raro": 15,
+        "excepcional": 0,
+        "ultra_raro": 0,
+        "lendario": 0,
+        "epico": 0
       },
       "destructible": {
-        "common": 90,
-        "uncommon": 10,
-        "rare": 0,
-        "exceptional": 0,
-        "ultra-rare": 0,
-        "legendary": 0,
-        "epic": 0
+        "comum": 90,
+        "incomum": 10,
+        "raro": 0,
+        "excepcional": 0,
+        "ultra_raro": 0,
+        "lendario": 0,
+        "epico": 0
       },
       "container": {
-        "common": 72,
-        "uncommon": 25,
-        "rare": 3,
-        "exceptional": 0,
-        "ultra-rare": 0,
-        "legendary": 0,
-        "epic": 0
+        "comum": 72,
+        "incomum": 25,
+        "raro": 3,
+        "excepcional": 0,
+        "ultra_raro": 0,
+        "lendario": 0,
+        "epico": 0
       },
       "ossuary_cache": {
-        "common": 65,
-        "uncommon": 30,
-        "rare": 5,
-        "exceptional": 0,
-        "ultra-rare": 0,
-        "legendary": 0,
-        "epic": 0
+        "comum": 65,
+        "incomum": 30,
+        "raro": 5,
+        "excepcional": 0,
+        "ultra_raro": 0,
+        "lendario": 0,
+        "epico": 0
       },
       "secret_cache": {
-        "common": 70,
-        "uncommon": 29.6,
-        "rare": 0,
-        "exceptional": 0.4,
-        "ultra-rare": 0,
-        "legendary": 0,
-        "epic": 0
+        "comum": 70,
+        "incomum": 29.6,
+        "raro": 0,
+        "excepcional": 0.4,
+        "ultra_raro": 0,
+        "lendario": 0,
+        "epico": 0
       }
     },
     "set_piece_policy": {
-      "maximum_rarity": "rare",
+      "maximum_rarity": "raro",
       "may_force_rare": true,
       "never_force_exceptional_or_higher": true
     }
@@ -301,9 +301,9 @@
     "doorway_min_width_m": 4,
     "doorway_max_width_m": 6,
     "blocked_rarities_must_have_zero_weight": [
-      "ultra-rare",
-      "legendary",
-      "epic"
+      "ultra_raro",
+      "lendario",
+      "epico"
     ],
     "exceptional_requires_secret_cache": true,
     "boss_adds_must_not_respawn": true,
