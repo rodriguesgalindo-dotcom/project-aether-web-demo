@@ -85,7 +85,7 @@ const adventurerPreviewHtml = fs.readFileSync('three-adventurer-preview.html', '
 if (!adventurerPreviewHtml.includes('./adventurer-preview.js')) {
   throw new Error('Prévia do aventureiro não referencia seu controlador Three.js');
 }
-for (const modulePath of ['src/three/adventurerSprites.js', 'src/three/AdventurerBillboard.js', 'src/three/LayeredAdventurerSprite.js', 'adventurer-preview.js']) {
+for (const modulePath of ['src/three/adventurerSprites.js', 'src/three/AdventurerBillboard.js', 'src/three/LayeredAdventurerSprite.js', 'adventurer-preview.js', 'creator-adventurer-preview.js']) {
   const source = fs.readFileSync(modulePath, 'utf8');
   const checkPath = path.join(os.tmpdir(), 'project-aether-' + path.basename(modulePath, '.js') + '.mjs');
   fs.writeFileSync(checkPath, source, 'utf8');
