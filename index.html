@@ -273,7 +273,7 @@ const townNpcs=[
  {id:'celene',name:'Celene',role:'Clériga do Éter',x:0,y:142,color:'#b9b39a',detail:'O santuário está seguro. Posso ajudar a restaurar suas forças quando necessário.'},
  {id:'camile',name:'Camile',role:'Maga do Bastião',x:185,y:-55,color:'#8d79ad',detail:'Os vestígios arcanos estão contaminando a fronteira. Recupere três fragmentos e traga-os até mim.'}
 ];
-window.aetherNewYearActive=window.aetherNewYearActive||false;
+window.aetherNewYearActive=window.aetherNewYearActive||false;window.aetherNewYearGathering=window.aetherNewYearGathering||false;
 function updateNpcSchedules(dt){
  const targets={
   saelen:{scout:[-122,-8],camp:[-72,-34]},
@@ -284,7 +284,7 @@ function updateNpcSchedules(dt){
  for(const npc of townNpcs){
   const role={saelen:'ranger',ilyria:'guard',celene:'healer',camile:'mage'}[npc.id];
   const party={saelen:[-42,-22],ilyria:[42,-22],celene:[-42,30],camile:[42,30]};
-  const activity=worldClock.getActivity(role),target=window.aetherNewYearActive?party[npc.id]:((targets[npc.id]||{})[activity]||[npc.homeX??npc.x,npc.homeY??npc.y]);
+  const activity=worldClock.getActivity(role),target=(window.aetherNewYearGathering||window.aetherNewYearActive)?party[npc.id]:((targets[npc.id]||{})[activity]||[npc.homeX??npc.x,npc.homeY??npc.y]);
   if(npc.homeX===undefined){npc.homeX=npc.x;npc.homeY=npc.y}
   npc.targetX=target[0];npc.targetY=target[1];
   const dx=npc.targetX-npc.x,dy=npc.targetY-npc.y,d=Math.hypot(dx,dy);
@@ -687,10 +687,24 @@ function drawTownNPC(n){const q=iso(n.x,n.y);c.save();c.translate(q.x,q.y);ell(0
   else if(!rendered){poly([{x:-12,y:-48},{x:-10,y:-16},{x:10,y:-16},{x:12,y:-48},{x:0,y:-58}],n.color,'#9caa7d');ell(0,-53,8,9,'#b58e6b');limb(-9,-42,-14,-21,6,n.color);limb(9,-42,14,-21,6,n.color);limb(-7,-16,-9,0,7,'#3b342a');limb(7,-16,9,0,7,'#3b342a')}
   if(window.aetherNewYearActive){c.fillStyle='#f4d88f';c.font='bold 9px system-ui';c.fillText('✦ FELIZ ANO NOVO ✦',0,-116);c.fillStyle='#f7d98c';for(let k=0;k<3;k++){const a=(n.anim||0)*1.8+k*2.1;c.beginPath();c.arc(Math.cos(a)*22,-78+Math.sin(a)*5,1.8,0,Math.PI*2);c.fill()}}c.fillStyle='#e6d5b1';c.font='bold 10px system-ui';c.textAlign='center';c.fillText(n.name,0,-105);const scheduleRole={saelen:'ranger',ilyria:'guard',celene:'healer',camile:'mage'}[n.id]||'ambient',activity=worldClock.getActivity(scheduleRole),activityLabel={scout:'PATRULHA DIURNA',patrol:'GUARDA ATIVA',treat_wounded:'ATENDIMENTO',study:'ESTUDO ARCANO',rest:'REPOUSO',camp:'NO ACAMPAMENTO'}[activity]||'NO BASTIÃO';c.fillStyle='#c5b895';c.font='8px system-ui';c.fillText(activityLabel,0,-94);c.restore();
 }
+function drawNewYearPlaza(){
+ const t=performance.now()*.001;
+ // Estandarte comemorativo preso à fachada da Casa da Praça.
+ c.save();c.strokeStyle='#60452d';c.lineWidth=3;c.beginPath();c.moveTo(-54,-170);c.lineTo(-54,-235);c.moveTo(54,-170);c.lineTo(54,-235);c.stroke();
+ c.fillStyle='#6b3029';c.strokeStyle='#d8bd7e';c.lineWidth=1.5;c.beginPath();c.moveTo(-54,-232);c.quadraticCurveTo(0,-222,54,-232);c.lineTo(49,-196);c.quadraticCurveTo(0,-188,-49,-196);c.closePath();c.fill();c.stroke();
+ c.fillStyle='#f5dfaa';c.font='bold 12px Georgia';c.textAlign='center';c.fillText('✦ 2027 ✦',0,-207);
+ // Cordões de luzes sobre a praça e lanternas douradas.
+ c.strokeStyle='#b99a61';c.lineWidth=2;c.beginPath();c.moveTo(-132,-105);c.quadraticCurveTo(0,-55,132,-105);c.stroke();
+ for(let k=0;k<9;k++){const x=-120+k*30,y=-99+Math.sin(k/8*Math.PI)*34;const pulse=.65+.35*Math.sin(t*3+k);c.fillStyle='#f6d58c';c.globalAlpha=pulse;c.beginPath();c.arc(x,y+5,3.5,0,Math.PI*2);c.fill();c.globalAlpha=1;c.fillStyle='#f6d58c';c.beginPath();c.arc(x,y+5,10,0,Math.PI*2);c.fill();c.globalAlpha=.12;c.fill();c.globalAlpha=1}
+ // Mesa de celebração simples com frutas, pão e taças (sem álcool).
+ c.fillStyle='#65452d';c.fillRect(-27,47,54,5);c.fillStyle='#b68b54';c.fillRect(-23,42,46,5);for(let k=0;k<4;k++){c.fillStyle=['#b74f42','#d8b85f','#6d9b67','#d6c6a2'][k];c.beginPath();c.arc(-15+k*10,39,4,0,Math.PI*2);c.fill()}
+ c.fillStyle='#e9d7ae';c.font='bold 9px Georgia';c.fillText('UMA NOVA JORNADA',0,68);c.restore();
+}
 function drawTown(){
  drawRoad(0,35,-175,-135,42);drawRoad(0,35,175,-135,42);drawRoad(0,35,-175,155,42);drawRoad(0,35,175,155,42);
  drawRoad(0,0,0,-210,34);drawRoad(0,0,210,0,34);drawRoad(0,0,-210,0,34);drawRoad(0,0,0,210,34);
  drawFortressWalls();
+ if(window.aetherNewYearGathering||window.aetherNewYearActive)drawNewYearPlaza();
  const q=iso(0,0);c.save();c.translate(q.x,q.y);ell(0,0,112,54,'#aa956c');ell(0,0,99,47,'#776e58');ell(0,0,85,40,'#a59673');c.strokeStyle='#d7c79a';c.lineWidth=2;c.beginPath();c.ellipse(0,0,100,47,0,0,Math.PI*2);c.stroke();c.fillStyle='#d9c69b';c.font='bold 10px Georgia';c.textAlign='center';c.fillText('BASTIÃO DE AETHER',0,-5);c.fillStyle='#6a5337';c.fillRect(-4,-34,8,28);for(let i=0;i<5;i++){ell(Math.sin(i*2.2)*15,-48-i*6,20-i*2,13-i,'#38533a');ell(Math.sin(i*2.2)*15-5,-51-i*6,10,7,'#64734a')}c.restore();
 
 }
@@ -839,6 +853,18 @@ function drawAtmosphere(){
  for(let i=0;i<26;i++){const x=((i*197.3+t*(5+(i%4)*2))%(W+30))-15;const y=((i*113.7-t*(8+(i%5)*2))%(H+30))-15;const a=.12+.12*(.5+.5*Math.sin(t*1.7+i));c.globalAlpha=a;c.fillStyle=i%5===0?'#d9c18a':'#b5c2a6';c.beginPath();c.arc(x,y, i%6===0?1.5:0.8,0,Math.PI*2);c.fill()}
  c.globalAlpha=1;
 }
+function drawNewYearFireworks(){
+ if(!window.aetherNewYearActive)return;
+ const t=performance.now()*.001;
+ const bursts=[{x:W*.22,y:H*.25,phase:t*1.2},{x:W*.76,y:H*.2,phase:t*1.2+2.1},{x:W*.51,y:H*.13,phase:t*1.2+4.2}];
+ c.save();c.globalCompositeOperation='lighter';
+ for(let b=0;b<bursts.length;b++){const p=bursts[b],cycle=(p.phase%(Math.PI*2))/(Math.PI*2),radius=10+cycle*62,fade=1-cycle;
+  for(let k=0;k<22;k++){const a=k*Math.PI*2/22+Math.sin(t+b)*.12,x=p.x+Math.cos(a)*radius,y=p.y+Math.sin(a)*radius;c.globalAlpha=fade*.9;c.fillStyle=['#ffe2a0','#e9b9ff','#a8e8d5'][b];c.beginPath();c.arc(x,y,1.1+fade*1.2,0,Math.PI*2);c.fill();if(k%3===0){c.globalAlpha=fade*.18;c.beginPath();c.arc(x,y,7,0,Math.PI*2);c.fill()}}
+ }
+ // Chuva de confetes sobre o acampamento.
+ for(let i=0;i<64;i++){const x=(i*83.7+t*(14+(i%5)*8))%(W+20)-10,y=(i*47.3+t*(25+(i%4)*7))%(H+20)-10;c.globalAlpha=.35+.45*(.5+.5*Math.sin(t*3+i));c.fillStyle=['#f5d58b','#d68c83','#a7d7c0','#d8c3f2'][i%4];c.save();c.translate(x,y);c.rotate(t+i);c.fillRect(-1.5,-3,3,6);c.restore()}
+ c.restore();c.globalAlpha=1;
+}
 function worldToScreen(x,y){const p=iso(x-player.x,y-player.y);return{x:W*.5+p.x+screenShake.offsetX,y:H*.53+p.y+screenShake.offsetY}}
 function draw(now=performance.now()){
  initProps();
@@ -870,6 +896,7 @@ function draw(now=performance.now()){
  ctx.restore();
  drawWorldClockTint();
  drawAtmosphere();
+ drawNewYearFireworks();
  // Coordenadas já incluem câmera e screen shake: números não recebem transformação duplicada.
  damageNumbers.draw(ctx,worldToScreen);
  ctx.restore();
@@ -971,8 +998,8 @@ boot();
 (()=>{const panel=document.getElementById('newyearPanel'),sky=document.getElementById('newyearSky'),count=document.getElementById('newyearCountdown'),intro=document.getElementById('newyearIntro'),footer=document.getElementById('newyearFooter');if(!panel||!count)return;let opened=false,celebrating=false;
 const open=()=>{panel.hidden=false};document.getElementById('newyearOpen')?.addEventListener('click',open);document.getElementById('newyearClose')?.addEventListener('click',()=>panel.hidden=true);
 const update=()=>{const now=new Date(),next=new Date(now.getFullYear()+1,0,1,0,0,0,0),ms=next-now,active=now.getMonth()===0&&now.getDate()===1&&now.getHours()<1;const seconds=Math.max(0,Math.floor(ms/1000)),h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60),ss=seconds%60;
-if(active||ms<=0){count.textContent='✦ FELIZ ANO NOVO! ✦';intro.textContent='O céu se ilumina sobre o Bastião! Os quatro companheiros se reuniram na praça para celebrar com você. Que este novo ciclo traga coragem, descobertas e esperança.';footer.textContent='Saelen, Ilyria, Celene e Camile desejam a todos os aventureiros um feliz ano novo!';window.aetherNewYearActive=true;sky.hidden=false;if(!celebrating){celebrating=true;open()}}
-else{count.textContent='A virada em '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');window.aetherNewYearActive=now.getHours()===23&&now.getMinutes()>=59; if(window.aetherNewYearActive){intro.textContent='Os quatro já estão deixando seus postos e se dirigindo à praça. Reúna-se com eles para a contagem regressiva!';footer.textContent='A celebração começa à meia-noite, no horário local do seu aparelho.'}}
+if(active||ms<=0){count.textContent='✦ FELIZ ANO NOVO! ✦';intro.textContent='O céu se ilumina sobre o Bastião! Os quatro companheiros se reuniram na praça para celebrar com você. Que este novo ciclo traga coragem, descobertas e esperança.';footer.textContent='Saelen, Ilyria, Celene e Camile desejam a todos os aventureiros um feliz ano novo!';window.aetherNewYearActive=true;window.aetherNewYearGathering=true;sky.hidden=false;if(!celebrating){celebrating=true;open()}}
+else{count.textContent='A virada em '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');window.aetherNewYearGathering=now.getHours()===23&&now.getMinutes()>=59;window.aetherNewYearActive=false; if(window.aetherNewYearGathering){intro.textContent='Os quatro já estão deixando seus postos e se dirigindo à praça. Reúna-se com eles para a contagem regressiva!';footer.textContent='A celebração começa à meia-noite, no horário local do seu aparelho.'}}
 };update();setInterval(update,1000);
 })();
 </script></body></html>
