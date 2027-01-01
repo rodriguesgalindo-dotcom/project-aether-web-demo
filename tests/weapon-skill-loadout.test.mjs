@@ -6,8 +6,8 @@ import { WEAPON_SKILL_CONSOLES } from '../src/gameplay/weapon-skill-console.mjs'
 test('weapon mastery progressively releases each weapon skill', () => {
   const loadout = createWeaponSkillLoadout(WEAPON_SKILL_CONSOLES);
   assert.equal(loadout.getWeapon('bow').unlocked.length, 1);
-  assert.deepEqual(loadout.unlockByWeaponRank('bow', 1), ['bow_piercing_shot']);
-  assert.deepEqual(loadout.unlockByWeaponRank('bow', 2), ['ranger_pin']);
+  assert.deepEqual(loadout.unlockByWeaponRank('bow', 1), ['ranger_pin']);
+  assert.deepEqual(loadout.unlockByWeaponRank('bow', 2), ['bow_triple_volley']);
   assert.equal(loadout.getWeapon('bow').unlocked.length, 3);
 });
 
