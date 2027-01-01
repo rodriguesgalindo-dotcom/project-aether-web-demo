@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createWorldClock, WORLD_DAY_MINUTES } from '../src/gameplay/world-clock.mjs';
+import { createWorldClock, WORLD_DAY_MINUTES, WORLD_CYCLE_SECONDS } from '../src/gameplay/world-clock.mjs';
 
 test('world clock begins in daylight and exposes a stable 24-hour cycle', () => {
   const clock = createWorldClock();
@@ -47,4 +47,12 @@ test('cycle wraps cleanly after one full world day', () => {
   const clock = createWorldClock({ elapsed: WORLD_DAY_MINUTES - 2 });
   clock.advance(10);
   assert.equal(clock.getState().time, '00:00');
+});
+
+test('one complete world day takes exactly two real hours', () => {
+  const clock = createWorldClock({ elapsed: 8 * 60 });
+  clock.advance(WORLD_CYCLE_SECONDS / 2);
+  assert.equal(clock.getState().time, '20:00');
+  clock.advance(WORLD_CYCLE_SECONDS / 2);
+  assert.equal(clock.getState().time, '08:00');
 });
