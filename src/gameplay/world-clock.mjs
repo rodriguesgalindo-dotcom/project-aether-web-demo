@@ -1,6 +1,6 @@
-export const WORLD_DAY_SECONDS = 1440;
-export const WORLD_CYCLE_SECONDS = WORLD_DAY_SECONDS * 24;
-export const DEFAULT_WORLD_TIME = 8 * WORLD_DAY_SECONDS;
+export const WORLD_DAY_MINUTES = 1440;
+export const WORLD_CYCLE_SECONDS = 1440; // 24 minutos reais; um minuto de jogo por segundo real.
+export const DEFAULT_WORLD_TIME = 8 * 60;
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const smooth = (a, b, value) => {
@@ -14,12 +14,12 @@ const clockText = minutes => {
 };
 
 export function createWorldClock(saved = {}) {
-  let elapsed = Number.isFinite(saved.elapsed) && saved.elapsed >= 0 ? saved.elapsed % WORLD_CYCLE_SECONDS : DEFAULT_WORLD_TIME;
+  let elapsed = Number.isFinite(saved.elapsed) && saved.elapsed >= 0 ? saved.elapsed % WORLD_DAY_MINUTES : DEFAULT_WORLD_TIME;
   let sinceSave = 0;
 
   function getState() {
-    const minuteOfDay = elapsed % WORLD_DAY_SECONDS;
-    const hour = minuteOfDay / WORLD_DAY_SECONDS;
+    const minuteOfDay = elapsed % WORLD_DAY_MINUTES;
+    const hour = minuteOfDay / 60;
     const dawn = smooth(4.5, 7, hour) * (1 - smooth(7, 8.2, hour));
     const dusk = smooth(16.5, 19.2, hour) * (1 - smooth(19.2, 20.5, hour));
     const night = clamp(1 - smooth(5, 7, hour) + smooth(17.5, 20, hour), 0, 1);
@@ -30,8 +30,8 @@ export function createWorldClock(saved = {}) {
     return {
       elapsed,
       minuteOfDay,
-      hour: Math.floor(minuteOfDay / WORLD_DAY_SECONDS),
-      minute: Math.floor((minuteOfDay % WORLD_DAY_SECONDS) / 60),
+      hour: Math.floor(minuteOfDay / 60),
+      minute: Math.floor(minuteOfDay % 60),
       time: clockText(minuteOfDay),
       phase,
       isNight: phase === 'night',
@@ -49,7 +49,7 @@ export function createWorldClock(saved = {}) {
 
   function advance(realSeconds) {
     if (Number.isFinite(realSeconds) && realSeconds > 0) {
-      elapsed = (elapsed + realSeconds) % WORLD_CYCLE_SECONDS;
+      elapsed = (elapsed + realSeconds) % WORLD_DAY_MINUTES;
       sinceSave += realSeconds;
     }
     const state = getState();
