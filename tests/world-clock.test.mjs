@@ -12,16 +12,16 @@ test('world clock begins in daylight and exposes a stable 24-hour cycle', () => 
 });
 
 test('clock advances continuously through dusk, night and dawn', () => {
-  const clock = createWorldClock({ elapsed: 17 * 1440 + 30 * 60 });
+  const clock = createWorldClock({ elapsed: 17 * 60 + 30 });
   assert.equal(clock.getState().phase, 'dusk');
   clock.advance(150);
   assert.equal(clock.getState().phase, 'night');
-  clock.advance(9 * 60 * 60);
+  clock.advance(9 * 60);
   assert.equal(clock.getState().phase, 'dawn');
 });
 
 test('time is serializable and restores without resetting between areas', () => {
-  const first = createWorldClock({ elapsed: 12 * 1440 + 22 * 60 });
+  const first = createWorldClock({ elapsed: 12 * 60 + 22 });
   first.advance(987.5);
   const restored = createWorldClock(first.snapshot());
   assert.equal(restored.getState().elapsed, first.getState().elapsed);
@@ -29,18 +29,18 @@ test('time is serializable and restores without resetting between areas', () => 
 });
 
 test('lighting responds to night and NPC activity follows daily schedules', () => {
-  const clock = createWorldClock({ elapsed: 2 * 1440 });
+  const clock = createWorldClock({ elapsed: 2 * 60 });
   const night = clock.getState();
   assert.equal(night.isNight, true);
   assert.ok(night.torchStrength > 1);
   assert.equal(clock.getActivity('guard'), 'rest');
-  const day = createWorldClock({ elapsed: 10 * 1440 });
+  const day = createWorldClock({ elapsed: 10 * 60 });
   assert.equal(day.getActivity('guard'), 'patrol');
   assert.equal(day.getActivity('merchant'), 'trade');
 });
 
 test('cycle wraps cleanly after one full world day', () => {
   const clock = createWorldClock({ elapsed: WORLD_CYCLE_SECONDS - 10 });
-  clock.advance(20);
+  clock.advance(10);
   assert.equal(clock.getState().time, '00:00');
 });
