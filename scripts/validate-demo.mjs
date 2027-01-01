@@ -61,7 +61,7 @@ for (const ref of refs) {
 }
 
 if (!html.includes("stickOrigin={x:e.clientX,y:e.clientY}") || !html.includes("stick.setPointerCapture(pointer)") || !html.includes("e.clientX>innerWidth*.72") || !html.includes("addEventListener('blur',resetStick)") || !html.includes("document.hidden)resetStick()")) throw new Error('Joystick flutuante por toque não está corretamente conectado ao movimento');
-if (!html.includes('ctx.scale(WORLD_RENDER_SCALE,WORLD_RENDER_SCALE)') || !html.includes('const WORLD_RENDER_SCALE=1.42')) throw new Error('Escala de mundo e personagem não está sincronizada');
+if (!html.includes('ctx.scale(WORLD_RENDER_SCALE,WORLD_RENDER_SCALE)') || !html.includes('const WORLD_RENDER_SCALE=1.5')) throw new Error('Escala de mundo e personagem não está sincronizada');
 const required = [
   'assets/sprites/characters/adventurer/asset_manifest.json',
   'assets/sprites/characters/adventurer/source/1798334710551.png',
