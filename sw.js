@@ -1,4 +1,4 @@
-const CACHE_NAME='aether-web-v059';
+const CACHE_NAME='aether-web-v060';
 const APP_SHELL=[
   './','./index.html','./arena/','./manifest.webmanifest','./assets/aether-icon.svg',
   './assets/sprites/title_screen/1798422238288.jpg',
@@ -15,7 +15,9 @@ const APP_SHELL=[
   './assets/sprites/characters/adventurer/male/idle/idle.png',
   './assets/sprites/characters/adventurer/female/idle/idle.png',
   './assets/sprites/characters/adventurer/male/portrait/neutral.png',
-  './assets/sprites/characters/adventurer/female/portrait/neutral.png'
+  './assets/sprites/characters/adventurer/female/portrait/neutral.png',
+  './assets/sprites/characters/adventurer/male/portrait/injured.png',
+  './assets/sprites/characters/adventurer/female/portrait/injured.png'
 ];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
