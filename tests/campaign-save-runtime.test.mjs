@@ -60,6 +60,11 @@ test('ignora marcador legado ou checkpoint ausente/corrompido em vez de teleport
   commitBastionArrival(storage,{prologue:completedPrologue()});
   storage.setItem(CAMPAIGN_SAVE_KEYS.checkpoint,'{broken');
   assert.equal(restoreBastionArrival(storage),null);
+
+  // A valid completed prologue must not cause malformed checkpoint data to be
+  // mistaken for a legacy save with no checkpoint.
+  storage.setItem(CAMPAIGN_SAVE_KEYS.prologue,JSON.stringify(completedPrologue()));
+  assert.equal(restoreBastionArrival(storage),null);
 });
 
 test('migra campanha concluída antiga sem repetir a apresentação já reconhecida',()=>{
