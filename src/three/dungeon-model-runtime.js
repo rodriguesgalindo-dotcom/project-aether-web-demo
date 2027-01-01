@@ -36,7 +36,7 @@ export async function loadDungeonModel(url, {
   });
 
   const colorMap = {
-    skin: 'Skin_Base', hair: 'Hair_Base', eyes: 'Eye_Base',
+    skin: 'Skin_Base', hair: 'Hair_Base', eye: 'Eye_Base', eyes: 'Eye_Base',
     outfit: 'Cloth_Base', armor: 'Armor_Metal', leather: 'Leather_Base',
   };
   function setAppearance(values = {}) {
@@ -57,6 +57,7 @@ export async function loadDungeonModel(url, {
   function setAction(name, { fade = 0.12, repeat = loop } = {}) {
     if (!mixer || !actions.has(name)) return false;
     const next = actions.get(name);
+    if (activeAction === next) return true;
     next.reset();
     next.setLoop(repeat ? THREE.LoopRepeat : THREE.LoopOnce, repeat ? Infinity : 1);
     next.clampWhenFinished = !repeat;
