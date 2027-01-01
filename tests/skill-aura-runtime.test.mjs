@@ -48,3 +48,18 @@ test('remover Aura recalcula efeitos sem apagar maestria', () => {
   assert.equal(p.getResonance().equippedCount, 0);
   assert.equal(p.getSnapshot().skills.dodge.uses, 2);
 });
+
+test('snapshot restaura maestria, talentos e Auras com validação de IDs', () => {
+  const p = make();
+  p.recordUse('fire_bolt', 22);
+  p.grantTalentPoints(2);
+  p.unlockTalent('combat_foundation');
+  p.equipAura('aura_ember');
+  const snapshot = p.getSnapshot();
+  const restored = make();
+  restored.restoreSnapshot(snapshot);
+  assert.deepEqual(restored.getSnapshot(), snapshot);
+  restored.restoreSnapshot({ skills: { unknown: { uses: 999 }, dodge: { uses: 3, xp: 2, rank: 1 } }, equippedAuras: ['missing', 'aura_wayfarer'] });
+  assert.equal(restored.getSnapshot().skills.dodge.uses, 3);
+  assert.deepEqual(restored.getSnapshot().equippedAuras, ['aura_wayfarer']);
+});
