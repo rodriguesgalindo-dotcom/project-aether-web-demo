@@ -242,7 +242,7 @@ function arenaDirection(angle){let a=angle;if(a< -Math.PI*.75)a+=Math.PI*2;if(a>
 async function setPlayerSprite(sequence){if((playerSequence===sequence&&playerBillboard)||pendingPlayerSequence===sequence)return;const token=++spriteRequest;pendingPlayerSequence=sequence;const appearance=profile?.appearance==='female'?'female':'male';try{const record=await arenaSpriteManager.loadSequence(appearance,sequence);if(token!==spriteRequest)return;const next=new AdventurerBillboard(arenaSpriteManager,record,{heightMeters:1.75,pixelScale:1,palette:{skin:profile?.skin,hair:profile?.hair,eye:profile?.eye,outfit:profile?.outfit},billboardYOnly:false,contactShadow:false});if(playerBillboard){scene.remove(playerBillboard.root);playerBillboard.dispose()}playerBillboard=next;playerSequence=sequence;pendingPlayerSequence='';scene.add(next.root);next.root.position.set(player.position.x,0,player.position.z)}catch(error){if(token===spriteRequest)pendingPlayerSequence='';console.warn('[Aether prologue] Sprite do aventureiro indisponível; mantendo fallback visual.',error)}}
 setPlayerSprite('idle');
 
-const safeRoom=new THREE.Group();scene.add(safeRoom);
+const safeRoom=new THREE.Group();scene.add(safeRoom);const safeObstacleStart=obstacles.length;
 function safeWall(x,z,w,d,h=3){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),dark);m.position.set(x,h/2,z);safeRoom.add(m)}
 safeWall(-8,-10,4,1.2);safeWall(8,-10,4,1.2);safeWall(-10,0,1.2,20);safeWall(10,0,1.2,20);safeWall(0,10,20,1.2);
 obstacles.push({x:-8,z:-10,rx:2.7,rz:1},{x:8,z:-10,rx:2.7,rz:1},{x:-10,z:0,rx:1,rz:10.7},{x:10,z:0,rx:1,rz:10.7},{x:0,z:10,rx:10.7,rz:1});
@@ -276,7 +276,7 @@ async function loadSiblingSprite(){try{const record=await arenaSpriteManager.loa
 
 function prepareCanonicalDungeon(){
  for(const e of [...enemies]){scene.remove(e.mesh);enemies.splice(enemies.indexOf(e),1)}
- for(const t of traps){scene.remove(t.mesh)}traps.length=0;
+ for(const t of traps){scene.remove(t.mesh)}traps.length=0;obstacles.splice(safeObstacleStart,5);safeRoom.visible=false;exitPath.visible=false;
  player.position.set(18,0,0);hp=100;
  siblingFreed=false;loadSiblingSprite();
  cage=new THREE.Group();const iron=mat(0x697269),barGeo=new THREE.CylinderGeometry(.07,.07,3.3,6);for(let i=0;i<6;i++){const bar=new THREE.Mesh(barGeo,iron);bar.position.set(-1.5+i*.6,1.65,0);cage.add(bar)}for(const z of [-1.6,1.6]){const beam=new THREE.Mesh(new THREE.BoxGeometry(3.4,.12,.12),iron);beam.position.set(0,.15,z);cage.add(beam);const top=beam.clone();top.position.y=3.15;cage.add(top)}cage.position.set(-20,0,0);scene.add(cage);
