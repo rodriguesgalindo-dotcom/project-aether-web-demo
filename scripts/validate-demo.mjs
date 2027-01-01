@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 
 const html = fs.readFileSync('index.html', 'utf8');
 const sw = fs.readFileSync('sw.js', 'utf8');
+const arenaHtml = fs.readFileSync('arena/index.html', 'utf8');
 if (!html.includes('"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"') || !html.includes('<script type="importmap">')) throw new Error('Mapa de importação do Three.js ausente na página principal');
 const arenaHtmlForImports = fs.readFileSync('arena/index.html', 'utf8');
 if (!arenaHtmlForImports.includes('"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"') || !arenaHtmlForImports.includes('<script type="importmap">')) throw new Error('Mapa de importação do Three.js ausente no prólogo');
@@ -19,7 +20,6 @@ for (const token of ['id="touchSkillFan"', 'id="skillFanToggle"', 'function rend
 for (const token of ["profile?.classId?(weaponLoadout.getWeapon(weaponId)?.active||'basic'):'basic'", "if(!profile?.classId)", "Escolha uma classe conversando com seu instrutor no Bastião."]) { if (!arenaHtml.includes(token)) throw new Error('Bloqueio de habilidades antes da classe ausente: ' + token); }
 for (const token of ["location.replace('../?prologue=complete')", "location.href='../?prologue=complete'", "aether.campaign.prologueCompleted"]) { if (!arenaHtml.includes(token)) throw new Error('Retorno persistente do prólogo ausente: ' + token); }
 for (const token of ["if(!playerProfile.classId)return false", "SEM CLASSE · USE O ATAQUE COMUM", "A CAMPANHA JÁ FOI INICIADA"]) { if (!html.includes(token)) throw new Error('Regra de classe/progressão ausente: ' + token); }
-const arenaHtml = fs.readFileSync('arena/index.html', 'utf8');
 for (const token of ['id="skillFan"', 'id="fanToggle"', 'useSelectedWeaponSkill', 'weaponLoadout.recordUse', 'weaponLoadout.equip', "import { WEAPON_SKILL_CONSOLES, getWeaponSkillConsole }"]) {
   if (!arenaHtml.includes(token)) throw new Error('Leque de habilidades ausente ou desconectado: ' + token);
 }
