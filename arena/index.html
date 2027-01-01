@@ -188,6 +188,7 @@ import { createLootRuntime } from '../src/gameplay/loot-runtime.mjs';
 import { WEAPON_SKILL_CONSOLES, getWeaponSkillConsole } from '../src/gameplay/weapon-skill-console.mjs';
 import { createWeaponSkillLoadout } from '../src/gameplay/weapon-skill-loadout.mjs';
 import { createCanonicalPrologue, transitionCanonicalPrologue, validateCanonicalPrologue } from '../src/gameplay/canonical-prologue.mjs';
+import { commitBastionArrival } from '../src/gameplay/campaign-save-runtime.mjs';
 
 const sheetOverlay=document.querySelector('#characterSheet'),sheetContent=document.querySelector('#sheetContent');
 const profile=readCampaignSave('aether.playerProfile');
@@ -483,9 +484,15 @@ function showMedicalTentCard(){
  if(prologue.phase==='npc_rescue')prologue=transitionCanonicalPrologue(prologue,'rescue_complete');
  savePrologue();
  showCampaignCard('BASTIÃO DE AETHER · ENFERMARIA','Sob os cuidados do Bastião','Os dois irmãos foram levados à tenda médica do Bastião de Aether. Outros cidadãos e aventureiros feridos também recebem cuidados ali. A escuridão da masmorra ficou para trás; a jornada continua quando vocês acordarem.', 'ACORDAR NO BASTIÃO',()=>{
-  prologue=transitionCanonicalPrologue(prologue,'wake_up');savePrologue();
-  localStorage.setItem('aether.campaign.prologueCompleted','true');
-  location.href='../?prologue=complete';
+  prologue=transitionCanonicalPrologue(prologue,'wake_up');
+  try {
+   commitBastionArrival(localStorage,{prologue,playerProfile:profileData(),progression:progressionData(),position:{x:-95,y:190}});
+  } catch(error) {
+   console.error('[Aether] Falha ao gravar chegada ao Bastião.',error);
+   say('Não foi possível salvar seu despertar. Libere espaço no armazenamento e tente novamente.');
+   return;
+  }
+  location.replace('../?prologue=complete');
  });
 }
 function showRescueCard(){
