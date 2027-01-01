@@ -20,6 +20,7 @@ for (const ref of refs) {
   if (!fs.existsSync(ref)) throw new Error('Asset local referenciado ausente: ' + ref);
 }
 
+if (!html.includes("stickOrigin={x:e.clientX,y:e.clientY}") || !html.includes("document.documentElement.setPointerCapture(pointer)") || !html.includes("e.clientX>innerWidth*.68")) throw new Error('Joystick flutuante por toque não está corretamente conectado ao movimento');
 const required = [
   'assets/sprites/characters/adventurer/asset_manifest.json',
   'assets/sprites/characters/adventurer/source/1798334710551.png',
@@ -33,7 +34,7 @@ for (const file of required) {
 if (html.includes('cityGuardAtlas') || html.includes('drawCityGuard')) {
   throw new Error('Prancha de guarda com fundo/numeração não pode ser carregada como sprite de jogo');
 }
-if (!sw.includes('aether-web-v056')) throw new Error('Cache do service worker não corresponde à build 0.50');
+if (!sw.includes('aether-web-v057')) throw new Error('Cache do service worker não corresponde à build 0.57');
 if (!sw.includes("./src/gameplay/loot-runtime.mjs") || !sw.includes("./assets/data/loot-tables.v1.json")) throw new Error('Service worker não armazena o runtime e o catálogo de loot');
 if (!html.includes('lootRuntime.resolve') || !html.includes('lootRuntime.collect') || !html.includes("localStorage.getItem('aether.loot')")) throw new Error('Loot regional não está conectado a morte, coleta e persistência do inventário');
 if (!sw.includes('three-adventurer-preview.html') || !sw.includes("cache:isModule?'no-cache':'default'")) throw new Error('Service worker não preserva a navegação específica da prévia Three.js');
