@@ -433,7 +433,7 @@ function useTechnique(){
    damageEnemy(target,Math.round(baseDamage),{fromPlayer:true});target.slow=Math.max(target.slow||0,.85);target.slowFactor=Math.min(target.slowFactor||1,.42);player.guard=Math.max(player.guard,.8+(wm.evolution==='shield_wall'?.35:0));label='IMPACTO DE ESCUDO';
   }
  }else if(id==='bow'){
-  if(skillId==='bow_triple_volley'){shoot(3,1,.0+590,.11);label='SALVA TRIPLA'}
+  if(skillId==='bow_triple_volley'){shoot(3,1,590,.11);label='SALVA TRIPLA'}
   else if(skillId==='bow_quick_draw'){shoot(1,1.18,660,0);player.skillCd=4.2;label='SAQUE VELOZ'}
   else if(skillId==='bow_steady_aim'){shoot(1,1.48,620,0);label='MIRA FIRME'}
   else if(skillId==='ranger_pin'){shoot(1,1.05,580,0);label='TIRO IMOBILIZADOR'}
