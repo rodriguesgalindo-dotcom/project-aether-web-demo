@@ -25,12 +25,12 @@ test('despertar grava checkpoint do personagem no Bastião antes de marcar campa
     prologue:completedPrologue('female'),
     playerProfile:{name:'Aventureira',appearance:'female'},
     progression:{level:3,xp:45,next:140},
-    position:{x:-95,y:190}
+    position:{x:-44,y:30}
   });
   assert.equal(storage.getItem(CAMPAIGN_SAVE_KEYS.completed),'true');
   assert.equal(checkpoint.location,'bastion_medical_tent');
   assert.equal(checkpoint.world,'bastion_of_aether');
-  assert.deepEqual(checkpoint.player.position,{x:-95,y:190});
+  assert.deepEqual(checkpoint.player.position,{x:-44,y:30});
   assert.equal(checkpoint.player.name,'Aventureira');
   assert.equal(checkpoint.progression.level,3);
   assert.equal(restoreBastionArrival(storage).prologue.phase,'complete');
