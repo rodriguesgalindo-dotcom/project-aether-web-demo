@@ -451,11 +451,9 @@ function useTechnique(){
    shoot(1,1.32,410,0,{explodeRadius:mastery.skillEvolutions.arcanist_flame_wave==='wide_flame'?142:112});label='ONDA ÍGNEA';
   }
  }
- if(skillId!=='healing_light'){
-  recordProgressSkill(skillId);
-  weaponMasteryGain(id,12);
-  masteryGain('attack',3);
- }
+ recordProgressSkill(skillId);
+ weaponMasteryGain(id,skillId==='healing_light'?6:12);
+ if(skillId!=='healing_light')masteryGain('attack',3);
  masteryStyleGain(style,10);
  if(skillId!=='healing_light')toast(label+' · '+weapon.name.toUpperCase());
 }
