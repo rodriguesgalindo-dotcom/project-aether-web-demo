@@ -364,6 +364,44 @@
           "weight": 15
         }
       ]
+    },
+    {
+      "id": "bastion_outskirts_humanoid",
+      "sourceKinds": [
+        "humanoid"
+      ],
+      "minDropLevel": 2,
+      "maxDropLevel": 5,
+      "guaranteed": [
+        {
+          "itemId": "salvaged_gear",
+          "category": "crafting",
+          "rarity": "common",
+          "minCount": 1,
+          "maxCount": 1
+        }
+      ],
+      "rollCount": 2,
+      "rolls": [
+        {
+          "itemId": "field_weapon_part",
+          "category": "crafting",
+          "rarity": "uncommon",
+          "weight": 45
+        },
+        {
+          "itemId": "healing_draught",
+          "category": "consumable",
+          "rarity": "common",
+          "weight": 30
+        },
+        {
+          "itemId": "frontier_coin",
+          "category": "currency",
+          "rarity": "common",
+          "weight": 25
+        }
+      ]
     }
   ]
 }
