@@ -143,6 +143,7 @@ async function init() {
   renderer.setAnimationLoop(() => {
     if (disposed) return;
     const delta = Math.min(clock.getDelta(), 0.05);
+    adventurerRig?.update(delta);
     adventurer?.update(delta, camera);
     renderer.render(scene, camera);
   });
