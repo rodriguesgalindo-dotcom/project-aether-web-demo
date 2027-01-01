@@ -601,15 +601,17 @@ function stickEnd(e){if(e&&pointer!==null&&e.pointerId!==pointer)return;resetSti
 stick.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('pointerdown',e=>{
  if(pointer!==null||!['touch','pen'].includes(e.pointerType))return;
- if(e.target.closest('button,a,input,select,textarea,.modal,.bag-modal,.character-modal,.credits-panel,.weapon-skill-console'))return;
- if(e.clientX>innerWidth*.68||e.clientY<innerHeight*.2)return;
+ if(e.target?.closest?.('button,a,input,select,textarea,.modal,.bag-modal,.character-modal,.credits-panel,.weapon-skill-console'))return;
+ if(e.clientX>innerWidth*.72||e.clientY<innerHeight*.12)return;
  pointer=e.pointerId;stickOrigin={x:e.clientX,y:e.clientY};
  stick.style.left=Math.max(4,Math.min(innerWidth-96,e.clientX-44))+'px';
  stick.style.top=Math.max(4,Math.min(innerHeight-96,e.clientY-44))+'px';
  stick.style.bottom='auto';stick.style.opacity='.92';
- try{document.documentElement.setPointerCapture(pointer)}catch(_){}
+ try{stick.setPointerCapture(pointer)}catch(_){}
  e.preventDefault();stickMove(e);
 },true);
+addEventListener('blur',resetStick);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)resetStick()});
 document.addEventListener('pointermove',e=>{if(e.pointerId===pointer){e.preventDefault();stickMove(e)}},true);
 document.addEventListener('pointerup',stickEnd,true);document.addEventListener('pointercancel',stickEnd,true);
 document.addEventListener('lostpointercapture',e=>{if(e.pointerId===pointer)resetStick()},true);
@@ -916,14 +918,15 @@ function drawNewYearFireworks(){
  for(let i=0;i<64;i++){const x=(i*83.7+t*(14+(i%5)*8))%(W+20)-10,y=(i*47.3+t*(25+(i%4)*7))%(H+20)-10;c.globalAlpha=.35+.45*(.5+.5*Math.sin(t*3+i));c.fillStyle=['#f5d58b','#d68c83','#a7d7c0','#d8c3f2'][i%4];c.save();c.translate(x,y);c.rotate(t+i);c.fillRect(-1.5,-3,3,6);c.restore()}
  c.restore();c.globalAlpha=1;
 }
-function worldToScreen(x,y){const p=iso(x-player.x,y-player.y);return{x:W*.5+p.x+screenShake.offsetX,y:H*.53+p.y+screenShake.offsetY}}
+const WORLD_RENDER_SCALE=1.42;
+function worldToScreen(x,y){const p=iso(x-player.x,y-player.y);return{x:W*.5+p.x*WORLD_RENDER_SCALE+screenShake.offsetX,y:H*.53+p.y*WORLD_RENDER_SCALE+screenShake.offsetY}}
 function draw(now=performance.now()){
  initProps();
  const ctx=c;
  ctx.save();ctx.setTransform(D,0,0,D,0,0);ctx.clearRect(0,0,W,H);
  // Terreno e base urbana usam o mesmo referencial da câmera.
  const camera=iso(player.x,player.y);
- ctx.save();ctx.translate(W*.5-camera.x+screenShake.offsetX,H*.53-camera.y+screenShake.offsetY);ground();drawTown();
+ ctx.save();ctx.translate(W*.5-camera.x+screenShake.offsetX,H*.53-camera.y+screenShake.offsetY);ctx.scale(WORLD_RENDER_SCALE,WORLD_RENDER_SCALE);ground();drawTown();
  // Fila global: árvores/rochas, construções, NPCs, inimigos, fauna e jogador.
  // Trilhas internas do acampamento: conectam a fogueira de Saelen aos serviços sem cruzar os edifícios.
  drawRoad(-72,-34,-126,-88,22); // forja
