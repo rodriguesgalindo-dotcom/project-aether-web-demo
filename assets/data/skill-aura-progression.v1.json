@@ -217,6 +217,411 @@
       "resonanceBonus": {
         "chainDamage": 0.05
       }
+    },
+    {
+      "id": "aura_fortitude",
+      "name": "Fortitude",
+      "requiresSkills": [
+        "healing_light"
+      ],
+      "resonatesWith": [
+        "survival"
+      ],
+      "effects": {
+        "maxHealth": 0.05
+      },
+      "resonanceBonus": {
+        "damageReduction": 0.03
+      }
+    },
+    {
+      "id": "aura_bulwark",
+      "name": "Baluarte",
+      "requiresSkills": [
+        "focused_strike"
+      ],
+      "resonatesWith": [
+        "combat",
+        "survival"
+      ],
+      "effects": {
+        "physicalResistance": 0.03
+      },
+      "resonanceBonus": {
+        "blockPower": 0.05
+      }
+    },
+    {
+      "id": "aura_renewal",
+      "name": "Renovação",
+      "requiresSkills": [
+        "healing_light"
+      ],
+      "resonatesWith": [
+        "healing",
+        "light"
+      ],
+      "effects": {
+        "healthRegen": 0.02
+      },
+      "resonanceBonus": {
+        "healingPower": 0.06
+      }
+    },
+    {
+      "id": "aura_mana_well",
+      "name": "Fonte Arcana",
+      "requiresSkills": [
+        "fire_bolt"
+      ],
+      "resonatesWith": [
+        "arcane"
+      ],
+      "effects": {
+        "manaRegen": 0.03
+      },
+      "resonanceBonus": {
+        "spellCostReduction": 0.04
+      }
+    },
+    {
+      "id": "aura_spark",
+      "name": "Centelha",
+      "requiresSkills": [
+        "fire_bolt"
+      ],
+      "resonatesWith": [
+        "arcane",
+        "precision"
+      ],
+      "effects": {
+        "castSpeed": 0.02
+      },
+      "resonanceBonus": {
+        "spellCriticalChance": 0.03
+      }
+    },
+    {
+      "id": "aura_inferno",
+      "name": "Incandescência",
+      "requiresSkills": [
+        "fire_bolt"
+      ],
+      "resonatesWith": [
+        "fire"
+      ],
+      "effects": {
+        "fireDamage": 0.04
+      },
+      "resonanceBonus": {
+        "burnDuration": 0.08
+      }
+    },
+    {
+      "id": "aura_frost_guard",
+      "name": "Égide Glacial",
+      "requiresSkills": [
+        "dodge"
+      ],
+      "resonatesWith": [
+        "mobility",
+        "survival"
+      ],
+      "effects": {
+        "coldResistance": 0.04
+      },
+      "resonanceBonus": {
+        "slowResistance": 0.08
+      }
+    },
+    {
+      "id": "aura_storm",
+      "name": "Tempestade",
+      "requiresSkills": [
+        "ranger_mark"
+      ],
+      "resonatesWith": [
+        "ranged",
+        "precision"
+      ],
+      "effects": {
+        "lightningDamage": 0.03
+      },
+      "resonanceBonus": {
+        "chainDamage": 0.06
+      }
+    },
+    {
+      "id": "aura_thorn",
+      "name": "Espinhos",
+      "requiresSkills": [
+        "focused_strike"
+      ],
+      "resonatesWith": [
+        "combat",
+        "survival"
+      ],
+      "effects": {
+        "thornsDamage": 0.03
+      },
+      "resonanceBonus": {
+        "counterDamage": 0.05
+      }
+    },
+    {
+      "id": "aura_shadowstep",
+      "name": "Passo Sombrio",
+      "requiresSkills": [
+        "dodge"
+      ],
+      "resonatesWith": [
+        "mobility"
+      ],
+      "effects": {
+        "moveSpeed": 0.02
+      },
+      "resonanceBonus": {
+        "dodgeRecovery": 0.06
+      }
+    },
+    {
+      "id": "aura_swiftness",
+      "name": "Agilidade",
+      "requiresSkills": [
+        "dodge"
+      ],
+      "resonatesWith": [
+        "mobility"
+      ],
+      "effects": {
+        "attackSpeed": 0.02
+      },
+      "resonanceBonus": {
+        "moveSpeed": 0.04
+      }
+    },
+    {
+      "id": "aura_hawkeye",
+      "name": "Olho de Falcão",
+      "requiresSkills": [
+        "ranger_mark"
+      ],
+      "resonatesWith": [
+        "ranged",
+        "precision"
+      ],
+      "effects": {
+        "rangedDamage": 0.03
+      },
+      "resonanceBonus": {
+        "criticalChance": 0.03
+      }
+    },
+    {
+      "id": "aura_hunt",
+      "name": "Instinto de Caça",
+      "requiresSkills": [
+        "ranger_mark"
+      ],
+      "resonatesWith": [
+        "ranged",
+        "combat"
+      ],
+      "effects": {
+        "damageToMarked": 0.04
+      },
+      "resonanceBonus": {
+        "markDuration": 0.1
+      }
+    },
+    {
+      "id": "aura_executioner",
+      "name": "Executor",
+      "requiresSkills": [
+        "focused_strike"
+      ],
+      "resonatesWith": [
+        "combat",
+        "precision"
+      ],
+      "effects": {
+        "damageToWounded": 0.03
+      },
+      "resonanceBonus": {
+        "criticalDamage": 0.06
+      }
+    },
+    {
+      "id": "aura_resolve",
+      "name": "Determinação",
+      "requiresSkills": [
+        "basic_attack"
+      ],
+      "resonatesWith": [
+        "combat",
+        "survival"
+      ],
+      "effects": {
+        "staggerResistance": 0.04
+      },
+      "resonanceBonus": {
+        "tenacity": 0.06
+      }
+    },
+    {
+      "id": "aura_focus",
+      "name": "Concentração",
+      "requiresSkills": [
+        "fire_bolt",
+        "focused_strike"
+      ],
+      "resonatesWith": [
+        "precision",
+        "arcane"
+      ],
+      "effects": {
+        "accuracy": 0.03
+      },
+      "resonanceBonus": {
+        "skillMasteryGain": 0.04
+      }
+    },
+    {
+      "id": "aura_sanctuary",
+      "name": "Santuário",
+      "requiresSkills": [
+        "healing_light"
+      ],
+      "resonatesWith": [
+        "healing",
+        "light",
+        "survival"
+      ],
+      "effects": {
+        "healingReceived": 0.04
+      },
+      "resonanceBonus": {
+        "statusResistance": 0.05
+      }
+    },
+    {
+      "id": "aura_lumen",
+      "name": "Luminância",
+      "requiresSkills": [
+        "healing_light"
+      ],
+      "resonatesWith": [
+        "light"
+      ],
+      "effects": {
+        "lightDamage": 0.03
+      },
+      "resonanceBonus": {
+        "healingPower": 0.04
+      }
+    },
+    {
+      "id": "aura_wayfinder",
+      "name": "Desbravador",
+      "requiresSkills": [
+        "dodge",
+        "ranger_mark"
+      ],
+      "resonatesWith": [
+        "mobility",
+        "ranged"
+      ],
+      "effects": {
+        "explorationFind": 0.03
+      },
+      "resonanceBonus": {
+        "staminaCostReduction": 0.04
+      }
+    },
+    {
+      "id": "aura_endurance",
+      "name": "Resistência",
+      "requiresSkills": [
+        "dodge",
+        "basic_attack"
+      ],
+      "resonatesWith": [
+        "survival"
+      ],
+      "effects": {
+        "staminaRegen": 0.03
+      },
+      "resonanceBonus": {
+        "staminaCostReduction": 0.05
+      }
+    },
+    {
+      "id": "aura_siphon",
+      "name": "Drenagem",
+      "requiresSkills": [
+        "focused_strike"
+      ],
+      "resonatesWith": [
+        "combat"
+      ],
+      "effects": {
+        "lifeOnHit": 0.01
+      },
+      "resonanceBonus": {
+        "lifeSteal": 0.02
+      }
+    },
+    {
+      "id": "aura_ward",
+      "name": "Proteção Elemental",
+      "requiresSkills": [
+        "fire_bolt",
+        "healing_light"
+      ],
+      "resonatesWith": [
+        "arcane",
+        "survival"
+      ],
+      "effects": {
+        "elementalResistance": 0.03
+      },
+      "resonanceBonus": {
+        "elementalResistance": 0.05
+      }
+    },
+    {
+      "id": "aura_vengeance",
+      "name": "Retaliação",
+      "requiresSkills": [
+        "basic_attack"
+      ],
+      "resonatesWith": [
+        "combat"
+      ],
+      "effects": {
+        "damageAfterHit": 0.03
+      },
+      "resonanceBonus": {
+        "counterDamage": 0.06
+      }
+    },
+    {
+      "id": "aura_tranquility",
+      "name": "Serenidade",
+      "requiresSkills": [
+        "healing_light",
+        "dodge"
+      ],
+      "resonatesWith": [
+        "healing",
+        "mobility"
+      ],
+      "effects": {
+        "cooldownRecovery": 0.02
+      },
+      "resonanceBonus": {
+        "manaRegen": 0.04
+      }
     }
   ]
 }
