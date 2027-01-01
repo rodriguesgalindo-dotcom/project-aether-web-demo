@@ -60,6 +60,94 @@
         "ranged",
         "precision"
       ]
+    },
+    {
+      "id": "sword_shield_bash",
+      "name": "Impacto de Escudo",
+      "family": "weapon",
+      "trainingWeight": 1,
+      "tags": [
+        "melee",
+        "shield",
+        "control"
+      ]
+    },
+    {
+      "id": "bow_piercing_shot",
+      "name": "Disparo Perfurante",
+      "family": "weapon",
+      "trainingWeight": 1,
+      "tags": [
+        "ranged",
+        "precision",
+        "pierce"
+      ]
+    },
+    {
+      "id": "staff_arcane_burst",
+      "name": "Explosão Arcana",
+      "family": "weapon",
+      "trainingWeight": 1,
+      "tags": [
+        "arcane",
+        "area",
+        "fire"
+      ]
+    },
+    {
+      "id": "stick_sweeping_strike",
+      "name": "Varredura",
+      "family": "weapon",
+      "trainingWeight": 1,
+      "tags": [
+        "melee",
+        "area",
+        "control"
+      ]
+    },
+    {
+      "id": "warrior_riposte",
+      "name": "Riposta do Guerreiro",
+      "family": "class",
+      "trainingWeight": 1,
+      "tags": [
+        "melee",
+        "counter",
+        "warrior"
+      ]
+    },
+    {
+      "id": "ranger_pin",
+      "name": "Tiro Imobilizador",
+      "family": "class",
+      "trainingWeight": 1,
+      "tags": [
+        "ranged",
+        "control",
+        "ranger"
+      ]
+    },
+    {
+      "id": "arcanist_flame_wave",
+      "name": "Onda Ígnea",
+      "family": "class",
+      "trainingWeight": 1,
+      "tags": [
+        "arcane",
+        "fire",
+        "area"
+      ]
+    },
+    {
+      "id": "cleric_radiant_smite",
+      "name": "Punição Radiante",
+      "family": "class",
+      "trainingWeight": 1,
+      "tags": [
+        "holy",
+        "light",
+        "support"
+      ]
     }
   ],
   "talents": [
