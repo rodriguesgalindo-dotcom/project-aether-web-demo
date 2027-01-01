@@ -67,7 +67,7 @@ export async function createMainCharacterLayer({ pixelScale = 50, onStatus = nul
   window.addEventListener('resize',resize,{passive:true});
   resize();
 
-  async function replaceActor(appearance, sequence) {
+  async function replaceActor(appearance, sequence, palette = {}) {
     const variant = appearance === 'female' ? 'female' : 'male';
     const key = variant + ':' + sequence;
     if (key === actorKey || key === pendingKey) return;
@@ -76,7 +76,7 @@ export async function createMainCharacterLayer({ pixelScale = 50, onStatus = nul
     try {
       const record = await manager.loadSequence(variant,sequence);
       const next = new AdventurerBillboard(manager,record,{
-        heightMeters:1.72,pixelScale,contactShadow:false,billboardYOnly:false
+        heightMeters:1.72,pixelScale,palette,contactShadow:false,billboardYOnly:false
       });
       if (disposed || token !== requestedToken) { next.dispose(); return; }
       const previous = actor;
@@ -108,12 +108,13 @@ export async function createMainCharacterLayer({ pixelScale = 50, onStatus = nul
       const appearance = state.appearance === 'female' ? 'female' : 'male';
       const sequence = state.moving ? movementSequence(state.face) : 'idle';
       if (actorKey !== appearance + ':' + sequence && pendingKey !== appearance + ':' + sequence) {
-        replaceActor(appearance,sequence).catch(error=>{
+        replaceActor(appearance,sequence,state.palette||{}).catch(error=>{
           onStatus?.({state:'error',error});
           console.error('[Aether RGBA adventurer]',error);
         });
       }
       if (!actor) return;
+      if (state.palette) actor.setPalette(state.palette);
       const screenX = Number.isFinite(state.screenX) ? state.screenX : width*.5;
       const screenY = Number.isFinite(state.screenY) ? state.screenY : height*.53;
       actor.root.position.set(
