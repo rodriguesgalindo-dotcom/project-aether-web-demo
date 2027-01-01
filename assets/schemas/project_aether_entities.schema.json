@@ -1,0 +1,505 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-aether.local/schemas/project_aether_entities.schema.json",
+  "title": "Project Aether Entities Schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "domain",
+    "id",
+    "name",
+    "presentation",
+    "stat_profile",
+    "effects_profile",
+    "progression_rules"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "weapon",
+        "armor",
+        "accessory",
+        "monster",
+        "creature"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "minLength": 2
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "presentation": {
+      "type": "object",
+      "required": [
+        "visual_rarity",
+        "visual_override_reason"
+      ],
+      "properties": {
+        "visual_rarity": {
+          "$ref": "#/$defs/rarity_enum"
+        },
+        "visual_override_reason": {
+          "type": "string",
+          "enum": [
+            "aligned",
+            "set_piece",
+            "narrative_relic",
+            "regional_mutation",
+            "cosmetic_tier"
+          ]
+        },
+        "shader_preset": {
+          "type": "string"
+        },
+        "aura_or_trim_id": {
+          "type": "string"
+        },
+        "drop_sound_id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "stat_profile": {
+      "type": "object",
+      "required": [
+        "stat_tier_reference",
+        "attributes",
+        "trade_offs"
+      ],
+      "properties": {
+        "stat_tier_reference": {
+          "$ref": "#/$defs/rarity_enum"
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "key",
+              "value",
+              "unit"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "value": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "flat",
+                  "percent",
+                  "per_sec",
+                  "rating"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "trade_offs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "stat_key",
+              "delta_percent",
+              "note"
+            ],
+            "properties": {
+              "stat_key": {
+                "type": "string"
+              },
+              "delta_percent": {
+                "type": "number",
+                "maximum": 0
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "effects_profile": {
+      "type": "object",
+      "required": [
+        "mechanics_tier_reference",
+        "affixes",
+        "triggers"
+      ],
+      "properties": {
+        "mechanics_tier_reference": {
+          "$ref": "#/$defs/rarity_enum"
+        },
+        "affixes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "category",
+              "magnitude"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "offensive",
+                  "defensive",
+                  "utility",
+                  "ai_behavior",
+                  "curse"
+                ]
+              },
+              "magnitude": {
+                "type": "number"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "triggers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "event",
+              "chance_percent",
+              "effect_id",
+              "cooldown_sec"
+            ],
+            "properties": {
+              "event": {
+                "type": "string"
+              },
+              "chance_percent": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "effect_id": {
+                "type": "string"
+              },
+              "cooldown_sec": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "progression_rules": {
+      "type": "object",
+      "required": [
+        "min_zone_tier",
+        "max_zone_tier",
+        "recommended_level",
+        "loot_source_tags"
+      ],
+      "properties": {
+        "min_zone_tier": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_zone_tier": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recommended_level": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "loot_source_tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "monster",
+              "creature",
+              "destructible",
+              "chest",
+              "boss",
+              "vendor"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "domain_data": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "weapon"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "domain_data": {
+            "type": "object",
+            "required": [
+              "slot",
+              "weapon_class",
+              "attack_speed",
+              "handedness"
+            ],
+            "properties": {
+              "slot": {
+                "const": "main_or_off_hand"
+              },
+              "weapon_class": {
+                "type": "string",
+                "enum": [
+                  "sword",
+                  "bow",
+                  "staff",
+                  "dagger",
+                  "axe",
+                  "mace"
+                ]
+              },
+              "attack_speed": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "handedness": {
+                "type": "string",
+                "enum": [
+                  "one_handed",
+                  "two_handed"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "domain_data"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "armor"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "domain_data": {
+            "type": "object",
+            "required": [
+              "slot",
+              "weight_class",
+              "set_id"
+            ],
+            "properties": {
+              "slot": {
+                "type": "string",
+                "enum": [
+                  "chest",
+                  "helm",
+                  "gloves",
+                  "boots",
+                  "shield"
+                ]
+              },
+              "weight_class": {
+                "type": "string",
+                "enum": [
+                  "light",
+                  "medium",
+                  "heavy"
+                ]
+              },
+              "set_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "domain_data"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "accessory"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "domain_data": {
+            "type": "object",
+            "required": [
+              "slot",
+              "socket_count"
+            ],
+            "properties": {
+              "slot": {
+                "type": "string",
+                "enum": [
+                  "ring",
+                  "amulet",
+                  "relic"
+                ]
+              },
+              "socket_count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "domain_data"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "monster"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "domain_data": {
+            "type": "object",
+            "required": [
+              "faction",
+              "role",
+              "is_boss"
+            ],
+            "properties": {
+              "faction": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "raider",
+                  "thrower",
+                  "archer",
+                  "guard",
+                  "elite",
+                  "boss"
+                ]
+              },
+              "is_boss": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "domain_data"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "creature"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "domain_data": {
+            "type": "object",
+            "required": [
+              "habitat",
+              "temperament",
+              "harvestable"
+            ],
+            "properties": {
+              "habitat": {
+                "type": "string"
+              },
+              "temperament": {
+                "type": "string",
+                "enum": [
+                  "docile",
+                  "skittish",
+                  "territorial",
+                  "hostile"
+                ]
+              },
+              "harvestable": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "domain_data"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "rarity_enum": {
+      "type": "string",
+      "enum": [
+        "comum",
+        "incomum",
+        "raro",
+        "excepcional",
+        "ultra_raro",
+        "lendario",
+        "epico"
+      ]
+    }
+  }
+}
