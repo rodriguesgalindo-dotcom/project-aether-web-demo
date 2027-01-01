@@ -77,7 +77,7 @@ export class AdventurerBillboard {
   }
 
   _faceVisible() {
-    return this.sequence === 'south_southeast' || this.sequence === 'northeast_east';
+    return this.sequence === 'idle' || this.sequence === 'south_southeast' || this.sequence === 'northeast_east';
   }
 
   setFrame(index) {
