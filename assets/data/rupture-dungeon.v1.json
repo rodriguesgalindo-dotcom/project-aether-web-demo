@@ -57,10 +57,6 @@
       "ARENA_BOSS": {
         "min": 1,
         "max": 1
-      },
-      "EXIT_PORTAL": {
-        "min": 1,
-        "max": 1
       }
     },
     "graph_constraints": {
@@ -72,7 +68,7 @@
         "max": 2
       },
       "entry_is_first": true,
-      "exit_after_boss": true
+      "tutorial_ends_after_npc_extraction": true
     }
   },
   "pacing": {
@@ -146,7 +142,16 @@
             "min": 0,
             "max": 3
           }
-        }
+        },
+        "player_victory_required": false,
+        "player_defeat_transitions_to": "npc_intervention",
+        "npc_intervention": [
+          "saelen",
+          "ilyria",
+          "celene",
+          "camile"
+        ],
+        "boss_loot_enabled": false
       }
     }
   },
@@ -229,15 +234,6 @@
         "lendario": 0,
         "epico": 0
       },
-      "boss": {
-        "comum": 45,
-        "incomum": 40,
-        "raro": 15,
-        "excepcional": 0,
-        "ultra_raro": 0,
-        "lendario": 0,
-        "epico": 0
-      },
       "destructible": {
         "comum": 90,
         "incomum": 10,
@@ -294,7 +290,10 @@
     "source_bias": {
       "destructible": "common_uncommon_and_consumables",
       "ossuary_cache": "slightly_higher_uncommon_rare_weight"
-    }
+    },
+    "forbidden_source_kinds": [
+      "boss"
+    ]
   },
   "validation": {
     "corridor_min_width_m": 6,
@@ -307,6 +306,19 @@
     ],
     "exceptional_requires_secret_cache": true,
     "boss_adds_must_not_respawn": true,
-    "all_combat_rooms_require_respite": true
+    "all_combat_rooms_require_respite": true,
+    "boss_loot_must_be_disabled": true,
+    "tutorial_must_end_at_medical_tent": true
+  },
+  "instance_mode": "tutorial_linear",
+  "is_tutorial_only": true,
+  "replayable": false,
+  "completion": {
+    "trigger": "wake_up",
+    "destination": "bastion_medical_tent",
+    "seal_instance": true,
+    "narrative_reward": "survival_and_rescue_only",
+    "item_reward": false,
+    "equipment_reward": false
   }
 }

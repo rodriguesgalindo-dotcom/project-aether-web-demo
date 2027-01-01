@@ -16,13 +16,15 @@ test('resolve loot determinístico para mesma seed e fonte', () => {
   assert.deepEqual(a.drops, b.drops);
 });
 
-test('fauna, monstros, boss, destrutíveis e exploração usam tabelas distintas', () => {
+test('fauna, monstros, destrutíveis e exploração usam tabelas distintas; chefe não tem tabela tutorial', () => {
   const runtime = makeRuntime();
   const cases = [
     ['creature','tutorial_weak_creature'], ['monster','tutorial_weak_monster'],
-    ['boss','tutorial_boss_rescue'], ['destructible','tutorial_breakable_cache'],
+    ['destructible','tutorial_breakable_cache'],
     ['exploration','tutorial_exploration_cache']
   ];
+  assert.equal(catalog.tables.some(table => table.id === 'tutorial_boss_rescue'), false);
+  assert.deepEqual(catalog.regions.find(region => region.id === 'tutorial_dungeon').forbiddenSourceKinds, ['boss']);
   for (const [kind, table] of cases) {
     const result = runtime.resolve({ sourceInstanceId:'source-'+kind, regionId:'tutorial_dungeon', sourceKind:kind, tableId:table, sourceLevel:1, playerLevel:1, seed:'tutorial' });
     assert.equal(result.resolved, true);
@@ -47,8 +49,8 @@ test('fonte só resolve uma vez e coleta não duplica', () => {
   assert.throws(() => runtime.collect('chest-unique', 0), /já coletado/);
 });
 
-test('rejeita tabela incompatível com tipo de fonte', () => {
-  assert.throws(() => makeRuntime().resolve({ sourceInstanceId:'wrong-source', regionId:'tutorial_dungeon', sourceKind:'boss', tableId:'tutorial_weak_creature', sourceLevel:1, playerLevel:1 }), /não atende fonte/);
+test('rejeita tabela incompatível com uma fonte não bloqueada', () => {
+  assert.throws(() => makeRuntime().resolve({ sourceInstanceId:'wrong-source', regionId:'tutorial_dungeon', sourceKind:'destructible', tableId:'tutorial_weak_creature', sourceLevel:1, playerLevel:1 }), /não atende fonte/);
 });
 
 test('snapshot persiste fontes resolvidas e itens já coletados sem permitir duplicação', () => {
@@ -71,4 +73,32 @@ test('separa loot de monstros e humanoides hostis do Bastião', () => {
   assert.ok(monster.drops.some(drop => drop.itemId === 'monster_essence_faint'));
   assert.ok(humanoid.drops.some(drop => drop.itemId === 'salvaged_gear'));
   assert.notEqual(monster.tableId, humanoid.tableId);
+});
+
+
+test('bloqueia qualquer loot de chefe na Ruptura, mesmo com tabela injetada', () => {
+  const hostileBossTable = {
+    id: 'legacy_hobgoblin_table', sourceKinds: ['boss'], minDropLevel: 1, maxDropLevel: 3,
+    guaranteed: [{ itemId: 'forbidden_boss_item', category: 'relic', rarity: 'rare' }],
+    rollCount: 0, rolls: []
+  };
+  const runtime = createLootRuntime({ regions: catalog.regions, tables: [...catalog.tables, hostileBossTable] });
+  assert.throws(() => runtime.resolve({
+    sourceInstanceId: 'hobgoblin-legacy-drop', regionId: 'tutorial_dungeon',
+    sourceKind: 'boss', tableId: 'legacy_hobgoblin_table', sourceLevel: 1, playerLevel: 1
+  }), /proibida na região/);
+});
+
+test('rejeita snapshots antigos que tentem restaurar loot do Hobgoblin', () => {
+  const hostileBossTable = {
+    id: 'legacy_hobgoblin_table', sourceKinds: ['boss'], minDropLevel: 1, maxDropLevel: 3,
+    guaranteed: [], rollCount: 0, rolls: []
+  };
+  const runtime = createLootRuntime({ regions: catalog.regions, tables: [...catalog.tables, hostileBossTable] });
+  assert.throws(() => runtime.restoreSnapshot([{
+    sourceInstanceId: 'old-hobgoblin-save', regionId: 'tutorial_dungeon',
+    sourceKind: 'boss', tableId: 'legacy_hobgoblin_table', seed: 'legacy',
+    drops: [{ itemId: 'forbidden_boss_item', rarity: 'rare', itemLevel: 1, quantity: 1 }],
+    collected: []
+  }]), /proibida na região/);
 });
