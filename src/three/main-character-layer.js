@@ -85,6 +85,7 @@ export async function createMainCharacterLayer({ pixelScale = 50, onStatus = nul
       billboardYOnly: false,
       contactShadow: false
     });
+    next.root.scale.setScalar(1.42);
     next.root.position.set(width * 0.5, height * 0.47, 0);
     if (actor) {
       scene.remove(actor.root);
