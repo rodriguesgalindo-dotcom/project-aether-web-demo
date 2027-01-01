@@ -314,10 +314,22 @@ async function loadSiblingSprite(){try{const record=await arenaSpriteManager.loa
 
 async function spawnDungeonFauna(){
  if(ambientFauna.length)return;
- const points=[[-12,18],[11,27],[34,-12],[-38,35]];
- for(let i=0;i<points.length;i++){
-  try{const rig=await loadDungeonModel('../assets/glb/animals-dungeon_rat.glb',{heightMeters:.42,clip:'Idle'});rig.root.position.set(points[i][0],0,points[i][1]);scene.add(rig.root);ambientFauna.push({rig,phase:i*1.7,speed:2.4})}
-  catch(error){console.warn('[Aether] Fauna de masmorra indisponível.',error);return}
+ const spawns=[
+  {kind:'rat',path:'../assets/glb/animals-dungeon_rat.glb',height:.42,x:-12,y:0,z:18},
+  {kind:'rat',path:'../assets/glb/animals-dungeon_rat.glb',height:.42,x:11,y:0,z:27},
+  {kind:'rat',path:'../assets/glb/animals-dungeon_rat.glb',height:.42,x:34,y:0,z:-12},
+  {kind:'bat',path:'../assets/glb/animals/dungeon_bat.glb',height:.36,x:-24,y:2.1,z:22},
+  {kind:'bat',path:'../assets/glb/animals/dungeon_bat.glb',height:.36,x:29,y:2.5,z:-31},
+  {kind:'spider',path:'../assets/glb/animals/dungeon_spider.glb',height:.48,x:-38,y:0,z:35},
+  {kind:'spider',path:'../assets/glb/animals/dungeon_spider.glb',height:.48,x:39,y:0,z:33}
+ ];
+ for(let i=0;i<spawns.length;i++){
+  const entry=spawns[i];
+  try{
+   const rig=await loadDungeonModel(entry.path,{heightMeters:entry.height,clip:entry.kind==='rat'?'Idle':null});
+   rig.root.position.set(entry.x,entry.y,entry.z);scene.add(rig.root);
+   ambientFauna.push({rig,kind:entry.kind,phase:i*1.7,speed:entry.kind==='spider'?1.8:2.4});
+  }catch(error){console.warn('[Aether] Fauna '+entry.kind+' indisponível.',error)}
  }
 }
 async function loadDungeonLootables(){
@@ -423,7 +435,7 @@ for(const e of [...enemies]){e.rig?.update(dt);const d=e.mesh.position.distanceT
 player.userData.invuln=Math.max(0,(player.userData.invuln||0)-dt);
 for(const t of traps){t.phase+=dt;t.cool-=dt;if(t.cool<=0&&t.active){t.active=false;t.mesh.material=blue}if(t.active&&!inSafeRoom()&&Math.hypot(t.x-player.position.x,t.z-player.position.z)<2&&player.userData.invuln<=0){hp=Math.max(0,hp-9*dt);if(hp<=0){hp=100;player.position.set(0,0,0);player.userData.invuln=1.5;say('Armadilha fatal. Reinício no átrio.');break}}}
 for(const e of effects){e.t+=dt;e.mesh.scale.setScalar(1+e.t*2);e.mesh.material.opacity=Math.max(0,1-e.t);e.mesh.material.transparent=true;if(e.t>0.55){scene.remove(e.mesh);effects.splice(effects.indexOf(e),1)}}
-const target=player.position.clone().add(new THREE.Vector3(0,0,0));camera.position.set(target.x+24,30,target.z+24);camera.lookAt(target);if(playerBillboard){playerBillboard.root.position.set(player.position.x,0,player.position.z);playerBillboard.update(dt,camera)}if(playerRig)playerRig.update(dt);for(const fauna of ambientFauna){fauna.rig.update(dt);const dx=fauna.rig.root.position.x-player.position.x,dz=fauna.rig.root.position.z-player.position.z,dist=Math.hypot(dx,dz);if(dist<7){const nx=fauna.rig.root.position.x+(dx/Math.max(.01,dist))*fauna.speed*dt,nz=fauna.rig.root.position.z+(dz/Math.max(.01,dist))*fauna.speed*dt;if(!blocked(nx,nz,.2)){fauna.rig.root.position.x=nx;fauna.rig.root.position.z=nz;fauna.rig.root.rotation.y=Math.atan2(-dx,-dz);fauna.rig.setAction('Walk')}}else fauna.rig.setAction('Idle')}document.querySelector('#hpbar').style.width=hp+'%';document.querySelector('#stats').textContent='PV '+Math.ceil(hp)+'/100';document.querySelector('#coords').textContent='X '+player.position.x.toFixed(0)+' · Z '+player.position.z.toFixed(0);document.querySelector('#wave').textContent='Ameaças: '+enemies.length;document.querySelector('#mode').textContent=inSafeRoom()&&!campaignMode?'SALA SEGURA':enemies.some(e=>e.invader)?'INVASÃO SIMULADA':'EXPLORAÇÃO';safeLabel.classList.toggle('hidden',!inSafeRoom()||campaignMode);document.querySelector('#zone').textContent='Setor '+(1+Math.floor(Math.hypot(player.position.x,player.position.z)/18)).toString().padStart(2,'0')+' · Catacumbas';refreshHeroHud();}
+const target=player.position.clone().add(new THREE.Vector3(0,0,0));camera.position.set(target.x+24,30,target.z+24);camera.lookAt(target);if(playerBillboard){playerBillboard.root.position.set(player.position.x,0,player.position.z);playerBillboard.update(dt,camera)}if(playerRig)playerRig.update(dt);for(const fauna of ambientFauna){fauna.rig.update(dt);fauna.phase+=dt;const dx=fauna.rig.root.position.x-player.position.x,dz=fauna.rig.root.position.z-player.position.z,dist=Math.hypot(dx,dz);if(fauna.kind==='bat'){const left=fauna.rig.root.getObjectByName('Bat_Wing_L'),right=fauna.rig.root.getObjectByName('Bat_Wing_R');if(left)left.rotation.y=Math.sin(fauna.phase*12)*.48;if(right)right.rotation.y=-Math.sin(fauna.phase*12)*.48;fauna.rig.root.position.y=2+Math.sin(fauna.phase*2)*.22}if(dist<7){const nx=fauna.rig.root.position.x+(dx/Math.max(.01,dist))*fauna.speed*dt,nz=fauna.rig.root.position.z+(dz/Math.max(.01,dist))*fauna.speed*dt;if(!blocked(nx,nz,.2)){fauna.rig.root.position.x=nx;fauna.rig.root.position.z=nz;fauna.rig.root.rotation.y=Math.atan2(-dx,-dz);if(fauna.kind==='rat')fauna.rig.setAction('Walk')}}else if(fauna.kind==='rat')fauna.rig.setAction('Idle')}document.querySelector('#hpbar').style.width=hp+'%';document.querySelector('#stats').textContent='PV '+Math.ceil(hp)+'/100';document.querySelector('#coords').textContent='X '+player.position.x.toFixed(0)+' · Z '+player.position.z.toFixed(0);document.querySelector('#wave').textContent='Ameaças: '+enemies.length;document.querySelector('#mode').textContent=inSafeRoom()&&!campaignMode?'SALA SEGURA':enemies.some(e=>e.invader)?'INVASÃO SIMULADA':'EXPLORAÇÃO';safeLabel.classList.toggle('hidden',!inSafeRoom()||campaignMode);document.querySelector('#zone').textContent='Setor '+(1+Math.floor(Math.hypot(player.position.x,player.position.z)/18)).toString().padStart(2,'0')+' · Catacumbas';refreshHeroHud();}
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(active)update(dt);if(blenderMixer)blenderMixer.update(dt);renderer.render(scene,camera)}requestAnimationFrame(frame);
 function resizeArena(){const w=innerWidth,h=innerHeight,aspect=w/Math.max(1,h);camera.left=-22*Math.max(1,aspect/1.5);camera.right=22*Math.max(1,aspect/1.5);camera.top=15*Math.max(1,1.5/aspect);camera.bottom=-15*Math.max(1,1.5/aspect);camera.updateProjectionMatrix();renderer.setSize(w,h);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35))}addEventListener('resize',resizeArena);addEventListener('orientationchange',()=>setTimeout(resizeArena,180));document.addEventListener('fullscreenchange',()=>setTimeout(resizeArena,80));resizeArena();
 </script></body></html>
