@@ -61,6 +61,8 @@ jobs:
         run: |
           node --input-type=module --check < src/gameplay/loot-runtime.mjs
           node --test tests/loot-runtime.test.mjs
+      - name: Validate Rupture Act 0 generation and rarity contract
+        run: node --test tests/rupture-dungeon-config.test.mjs
       - name: Validate Skill mastery, talent tree and unlimited Aura resonance
         run: |
           node --input-type=module --check < src/gameplay/skill-aura-runtime.mjs
