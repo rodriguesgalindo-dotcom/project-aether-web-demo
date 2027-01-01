@@ -957,8 +957,6 @@
         1,
         2
       ],
-      "tutorial_rare_reward": true,
-      "rare_reward_has_socket_or_clear_implicit": true,
       "flask_refill_sources": [
         "rift_fountains",
         "chests"
