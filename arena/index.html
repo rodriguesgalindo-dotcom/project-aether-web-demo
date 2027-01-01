@@ -196,7 +196,7 @@ let prologue=readCampaignSave('aether.campaign.prologue');
 const weaponId=profile?.weaponId&&['stick','sword','bow','staff'].includes(profile.weaponId)?profile.weaponId:'stick';
 const weaponConsole=getWeaponSkillConsole(weaponId);
 let weaponLoadout=createWeaponSkillLoadout(WEAPON_SKILL_CONSOLES,readCampaignSave('aether.weaponSkillLoadout')||{});
-let activeFanSkill=weaponLoadout.getWeapon(weaponId)?.active||'basic';
+let activeFanSkill=profile?.classId?(weaponLoadout.getWeapon(weaponId)?.active||'basic'):'basic';
 function saveArenaWeaponLoadout(){try{localStorage.setItem('aether.weaponSkillLoadout',JSON.stringify(weaponLoadout.snapshot()))}catch(error){console.warn('[Aether] Não foi possível salvar o leque.',error)}}
 function fanSkillState(){return weaponLoadout.getWeapon(weaponId)}
 function renderSkillFan(){
@@ -211,8 +211,8 @@ function renderSkillFan(){
   const id=equipped[i],skill=advanced.find(v=>v.id===id),candidate=available[i-equipped.length],unlocked=Boolean(candidate&&row.unlocked.includes(candidate.id)),trained=candidate?(row.training[candidate.id]||0):0;
   const button=document.createElement('button');button.type='button';button.className='skill-fan-slot'+(id===activeFanSkill?' active':'')+(!id&&!unlocked?' locked':'');
   if(skill){button.innerHTML='<span class="fan-icon"></span><span class="fan-name"></span><span class="fan-state">EQUIPADA</span>';button.querySelector('.fan-icon').textContent=skill.icon;button.querySelector('.fan-name').textContent=skill.name;button.onclick=()=>{activeFanSkill=skill.id;weaponLoadout.select(weaponId,skill.id);saveArenaWeaponLoadout();renderSkillFan();say('TÉCNICA SELECIONADA · '+skill.name.toUpperCase())};}
-  else if(candidate&&unlocked){button.innerHTML='<span class="fan-icon"></span><span class="fan-name"></span><span class="fan-state"></span>';button.querySelector('.fan-icon').textContent=candidate.icon;button.querySelector('.fan-name').textContent=candidate.name;button.querySelector('.fan-state').textContent='TREINO '+trained+'/25';button.onclick=()=>{activeFanSkill=candidate.id;weaponLoadout.select(weaponId,candidate.id);renderSkillFan();say('TREINE '+candidate.name.toUpperCase()+' · USE TÉCNICA PARA PRATICAR')};}
-  else if(candidate){button.disabled=true;button.classList.add('locked');button.innerHTML='<span class="fan-icon">◇</span><span class="fan-name"></span><span class="fan-state">BLOQUEADA</span>';button.querySelector('.fan-name').textContent=candidate.name;button.title='Desbloqueie com maestria da arma.'}else{button.disabled=true;button.classList.add('locked');button.innerHTML='<span class="fan-icon">＋</span><span class="fan-name">VAGA LIVRE</span><span class="fan-state">ATÉ 5 TÉCNICAS</span>'}
+  else if(candidate&&unlocked&&profile?.classId){button.innerHTML='<span class="fan-icon"></span><span class="fan-name"></span><span class="fan-state"></span>';button.querySelector('.fan-icon').textContent=candidate.icon;button.querySelector('.fan-name').textContent=candidate.name;button.querySelector('.fan-state').textContent='TREINO '+trained+'/25';button.onclick=()=>{activeFanSkill=candidate.id;weaponLoadout.select(weaponId,candidate.id);renderSkillFan();say('TREINE '+candidate.name.toUpperCase()+' · USE TÉCNICA PARA PRATICAR')};}
+  else if(candidate){button.disabled=true;button.classList.add('locked');button.innerHTML='<span class="fan-icon">◇</span><span class="fan-name"></span><span class="fan-state">BLOQUEADA</span>';button.querySelector('.fan-name').textContent=candidate.name;button.title=!profile?.classId?'Escolha uma classe conversando com seu instrutor no Bastião.':'Desbloqueie com maestria da arma.'}else{button.disabled=true;button.classList.add('locked');button.innerHTML='<span class="fan-icon">＋</span><span class="fan-name">VAGA LIVRE</span><span class="fan-state">ATÉ 5 TÉCNICAS</span>'}
   slots.append(button);
  }
  if(activeFanSkill!=='basic'&&!row.unlocked.includes(activeFanSkill))activeFanSkill=row.equipped[0]||'basic';
@@ -222,6 +222,7 @@ function renderSkillFan(){
 function toggleSkillFan(force){const panel=document.querySelector('#skillFan'),open=typeof force==='boolean'?force:panel.hidden;panel.hidden=!open;document.querySelector('#fanToggle').setAttribute('aria-expanded',String(open));renderSkillFan()}
 function useSelectedWeaponSkill(){
  if(activeFanSkill==='basic'){attack();return}
+ if(!profile?.classId){say('SEM CLASSE · O GRAVETO E O ATAQUE COMUM SÃO SEUS RECURSOS INICIAIS. ESCOLHA UM INSTRUTOR NO BASTIÃO.');return}
  if(!active||attackCd>0)return;
  const skill=weaponConsole.advanced.find(v=>v.id===activeFanSkill),row=fanSkillState();if(!skill||!row?.unlocked.includes(skill.id)){say('TÉCNICA BLOQUEADA');return}
  attackCd=.9;let hits=0;const radius=skill.id.includes('thrust')||skill.id.includes('piercing')?4.8:skill.id.includes('sweep')?4.2:3.5;
