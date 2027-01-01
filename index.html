@@ -906,6 +906,12 @@ function draw(now=performance.now()){
  const camera=iso(player.x,player.y);
  ctx.save();ctx.translate(W*.5-camera.x+screenShake.offsetX,H*.53-camera.y+screenShake.offsetY);ground();drawTown();
  // Fila global: árvores/rochas, construções, NPCs, inimigos, fauna e jogador.
+ // Trilhas internas do acampamento: conectam a fogueira de Saelen aos serviços sem cruzar os edifícios.
+ drawRoad(-72,-34,-126,-88,22); // forja
+ drawRoad(-72,-34,42,-116,22); // comando e alojamento
+ drawRoad(-72,-34,-132,112,22); // armas e enfermaria
+ drawRoad(-72,-34,145,104,22); // estábulo
+ drawRoad(-72,-34,42,36,18); // mercado e baú de suprimentos
  const buckets=[];
  const add=(item,render)=>buckets.push([{...item,render}]);
  for(const p of props){if(p.dead||p.type==='building')continue;add({kind:p.type==='tree'?'tree':'rock',x:p.x,y:p.y,footY:iso(p.x,p.y).y+(p.type==='tree'?7:7),renderOrder:p.type==='tree'?1:0},()=>{const q=iso(p.x,p.y);drawContactShadow(ctx,q.x,q.y+7,{radiusX:p.type==='tree'?29:23,radiusY:p.type==='tree'?9:10,heightZ:p.type==='tree'?42:0});if(p.type==='tree')tree(p.x,p.y);else{ell(q.x,q.y+7,23,10,'#090f0c');poly([{x:q.x-19,y:q.y+4},{x:q.x-12,y:q.y-17},{x:q.x+5,y:q.y-23},{x:q.x+22,y:q.y-5},{x:q.x+13,y:q.y+9}],'#68695b','#aaa080')}})}
