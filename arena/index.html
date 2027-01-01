@@ -355,7 +355,7 @@ function collectDungeonLoot(target){
  const {entry}=target;
  try{
   const record=dungeonLootRuntime.resolve({sourceInstanceId:entry.id,regionId:'tutorial_dungeon',sourceKind:entry.kind,tableId:entry.table,sourceLevel:1,playerLevel:1,seed:'aether-canonical-prologue'});
-  const inventory=readCampaignSave('aether.inventory')||[];
+  const savedInventory=readCampaignSave('aether.inventory');const inventory=Array.isArray(savedInventory)?savedInventory:[];
   const names={explorer_supply:'Suprimentos de explorador',old_map_scrap:'Fragmento de mapa antigo',dungeon_coin:'Moeda de masmorra'};
   const icons={explorer_supply:'✚',old_map_scrap:'▤',dungeon_coin:'◈'};
   for(let i=0;i<record.drops.length;i++){
