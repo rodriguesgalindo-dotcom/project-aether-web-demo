@@ -48,17 +48,6 @@
         -39
       ],
       "table": "tutorial_exploration_cache"
-    },
-    {
-      "id": "broken_satchel_01",
-      "kind": "container",
-      "visual": "torn_satchel",
-      "position": [
-        -43,
-        0,
-        18
-      ],
-      "table": "tutorial_exploration_cache"
     }
   ],
   "lootPolicy": {
