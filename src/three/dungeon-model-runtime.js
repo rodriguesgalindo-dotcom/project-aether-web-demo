@@ -44,17 +44,17 @@ export async function loadDungeonModel(url, {
       if (key === 'hairStyle') {
         const style = ['short','medium','long','tied','braid'].includes(value) ? value : 'medium';
         model.traverse(object => {
-          if (!object.name.startsWith('HairStyle_')) return;
+          if (!object.name.includes('HairStyle_')) return;
           object.visible = style === 'braid'
-            ? object.name.startsWith('HairStyle_braid_')
-            : object.name === 'HairStyle_' + style;
+            ? object.name.includes('HairStyle_braid_')
+            : object.name.endsWith('HairStyle_' + style);
         });
         continue;
       }
       if (key === 'accessory') {
         model.traverse(object => {
-          if (object.name === 'Accessory_Headband') object.visible = value === 'headband';
-          if (object.name === 'Accessory_Hood') object.visible = value === 'hood';
+          if (object.name.endsWith('Accessory_Headband')) object.visible = value === 'headband';
+          if (object.name.endsWith('Accessory_Hood')) object.visible = value === 'hood';
         });
         continue;
       }
