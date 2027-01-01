@@ -1,4 +1,4 @@
-const CACHE_NAME='aether-web-v054';
+const CACHE_NAME='aether-web-v055';
 const APP_SHELL=[
   './','./index.html','./manifest.webmanifest','./assets/aether-icon.svg',
   './assets/sprites/title_screen/1798422238288.jpg',
@@ -6,7 +6,7 @@ const APP_SHELL=[
   './src/debug/frame_profiler.js','./src/effects/screen_shake.js','./src/render/damage_numbers.js',
   './src/render/depth_sorter.js','./src/render/shadows.js','./src/render/lighting.js',
   './src/gameplay/weapon-skill-console.mjs',
-  './src/gameplay/weapon-skill-loadout.mjs','./src/gameplay/world-clock.mjs',
+  './src/gameplay/weapon-skill-loadout.mjs','./src/gameplay/world-clock.mjs','./src/gameplay/loot-runtime.mjs','./assets/data/loot-tables.v1.json',
   './three-npc-preview.html','./src/three/main.js','./src/three/npc-runtime.js',
   './src/three/npcSprites.js','./src/three/NpcBillboard.js',
   './three-adventurer-preview.html','./adventurer-preview.js','./creator-adventurer-preview.js',
@@ -63,10 +63,10 @@ self.addEventListener('fetch',event=>{
   })());
   return;
  }
- if(!/\.(?:png|svg|webmanifest|js)$/i.test(url.pathname))return;
+ if(!/\.(?:png|svg|webmanifest|js|mjs|json)$/i.test(url.pathname))return;
  event.respondWith((async()=>{
   const cached=await caches.match(request);
-  const isModule=url.pathname.endsWith('.js');
+  const isModule=/\.(?:js|mjs)$/.test(url.pathname);
   try{
    const response=await fetch(request,{cache:isModule?'no-cache':'default'});
    if(response.ok){
