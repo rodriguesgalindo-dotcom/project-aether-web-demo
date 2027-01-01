@@ -199,17 +199,17 @@ function fanSkillState(){return weaponLoadout.getWeapon(weaponId)}
 function renderSkillFan(){
  const row=fanSkillState(),slots=document.querySelector('#fanSlots'),toggle=document.querySelector('#fanToggle');
  if(!row||!slots||!toggle)return;
- const equipped=row.equipped.slice(0,5),advanced=weaponConsole.advanced;
+ const equipped=row.equipped.slice(0,5),advanced=weaponConsole.advanced,available=advanced.filter(v=>!equipped.includes(v.id));
  document.querySelector('#fanWeapon').textContent=weaponConsole.weaponName.toUpperCase()+' · LEQUE';
  toggle.textContent='LEQUE · '+equipped.length+'/5';
  toggle.setAttribute('aria-expanded',String(!document.querySelector('#skillFan').hidden));
  slots.replaceChildren();
  for(let i=0;i<5;i++){
-  const id=equipped[i],skill=advanced.find(v=>v.id===id),candidate=advanced[i],unlocked=row.unlocked.includes(candidate.id),trained=row.training[candidate.id]||0;
+  const id=equipped[i],skill=advanced.find(v=>v.id===id),candidate=available[i-equipped.length],unlocked=Boolean(candidate&&row.unlocked.includes(candidate.id)),trained=candidate?(row.training[candidate.id]||0):0;
   const button=document.createElement('button');button.type='button';button.className='skill-fan-slot'+(id===activeFanSkill?' active':'')+(!id&&!unlocked?' locked':'');
   if(skill){button.innerHTML='<span class="fan-icon"></span><span class="fan-name"></span><span class="fan-state">EQUIPADA</span>';button.querySelector('.fan-icon').textContent=skill.icon;button.querySelector('.fan-name').textContent=skill.name;button.onclick=()=>{activeFanSkill=skill.id;weaponLoadout.select(weaponId,skill.id);saveArenaWeaponLoadout();renderSkillFan();say('TÉCNICA SELECIONADA · '+skill.name.toUpperCase())};}
-  else if(unlocked){button.innerHTML='<span class="fan-icon"></span><span class="fan-name"></span><span class="fan-state"></span>';button.querySelector('.fan-icon').textContent=candidate.icon;button.querySelector('.fan-name').textContent=candidate.name;button.querySelector('.fan-state').textContent='TREINO '+trained+'/25';button.onclick=()=>{activeFanSkill=candidate.id;weaponLoadout.select(weaponId,candidate.id);renderSkillFan();say('TREINE '+candidate.name.toUpperCase()+' · USE TÉCNICA PARA PRATICAR')};}
-  else{button.disabled=true;button.classList.add('locked');button.innerHTML='<span class="fan-icon">◇</span><span class="fan-name"></span><span class="fan-state">BLOQUEADA</span>';button.querySelector('.fan-name').textContent=candidate.name;button.title='Desbloqueie com maestria da arma.'}
+  else if(candidate&&unlocked){button.innerHTML='<span class="fan-icon"></span><span class="fan-name"></span><span class="fan-state"></span>';button.querySelector('.fan-icon').textContent=candidate.icon;button.querySelector('.fan-name').textContent=candidate.name;button.querySelector('.fan-state').textContent='TREINO '+trained+'/25';button.onclick=()=>{activeFanSkill=candidate.id;weaponLoadout.select(weaponId,candidate.id);renderSkillFan();say('TREINE '+candidate.name.toUpperCase()+' · USE TÉCNICA PARA PRATICAR')};}
+  else if(candidate){button.disabled=true;button.classList.add('locked');button.innerHTML='<span class="fan-icon">◇</span><span class="fan-name"></span><span class="fan-state">BLOQUEADA</span>';button.querySelector('.fan-name').textContent=candidate.name;button.title='Desbloqueie com maestria da arma.'}else{button.disabled=true;button.classList.add('locked');button.innerHTML='<span class="fan-icon">＋</span><span class="fan-name">VAGA LIVRE</span><span class="fan-state">ATÉ 5 TÉCNICAS</span>'}
   slots.append(button);
  }
  if(activeFanSkill!=='basic'&&!row.unlocked.includes(activeFanSkill))activeFanSkill=row.equipped[0]||'basic';
