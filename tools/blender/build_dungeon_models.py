@@ -69,13 +69,28 @@ def actions(armature, names, bone_names):
             pose = armature.pose.bones.get(bone_name)
             if pose is None: continue
             pose.rotation_mode = "XYZ"
-            pose.rotation_euler = (0,0,0)
-            pose.keyframe_insert(data_path="rotation_euler", frame=1, group=bone_name)
-            if action_name == "Idle":
-                pose.rotation_euler = (0.025 if bone_name in ("spine","Torso") else 0, 0, 0)
-                pose.keyframe_insert(data_path="rotation_euler", frame=20, group=bone_name)
+            frames = (1, 20, 40) if action_name == "Idle" else (1, 8, 16, 24)
+            for frame in frames:
                 pose.rotation_euler = (0,0,0)
-                pose.keyframe_insert(data_path="rotation_euler", frame=40, group=bone_name)
+                if action_name == "Idle" and frame == 20 and bone_name in ("spine","Torso"):
+                    pose.rotation_euler.x = 0.025
+                elif action_name == "Walk":
+                    swing = 0.38 if frame in (1,16) else -0.38
+                    if bone_name in ("Thigh_L","thigh.L"): pose.rotation_euler.x = swing
+                    if bone_name in ("Thigh_R","thigh.R"): pose.rotation_euler.x = -swing
+                    if bone_name in ("UpperArm_L","upperArm.L"): pose.rotation_euler.x = -swing*.7
+                    if bone_name in ("UpperArm_R","upperArm.R"): pose.rotation_euler.x = swing*.7
+                elif action_name == "Attack":
+                    if bone_name in ("UpperArm_R","upperArm.R"): pose.rotation_euler.x = -1.0 if frame == 8 else (0.45 if frame == 16 else 0)
+                    if bone_name in ("Forearm_R","forearm.R"): pose.rotation_euler.x = -0.65 if frame == 8 else 0
+                    if bone_name in ("Torso","chest"): pose.rotation_euler.x = -0.15 if frame == 8 else 0
+                elif action_name == "Hurt":
+                    if bone_name in ("Torso","spine"): pose.rotation_euler.x = 0.35 if frame == 8 else 0
+                    if bone_name in ("Head","head"): pose.rotation_euler.x = 0.18 if frame == 8 else 0
+                elif action_name == "Death":
+                    if bone_name in ("Torso","spine"): pose.rotation_euler.x = 0.9 if frame >= 16 else 0.3
+                    if bone_name in ("Head","head"): pose.rotation_euler.x = 0.35 if frame >= 16 else 0
+                pose.keyframe_insert(data_path="rotation_euler", frame=frame, group=bone_name)
         armature.animation_data.action = None
         track = armature.animation_data.nla_tracks.new()
         track.name = action_name
@@ -144,7 +159,7 @@ def monster(path, boss=False):
         ellipsoid("Foot_"+side,(x*.9,.16,.08),(.13,.22,.08),rig,"Foot_"+side,hide)
     ellipsoid("Shoulder_Plate_L",(.36,0,1.58),(.15,.18,.14),rig,"UpperArm_L",armor)
     ellipsoid("Shoulder_Plate_R",(-.36,0,1.58),(.15,.18,.14),rig,"UpperArm_R",armor)
-    actions(rig,["Idle"],["Root","Hips","Torso","Head","UpperArm_L","UpperArm_R"])
+    actions(rig,["Idle","Walk","Attack","Hurt","Death"],["Root","Hips","Torso","Head","UpperArm_L","UpperArm_R","Forearm_L","Forearm_R","Thigh_L","Thigh_R","Shin_L","Shin_R"])
     bpy.context.scene.frame_set(1)
     os.makedirs(os.path.dirname(path),exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=path)
@@ -178,6 +193,49 @@ def rat(path):
     os.makedirs(os.path.dirname(path),exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=path)
 
+
+def static_lootables(out):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    wood = material("Loot_Wood",(0.20,0.105,0.045),0.0,.82)
+    iron = material("Loot_Iron",(0.25,0.29,0.28),.72,.35)
+    def cube(name,loc,scale,mat,bevel=.025):
+        bpy.ops.mesh.primitive_cube_add(size=1,location=loc)
+        o=bpy.context.object;o.name=name;o.dimensions=scale
+        bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+        o.data.materials.append(mat)
+        if bevel:
+            b=o.modifiers.new("Worn_edges","BEVEL");b.width=bevel;b.segments=2
+            o.modifiers.new("Weighted_normals","WEIGHTED_NORMAL")
+        return o
+    def export(path):
+        os.makedirs(os.path.dirname(path),exist_ok=True)
+        bpy.ops.object.select_all(action="SELECT")
+        bpy.ops.export_scene.gltf(filepath=path,export_format="GLB",use_selection=True,export_apply=True)
+    cube("Chest_Body",(0,0,.28),(.95,.62,.50),wood,.07)
+    cube("Chest_Lid",(0,0,.59),(.99,.66,.20),wood,.08)
+    cube("Chest_Front_Band",(0,.316,.30),(.11,.025,.56),iron,.012)
+    cube("Chest_Left_Band",(-.34,0,.30),(.045,.64,.55),iron,.01)
+    cube("Chest_Right_Band",(.34,0,.30),(.045,.64,.55),iron,.01)
+    cube("Chest_Latch",(0,.345,.46),(.16,.035,.13),iron,.012)
+    export(os.path.join(out,"lootables","wooden_chest.glb"))
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bone = material("Remains_Bone",(0.57,0.49,0.34),0.0,.9)
+    cloth = material("Remains_Cloth",(0.13,0.16,0.12),0.0,.95)
+    def bone_piece(name,a,b,r):
+        a,b=Vector(a),Vector(b);d=b-a
+        bpy.ops.mesh.primitive_cone_add(vertices=10,radius1=r,radius2=r*.78,depth=d.length,location=(a+b)*.5)
+        o=bpy.context.object;o.name=name;o.rotation_mode="QUATERNION";o.rotation_quaternion=d.to_track_quat("Z","Y");o.data.materials.append(bone)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=10,radius=1,location=(0,.18,.22))
+    skull=bpy.context.object;skull.name="Adventurer_Skull";skull.scale=(.15,.18,.13);skull.data.materials.append(bone)
+    bone_piece("Spine",(0,-.05,.18),(0,.14,.18),.055)
+    bone_piece("Femur_L",(-.06,-.02,.15),(-.22,-.35,.08),.045)
+    bone_piece("Femur_R",(.06,-.02,.15),(.24,-.32,.08),.045)
+    bone_piece("Arm_L",(-.10,.10,.18),(-.32,.28,.07),.03)
+    bone_piece("Arm_R",(.10,.10,.18),(.32,.26,.07),.03)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=1,location=(0,-.05,.08))
+    cloak=bpy.context.object;cloak.name="Torn_Travel_Cloak";cloak.scale=(.38,.28,.08);cloak.data.materials.append(cloth)
+    export(os.path.join(out,"lootables","adventurer_remains.glb"))
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--output-root",default="assets/models/blender")
@@ -188,5 +246,6 @@ def main():
     monster(os.path.join(out,"monsters","goblin.blend"),False)
     monster(os.path.join(out,"monsters","hobgoblin.blend"),True)
     rat(os.path.join(out,"animals","dungeon_rat.blend"))
+    static_lootables(os.path.join(ROOT,"assets","glb"))
 
 if __name__=="__main__": main()
