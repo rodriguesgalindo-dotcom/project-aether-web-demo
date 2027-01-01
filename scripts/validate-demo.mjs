@@ -12,6 +12,16 @@ const temp = path.join(os.tmpdir(), 'project-aether-inline.mjs');
 fs.writeFileSync(temp, inline[1], 'utf8');
 execFileSync(process.execPath, ['--check', temp], { stdio: 'inherit' });
 
+const arenaHtml = fs.readFileSync('arena/index.html', 'utf8');
+for (const token of ['id="skillFan"', 'id="fanToggle"', 'useSelectedWeaponSkill', 'weaponLoadout.recordUse', 'weaponLoadout.equip', "import { WEAPON_SKILL_CONSOLES, getWeaponSkillConsole }"]) {
+  if (!arenaHtml.includes(token)) throw new Error('Leque de habilidades ausente ou desconectado: ' + token);
+}
+const arenaInline = arenaHtml.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
+if (!arenaInline) throw new Error('Controlador do prólogo não encontrado');
+const arenaCheck = path.join(os.tmpdir(), 'project-aether-arena.mjs');
+fs.writeFileSync(arenaCheck, arenaInline[1], 'utf8');
+execFileSync(process.execPath, ['--check', arenaCheck], { stdio: 'inherit' });
+
 const refs = new Set();
 for (const match of html.matchAll(/(?:url|src|href)\s*[:=]\s*['"]((?:\.\/)?assets\/[^'"]+)['"]/g)) {
   refs.add(match[1].replace(/^\.\//, '').split(/[?#]/)[0]);
