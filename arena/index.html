@@ -298,7 +298,7 @@ function creature(kind='aleatorio',invader=false,spawn=null){
 function makeTrap(){const p=point();const base=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.5,.15,8),dark);base.position.set(p.x,.05,p.z);scene.add(base);const ring=new THREE.Mesh(new THREE.TorusGeometry(1.15,.09,5,12),lava);ring.rotation.x=Math.PI/2;ring.position.set(p.x,.2,p.z);scene.add(ring);traps.push({x:p.x,z:p.z,mesh:ring,phase:Math.random()*4,active:false,cool:2})}
 for(let i=0;i<9;i++)makeTrap();for(let i=0;i<5;i++)creature(['aleatorio','bruto','rastejante','espectro'][i%4]);
 function effect(pos,color=0xe6c77c,r=1){const m=new THREE.Mesh(new THREE.RingGeometry(r*.7,r,16),mat(color,.6,color));m.rotation.x=-Math.PI/2;m.position.set(pos.x,.08,pos.z);scene.add(m);effects.push({mesh:m,t:0})}
-function damageEnemy(e,damage){if(e.boss&&campaignMode){effect(e.mesh.position.clone(),0xffc477,1.3);say('O Hobgoblin é poderoso demais. Proteja seu irmão!');return}e.hp-=damage;effect(e.mesh.position.clone(),e.invader?0xff5d40:0xe6c77c,1.3);if(e.hp<=0){scene.remove(e.mesh);const i=enemies.indexOf(e);if(i>=0)enemies.splice(i,1);if(e.invader){invaders--;say('INVASOR SIMULADO DERROTADO. Área segura.')}else{kills++;say('Ameaça eliminada. Continue explorando.')}if(campaignMode&&prologue.phase==='dungeon_infiltration'&&enemies.filter(v=>v.kind==='goblin').length===0)freeSiblingAndSummonBoss()}}
+function damageEnemy(e,damage){if(e.boss&&campaignMode){effect(e.mesh.position.clone(),0xffc477,1.3);say('O Hobgoblin é poderoso demais. Proteja seu irmão!');return}e.hp-=damage;effect(e.mesh.position.clone(),e.invader?0xff5d40:0xe6c77c,1.3);if(e.hp<=0){e.rig?.dispose();scene.remove(e.mesh);const i=enemies.indexOf(e);if(i>=0)enemies.splice(i,1);if(e.invader){invaders--;say('INVASOR SIMULADO DERROTADO. Área segura.')}else{kills++;say('Ameaça eliminada. Continue explorando.')}if(campaignMode&&prologue.phase==='dungeon_infiltration'&&enemies.filter(v=>v.kind==='goblin').length===0)freeSiblingAndSummonBoss()}}
 function attack(){if(!active||attackCd>0)return;attackCd=.55;effect(player.position.clone().add(new THREE.Vector3(0,0,-1.5)),0xe9c77d,2.1);let hit=0;for(const e of [...enemies])if(e.mesh.position.distanceTo(player.position)<3.3){damageEnemy(e,2);hit++}if(!hit)say('Ataque executado · nenhum alvo no alcance.')}
 function dodge(){if(!active||dodgeCd>0||(inSafeRoom()&&!campaignMode))return;dodgeCd=1.1;dodgeTime=.32;player.userData.invuln=.48;dodgeDir=(player.userData.dir||new THREE.Vector3(0,0,-1)).clone().normalize();effect(player.position.clone(),0x65a9b6,1.4);say('Esquiva executada.');}
 function pulse(){if(!active||pulseCd>0)return;pulseCd=4;effect(player.position.clone(),0x65c7db,4.5);let n=0;for(const e of [...enemies])if(e.mesh.position.distanceTo(player.position)<7){damageEnemy(e,2);n++}say('Pulso de energia: '+n+' alvo(s) atingido(s).')}
@@ -375,7 +375,7 @@ function collectDungeonLoot(target){
  }catch(error){console.warn('[Aether] Falha ao recolher loot.',error);say('Não foi possível recolher este saque.')}
 }
 function prepareCanonicalDungeon(){
- for(const e of [...enemies]){scene.remove(e.mesh);enemies.splice(enemies.indexOf(e),1)}
+ for(const e of [...enemies]){e.rig?.dispose();scene.remove(e.mesh);enemies.splice(enemies.indexOf(e),1)}
  for(const t of traps){scene.remove(t.mesh)}traps.length=0;obstacles.splice(safeObstacleStart,5);safeRoom.visible=false;exitPath.visible=false;
  player.position.set(18,0,0);hp=100;spawnDungeonFauna();loadDungeonLootables();
  siblingFreed=prologue.phase!=='dungeon_infiltration';loadSiblingSprite();
@@ -426,7 +426,7 @@ function finishCanonicalRescue(){
  if(prologue.phase!=='hobgoblin_encounter')return;
  prologue=transitionCanonicalPrologue(prologue,'player_defeated');
  prologue=transitionCanonicalPrologue(prologue,'rescuers_arrive');savePrologue();
- for(const e of [...enemies]){scene.remove(e.mesh);enemies.splice(enemies.indexOf(e),1)}
+ for(const e of [...enemies]){e.rig?.dispose();scene.remove(e.mesh);enemies.splice(enemies.indexOf(e),1)}
  showRescueCard();
 }
 function update(dt){refreshHeroHud();attackCd=Math.max(0,attackCd-dt);dodgeCd=Math.max(0,dodgeCd-dt);pulseCd=Math.max(0,pulseCd-dt);spawnTimer+=dt;invaderTimer+=dt;if(!campaignMode)trapTimer+=dt;if(!campaignMode&&spawnTimer>8&&enemies.filter(e=>!e.invader).length<9){spawnTimer=0;creature(['aleatorio','bruto','rastejante','espectro'][Math.floor(Math.random()*4)])}if(!campaignMode&&invaderTimer>38&&!enemies.some(e=>e.invader)){invaderTimer=0;creature('invasor',true)}if(!campaignMode&&trapTimer>3.5){trapTimer=0;const t=traps[Math.floor(Math.random()*traps.length)];t.active=true;t.cool=2.1;t.mesh.material=lava}
