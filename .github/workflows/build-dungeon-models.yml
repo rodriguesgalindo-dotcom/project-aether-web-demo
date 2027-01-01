@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: aether-dungeon-models-v2
+  group: aether-dungeon-models-v3
   cancel-in-progress: false
 
 jobs:
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
       - name: Install Blender
         run: |
           sudo apt-get update
