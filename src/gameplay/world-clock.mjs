@@ -66,7 +66,8 @@ export function createWorldClock(saved = {}) {
       healer: hour >= 6 && hour < 22 ? 'treat_wounded' : 'rest',
       innkeeper: hour >= 6 && hour < 24 ? 'serve_guests' : 'rest',
       ranger: hour >= 5 && hour < 19 ? 'scout' : 'camp',
-      merchant: hour >= 7 && hour < 20 ? 'trade' : 'closed'
+      merchant: hour >= 7 && hour < 20 ? 'trade' : 'closed',
+      mage: hour >= 6 && hour < 22 ? 'study' : 'rest'
     };
     return schedules[role] || 'ambient';
   }
