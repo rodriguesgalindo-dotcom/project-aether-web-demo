@@ -1,71 +1,51 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "map_id": "bastion_of_aether",
   "display_name": "Bastião de Aether",
   "role": "starter_refuge",
   "visual_direction": {
     "projection": "isometric_2_5d",
+    "camera": "fixed_orthographic_isometric",
+    "architecture": "stepped_cubic_hub",
     "mood": [
-      "improvised_survival_camp",
-      "fragile_safety",
-      "recovery",
-      "hope",
-      "frontier_mystery"
+      "fortified_refuge",
+      "economic_recovery",
+      "frontier_tension",
+      "progression_visible_in_architecture"
     ],
     "materials": [
-      "rough_timber",
-      "rope",
-      "canvas",
-      "reused_stone",
-      "weathered_planks",
-      "patched_fabric"
+      "worn_limestone",
+      "dark_mortar",
+      "weathered_brick",
+      "reinforced_oak",
+      "compacted_earth",
+      "iron",
+      "warm_brazier_light"
     ],
-    "preserve_original_art": true,
     "no_canvas2d": true,
     "no_procedural_placeholder_geometry": true,
-    "art_status": "blocked_pending_measured_rgba_world_assets",
-    "reference_image": {
-      "source": "user_supplied_reference_2026-12-29",
-      "dimensions_px": [
-        1536,
-        1020
-      ],
-      "role": "authoritative_visual_composition_reference",
-      "preserve_composition": true,
-      "style": "hand_painted_isometric_2_5d_survival_frontier_camp",
-      "palette": [
-        "weathered_dark_timber",
-        "dusty_stone",
-        "muddy_earth",
-        "muted_canvas",
-        "warm_firelight"
-      ],
-      "ground": "uneven_dirt_and_sparse_grass_with_worn_cobblestone_paths",
-      "atmosphere": "desaturated_sepia_gray_with_small_warm_light_accents",
-      "constraints": [
-        "do_not_turn_into_a_clean_fortress_or_town",
-        "keep_improvised_irregular_survival_camp_character",
-        "preserve_open_central_yard_and_winding_gate_to_brazier_path",
-        "four_corner_watchtowers",
-        "continuous_wooden_palisade"
-      ]
-    }
+    "preserve_original_art": true,
+    "art_status": "modular_layout_scaffold_pending_approved_rgba_assets",
+    "roof_occlusion": "low_roofs_and_separate_cutaway_submeshes",
+    "readability": "keep_service_routes_and_12_to_16m_central_clearance_visible_from_fixed_camera"
   },
   "coordinate_system": {
-    "unit": "legacy_world_unit",
+    "unit": "meter",
     "x_axis": "east_west",
     "y_axis": "north_south",
+    "z_axis": "height",
     "ground_z": 0,
-    "image_orientation": "reference_top_is_north; gate_is_on_southwest_front_left_edge"
+    "meters_per_legacy_unit": 0.25,
+    "image_orientation": "north_up; fixed_isometric_camera; southwest_gate_visible_front_left"
   },
   "bounds": {
-    "min_x": -484,
-    "max_x": 484,
-    "min_y": -421,
-    "max_y": 421
+    "min_x": -120,
+    "max_x": 120,
+    "min_y": -105,
+    "max_y": 105
   },
   "perimeter": {
-    "type": "timber_palisade",
+    "type": "stepped_reinforced_palisade_and_low_masonry",
     "closed": true,
     "gate": {
       "id": "main_gate",
@@ -171,7 +151,8 @@
           351
         ]
       }
-    ]
+    ],
+    "silhouette": "stepped_cube"
   },
   "central_area": {
     "id": "survivor_yard",
@@ -484,14 +465,19 @@
   "lore_intro": {
     "player_arrival": "player_found_unconscious_outside_the_refuge_and_brought_to_the_infirmary",
     "sequence": [
-      "rescue",
-      "wake_in_infirmary",
-      "meet_survivors",
-      "meet_four_class_mentors",
-      "prepare_at_camp",
-      "first_frontier_expedition"
+      "descend_into_rift_breach",
+      "find_sibling_trace",
+      "free_sibling",
+      "hobgoblin_defeat",
+      "rescue_by_saelen_ilyria_celene_camile",
+      "wake_in_bastion_infirmary",
+      "prepare_at_bastion"
     ],
-    "player_is_not_saelen": true
+    "player_is_not_saelen": true,
+    "player_title": "Aventureiro",
+    "sibling_relation": "younger_or_older_sibling_according_to_creation_gender",
+    "base_lore_pronouns": "avoid_fixed_gendered_sibling_pronouns",
+    "canonical_hook": "A busca pelo irmão ou irmã conduz o Aventureiro à Ruptura; após o resgate, desperta na enfermaria do Bastião."
   },
   "gameplay": {
     "safe_zone": true,
@@ -539,11 +525,11 @@
       "preserve source image and all existing original sprite sheets unchanged"
     ]
   },
-  "status": "expanded_layout_specified_visual_scene_not_yet_integrated",
+  "status": "modular_layout_v2_specified_blender_scaffold_pending_visual_assets_and_threejs_integration",
   "expansion": {
-    "revision": "camp_expansion_2027-01-01",
-    "scale_factor": 1.55,
-    "purpose": "Ampliar de verdade o espaço útil do Bastião em 30% sobre a planta anterior, com bairros funcionais, circulação mais larga e residentes distribuídos sem concentrar os instrutores no pátio central.",
+    "revision": "stepped_cubic_hub_2027-01-01",
+    "scale_factor": 1,
+    "purpose": "Nova autoridade arquitetônica: hub cúbico escalonado com quatro camadas concêntricas e praça central de 12–16 m de raio livre.",
     "preserve": "Paliçada irregular de madeira, quatro torres, portão sudoeste, pátio comunitário e caminho sinuoso; manter aparência de refúgio de fronteira em expansão, não cidade de pedra pronta.",
     "new_resident_npcs": [
       "faelen",
@@ -575,6 +561,299 @@
         "id": "market_square",
         "purpose": "Praça comercial com bancas de visitantes, comerciantes itinerantes e trocas."
       }
+    ],
+    "visual_progression": "new masonry fronts and services unlock as major rifts are closed",
+    "previous_camp_layout": "superseded_as_architectural_authority"
+  },
+  "architecture": {
+    "layout_model": "concentric_stepped_cube",
+    "grid_m": 2,
+    "grid_snap": true,
+    "central_anchor": "brazier_plaza",
+    "central_plaza": {
+      "id": "brazier_plaza",
+      "shape": "octagon",
+      "radius_m": 15,
+      "clear_radius_m": 14,
+      "ground": "worn_stone_slab",
+      "features": [
+        "medium_iron_brazier",
+        "stone_fire_ring",
+        "crossed_logs",
+        "warm_lightmap",
+        "subtle_flicker_point_light",
+        "respawn_anchor",
+        "return_portal",
+        "shared_stash",
+        "rift_waypoint"
+      ],
+      "navigation_pivot": true
+    },
+    "layers": [
+      {
+        "id": "layer_0",
+        "name": "Praca do Braseiro",
+        "elevation_m": 0,
+        "inner_radius_m": 0,
+        "outer_radius_m": 15,
+        "ground": "worn_limestone_slabs",
+        "grade": "central_hub",
+        "required_clearance_radius_m": 14,
+        "features": [
+          "medium_brazier",
+          "stash",
+          "return_portal",
+          "rift_waypoint"
+        ]
+      },
+      {
+        "id": "layer_1",
+        "name": "Anel Interno — Tijolo Assentado",
+        "elevation_m": 0.35,
+        "inner_radius_m": 15,
+        "outer_radius_m": 34,
+        "ground": "regular_brick_and_cut_stone_dark_mortar",
+        "grade": "inner_economic_ring",
+        "features": [
+          "central_drainage",
+          "iron_lampposts"
+        ],
+        "services": [
+          "forge",
+          "alchemy",
+          "relic_merchant",
+          "contracts_board",
+          "chapel"
+        ]
+      },
+      {
+        "id": "layer_2",
+        "name": "Anel Intermediário — Pedra e Madeira",
+        "elevation_m": 0.7,
+        "inner_radius_m": 34,
+        "outer_radius_m": 53,
+        "ground": "rough_stone_and_compacted_earth",
+        "grade": "middle_utility_ring",
+        "features": [
+          "reinforced_oak_beams",
+          "supply_yard",
+          "light_barracks",
+          "side_accesses"
+        ],
+        "services": [
+          "barracks",
+          "supply_depot",
+          "cargo_stable"
+        ]
+      },
+      {
+        "id": "layer_3",
+        "name": "Periferia — Terra Batida e Paliçada",
+        "elevation_m": 1.05,
+        "inner_radius_m": 53,
+        "outer_radius_m": 78,
+        "ground": "compacted_dirt_gravel_and_sparse_grass",
+        "grade": "frontier_perimeter",
+        "features": [
+          "guard_fires",
+          "refugee_tents",
+          "animal_pens",
+          "stepped_palisade",
+          "rift_dungeon_entrance"
+        ],
+        "services": [
+          "frontier_camp",
+          "rift_entrance"
+        ]
+      }
+    ],
+    "cube_silhouette": {
+      "footprint": "rectangular_near_square",
+      "stepped_wall_courses": 3,
+      "corner_buttresses": "chamfered",
+      "parapets": "low",
+      "minimap_outline": "stepped_square",
+      "keep_playable_frustum_clear": true
+    },
+    "camera": {
+      "projection": "orthographic",
+      "rotation_degrees": [
+        55,
+        0,
+        45
+      ],
+      "fixed": true,
+      "frame_target": "brazier_plaza_and_inner_service_ring",
+      "zoom_must_not_define_world_scale": true
+    },
+    "modular_kit": {
+      "grid_m": 2,
+      "collections": [
+        "00_PRACA_ANCHORS",
+        "01_TIJOLO_MODULAR",
+        "02_TERRA_MODULAR",
+        "03_PROPS_CAMPFIRE",
+        "04_COLLIDERS"
+      ],
+      "sockets": [
+        "socket_N",
+        "socket_S",
+        "socket_E",
+        "socket_W",
+        "door_pivot",
+        "roof_cut_height"
+      ],
+      "hero_bevels": [
+        "cube_corners",
+        "brazier_frame",
+        "rift_arch",
+        "layer_1_ruins"
+      ],
+      "surface_techniques": [
+        "trim_sheets",
+        "vertex_paint_wear",
+        "vertex_paint_moisture",
+        "vertex_paint_soot",
+        "vertex_paint_mud_transition"
+      ],
+      "collision_shapes": [
+        "box",
+        "capsule"
+      ],
+      "navmesh_margin_m": 1.25,
+      "roof_cutaway": true
+    },
+    "moving_rigs": [
+      "drawbridge_gate",
+      "supply_crane",
+      "rift_well_chains",
+      "articulated_brazier"
     ]
+  },
+  "dungeon": {
+    "id": "rift_breach_act_0",
+    "name": "Masmorra da Ruptura",
+    "campaign_role": "act_0_prologue",
+    "target_duration_minutes": [
+      10,
+      15
+    ],
+    "generation": {
+      "method": "rooms_and_corridors",
+      "seeded": true,
+      "authored_set_pieces": true
+    },
+    "rooms": [
+      {
+        "id": "antechamber",
+        "sequence": 0,
+        "kind": "tutorial",
+        "features": [
+          "lit_torches",
+          "sibling_lantern_mark_or_diary",
+          "broken_chest"
+        ],
+        "teaches": [
+          "movement",
+          "interaction"
+        ]
+      },
+      {
+        "id": "goblin_corridors",
+        "sequence": 1,
+        "kind": "combat",
+        "features": [
+          "goblin_scout_packs",
+          "thrower_red_ground_telegraphs",
+          "spike_traps"
+        ],
+        "teaches": [
+          "telegraph_reading",
+          "dodge",
+          "flask_management"
+        ]
+      },
+      {
+        "id": "goblin_courtyards",
+        "sequence": 2,
+        "kind": "combat",
+        "features": [
+          "mixed_goblin_packs",
+          "rare_affix_pack"
+        ],
+        "teaches": [
+          "pack_density",
+          "rarity",
+          "loot"
+        ]
+      },
+      {
+        "id": "ossuary",
+        "sequence": 3,
+        "kind": "optional_side_room",
+        "features": [
+          "one_or_two_skeletons",
+          "straight_line_archer_or_front_guard"
+        ],
+        "teaches": [
+          "physical_and_piercing_damage",
+          "repositioning"
+        ]
+      },
+      {
+        "id": "hobgoblin_sector",
+        "sequence": 4,
+        "kind": "boss",
+        "features": [
+          "circular_arena",
+          "destructible_pillars"
+        ],
+        "boss_patterns": [
+          "wide_frontal_cleave",
+          "telegraphed_charge_wall_stun",
+          "summon_two_goblins_at_half_health"
+        ]
+      }
+    ],
+    "rare_pack": {
+      "count": 1,
+      "affixes": [
+        "swift",
+        "pyre"
+      ],
+      "guaranteed_first_upgrade": true,
+      "affix_aura_legible": true,
+      "health_bar_emphasized": true
+    },
+    "loot_progression": {
+      "entry_base": "common",
+      "magic_affixes": [
+        1,
+        2
+      ],
+      "tutorial_rare_reward": true,
+      "rare_reward_has_socket_or_clear_implicit": true,
+      "flask_refill_sources": [
+        "rift_fountains",
+        "chests"
+      ],
+      "rarity_tiers": [
+        "common",
+        "uncommon",
+        "rare",
+        "exceptional",
+        "ultra_rare",
+        "legendary",
+        "epic"
+      ]
+    },
+    "combat_feel": {
+      "critical_hitstop_ms": [
+        45,
+        80
+      ],
+      "goblin_knockback": "light",
+      "telegraphs": "high_contrast"
+    }
   }
 }
