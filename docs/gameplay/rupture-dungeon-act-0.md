@@ -1,58 +1,61 @@
-# Masmorra da Ruptura — Ato 0
+# Masmorra da Ruptura — primeiro tutorial
 
-**Status:** contrato de geração procedural versionado; não declarar geração runtime concluída até existir gerador, integração com navegação/spawn e validação em jogo.
+**Cânone:** a Masmorra da Ruptura é a introdução linear, única e não repetível do personagem. Ela termina quando o aventureiro desperta na tenda médica do Bastião de Aether. A partir desse momento, o primeiro tutorial está encerrado e começa a aventura no mundo aberto.
 
-## Contrato de geração
+## Identidade da instância
 
-A configuração executável de design está em `assets/data/rupture-dungeon.v1.json`. O gerador deve receber seed determinística, `zone_tier=0`, nível do jogador e gênero do irmão/irmã (`sibling_gender`) para resolver set-pieces narrativos.
+- `instance_mode: tutorial_linear`
+- `is_tutorial_only: true`
+- `replayable: false`
+- Região: `tutorial_dungeon`, tier 0.
+- A conclusão ocorre no evento `wake_up`, na localização `bastion_medical_tent`.
+- Ao concluir, a instância é selada permanentemente para aquele personagem.
+- Não existe portal ou sala de saída após o chefe. A conclusão narrativa é a extração para o Bastião.
 
-Pipeline obrigatório, nesta ordem:
+## História canônica
 
-1. Seed e parâmetros regionais.
-2. Grafo conectado de 7–10 salas, com estrutura principal em árvore e 1–2 atalhos curtos.
-3. Stamp de prefabs numa grade isométrica de 2m.
-4. Corredores em L/S com largura livre mínima de 6m e portas de 4–6m.
-5. Colliders e navmesh com clearance antes de qualquer spawn.
-6. Orçamento de pacing por papel e profundidade da sala.
-7. População de criaturas, monstros, props e fontes de loot.
+1. O personagem entra na Ruptura e pode explorar livremente as salas acessíveis.
+2. Encontra e liberta seu irmão ou irmã; o gênero do familiar é o oposto da aparência do personagem jogável.
+3. O aventureiro enfrenta o Hobgoblin e é derrotado. A vitória do jogador não é requisito narrativo.
+4. Saelen, Ilyria, Celene e Camile chegam, enfrentam e derrotam o Hobgoblin.
+5. Celene estabiliza os irmãos. O grupo organiza a extração e os escolta para fora da Ruptura.
+6. Os irmãos retornam vivos ao Bastião e despertam na tenda médica.
+7. O tutorial é marcado como concluído e a Ruptura é selada para o personagem.
 
-Arquétipos: ENTRY, COMBAT_PACK, SHRINE_OR_CACHE opcional, OSSUARY opcional, ARENA_BOSS e EXIT_PORTAL. A sala de entrada contém a pista do irmão/irmã e um baú comum, sem inimigos. As salas de aquecimento ensinam dash, kiting e frascos com goblins. O ossuário ensina linha de tiro e flanco com 1–2 esqueletos. O pico pré-chefe contém um encontro misto e um inimigo acima de Comum, em geral Incomum; um Raro pode ser reservado a set-piece/roll baixo. A arena contém um Hobgoblin com telegraphs largos e adds finitos.
+A derrota do jogador conduz à intervenção dos NPCs; não deve provocar um ciclo de tentativa e erro que exija derrotar o chefe. A sequência de extração deve ser persistente e idempotente para não repetir resgate, diálogo ou conclusão após interrupção do aplicativo.
 
-## Mobilidade e legibilidade
+## Recompensa e loot
 
-- Nenhum corredor abaixo de 6m; não reduzir a largura para acomodar decoração.
-- Portas entre 4 e 6m, sem gargalos ocultos por props, portas ou colliders.
-- Cada sala de combate mantém uma zona morta/bolsão seguro e uma fonte de respiro para frascos.
-- Nunca combinar crowd control pesado, pack de elite e corredor estreito no mesmo nó.
-- Navmesh e colliders precisam ser construídos e validados antes de posicionar inimigos.
+O retorno com vida e o resgate do familiar são a recompensa narrativa. Os NPCs não entregam item, equipamento ou recompensa especial ao concluir o tutorial.
+
+**O Hobgoblin não possui loot.** Não existe tabela de chefe para a Ruptura, nem drop, baú, fragmento, relíquia, moeda ou recompensa de equipamento associada a ele. A política é aplicada pelo runtime tanto na geração de loot quanto na restauração de snapshots salvos.
+
+A proibição é específica à fonte chefe. Ela não desativa o loot legítimo de exploração: criaturas, monstros comuns, baús, caches, coleta e objetos destrutíveis continuam podendo oferecer recursos adequados ao nível e à raridade permitida no tier 0.
+
+A Adaga da Fenda não faz parte do primeiro tutorial e não pode ser obtida nele. Não deve aparecer em tabelas, exemplos de equipamento, baús, recompensas ou conteúdo do Hobgoblin.
+
+## Geração procedural
+
+A configuração executável de design está em `assets/data/rupture-dungeon.v1.json`. A geração recebe seed determinística, nível do jogador e gênero do irmão/irmã.
+
+- Grafo conectado com 7–10 salas.
+- Estrutura principal em árvore e 1–2 atalhos curtos.
+- Grade isométrica de 2 metros.
+- Corredores em L/S com largura livre mínima de 6 metros.
+- Portas de 4–6 metros.
+- Colliders e navmesh construídos antes de qualquer spawn.
+- Salas de combate com bolsão seguro e oportunidade de recuperar recursos.
+- Adds do Hobgoblin finitos, sem reaparecimento.
+- O encontro do Hobgoblin é um set-piece narrativo seguido pela intervenção do grupo de resgate; não é um desafio de vitória do jogador.
+
+Arquétipos de sala: ENTRY, COMBAT_PACK, SHRINE_OR_CACHE opcional, OSSUARY opcional e ARENA_BOSS. Não há sala de saída.
 
 ## Raridade e progressão
 
-Hierarquia imutável: Comum, Incomum, Raro, Excepcional, Ultra raro, Lendário e Épico.
+Hierarquia oficial: Comum, Incomum, Raro, Excepcional, Ultra raro, Lendário e Épico.
 
-No tier regional 0:
-- Comum é a base.
-- Incomum é a variação frequente.
-- Raro é pouco frequente e reservado a encontros memoráveis/set-pieces ou rolagem baixa controlada.
-- Excepcional só pode existir em cache secreto específico, com peso inferior a 0,5%.
-- Ultra raro, Lendário e Épico têm peso zero no pool padrão.
-
-A raridade visual identifica o tier, mas não é um multiplicador linear de todos os atributos. O perfil de combate pode mudar comportamento, mobilidade, resistências e afixos, incluindo trade-offs. Um monstro Raro não precisa ter mais vida base que um Comum. O mesmo princípio vale para equipamentos: identidade e afixos podem criar escolhas, não uma escada automática de números.
-
-Fontes de loot compartilham a mesma enumeração de raridade, com pesos próprios. Destrutíveis favorecem Comum/Incomum e consumíveis; caches de ossuário podem favorecer ligeiramente Incomum/Raro. Drops devem continuar respeitando nível de jogador e região.
+No tier regional 0, Ultra raro, Lendário e Épico têm peso zero. Excepcional só pode existir em cache secreto específico, com peso inferior a 0,5%. A raridade visual permanece separada de atributos e mecânicas. Drops devem respeitar os limites de nível da região e da fonte.
 
 ## Validação
 
-`tests/rupture-dungeon-config.test.mjs` verifica parâmetros de grade, ordem de construção, hierarquia, bloqueios, pesos, desacoplamento visual/atributos e regras de respiro. Esses testes validam o contrato de dados, não comprovam ainda geração procedural, navmesh, combate ou desempenho no Galaxy A15.
-
-
-## Contrato compartilhado de entidades
-
-O schema canônico Draft 2020-12 está em `assets/schemas/project_aether_entities.schema.json`. Ele é compartilhado por armas, armaduras, acessórios, monstros e criaturas e fixa o enum oficial em português: `comum`, `incomum`, `raro`, `excepcional`, `ultra_raro`, `lendario`, `epico`.
-
-Cada entidade mantém três eixos distintos:
-- `presentation.visual_rarity`: identidade visual, shader, aura/trim e som de drop.
-- `stat_profile.stat_tier_reference`: atributos numéricos e trade-offs.
-- `effects_profile.mechanics_tier_reference`: afixos, comportamentos, gatilhos e efeitos.
-
-Os exemplos versionados em `assets/data/entities/rupture-act-0-examples.v1.json` demonstram uma adaga Incomum e um goblin com visual Raro, perfil numérico Incomum e mecânica Rara. O teste CI compila o schema com Ajv Draft 2020-12, valida os exemplos e audita a faixa de zona e a exigência de trade-off quando a raridade visual supera o tier numérico. Isso é validação de contrato em CI, não uma alegação de que todos os spawns runtime já consultam o schema.
+Os testes de contrato verificam parâmetros de geração, raridades, bloqueios, desacoplamento visual/atributos, fim do tutorial na tenda médica, ausência de tabela de chefe e proibição de loot do Hobgoblin na geração e na restauração de snapshots. Eles não comprovam, por si só, que a sequência completa já está integrada ao runtime de jogo ou testada no Galaxy A15.

@@ -15,7 +15,10 @@
       "recommendedLevel": 1,
       "minDropLevel": 1,
       "maxDropLevel": 3,
-      "lootProfile": "starter"
+      "lootProfile": "starter",
+      "forbiddenSourceKinds": [
+        "boss"
+      ]
     },
     {
       "id": "bastion_outskirts",
@@ -100,38 +103,6 @@
           "category": "currency",
           "rarity": "common",
           "weight": 15
-        }
-      ]
-    },
-    {
-      "id": "tutorial_boss_rescue",
-      "sourceKinds": [
-        "boss"
-      ],
-      "minDropLevel": 1,
-      "maxDropLevel": 3,
-      "guaranteed": [
-        {
-          "itemId": "rescue_seal_fragment",
-          "category": "quest",
-          "rarity": "uncommon",
-          "minCount": 1,
-          "maxCount": 1
-        }
-      ],
-      "rollCount": 1,
-      "rolls": [
-        {
-          "itemId": "ancient_dungeon_relic",
-          "category": "relic",
-          "rarity": "rare",
-          "weight": 8
-        },
-        {
-          "itemId": "dungeon_coin",
-          "category": "currency",
-          "rarity": "common",
-          "weight": 92
         }
       ]
     },
