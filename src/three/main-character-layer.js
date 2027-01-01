@@ -57,7 +57,9 @@ export async function createMainCharacterLayer({ pixelScale = 48, onStatus = nul
       const face=Number(state.face)||0;
       currentYaw=THREE.MathUtils.damp(currentYaw,-face,7,Math.max(0,deltaSeconds||0));
       actor.root.rotation.y=currentYaw;
-      actor.root.position.set(width*.5+(Number(state.shakeX)||0),height*.47-(Number(state.shakeY)||0),0);
+      const screenX = Number.isFinite(state.screenX) ? state.screenX : width * .5;
+      const screenY = Number.isFinite(state.screenY) ? state.screenY : height * .53;
+      actor.root.position.set(screenX - width * .5 + (Number(state.shakeX)||0), height * .5 - screenY - (Number(state.shakeY)||0), 0);
       actor.update(Math.min(.05,Math.max(0,deltaSeconds||0)));renderer.render(scene,camera);
     },
     dispose(){if(disposed)return;disposed=true;requestedToken++;window.removeEventListener('resize',resize);actor?.dispose();renderer.dispose();canvas.remove();}
