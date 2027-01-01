@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "tools/blender/build_dungeon_models.py"
+      - "tools/blender/export_rig_glb.py"
       - ".github/workflows/build-dungeon-models.yml"
 
 permissions:
