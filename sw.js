@@ -1,4 +1,4 @@
-const CACHE_NAME='aether-web-v061';
+const CACHE_NAME='aether-web-v062';
 const APP_SHELL=[
   './','./index.html','./arena/','./manifest.webmanifest','./assets/aether-icon.svg',
   './assets/sprites/title_screen/1798422238288.jpg',
@@ -6,6 +6,10 @@ const APP_SHELL=[
   './src/debug/frame_profiler.js','./src/effects/screen_shake.js','./src/render/damage_numbers.js',
   './src/render/depth_sorter.js','./src/render/shadows.js','./src/render/lighting.js',
   './src/three/dungeon-model-runtime.js','./assets/data/player-appearance.v1.json','./assets/data/dungeon-creatures.v1.json','./assets/data/dungeon-lootables.v1.json',
+  './assets/glb/humanoids-player_male.glb','./assets/glb/humanoids-player_female.glb',
+  './assets/glb/monsters-goblin.glb','./assets/glb/monsters-hobgoblin.glb','./assets/glb/animals-dungeon_rat.glb',
+  './assets/glb/animals/dungeon_bat.glb','./assets/glb/animals/dungeon_spider.glb',
+  './assets/glb/lootables/wooden_chest.glb','./assets/glb/lootables/adventurer_remains.glb',
   './src/gameplay/weapon-skill-console.mjs',
   './src/gameplay/weapon-skill-loadout.mjs','./src/gameplay/world-clock.mjs','./src/gameplay/loot-runtime.mjs','./src/gameplay/canonical-prologue.mjs','./assets/data/loot-tables.v1.json',
   './three-npc-preview.html','./src/three/main.js','./src/three/npc-runtime.js',
