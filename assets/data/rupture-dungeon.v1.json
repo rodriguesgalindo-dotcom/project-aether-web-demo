@@ -4,89 +4,276 @@
   "regionId": "tutorial_dungeon",
   "zoneTier": 0,
   "generation": {
-    "inputs": ["seed", "player_level", "sibling_gender"],
-    "room_count": { "min": 7, "max": 10 },
-    "shortcuts": { "min": 1, "max": 2 },
-    "grid_tile_m": 2.0,
-    "corridor_min_width_m": 6.0,
-    "doorway_width_m": { "min": 4.0, "max": 6.0 },
-    "corridor_shapes": ["L", "S"],
-    "build_order": ["room_graph", "grid_stamp", "corridors", "colliders", "navmesh", "pacing", "spawns", "props_and_loot"],
+    "inputs": [
+      "seed",
+      "player_level",
+      "sibling_gender"
+    ],
+    "room_count": {
+      "min": 7,
+      "max": 10
+    },
+    "shortcuts": {
+      "min": 1,
+      "max": 2
+    },
+    "grid_tile_m": 2,
+    "corridor_min_width_m": 6,
+    "doorway_width_m": {
+      "min": 4,
+      "max": 6
+    },
+    "corridor_shapes": [
+      "L",
+      "S"
+    ],
+    "build_order": [
+      "room_graph",
+      "grid_stamp",
+      "corridors",
+      "colliders",
+      "navmesh",
+      "pacing",
+      "spawns",
+      "props_and_loot"
+    ],
     "room_archetypes": {
-      "ENTRY": { "min": 1, "max": 1 },
-      "COMBAT_PACK": { "min": 3, "max": 5 },
-      "SHRINE_OR_CACHE": { "min": 0, "max": 1 },
-      "OSSUARY": { "min": 0, "max": 1 },
-      "ARENA_BOSS": { "min": 1, "max": 1 },
-      "EXIT_PORTAL": { "min": 1, "max": 1 }
+      "ENTRY": {
+        "min": 1,
+        "max": 1
+      },
+      "COMBAT_PACK": {
+        "min": 3,
+        "max": 5
+      },
+      "SHRINE_OR_CACHE": {
+        "min": 0,
+        "max": 1
+      },
+      "OSSUARY": {
+        "min": 0,
+        "max": 1
+      },
+      "ARENA_BOSS": {
+        "min": 1,
+        "max": 1
+      },
+      "EXIT_PORTAL": {
+        "min": 1,
+        "max": 1
+      }
     },
     "graph_constraints": {
       "connected": true,
       "acyclic_backbone": true,
       "loops_shortcuts_only": true,
-      "loop_count": { "min": 1, "max": 2 },
+      "loop_count": {
+        "min": 1,
+        "max": 2
+      },
       "entry_is_first": true,
       "exit_after_boss": true
     }
   },
   "pacing": {
     "golden_rule": "Never combine heavy crowd control, an elite pack, and a narrow corridor in the same room.",
-    "every_combat_room_requires": ["one_clean_dead_zone_or_safe_pocket", "one_flask_charge_jar_or_equivalent_respite"],
+    "every_combat_room_requires": [
+      "one_clean_dead_zone_or_safe_pocket",
+      "one_flask_charge_jar_or_equivalent_respite"
+    ],
     "rooms": {
       "ENTRY": {
         "enemy_count": 0,
-        "set_pieces": ["unlit_campfire_or_fallen_lantern", "sibling_clue"],
-        "loot": [{ "source_type": "container", "rarity": "common", "count": 1 }]
+        "set_pieces": [
+          "unlit_campfire_or_fallen_lantern",
+          "sibling_clue"
+        ],
+        "loot": [
+          {
+            "source_type": "container",
+            "rarity": "common",
+            "count": 1
+          }
+        ]
       },
       "WARMUP": {
-        "roles": ["goblin_scout", "goblin_thrower"],
-        "budget_share": 1.0,
-        "teach": ["dash", "kiting", "flasks"],
+        "roles": [
+          "goblin_scout",
+          "goblin_thrower"
+        ],
+        "budget_share": 1,
+        "teach": [
+          "dash",
+          "kiting",
+          "flasks"
+        ],
         "space": "wide_open"
       },
       "OSSUARY": {
         "optional": true,
-        "enemy_count": { "min": 1, "max": 2 },
-        "roles": ["skeleton_archer", "skeleton_guard"],
-        "teach": ["projectile_line_reading", "flanking"]
+        "enemy_count": {
+          "min": 1,
+          "max": 2
+        },
+        "roles": [
+          "skeleton_archer",
+          "skeleton_guard"
+        ],
+        "teach": [
+          "projectile_line_reading",
+          "flanking"
+        ]
       },
       "PRE_BOSS": {
-        "roles": ["goblin_scout", "goblin_thrower", "skeleton_guard"],
-        "rarity_guarantee": { "minimum": "uncommon", "maximum": "rare", "count": 1 },
+        "roles": [
+          "goblin_scout",
+          "goblin_thrower",
+          "skeleton_guard"
+        ],
+        "rarity_guarantee": {
+          "minimum": "uncommon",
+          "maximum": "rare",
+          "count": 1
+        },
         "rare_set_piece_low_chance": true
       },
       "ARENA_BOSS": {
         "boss": "hobgoblin",
         "telegraphs": "wide_and_readable",
-        "goblin_adds": { "respawn": false, "count": { "min": 0, "max": 3 } }
+        "goblin_adds": {
+          "respawn": false,
+          "count": {
+            "min": 0,
+            "max": 3
+          }
+        }
       }
     }
   },
   "rarity": {
-    "official_order": ["common", "uncommon", "rare", "exceptional", "ultra-rare", "legendary", "epic"],
+    "official_order": [
+      "common",
+      "uncommon",
+      "rare",
+      "exceptional",
+      "ultra-rare",
+      "legendary",
+      "epic"
+    ],
     "visual_and_stats_decoupled": true,
-    "visual_rarity_controls": ["silhouette", "aura", "hud_badge", "vfx_palette"],
-    "combat_profile_controls": ["health", "damage", "defense", "mobility", "resistances", "behavior", "affixes"],
+    "visual_rarity_controls": [
+      "silhouette",
+      "aura",
+      "hud_badge",
+      "vfx_palette"
+    ],
+    "combat_profile_controls": [
+      "health",
+      "damage",
+      "defense",
+      "mobility",
+      "resistances",
+      "behavior",
+      "affixes"
+    ],
     "stat_profile_may_trade_off": true,
     "zone_tier_caps": {
       "0": {
-        "common": { "weight": 720, "role": "baseline" },
-        "uncommon": { "weight": 250, "role": "frequent_tactical_variation" },
-        "rare": { "weight": 29.5, "role": "rare_or_set_piece" },
-        "exceptional": { "weight": 0.5, "role": "secret_cache_only", "requires_secret_cache": true },
-        "ultra-rare": { "weight": 0, "role": "blocked" },
-        "legendary": { "weight": 0, "role": "blocked" },
-        "epic": { "weight": 0, "role": "blocked" }
+        "common": {
+          "weight": 720,
+          "role": "baseline"
+        },
+        "uncommon": {
+          "weight": 29.6,
+          "role": "frequent_tactical_variation"
+        },
+        "rare": {
+          "weight": 29.5,
+          "role": "rare_or_set_piece"
+        },
+        "exceptional": {
+          "weight": 0.4,
+          "role": "below_0_5_percent_secret_cache_only",
+          "requires_secret_cache": true
+        },
+        "ultra-rare": {
+          "weight": 0,
+          "role": "blocked"
+        },
+        "legendary": {
+          "weight": 0,
+          "role": "blocked"
+        },
+        "epic": {
+          "weight": 0,
+          "role": "blocked"
+        }
       }
     },
     "source_profiles": {
-      "creature": { "common": 88, "uncommon": 11, "rare": 1, "exceptional": 0, "ultra-rare": 0, "legendary": 0, "epic": 0 },
-      "monster": { "common": 72, "uncommon": 24, "rare": 4, "exceptional": 0, "ultra-rare": 0, "legendary": 0, "epic": 0 },
-      "boss": { "common": 45, "uncommon": 40, "rare": 15, "exceptional": 0, "ultra-rare": 0, "legendary": 0, "epic": 0 },
-      "destructible": { "common": 90, "uncommon": 10, "rare": 0, "exceptional": 0, "ultra-rare": 0, "legendary": 0, "epic": 0 },
-      "container": { "common": 72, "uncommon": 25, "rare": 3, "exceptional": 0, "ultra-rare": 0, "legendary": 0, "epic": 0 },
-      "ossuary_cache": { "common": 65, "uncommon": 30, "rare": 5, "exceptional": 0, "ultra-rare": 0, "legendary": 0, "epic": 0 },
-      "secret_cache": { "common": 70, "uncommon": 29.5, "rare": 0, "exceptional": 0.5, "ultra-rare": 0, "legendary": 0, "epic": 0 }
+      "creature": {
+        "common": 88,
+        "uncommon": 11,
+        "rare": 1,
+        "exceptional": 0,
+        "ultra-rare": 0,
+        "legendary": 0,
+        "epic": 0
+      },
+      "monster": {
+        "common": 72,
+        "uncommon": 24,
+        "rare": 4,
+        "exceptional": 0,
+        "ultra-rare": 0,
+        "legendary": 0,
+        "epic": 0
+      },
+      "boss": {
+        "common": 45,
+        "uncommon": 40,
+        "rare": 15,
+        "exceptional": 0,
+        "ultra-rare": 0,
+        "legendary": 0,
+        "epic": 0
+      },
+      "destructible": {
+        "common": 90,
+        "uncommon": 10,
+        "rare": 0,
+        "exceptional": 0,
+        "ultra-rare": 0,
+        "legendary": 0,
+        "epic": 0
+      },
+      "container": {
+        "common": 72,
+        "uncommon": 25,
+        "rare": 3,
+        "exceptional": 0,
+        "ultra-rare": 0,
+        "legendary": 0,
+        "epic": 0
+      },
+      "ossuary_cache": {
+        "common": 65,
+        "uncommon": 30,
+        "rare": 5,
+        "exceptional": 0,
+        "ultra-rare": 0,
+        "legendary": 0,
+        "epic": 0
+      },
+      "secret_cache": {
+        "common": 70,
+        "uncommon": 29.6,
+        "rare": 0,
+        "exceptional": 0.4,
+        "ultra-rare": 0,
+        "legendary": 0,
+        "epic": 0
+      }
     },
     "set_piece_policy": {
       "maximum_rarity": "rare",
@@ -96,17 +283,28 @@
   },
   "loot_sources": {
     "shared_rarity_enum": true,
-    "source_types": ["creature", "monster", "destructible", "container", "exploration", "ossuary_cache"],
+    "source_types": [
+      "creature",
+      "monster",
+      "destructible",
+      "container",
+      "exploration",
+      "ossuary_cache"
+    ],
     "source_bias": {
       "destructible": "common_uncommon_and_consumables",
       "ossuary_cache": "slightly_higher_uncommon_rare_weight"
     }
   },
   "validation": {
-    "corridor_min_width_m": 6.0,
-    "doorway_min_width_m": 4.0,
-    "doorway_max_width_m": 6.0,
-    "blocked_rarities_must_have_zero_weight": ["ultra-rare", "legendary", "epic"],
+    "corridor_min_width_m": 6,
+    "doorway_min_width_m": 4,
+    "doorway_max_width_m": 6,
+    "blocked_rarities_must_have_zero_weight": [
+      "ultra-rare",
+      "legendary",
+      "epic"
+    ],
     "exceptional_requires_secret_cache": true,
     "boss_adds_must_not_respawn": true,
     "all_combat_rooms_require_respite": true
