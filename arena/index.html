@@ -486,7 +486,7 @@ function showMedicalTentCard(){
  showCampaignCard('BASTIÃO DE AETHER · ENFERMARIA','Sob os cuidados do Bastião','Os dois irmãos foram levados à tenda médica do Bastião de Aether. Outros cidadãos e aventureiros feridos também recebem cuidados ali. A escuridão da masmorra ficou para trás; a jornada continua quando vocês acordarem.', 'ACORDAR NO BASTIÃO',()=>{
   prologue=transitionCanonicalPrologue(prologue,'wake_up');
   try {
-   commitBastionArrival(localStorage,{prologue,playerProfile:profileData(),progression:progressionData(),position:{x:-95,y:190}});
+   commitBastionArrival(localStorage,{prologue,playerProfile:profileData(),progression:progressionData(),position:{x:-44,y:30}});
   } catch(error) {
    console.error('[Aether] Falha ao gravar chegada ao Bastião.',error);
    say('Não foi possível salvar seu despertar. Libere espaço no armazenamento e tente novamente.');
