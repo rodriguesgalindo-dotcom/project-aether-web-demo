@@ -50,3 +50,16 @@ test('fonte só resolve uma vez e coleta não duplica', () => {
 test('rejeita tabela incompatível com tipo de fonte', () => {
   assert.throws(() => makeRuntime().resolve({ sourceInstanceId:'wrong-source', regionId:'tutorial_dungeon', sourceKind:'boss', tableId:'tutorial_weak_creature', sourceLevel:1, playerLevel:1 }), /não atende fonte/);
 });
+
+test('snapshot persiste fontes resolvidas e itens já coletados sem permitir duplicação', () => {
+  const first = makeRuntime();
+  const args = { sourceInstanceId:'persistent-frontier-foe', regionId:'frontier_wilds', sourceKind:'monster', tableId:'frontier_monster', sourceLevel:5, playerLevel:5, seed:'save' };
+  const record = first.resolve(args);
+  first.collect(args.sourceInstanceId, 0);
+  const restored = makeRuntime();
+  restored.restoreSnapshot(first.getSnapshot());
+  const after = restored.resolve({ ...args, seed:'different' });
+  assert.deepEqual(after, first.resolve(args));
+  assert.deepEqual(after.collected, [0]);
+  assert.throws(() => restored.collect(args.sourceInstanceId, 0), /já coletado/);
+});
