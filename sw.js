@@ -5,6 +5,7 @@ const APP_SHELL=[
   './src/effects/hitstop.js','./src/effects/particles.js','./src/effects/performance_governor.js',
   './src/debug/frame_profiler.js','./src/effects/screen_shake.js','./src/render/damage_numbers.js',
   './src/render/depth_sorter.js','./src/render/shadows.js','./src/render/lighting.js',
+  './src/gameplay/weapon-skill-console.mjs',
   './three-npc-preview.html','./src/three/main.js','./src/three/npc-runtime.js',
   './src/three/npcSprites.js','./src/three/NpcBillboard.js',
   './three-adventurer-preview.html','./adventurer-preview.js','./creator-adventurer-preview.js',
