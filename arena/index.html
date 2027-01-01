@@ -246,7 +246,7 @@ async function setPlayerSprite(sequence){
  const appearance=profile?.appearance==='female'?'female':'male';
  if(playerRig){playerRig.setAction(sequence==='idle'?'Idle':'Walk');return}
  if(!playerRigPromise&&!playerRigFailed){
-  playerRigPromise=loadDungeonModel('../assets/glb/humanoids-player_'+appearance+'.glb',{heightMeters:1.75,appearance:{skin:profile?.skin,hair:profile?.hair,eyes:profile?.eye,outfit:profile?.outfit},clip:'Idle'}).then(model=>{
+  playerRigPromise=loadDungeonModel('../assets/glb/humanoids-player_'+appearance+'.glb',{heightMeters:1.75,appearance:{skin:profile?.skin,hair:profile?.hair,eye:profile?.eye,outfit:profile?.outfit,hairStyle:profile?.hairStyle,accessory:profile?.accessory},clip:'Idle'}).then(model=>{
    playerRig=model;player.add(model.root);model.root.position.set(0,0,0);
    if(playerBillboard){scene.remove(playerBillboard.root);playerBillboard.dispose();playerBillboard=null}
    document.querySelector('#blenderStatus').textContent='BLENDER · PERSONAGEM 3D RIGADO ATIVO';
