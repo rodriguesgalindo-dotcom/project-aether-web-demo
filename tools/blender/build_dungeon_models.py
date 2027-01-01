@@ -184,7 +184,7 @@ def rat(path):
             bone=("UpperLeg_"+front+"_"+side)
             lower=("LowerLeg_"+front+"_"+side)
             paw=("Paw_"+front+"_"+side)
-            z= .82 if front=="Front" else .60
+            z= .35 if front=="Front" else .30
             y= .20 if front=="Front" else -.28
             ellipsoid("Leg_"+front+"_"+side,(x,y,z),(.055,.10,.10),rig,bone,fur)
             ellipsoid("Paw_"+front+"_"+side,(x,y+.06,z-.14),(.07,.12,.05),rig,paw,belly)
