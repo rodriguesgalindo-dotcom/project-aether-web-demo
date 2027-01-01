@@ -148,6 +148,106 @@
         "light",
         "support"
       ]
+    },
+    {
+      "id": "stick_hook",
+      "name": "Gancho",
+      "family": "weapon",
+      "trainingWeight": 1,
+      "tags": [
+        "melee",
+        "control"
+      ]
+    },
+    {
+      "id": "stick_thrust",
+      "name": "Estocada",
+      "family": "weapon",
+      "trainingWeight": 1,
+      "tags": [
+        "melee",
+        "precision"
+      ]
+    },
+    {
+      "id": "stick_bone_breaker",
+      "name": "Quebra-ossos",
+      "family": "weapon",
+      "trainingWeight": 1,
+      "tags": [
+        "melee",
+        "impact"
+      ]
+    },
+    {
+      "id": "stick_wide_sweep",
+      "name": "Varredura ampla",
+      "family": "weapon",
+      "trainingWeight": 1,
+      "tags": [
+        "melee",
+        "area"
+      ]
+    },
+    {
+      "id": "sword_diagonal_cut",
+      "name": "Corte diagonal",
+      "family": "weapon",
+      "trainingWeight": 1,
+      "tags": [
+        "melee",
+        "precision"
+      ]
+    },
+    {
+      "id": "sword_guarding_advance",
+      "name": "Avanço protegido",
+      "family": "weapon",
+      "trainingWeight": 1,
+      "tags": [
+        "melee",
+        "defense"
+      ]
+    },
+    {
+      "id": "sword_crescent_edge",
+      "name": "Fio crescente",
+      "family": "weapon",
+      "trainingWeight": 1,
+      "tags": [
+        "melee",
+        "area"
+      ]
+    },
+    {
+      "id": "bow_triple_volley",
+      "name": "Salva tripla",
+      "family": "weapon",
+      "trainingWeight": 1,
+      "tags": [
+        "ranged",
+        "area"
+      ]
+    },
+    {
+      "id": "bow_quick_draw",
+      "name": "Saque veloz",
+      "family": "weapon",
+      "trainingWeight": 1,
+      "tags": [
+        "ranged",
+        "speed"
+      ]
+    },
+    {
+      "id": "bow_steady_aim",
+      "name": "Mira firme",
+      "family": "weapon",
+      "trainingWeight": 1,
+      "tags": [
+        "ranged",
+        "precision"
+      ]
     }
   ],
   "talents": [
