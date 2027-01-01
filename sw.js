@@ -1,4 +1,4 @@
-const CACHE_NAME='aether-web-v079';
+const CACHE_NAME='aether-web-v080';
 const APP_SHELL=[
   './','./index.html','./arena/','./manifest.webmanifest','./assets/aether-icon.svg',
   './assets/sprites/title_screen/1798422238288.jpg',
@@ -19,6 +19,9 @@ const APP_SHELL=[
   './assets/sprites/characters/adventurer/adventurer_manifest.json',
   './assets/sprites/characters/adventurer/male/idle/idle.png',
   './assets/sprites/characters/adventurer/female/idle/idle.png',
+  './assets/sprites/characters/adventurer/male/directional/north.png','./assets/sprites/characters/adventurer/male/directional/northeast_east.png','./assets/sprites/characters/adventurer/male/directional/south_southeast.png','./assets/sprites/characters/adventurer/male/directional/west_northwest.png',
+  './assets/sprites/characters/adventurer/female/directional/north.png','./assets/sprites/characters/adventurer/female/directional/northeast_east.png','./assets/sprites/characters/adventurer/female/directional/south_southeast.png','./assets/sprites/characters/adventurer/female/directional/west_northwest.png',
+  './assets/sprites/characters/adventurer/male/actions/run.png','./assets/sprites/characters/adventurer/female/actions/run.png',
   './assets/sprites/characters/adventurer/male/portrait/neutral.png',
   './assets/sprites/characters/adventurer/female/portrait/neutral.png',
   './assets/sprites/characters/adventurer/male/portrait/injured.png',
