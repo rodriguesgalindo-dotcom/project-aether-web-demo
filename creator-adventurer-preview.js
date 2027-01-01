@@ -33,6 +33,9 @@ let createPromise = null;
 let resizeObserver = null;
 let appearanceRequest = 0;
 let disposed = false;
+let dragPointer = null;
+let previousPointerX = 0;
+let creatorYaw = 0;
 
 function fit() {
   const rect = canvas.getBoundingClientRect();
@@ -97,6 +100,7 @@ async function setAppearance(profile) {
       adventurerRig = rig;
       adventurerRigVariant = variant;
       scene.add(rig.root);
+      rig.root.rotation.y = creatorYaw;
     }
   }
   if (request !== appearanceRequest || disposed) return;
@@ -106,6 +110,7 @@ async function setAppearance(profile) {
       outfit: profile.outfit, hairStyle: profile.hairStyle, accessory: profile.accessory
     });
     adventurerRig.setAction('Idle');
+    adventurerRig.root.rotation.y = creatorYaw;
     status.textContent = 'MODELO 3D RIGADO · APARÊNCIA PERSONALIZÁVEL';
     status.dataset.state = 'ready';
     return;
@@ -170,6 +175,10 @@ async function init() {
   });
 }
 
+canvas.addEventListener('pointerdown', event => { dragPointer = event.pointerId; previousPointerX = event.clientX; canvas.setPointerCapture?.(event.pointerId); });
+canvas.addEventListener('pointermove', event => { if (dragPointer !== event.pointerId) return; creatorYaw += (event.clientX - previousPointerX) * 0.012; previousPointerX = event.clientX; if (adventurerRig) adventurerRig.root.rotation.y = creatorYaw; });
+canvas.addEventListener('pointerup', event => { if (dragPointer === event.pointerId) dragPointer = null; });
+canvas.addEventListener('pointercancel', () => { dragPointer = null; });
 window.addEventListener('aether:creator-preview-change', sync);
 window.addEventListener('pagehide', () => {
   disposed = true;
