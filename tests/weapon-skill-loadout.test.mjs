@@ -44,3 +44,17 @@ test('saved progression restores unlocked, trained and equipped choices', () => 
   const restored = createWeaponSkillLoadout(WEAPON_SKILL_CONSOLES, first.snapshot());
   assert.deepEqual(restored.getWeapon('staff'), first.getWeapon('staff'));
 });
+
+test('equipped skill selection is personal, active and persistent', () => {
+  const loadout = createWeaponSkillLoadout(WEAPON_SKILL_CONSOLES);
+  loadout.unlockByWeaponRank('sword', 1);
+  loadout.recordUse('sword', 'sword_diagonal_cut', 25);
+  assert.equal(loadout.equip('sword', 'sword_diagonal_cut').ok, true);
+  assert.equal(loadout.getWeapon('sword').active, 'sword_diagonal_cut');
+  loadout.select('sword', 'basic');
+  assert.equal(loadout.getWeapon('sword').active, 'basic');
+  loadout.select('sword', 'sword_diagonal_cut');
+  const restored = createWeaponSkillLoadout(WEAPON_SKILL_CONSOLES, loadout.snapshot());
+  assert.equal(restored.getWeapon('sword').active, 'sword_diagonal_cut');
+  assert.equal(restored.select('sword', 'bow_piercing_shot').reason, 'not-equipped');
+});
