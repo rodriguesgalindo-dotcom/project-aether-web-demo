@@ -1,5 +1,5 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
-import { DEFAULT_ADVENTURER_PALETTE } from './adventurerSprites.js';
+import { DEFAULT_ADVENTURER_PALETTE, createAdventurerPaletteMaterial } from './adventurerSprites.js';
 
 const CAMERA_WORLD = new THREE.Vector3();
 const ROOT_WORLD = new THREE.Vector3();
@@ -37,7 +37,7 @@ export class AdventurerBillboard {
 
     this.map = sheetRecord.texture.clone();
     this.map.needsUpdate = true;
-    this.material = new THREE.MeshBasicMaterial({ map: this.map, transparent: true, alphaTest: 0.035, side: THREE.DoubleSide, depthWrite: false, toneMapped: false });
+    this.material = createAdventurerPaletteMaterial(this.map, this.palette, { faceVisible: this._faceVisible() });
     this.mesh = new THREE.Mesh(this._geometry(), this.material);
     this.mesh.renderOrder = 2;
     this.root.add(this.mesh);
@@ -89,6 +89,11 @@ export class AdventurerBillboard {
     this.map.repeat.set(cellU - 2 * halfU, 1 - 2 * halfV);
     this.map.offset.set(index * cellU + halfU, halfV);
     this.map.needsUpdate = true;
+    if (this.material.uniforms?.frameScale) {
+      this.material.uniforms.frameScale.value.set(cellU - 2 * halfU, 1 - 2 * halfV);
+      this.material.uniforms.frameOffset.value.set(index * cellU + halfU, halfV);
+      this.material.uniforms.faceVisible.value = this._faceVisible() ? 1 : 0;
+    }
     return this;
   }
 
@@ -130,7 +135,7 @@ export class AdventurerBillboard {
     this.sequence = record.sequence.slice(record.appearance.length + 1);
     this.map = record.texture.clone();
     this.map.needsUpdate = true;
-    this.material = new THREE.MeshBasicMaterial({ map: this.map, transparent: true, alphaTest: 0.035, side: THREE.DoubleSide, depthWrite: false, toneMapped: false });
+    this.material = createAdventurerPaletteMaterial(this.map, this.palette, { faceVisible: this._faceVisible() });
     this.mesh.material = this.material;
     this.mesh.geometry = this._geometry();
     oldGeometry.dispose();
@@ -142,8 +147,10 @@ export class AdventurerBillboard {
 
   setPalette(palette = {}) {
     this.palette = { ...this.palette, ...palette };
-    // Paleta preservada no perfil; remapeamento por shader fica temporariamente desativado
-    // enquanto isolamos a compatibilidade de renderização em GPUs móveis.
+    for (const key of ['skin','hair','eye','outfit']) {
+      const uniform = ({skin:'skinColor',hair:'hairColor',eye:'eyeColor',outfit:'outfitColor'})[key];
+      if (this.material.uniforms?.[uniform]) this.material.uniforms[uniform].value.set(this.palette[key]);
+    }
     return this;
   }
 
