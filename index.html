@@ -911,10 +911,10 @@ function draw(now=performance.now()){
  for(const p of props){if(p.dead||p.type==='building')continue;add({kind:p.type==='tree'?'tree':'rock',x:p.x,y:p.y,footY:iso(p.x,p.y).y+(p.type==='tree'?7:7),renderOrder:p.type==='tree'?1:0},()=>{const q=iso(p.x,p.y);drawContactShadow(ctx,q.x,q.y+7,{radiusX:p.type==='tree'?29:23,radiusY:p.type==='tree'?9:10,heightZ:p.type==='tree'?42:0});if(p.type==='tree')tree(p.x,p.y);else{ell(q.x,q.y+7,23,10,'#090f0c');poly([{x:q.x-19,y:q.y+4},{x:q.x-12,y:q.y-17},{x:q.x+5,y:q.y-23},{x:q.x+22,y:q.y-5},{x:q.x+13,y:q.y+9}],'#68695b','#aaa080')}})}
  const buildings=[[-175,-135,100,76,68,'#6e4936','FORJA','#d68c52'],[175,-135,100,76,68,'#38515a','ESTALAGEM','#8bbac0'],[-175,155,104,78,70,'#554b3b','ARMAS E EQUIP.','#c5a66a'],[0,-165,116,86,82,'#4b5945','COMANDO DO BASTIÃO','#c6b47f']];
  for(const b of buildings){const [x,y,w,depth]=b;add({kind:'building',x,y,footY:iso(x,y).y+depth*.55+12,renderOrder:-2},()=>drawBuilding(...b))}
- add({kind:'building',x:175,y:155,footY:iso(175,155).y+20,renderOrder:-2},()=>drawMercenaryTent(175,155));
+ add({kind:'building',x:-95,y:-190,footY:iso(-95,-190).y+20,renderOrder:-2},()=>drawMercenaryTent(-95,-190));
  add({kind:'building',x:-95,y:190,footY:iso(-95,190).y+20,renderOrder:-2},()=>drawServiceTent(-95,190,'ENFERMARIA','#827b69','#d7c7a1'));
- add({kind:'building',x:95,y:190,footY:iso(95,190).y+20,renderOrder:-2},()=>drawServiceTent(95,190,'ESTÁBULO','#6b6548','#c7b37b'));
- add({kind:'building',x:-95,y:-190,footY:iso(-95,-190).y+20,renderOrder:-2},()=>drawServiceTent(-95,-190,'ALOJAMENTO','#74604a','#d2b27b'));
+ add({kind:'building',x:190,y:145,footY:iso(190,145).y+20,renderOrder:-2},()=>drawServiceTent(190,145,'ESTÁBULO','#6b6548','#c7b37b'));
+ add({kind:'building',x:95,y:-190,footY:iso(95,-190).y+20,renderOrder:-2},()=>drawServiceTent(95,-190,'ALOJAMENTO','#74604a','#d2b27b'));
  add({kind:'building',x:110,y:72,footY:iso(110,72).y+12,renderOrder:-1},()=>drawMarketStall(110,72));
  add({kind:'building',x:-110,y:72,footY:iso(-110,72).y+12,renderOrder:-1},()=>drawSupplyChest(-110,72));
  for(const n of townNpcs)add({kind:'npc',x:n.x,y:n.y,footY:iso(n.x,n.y).y,renderOrder:2},()=>{const q=iso(n.x,n.y);drawContactShadow(ctx,q.x,q.y+3,{radiusX:20,radiusY:7});drawTownNPC(n)});
