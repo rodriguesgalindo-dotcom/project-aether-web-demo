@@ -35,7 +35,7 @@ for (const file of required) {
 if (html.includes('cityGuardAtlas') || html.includes('drawCityGuard')) {
   throw new Error('Prancha de guarda com fundo/numeração não pode ser carregada como sprite de jogo');
 }
-if (!sw.includes('aether-web-v061')) throw new Error('Cache do service worker não corresponde à build 0.59');
+if (!sw.includes('aether-web-v062')) throw new Error('Cache do service worker não corresponde à build 0.59');
 if (!sw.includes("./src/gameplay/loot-runtime.mjs") || !sw.includes("./assets/data/loot-tables.v1.json")) throw new Error('Service worker não armazena o runtime e o catálogo de loot');
 if (!html.includes('lootRuntime.resolve') || !html.includes('lootRuntime.collect') || !html.includes("localStorage.getItem('aether.loot')")) throw new Error('Loot regional não está conectado a morte, coleta e persistência do inventário');
 if (!html.includes("createCanonicalPrologue") || !html.includes("location.href='./arena/?campaign=canonical'")) throw new Error('A criação de personagem não inicia o prólogo canônico na masmorra');
@@ -49,6 +49,9 @@ const dungeonModelCheck = path.join(os.tmpdir(), 'project-aether-dungeon-model-r
 fs.writeFileSync(dungeonModelCheck, dungeonModelRuntime, 'utf8');
 execFileSync(process.execPath, ['--check', dungeonModelCheck], { stdio: 'inherit' });
 for (const file of ['assets/data/player-appearance.v1.json','assets/data/dungeon-creatures.v1.json','assets/data/dungeon-lootables.v1.json']) JSON.parse(fs.readFileSync(file,'utf8'));
+const required3DModels = ['assets/glb/humanoids-player_male.glb','assets/glb/humanoids-player_female.glb','assets/glb/monsters-goblin.glb','assets/glb/monsters-hobgoblin.glb','assets/glb/animals-dungeon_rat.glb','assets/glb/animals/dungeon_bat.glb','assets/glb/animals/dungeon_spider.glb','assets/glb/lootables/wooden_chest.glb','assets/glb/lootables/adventurer_remains.glb'];
+for (const file of required3DModels) if (!fs.existsSync(file) || fs.statSync(file).size < 1024) throw new Error('Modelo GLB ausente ou inválido: ' + file);
+for (const file of required3DModels) if (!sw.includes('./' + file)) throw new Error('Service worker não pré-carrega o modelo: ' + file);
 execFileSync(process.execPath, ['--test', 'tests/dungeon-lootables.test.mjs'], { stdio: 'inherit' });
 const arena = fs.readFileSync('arena/index.html', 'utf8');
 if (!arena.includes('loadDungeonModel') || !arena.includes('spawnDungeonFauna') || !arena.includes('collectDungeonLoot')) throw new Error('Prólogo sem integração de modelos 3D, fauna ambiente e saque de baús/restos');
