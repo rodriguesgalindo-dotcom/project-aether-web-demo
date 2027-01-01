@@ -204,7 +204,7 @@ function renderSkillFan(){
  if(!row||!slots||!toggle)return;
  const equipped=row.equipped.slice(0,5),advanced=weaponConsole.advanced,available=advanced.filter(v=>!equipped.includes(v.id));
  document.querySelector('#fanWeapon').textContent=weaponConsole.weaponName.toUpperCase()+' · LEQUE';
- toggle.textContent='LEQUE · '+equipped.length+'/5';
+ toggle.textContent=profile?.classId?'LEQUE · '+equipped.length+'/5':'LEQUE · BLOQUEADO';
  toggle.setAttribute('aria-expanded',String(!document.querySelector('#skillFan').hidden));
  slots.replaceChildren();
  for(let i=0;i<5;i++){
@@ -216,6 +216,7 @@ function renderSkillFan(){
   slots.append(button);
  }
  if(activeFanSkill!=='basic'&&!row.unlocked.includes(activeFanSkill))activeFanSkill=row.equipped[0]||'basic';
+ if(!profile?.classId){document.querySelector('#fanHint').textContent='SEM CLASSE · Escolha seu instrutor no Bastião. Por enquanto, ataque comum e proficiência.';}else{document.querySelector('#fanHint').textContent='Selecione até cinco técnicas avançadas treinadas.';}
  document.querySelector('#skill').querySelector('.action-name').textContent=activeFanSkill==='basic'?'Técnica':(weaponConsole.advanced.find(v=>v.id===activeFanSkill)?.name||'Técnica');
  document.querySelector('#skill').setAttribute('aria-label',activeFanSkill==='basic'?'Treinar técnica':'Usar '+(weaponConsole.advanced.find(v=>v.id===activeFanSkill)?.name||'técnica'));
 }
