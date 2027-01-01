@@ -28,7 +28,7 @@ O relógio expõe agendas diárias para os NPCs:
 - Celene: atendimento aos feridos durante o dia e à noite até o encerramento do turno.
 - Camile: estudo arcano durante o dia e repouso à noite.
 
-Os estados de atividade são refletidos nos rótulos dos NPCs. Deslocamento físico, troca de animações, abertura/fechamento de serviços e eventos específicos por horário ainda precisam ser integrados ao comportamento completo dos NPCs.
+Os estados de atividade são refletidos nos rótulos e nas posições dos NPCs; Saelen, Ilyria, Celene e Camile caminham entre pontos de rotina, com cadência de animação ajustada ao deslocamento. Abertura/fechamento de serviços e eventos específicos por horário ainda precisam ser integrados ao comportamento completo.
 
 ## Próximas integrações
 
