@@ -22,3 +22,13 @@ test('passo de física limita dt para evitar saltos após travamento',()=>{
  const p=createCharacterPhysics(),a=p.step({x:0,y:0,vx:0,vy:0,stamina:100},{x:1,y:0},1);
  assert.ok(a.x<10);
 });
+
+test('modificadores de Aura reduzem custo e ampliam regeneração de vigor',()=>{
+ const p=createCharacterPhysics(),base={x:0,y:0,vx:0,vy:0,stamina:50};
+ const normal=p.step(base,{x:0,y:0},.5);
+ const aura=p.step(base,{x:0,y:0},.5,{staminaRegenMultiplier:1.5});
+ assert.ok(aura.stamina>normal.stamina);
+ const normalDodge={stamina:50},auraDodge={stamina:50};
+ p.beginDodge(normalDodge,0);p.beginDodge(auraDodge,0,.5);
+ assert.ok(auraDodge.stamina>normalDodge.stamina);
+});
