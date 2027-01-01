@@ -50,7 +50,7 @@ test('fonte só resolve uma vez e coleta não duplica', () => {
 });
 
 test('rejeita tabela incompatível com tipo de fonte', () => {
-  assert.throws(() => makeRuntime().resolve({ sourceInstanceId:'wrong-source', regionId:'tutorial_dungeon', sourceKind:'boss', tableId:'tutorial_weak_creature', sourceLevel:1, playerLevel:1 }), /não atende fonte/);
+  assert.throws(() => makeRuntime().resolve({ sourceInstanceId:'wrong-source', regionId:'tutorial_dungeon', sourceKind:'destructible', tableId:'tutorial_weak_creature', sourceLevel:1, playerLevel:1 }), /não atende fonte/);
 });
 
 test('snapshot persiste fontes resolvidas e itens já coletados sem permitir duplicação', () => {
