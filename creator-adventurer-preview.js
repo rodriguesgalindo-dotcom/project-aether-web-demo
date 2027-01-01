@@ -9,6 +9,15 @@ if (!canvas || !status) throw new Error('Contêiner da prévia artística do cri
 
 const manager = new AdventurerSpriteSheetManager();
 const scene = new THREE.Scene();
+// Standard PBR materials require real lights; without them the rig appears as a black silhouette.
+const creatorHemisphere = new THREE.HemisphereLight(0xe9dfc8, 0x394336, 2.05);
+scene.add(creatorHemisphere);
+const creatorKey = new THREE.DirectionalLight(0xffe7bd, 3.1);
+creatorKey.position.set(-3.5, 5.5, 4.5);
+scene.add(creatorKey);
+const creatorFill = new THREE.DirectionalLight(0x9bb8d1, 1.05);
+creatorFill.position.set(3, 2.2, -3.5);
+scene.add(creatorFill);
 const camera = new THREE.OrthographicCamera(-1.15, 1.15, 2.05, -0.15, 0.1, 30);
 camera.position.set(0, 1.15, 6);
 camera.lookAt(0, 0.95, 0);
@@ -48,6 +57,8 @@ function profileFromForm() {
     hair: document.getElementById('creatorHair')?.value || '#302a24',
     eye: document.getElementById('creatorEye')?.value || '#493629',
     outfit: document.getElementById('creatorOutfit')?.value || '#b7a58a',
+    armor: document.getElementById('creatorArmor')?.value || '#777b7a',
+    leather: document.getElementById('creatorLeather')?.value || '#684b35',
     hairStyle: document.getElementById('creatorHairStyle')?.value || 'medium',
     accessory: document.getElementById('creatorAccessory')?.value || 'none'
   };
@@ -68,7 +79,7 @@ async function setAppearance(profile) {
         heightMeters: 1.72,
         appearance: {
           skin: profile.skin, hair: profile.hair, eye: profile.eye,
-          outfit: profile.outfit, hairStyle: profile.hairStyle, accessory: profile.accessory
+          outfit: profile.outfit, armor: profile.armor, leather: profile.leather, hairStyle: profile.hairStyle, accessory: profile.accessory
         },
         clip: 'Idle'
       }).catch(error => {
