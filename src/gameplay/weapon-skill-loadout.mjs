@@ -10,8 +10,10 @@ export function createWeaponSkillLoadout(definitions, saved = {}) {
     state[weaponId] = {
       unlocked: skills.filter((skill, i) => i === 0 || (prior.unlocked || []).includes(skill.id)).map(skill => skill.id),
       equipped: (prior.equipped || []).filter(id => skills.some(skill => skill.id === id)).slice(0, MAX_EQUIPPED_ADVANCED_SKILLS),
+      active: 'basic',
       training: Object.fromEntries(skills.map(skill => [skill.id, Math.max(0, Number(prior.training?.[skill.id]) || 0)]))
     };
+    state[weaponId].active = prior.active === 'basic' || state[weaponId].equipped.includes(prior.active) ? (prior.active || 'basic') : (state[weaponId].equipped[0] || 'basic');
   }
   function unlockByWeaponRank(weaponId, rank) {
     const skills = definitions[weaponId]?.advanced || [];
@@ -38,23 +40,32 @@ export function createWeaponSkillLoadout(definitions, saved = {}) {
     if (row.equipped.includes(skillId)) return { ok: true, reason: 'equipped' };
     if (row.equipped.length >= MAX_EQUIPPED_ADVANCED_SKILLS) return { ok: false, reason: 'full' };
     row.equipped.push(skillId);
+    if (row.active === 'basic') row.active = skillId;
     return { ok: true, reason: 'equipped' };
   }
   function unequip(weaponId, skillId) {
     const row = state[weaponId];
     if (!row) return false;
     row.equipped = row.equipped.filter(id => id !== skillId);
+    if (row.active === skillId) row.active = row.equipped[0] || 'basic';
     return true;
+  }
+  function select(weaponId, skillId = 'basic') {
+    const row = state[weaponId];
+    if (!row) return { ok: false, reason: 'unknown-weapon' };
+    if (skillId !== 'basic' && !row.equipped.includes(skillId)) return { ok: false, reason: 'not-equipped' };
+    row.active = skillId;
+    return { ok: true, active: row.active };
   }
   function getWeapon(weaponId) {
     const row = state[weaponId];
     if (!row) return null;
-    return { unlocked: [...row.unlocked], equipped: [...row.equipped], training: { ...row.training } };
+    return { unlocked: [...row.unlocked], equipped: [...row.equipped], active: row.active, training: { ...row.training } };
   }
   function snapshot() {
     return Object.fromEntries(Object.entries(state).map(([id,row]) => [id, {
-      unlocked:[...row.unlocked], equipped:[...row.equipped], training:{...row.training}
+      unlocked:[...row.unlocked], equipped:[...row.equipped], active:row.active, training:{...row.training}
     }]));
   }
-  return { unlockByWeaponRank, recordUse, equip, unequip, getWeapon, snapshot };
+  return { unlockByWeaponRank, recordUse, equip, unequip, select, getWeapon, snapshot };
 }
