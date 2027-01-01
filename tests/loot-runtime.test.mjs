@@ -49,7 +49,7 @@ test('fonte só resolve uma vez e coleta não duplica', () => {
   assert.throws(() => runtime.collect('chest-unique', 0), /já coletado/);
 });
 
-test('rejeita tabela incompatível com tipo de fonte', () => {
+test('rejeita tabela incompatível com uma fonte não bloqueada', () => {
   assert.throws(() => makeRuntime().resolve({ sourceInstanceId:'wrong-source', regionId:'tutorial_dungeon', sourceKind:'destructible', tableId:'tutorial_weak_creature', sourceLevel:1, playerLevel:1 }), /não atende fonte/);
 });
 
