@@ -20,6 +20,9 @@ if (bastionMap.expansion?.scale_factor !== 1.55 || bastionMap.locations?.length 
 }
 execFileSync(process.execPath,['--check','creator-adventurer-preview.js'],{stdio:'inherit'});
 execFileSync(process.execPath,['--check','src/three/main-character-layer.js'],{stdio:'inherit'});
+const creatorPreview = fs.readFileSync('creator-adventurer-preview.js','utf8');
+if (!creatorPreview.includes('AdventurerBillboard.create(manager') || !creatorPreview.includes('player.setPalette(palette)') || !creatorPreview.includes("const directions = ['south_southeast','west_northwest','north','northeast_east']") || creatorPreview.includes('loadDungeonModel')) throw new Error('Criador não usa a arte RGBA original e paleta funcional');
+if (!html.includes('Forje sua lenda.') || !html.includes('creatorSkinSwatches') || !html.includes('creatorHairSwatches') || !html.includes('creatorEyeSwatches') || !html.includes('creatorOutfitSwatches') || !html.includes('creator-class-seal')) throw new Error('Interface premium de criação de personagem incompleta');
 const mainCharacterLayer = fs.readFileSync('src/three/main-character-layer.js','utf8');
 const performanceGovernor = fs.readFileSync('src/effects/performance_governor.js','utf8');
 if (!performanceGovernor.includes('avgMs > 30') || !performanceGovernor.includes('avgMs < 18')) throw new Error('Governor de qualidade não está calibrado para a meta estável de 30 FPS');
@@ -81,7 +84,7 @@ for (const file of required) {
 if (html.includes('cityGuardAtlas') || html.includes('drawCityGuard')) {
   throw new Error('Prancha de guarda com fundo/numeração não pode ser carregada como sprite de jogo');
 }
-if (!sw.includes('aether-web-v080')) throw new Error('Cache do service worker não corresponde à build 0.59');
+if (!sw.includes('aether-web-v081')) throw new Error('Cache do service worker não corresponde à build 0.59');
 if (!sw.includes("./src/gameplay/loot-runtime.mjs") || !sw.includes("./assets/data/loot-tables.v1.json")) throw new Error('Service worker não armazena o runtime e o catálogo de loot');
 if (!html.includes('lootRuntime.resolve') || !html.includes('lootRuntime.collect') || !html.includes("localStorage.getItem('aether.loot')")) throw new Error('Loot regional não está conectado a morte, coleta e persistência do inventário');
 if (!html.includes("createCanonicalPrologue") || !html.includes("location.href='./arena/?campaign=canonical'")) throw new Error('A criação de personagem não inicia o prólogo canônico na masmorra');
