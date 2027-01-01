@@ -236,6 +236,56 @@ def static_lootables(out):
     cloak=bpy.context.object;cloak.name="Torn_Travel_Cloak";cloak.scale=(.38,.28,.08);cloak.data.materials.append(cloth)
     export(os.path.join(out,"lootables","adventurer_remains.glb"))
 
+
+def static_dungeon_fauna(out):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    fur = material("Bat_Fur",(0.10,0.085,0.075),0.0,.9)
+    wing = material("Bat_Wing",(0.19,0.12,0.11),0.0,.88)
+    def sphere(name,loc,scale,mat):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=10,radius=1,location=loc)
+        o=bpy.context.object;o.name=name;o.scale=scale;o.data.materials.append(mat)
+        for f in o.data.polygons:f.use_smooth=True
+        return o
+    def wing_mesh(name,side):
+        x=1 if side=="L" else -1
+        verts=[(x*.10,0,.30),(x*.48,-.02,.68),(x*.92,-.02,.52),(x*.78,-.02,.12),(x*.42,-.02,.02)]
+        faces=[(0,1,2,3,4)]
+        mesh=bpy.data.meshes.new(name+"_Mesh");mesh.from_pydata(verts,[],faces);mesh.materials.append(wing)
+        obj=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(obj)
+        solid=obj.modifiers.new("Wing_membrane","SOLIDIFY");solid.thickness=.018
+        return obj
+    sphere("Bat_Body",(0,0,.30),(.16,.25,.17),fur)
+    sphere("Bat_Head",(0,.18,.39),(.12,.12,.12),fur)
+    for side,x in (("L",.07),("R",-.07)):
+        sphere("Bat_Ear_"+side,(x,.18,.50),(.045,.04,.10),fur)
+        wing_mesh("Bat_Wing_"+side,side)
+    os.makedirs(os.path.join(out,"animals"),exist_ok=True)
+    bpy.ops.object.select_all(action="SELECT")
+    bpy.ops.export_scene.gltf(filepath=os.path.join(out,"animals","dungeon_bat.glb"),export_format="GLB",use_selection=True,export_apply=True)
+
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    shell=material("Spider_Chitin",(0.10,0.12,0.11),.22,.48)
+    eyes=material("Spider_Eyes",(0.75,0.20,0.08),.12,.25)
+    sphere("Spider_Cephalothorax",(0,.12,.34),(.20,.24,.18),shell)
+    sphere("Spider_Abdomen",(0,-.24,.35),(.28,.34,.22),shell)
+    for side,x in (("L",.06),("R",-.06)):
+        for j in range(4):
+            y=.18-j*.16
+            outer=x*(.45+.07*(j%2))
+            knee=(x*.34,y-.05,.24)
+            foot=(outer,y-.20,.045)
+            a=Vector((x*.13,y,.34));b=Vector(knee);d=b-a
+            bpy.ops.mesh.primitive_cone_add(vertices=8,radius1=.035,radius2=.025,depth=d.length,location=(a+b)*.5)
+            seg=bpy.context.object;seg.name="Spider_Leg_"+side+str(j)+"_Upper";seg.rotation_mode="QUATERNION";seg.rotation_quaternion=d.to_track_quat("Z","Y");seg.data.materials.append(shell)
+            a=b;d=Vector(foot)-a
+            bpy.ops.mesh.primitive_cone_add(vertices=8,radius1=.026,radius2=.012,depth=d.length,location=(a+Vector(foot))*.5)
+            seg=bpy.context.object;seg.name="Spider_Leg_"+side+str(j)+"_Lower";seg.rotation_mode="QUATERNION";seg.rotation_quaternion=d.to_track_quat("Z","Y");seg.data.materials.append(shell)
+    for i in range(4):
+        x=(i-1.5)*.07
+        sphere("Spider_Eye_"+str(i),(x,.31,.43),(.025,.025,.025),eyes)
+    bpy.ops.object.select_all(action="SELECT")
+    bpy.ops.export_scene.gltf(filepath=os.path.join(out,"animals","dungeon_spider.glb"),export_format="GLB",use_selection=True,export_apply=True)
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--output-root",default="assets/models/blender")
@@ -247,5 +297,6 @@ def main():
     monster(os.path.join(out,"monsters","hobgoblin.blend"),True)
     rat(os.path.join(out,"animals","dungeon_rat.blend"))
     static_lootables(os.path.join(ROOT,"assets","glb"))
+    static_dungeon_fauna(os.path.join(ROOT,"assets","glb"))
 
 if __name__=="__main__": main()
