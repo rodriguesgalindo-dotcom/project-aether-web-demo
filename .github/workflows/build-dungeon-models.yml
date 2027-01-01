@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: aether-dungeon-models
+  group: aether-dungeon-models-v2
   cancel-in-progress: false
 
 jobs:
