@@ -11,7 +11,7 @@ if (arch?.layout_model !== 'concentric_stepped_cube' || arch.grid_m !== 2) fail(
 if (arch.layers?.length !== 4 || arch.layers.map(x => x.id).join(',') !== 'layer_0,layer_1,layer_2,layer_3') fail('as quatro camadas arquitetônicas estão incompletas ou fora de ordem');
 if (arch.central_plaza?.radius_m < 12 || arch.central_plaza?.radius_m > 16 || arch.central_plaza?.clear_radius_m < 12) fail('praça central não respeita raio livre de 12–16 m');
 for (const id of ['respawn_anchor','return_portal','shared_stash','rift_waypoint']) if (!arch.central_plaza.features.includes(id)) fail('função central ausente: ' + id);
-const requiredServices = new Set(['forge','alchemy','relic_merchant','contracts_board','chapel','barracks','supply_depot','cargo_stable','rift_entrance']);
+const requiredServices = new Set(['forge','alchemy','relic_merchant','contracts_board','chapel','barracks','supply_depot','stable','rift_entrance']);
 const locations = new Set((map.locations ?? []).map(x => x.id));
 for (const id of requiredServices) if (!locations.has(id)) fail('serviço/área essencial ausente: ' + id);
 const towers = map.perimeter?.watchtowers ?? [];
