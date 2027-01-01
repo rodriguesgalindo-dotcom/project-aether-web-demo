@@ -95,7 +95,7 @@ async function init(){
  setStatus('ARTE ORIGINAL RGBA · 12 QUADROS · PIVÔ NOS PÉS','ready');
  if(typeof ResizeObserver!=='undefined'){resizeObserver=new ResizeObserver(fit);resizeObserver.observe(canvas.parentElement);}
  renderer.setAnimationLoop(()=>{
-  if(disposed)return;
+  if(disposed || $('creatorModal')?.hidden)return;
   const dt=Math.min(clock.getDelta(),.05);
   player?.update(dt,camera);
   renderer.render(scene,camera);
