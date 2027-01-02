@@ -47,7 +47,9 @@ def write_image(data: bytes, npc: str, relative: str, source: str, report: list[
     target = OUT / npc / Path(*rel.parts)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(data)
-    report.append(inspect_bytes(data, source))
+    entry = inspect_bytes(data, source)
+    entry['npc'] = npc
+    report.append(entry)
 
 def main() -> None:
     if OUT.exists():
@@ -72,7 +74,7 @@ def main() -> None:
     (OUT / "inventory.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     counts = {}
     for item in report:
-        npc = item["source"].split("::", 1)[0].split("/")[3] if "::" not in item["source"] else item["source"].split("::", 1)[0].split("/")[-2]
+        npc = item["npc"]
         counts[npc] = counts.get(npc, 0) + 1
     print(json.dumps({"files": len(report), "by_source": counts, "report": str(OUT / "inventory.json")}, ensure_ascii=False))
 
