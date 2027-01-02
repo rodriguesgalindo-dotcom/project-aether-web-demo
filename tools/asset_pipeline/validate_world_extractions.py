@@ -32,8 +32,9 @@ def main() -> None:
             pivot_x, pivot_y = region["review"]["pivot_px"]
             if not (0 <= pivot_x <= crop.width and 0 <= pivot_y <= crop.height):
                 raise SystemExit(f"Pivot outside crop: {name}")
-            if crop.getchannel("A").getbbox() != (0, 0, crop.width, crop.height):
-                raise SystemExit(f"Crop includes transparent margin or misses alpha bounds: {name}")
+            alpha_bounds = Image.eval(crop.getchannel("A"), lambda value: 255 if value > 8 else 0).getbbox()
+            if alpha_bounds != (0, 0, crop.width, crop.height):
+                raise SystemExit(f"Crop bounds differ from reviewed alpha component: {name}")
             target = ROOT / data["extraction"]["output_root"] / region["category"] / f"{name}.png"
             if not target.is_file():
                 raise SystemExit(f"Missing extracted asset: {target}")
