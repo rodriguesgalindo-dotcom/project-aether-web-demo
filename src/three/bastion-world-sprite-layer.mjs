@@ -102,7 +102,7 @@ export async function createBastionSpriteLayer({
   const maxZ=Math.floor(model.bounds.maxZ/tile)*tile;
   const buckets=new Map(['dirt','gravel','pavers','plaza','earth'].map(k=>[k,[]]));
   const route=model.centralArea?.position;
-  const routePoints=[model.perimeter.gate.center, ...(model._sourcePath||[]), route].filter(Boolean);
+  const routePoints=[model.perimeter.gate.center, ...(model.centralArea.path||[]), route].filter(Boolean);
   for(let z=minZ;z<=maxZ;z+=tile) for(let x=minX;x<=maxX;x+=tile) {
     let key='dirt';
     const plazaRadius=model.centralArea?.clearRadiusMeters||14;
