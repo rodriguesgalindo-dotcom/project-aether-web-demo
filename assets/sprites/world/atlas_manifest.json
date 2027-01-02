@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "source_inventory_complete_visual_reviewed_alpha_audit_pending_region_mapping",
+  "status": "first_world_region_batch_visually_reviewed_and_approved_for_rgba_extraction",
   "policy": {
     "preserve_originals": true,
     "remove_background": false,
@@ -160,13 +160,281 @@
   "extraction": {
     "output_root": "assets/sprites/world/extracted/",
     "coordinate_format": "[left, top, right, bottom] in source pixels; right/bottom exclusive",
-    "regions": [],
+    "regions": [
+      {
+        "source": "terrain",
+        "name": "bastion_ground_compacted_dirt_a",
+        "category": "terrain",
+        "bbox": [
+          24,
+          663,
+          136,
+          774
+        ],
+        "review": {
+          "status": "approved",
+          "candidate_component": 78,
+          "visual_role": "compacted_frontier_dirt",
+          "pivot_px": [
+            56,
+            111
+          ],
+          "footprint_px": [
+            112,
+            111
+          ]
+        }
+      },
+      {
+        "source": "terrain",
+        "name": "bastion_ground_gravel_a",
+        "category": "terrain",
+        "bbox": [
+          144,
+          663,
+          255,
+          774
+        ],
+        "review": {
+          "status": "approved",
+          "candidate_component": 79,
+          "visual_role": "gravel_and_stone_path",
+          "pivot_px": [
+            55.5,
+            111
+          ],
+          "footprint_px": [
+            111,
+            111
+          ]
+        }
+      },
+      {
+        "source": "terrain",
+        "name": "bastion_ground_stone_pavers_a",
+        "category": "terrain",
+        "bbox": [
+          263,
+          363,
+          374,
+          474
+        ],
+        "review": {
+          "status": "approved",
+          "candidate_component": 49,
+          "visual_role": "worn_cobblestone_service_route",
+          "pivot_px": [
+            55.5,
+            111
+          ],
+          "footprint_px": [
+            111,
+            111
+          ]
+        }
+      },
+      {
+        "source": "terrain",
+        "name": "bastion_ground_irregular_slab_a",
+        "category": "terrain",
+        "bbox": [
+          382,
+          363,
+          493,
+          474
+        ],
+        "review": {
+          "status": "approved",
+          "candidate_component": 50,
+          "visual_role": "worn_stone_plaza_surface",
+          "pivot_px": [
+            55.5,
+            111
+          ],
+          "footprint_px": [
+            111,
+            111
+          ]
+        }
+      },
+      {
+        "source": "terrain",
+        "name": "bastion_ground_pebble_earth_a",
+        "category": "terrain",
+        "bbox": [
+          144,
+          56,
+          255,
+          167
+        ],
+        "review": {
+          "status": "approved",
+          "candidate_component": 17,
+          "visual_role": "rough_earth_transition",
+          "pivot_px": [
+            55.5,
+            111
+          ],
+          "footprint_px": [
+            111,
+            111
+          ]
+        }
+      },
+      {
+        "source": "structures",
+        "name": "bastion_house_timber_a",
+        "category": "structures",
+        "bbox": [
+          20,
+          62,
+          193,
+          215
+        ],
+        "review": {
+          "status": "approved",
+          "candidate_component": 20,
+          "visual_role": "low_frontier_timber_building",
+          "pivot_px": [
+            86.5,
+            153
+          ],
+          "footprint_px": [
+            173,
+            153
+          ]
+        }
+      },
+      {
+        "source": "structures",
+        "name": "bastion_house_thatch_a",
+        "category": "structures",
+        "bbox": [
+          207,
+          36,
+          377,
+          216
+        ],
+        "review": {
+          "status": "approved",
+          "candidate_component": 19,
+          "visual_role": "patched_thatched_frontier_building",
+          "pivot_px": [
+            85,
+            180
+          ],
+          "footprint_px": [
+            170,
+            180
+          ]
+        }
+      },
+      {
+        "source": "structures",
+        "name": "bastion_storage_shed_a",
+        "category": "structures",
+        "bbox": [
+          622,
+          272,
+          731,
+          382
+        ],
+        "review": {
+          "status": "approved",
+          "candidate_component": 25,
+          "visual_role": "small_wooden_storage_shed",
+          "pivot_px": [
+            54.5,
+            110
+          ],
+          "footprint_px": [
+            109,
+            110
+          ]
+        }
+      },
+      {
+        "source": "structures",
+        "name": "bastion_wooden_palisade_segment_a",
+        "category": "structures",
+        "bbox": [
+          409,
+          1053,
+          497,
+          1149
+        ],
+        "review": {
+          "status": "approved",
+          "candidate_component": 85,
+          "visual_role": "wooden_stake_fence_segment",
+          "pivot_px": [
+            44,
+            96
+          ],
+          "footprint_px": [
+            88,
+            96
+          ]
+        }
+      },
+      {
+        "source": "scenery",
+        "name": "bastion_watchtower_wooden_a",
+        "category": "structures",
+        "bbox": [
+          379,
+          37,
+          570,
+          209
+        ],
+        "review": {
+          "status": "approved",
+          "candidate_component": 4,
+          "visual_role": "wooden_watchtower_with_platform_and_fence",
+          "pivot_px": [
+            95.5,
+            172
+          ],
+          "footprint_px": [
+            191,
+            172
+          ]
+        }
+      },
+      {
+        "source": "scenery",
+        "name": "bastion_refugee_tent_camp_a",
+        "category": "structures",
+        "bbox": [
+          17,
+          244,
+          239,
+          432
+        ],
+        "review": {
+          "status": "approved",
+          "candidate_component": 5,
+          "visual_role": "frontier_camp_tents_and_supplies",
+          "pivot_px": [
+            111,
+            188
+          ],
+          "footprint_px": [
+            222,
+            188
+          ]
+        }
+      }
+    ],
     "notes": [
       "All eight source PNGs are 756x1344 RGBA8 illustrated presentation sheets. Pixel-level alpha coverage must be confirmed by the automated audit.",
       "These are composed illustrated sheets with section labels and irregularly sized objects, not uniform sprite grids.",
       "Do not infer cell dimensions from image dimensions. Each object or tile region must be measured individually.",
       "Do not crop section headings, neighboring objects, or painted shadows into separate sprites unless the region is intentionally an environmental overlay.",
-      "Preserve the original alpha channel. No chroma key, background removal, recoloring, or resampling."
+      "Preserve the original alpha channel. No chroma key, background removal, recoloring, or resampling.",
+      "First manually reviewed batch: 11 regions from terrain, structures and scenery. Bounds correspond to visually inspected connected-alpha components in the 2027-01-02 review artifact.",
+      "Pivot coordinates are relative to each extracted crop and currently use bottom-center ground contact; confirm world-unit scale and collision footprints during Three.js scene integration.",
+      "These approvals cover extraction only. They do not yet approve scene placement, runtime scale, collision proxies or final visual composition."
     ]
   }
 }
