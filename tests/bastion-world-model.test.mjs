@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import bastionMap from '../assets/sprites/world/maps/bastion_of_aether.json' with { type: 'json' };
 import { BASTION_WORLD_MODEL, createBastionWorldModel } from '../src/three/bastion-world-model.mjs';
 
 test('converte a planta XY em coordenadas Three.js XZ sem alterar metros', () => {
@@ -32,10 +33,10 @@ test('expõe todas as instalações e os residentes com anchors espaciais', () =
 });
 
 test('recusa planta sem quatro torres ou com identificadores duplicados', () => {
-  const missingTower = structuredClone((await import('../assets/sprites/world/maps/bastion_of_aether.json',{with:{type:'json'}})).default);
+  const missingTower = structuredClone(bastionMap);
   missingTower.perimeter.watchtowers.pop();
   assert.throws(() => createBastionWorldModel(missingTower), /quatro torres/);
-  const duplicate = structuredClone(missingTower);
-  duplicate.perimeter.watchtowers.push({ ...duplicate.perimeter.watchtowers[0] });
-  assert.throws(() => createBastionWorldModel(duplicate), /quatro torres/);
+  const duplicate = structuredClone(bastionMap);
+  duplicate.perimeter.watchtowers[1].id = duplicate.perimeter.watchtowers[0].id;
+  assert.throws(() => createBastionWorldModel(duplicate), /Identificador duplicado/);
 });
