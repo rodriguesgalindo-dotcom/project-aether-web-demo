@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   publish:
+    if: github.event_name == 'push' || github.event.pull_request.number == 9
     runs-on: ubuntu-latest
     steps:
       - name: Checkout asset publication branch
