@@ -8,6 +8,11 @@ export const CAMPAIGN_SAVE_KEYS = Object.freeze({
   arrivalSeen: 'aether.campaign.arrivalSeen'
 });
 
+export const BASTION_METERS_PER_LEGACY_UNIT = Number(bastionMap.coordinate_system?.meters_per_legacy_unit);
+if (!Number.isFinite(BASTION_METERS_PER_LEGACY_UNIT) || BASTION_METERS_PER_LEGACY_UNIT <= 0) {
+  throw new Error('A planta do Bastião precisa definir uma escala válida para as unidades do mundo.');
+}
+
 const infirmary = bastionMap.locations?.find(location => location.id === 'infirmary');
 if (!Array.isArray(infirmary?.position) || !Number.isFinite(infirmary.position[0]) || !Number.isFinite(infirmary.position[1])) {
   throw new Error('A planta do Bastião precisa definir coordenadas válidas para a enfermaria.');
@@ -16,6 +21,15 @@ export const BASTION_ARRIVAL_POSITION = Object.freeze({
   x: infirmary.position[0],
   y: infirmary.position[1]
 });
+
+/** Convert map meters into the legacy simulation units still used by index.html. */
+export function toLegacyWorldPosition(position) {
+  const safe = safePosition(position);
+  return {
+    x: safe.x / BASTION_METERS_PER_LEGACY_UNIT,
+    y: safe.y / BASTION_METERS_PER_LEGACY_UNIT
+  };
+}
 
 function parse(storage, key) {
   try { return JSON.parse(storage.getItem(key) || 'null'); }
@@ -57,7 +71,9 @@ export function commitBastionArrival(storage, {
       name: String(playerProfile?.name || prologue.player.name || 'Aventureiro').slice(0, 24),
       appearance: playerProfile?.appearance === 'female' ? 'female' : 'male',
       hpRatio: 0.68,
-      position: safePosition(position)
+      // `position` remains in map meters; runtimePosition is for the legacy simulation.
+      position: safePosition(position),
+      runtimePosition: toLegacyWorldPosition(position)
     },
     progression: {
       level: Math.max(1, Math.floor(Number(progression?.level) || 1)),
