@@ -3,6 +3,8 @@ name: Publish approved Bastion RGBA assets
 on:
   push:
     branches: [feat/publish-bastion-world-rgba-assets]
+  pull_request:
+    branches: [main]
 
 permissions:
   actions: read
@@ -25,6 +27,8 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
           path: /tmp/bastion-approved-world-rgba
+      - name: Install image validation dependency
+        run: python3 -m pip install --disable-pip-version-check Pillow
       - name: Install the 11 approved static PNG assets
         run: |
           mkdir -p assets/sprites/world/extracted
