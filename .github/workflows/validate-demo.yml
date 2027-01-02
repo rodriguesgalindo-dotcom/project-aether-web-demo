@@ -65,6 +65,8 @@ jobs:
         run: node --test tests/rupture-dungeon-config.test.mjs
       - name: Validate canonical prologue ending and rescue state
         run: node --test tests/canonical-prologue.test.mjs
+      - name: Validate persistent prologue completion and Bastion arrival
+        run: node --test tests/campaign-save-runtime.test.mjs
       - name: Validate entity schemas and audit rarity caps by zone
         run: |
           python3 -m pip install --disable-pip-version-check jsonschema
