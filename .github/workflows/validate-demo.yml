@@ -118,6 +118,10 @@ jobs:
         run: |
           node --input-type=module --check < src/three/main-bastion-world-layer.mjs
           node --test tests/main-bastion-world-layer.test.mjs
+      - name: Validate Bastion perimeter collision and southwest gate passage
+        run: |
+          node --input-type=module --check < src/gameplay/bastion-collision-runtime.mjs
+          node --test tests/bastion-collision-runtime.test.mjs
       - name: Compile Bastion and atlas review tools
         run: python3 -m py_compile tools/blender/build_bastion_layout.py tools/asset_pipeline/analyze_world_atlas_regions.py
       - name: Analyze world atlas alpha regions for visual review (read-only)
