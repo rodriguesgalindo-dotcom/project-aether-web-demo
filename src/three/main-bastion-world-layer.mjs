@@ -1,15 +1,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
 import { BASTION_WORLD_MODEL } from './bastion-world-model.mjs';
 import { createBastionSpriteLayer } from './bastion-world-sprite-layer.mjs';
-
-const METERS_PER_RUNTIME_UNIT = 0.25;
-
-export function runtimeToBastionMeters(runtimePosition) {
-  const x = Number(runtimePosition?.x) * METERS_PER_RUNTIME_UNIT;
-  const z = Number(runtimePosition?.y) * METERS_PER_RUNTIME_UNIT;
-  if (!Number.isFinite(x) || !Number.isFinite(z)) throw new TypeError('Posição legada do jogador inválida.');
-  return Object.freeze({ x, z });
-}
+import { runtimeToBastionMeters } from './bastion-runtime-coordinates.mjs';
 
 export async function createMainBastionWorldLayer({
   assetRoot = './assets/sprites/world/extracted/',
