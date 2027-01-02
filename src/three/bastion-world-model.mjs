@@ -98,6 +98,7 @@ export function createBastionWorldModel(source = bastionMap) {
     }),
     centralArea: Object.freeze({
       id: source.central_area.id, position: center,
+      path: Object.freeze((source.central_area.path || []).map(point => pointFromMap(point))),
       clearRadiusMeters: Number(source.architecture?.central_plaza?.clear_radius_m) || 14
     }),
     locations: Object.freeze(serviceLocations),
