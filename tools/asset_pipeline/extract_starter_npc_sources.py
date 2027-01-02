@@ -33,10 +33,12 @@ ARCHIVES = {
 def inspect_bytes(data: bytes, label: str) -> dict:
     with Image.open(io.BytesIO(data)) as image:
         image.load()
-        alpha = image.getchannel("A").getbbox() if "A" in image.getbands() else None
+        rgba = image.convert("RGBA")
+        alpha = rgba.getchannel("A").getbbox()
+        has_alpha = "A" in image.getbands() or "transparency" in image.info
         return {
             "source": label, "width": image.width, "height": image.height,
-            "mode": image.mode, "has_alpha": "A" in image.getbands(),
+            "mode": image.mode, "has_alpha": has_alpha,
             "alpha_bbox": list(alpha) if alpha else None, "bytes": len(data)
         }
 
