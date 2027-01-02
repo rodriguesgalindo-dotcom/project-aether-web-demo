@@ -1,4 +1,5 @@
 import { CANONICAL_PROLOGUE, validateCanonicalPrologue } from './canonical-prologue.mjs';
+import bastionMap from '../../assets/sprites/world/maps/bastion_of_aether.json' with { type: 'json' };
 
 export const CAMPAIGN_SAVE_KEYS = Object.freeze({
   prologue: 'aether.campaign.prologue',
@@ -7,7 +8,14 @@ export const CAMPAIGN_SAVE_KEYS = Object.freeze({
   arrivalSeen: 'aether.campaign.arrivalSeen'
 });
 
-const DEFAULT_POSITION = Object.freeze({ x: -44, y: 30 });
+const infirmary = bastionMap.locations?.find(location => location.id === 'infirmary');
+if (!Array.isArray(infirmary?.position) || !Number.isFinite(infirmary.position[0]) || !Number.isFinite(infirmary.position[1])) {
+  throw new Error('A planta do Bastião precisa definir coordenadas válidas para a enfermaria.');
+}
+export const BASTION_ARRIVAL_POSITION = Object.freeze({
+  x: infirmary.position[0],
+  y: infirmary.position[1]
+});
 
 function parse(storage, key) {
   try { return JSON.parse(storage.getItem(key) || 'null'); }
@@ -18,7 +26,7 @@ function safePosition(position) {
   const x = Number(position?.x), y = Number(position?.y);
   return Number.isFinite(x) && Number.isFinite(y)
     ? { x, y }
-    : { ...DEFAULT_POSITION };
+    : { ...BASTION_ARRIVAL_POSITION };
 }
 
 /**
@@ -30,7 +38,7 @@ export function commitBastionArrival(storage, {
   prologue,
   playerProfile,
   progression,
-  position = DEFAULT_POSITION,
+  position = BASTION_ARRIVAL_POSITION,
   arrivalSeen = false
 } = {}) {
   if (!storage || typeof storage.setItem !== 'function' || !validateCanonicalPrologue(prologue) ||
