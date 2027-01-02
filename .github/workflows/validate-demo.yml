@@ -125,3 +125,14 @@ jobs:
           path: artifacts/world-atlas-review/
           if-no-files-found: error
           retention-days: 14
+      - name: Extract and validate approved Bastion world RGBA crops
+        run: |
+          python3 tools/asset_pipeline/extract_world_atlases.py
+          python3 tools/asset_pipeline/validate_world_extractions.py
+      - name: Upload approved Bastion RGBA crops for scene integration
+        uses: actions/upload-artifact@v4
+        with:
+          name: bastion-approved-world-rgba
+          path: assets/sprites/world/extracted/
+          if-no-files-found: error
+          retention-days: 14
