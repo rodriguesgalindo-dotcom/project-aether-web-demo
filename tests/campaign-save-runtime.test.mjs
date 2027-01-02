@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createCanonicalPrologue, transitionCanonicalPrologue } from '../src/gameplay/canonical-prologue.mjs';
-import { BASTION_ARRIVAL_POSITION, CAMPAIGN_SAVE_KEYS, commitBastionArrival, restoreBastionArrival, markBastionArrivalSeen } from '../src/gameplay/campaign-save-runtime.mjs';
+import { BASTION_ARRIVAL_POSITION, BASTION_METERS_PER_LEGACY_UNIT, toLegacyWorldPosition, CAMPAIGN_SAVE_KEYS, commitBastionArrival, restoreBastionArrival, markBastionArrivalSeen } from '../src/gameplay/campaign-save-runtime.mjs';
 
 function storageMock() {
   const values = new Map();
@@ -31,6 +31,9 @@ test('despertar grava checkpoint na posição da enfermaria definida pela planta
   assert.equal(checkpoint.world,'bastion_of_aether');
   assert.deepEqual(checkpoint.player.position,BASTION_ARRIVAL_POSITION);
   assert.deepEqual(BASTION_ARRIVAL_POSITION,{x:-44,y:30});
+  assert.deepEqual(checkpoint.player.runtimePosition,{x:-176,y:120});
+  assert.equal(BASTION_METERS_PER_LEGACY_UNIT,.25);
+  assert.deepEqual(toLegacyWorldPosition({x:-44,y:30}),{x:-176,y:120});
   assert.equal(checkpoint.player.name,'Aventureira');
   assert.equal(checkpoint.progression.level,3);
   assert.equal(restoreBastionArrival(storage).prologue.phase,'complete');
