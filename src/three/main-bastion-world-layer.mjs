@@ -34,7 +34,7 @@ export async function createMainBastionWorldLayer({
   canvas.setAttribute('aria-hidden', 'true');
   Object.assign(canvas.style, {
     position: 'fixed', inset: '0', width: '100vw', height: '100dvh',
-    display: 'block', pointerEvents: 'none', zIndex: '0'
+    display: 'block', pointerEvents: 'none', zIndex: '0', visibility: 'hidden'
   });
   document.body.insertBefore(canvas, document.body.firstChild);
 
@@ -58,7 +58,7 @@ export async function createMainBastionWorldLayer({
   let spriteLayer = null;
   const adventurerManager = new AdventurerSpriteSheetManager();
   let adventurer = null, adventurerKey = '', pendingAdventurerKey = '', requestToken = 0;
-  let disposed = false;
+  let disposed = false, activated = false;
   let width = 1, height = 1;
   const focus = new THREE.Vector3(-44, 0, 30);
 
@@ -130,9 +130,7 @@ export async function createMainBastionWorldLayer({
     });
     await replaceAdventurer(appearance, 'idle', palette);
     if (disposed) throw new Error('A camada do Bastião foi descartada durante a inicialização.');
-    const legacyCanvas = document.querySelector('#world');
-    if (legacyCanvas) legacyCanvas.style.visibility = 'hidden';
-    onStatus?.({ state: 'ready', renderer: 'threejs', assets: 11, structures: spriteLayer.structures.length });
+    onStatus?.({ state: 'prepared', renderer: 'threejs', assets: 11, structures: spriteLayer.structures.length });
   } catch (error) {
     window.removeEventListener('resize', resize);
     spriteLayer?.dispose();
@@ -144,9 +142,18 @@ export async function createMainBastionWorldLayer({
   }
 
   return {
-    get ready() { return !disposed && Boolean(spriteLayer); },
+    get prepared() { return !disposed && Boolean(spriteLayer) && Boolean(adventurer); },
+    get ready() { return !disposed && activated && Boolean(spriteLayer) && Boolean(adventurer); },
+    activate() {
+      if (disposed || !spriteLayer || !adventurer) return false;
+      activated = true;
+      canvas.style.visibility = 'visible';
+      const legacyCanvas = document.querySelector('#world');
+      if (legacyCanvas) legacyCanvas.style.visibility = 'hidden';
+      return true;
+    },
     update(runtimePosition, state = {}, deltaSeconds = 0) {
-      if (disposed || !spriteLayer) return;
+      if (disposed || !activated || !spriteLayer) return;
       let position;
       try { position = runtimeToBastionMeters(runtimePosition); }
       catch { return; }
