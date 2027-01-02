@@ -108,6 +108,15 @@ jobs:
           path: artifacts/npc-frame-review/
           if-no-files-found: error
           retention-days: 14
+      - name: Extract canonical starter NPC source art for visual review (read-only)
+        run: python3 tools/asset_pipeline/extract_starter_npc_sources.py
+      - name: Upload starter NPC source review artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: starter-npc-source-review
+          path: artifacts/starter-npc-source-review/
+          if-no-files-found: error
+          retention-days: 14
       - name: Validate Bastion of Aether map layout and rules
         run: node tools/asset_pipeline/validate_bastion_map.mjs
       - name: Validate renderer-neutral Three.js Bastion world model
