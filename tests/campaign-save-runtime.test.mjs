@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createCanonicalPrologue, transitionCanonicalPrologue } from '../src/gameplay/canonical-prologue.mjs';
-import { CAMPAIGN_SAVE_KEYS, commitBastionArrival, restoreBastionArrival, markBastionArrivalSeen } from '../src/gameplay/campaign-save-runtime.mjs';
+import { BASTION_ARRIVAL_POSITION, CAMPAIGN_SAVE_KEYS, commitBastionArrival, restoreBastionArrival, markBastionArrivalSeen } from '../src/gameplay/campaign-save-runtime.mjs';
 
 function storageMock() {
   const values = new Map();
@@ -19,18 +19,18 @@ function completedPrologue(appearance='male') {
   return state;
 }
 
-test('despertar grava checkpoint do personagem no Bastião antes de marcar campanha concluída',()=>{
+test('despertar grava checkpoint na posição da enfermaria definida pela planta oficial',()=>{
   const storage=storageMock();
   const checkpoint=commitBastionArrival(storage,{
     prologue:completedPrologue('female'),
     playerProfile:{name:'Aventureira',appearance:'female'},
-    progression:{level:3,xp:45,next:140},
-    position:{x:-44,y:30}
+    progression:{level:3,xp:45,next:140}
   });
   assert.equal(storage.getItem(CAMPAIGN_SAVE_KEYS.completed),'true');
   assert.equal(checkpoint.location,'bastion_medical_tent');
   assert.equal(checkpoint.world,'bastion_of_aether');
-  assert.deepEqual(checkpoint.player.position,{x:-44,y:30});
+  assert.deepEqual(checkpoint.player.position,BASTION_ARRIVAL_POSITION);
+  assert.deepEqual(BASTION_ARRIVAL_POSITION,{x:-44,y:30});
   assert.equal(checkpoint.player.name,'Aventureira');
   assert.equal(checkpoint.progression.level,3);
   assert.equal(restoreBastionArrival(storage).prologue.phase,'complete');
