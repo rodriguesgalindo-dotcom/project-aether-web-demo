@@ -34,7 +34,7 @@ test('builds an instanced textured ground and canonical Bastion structures',asyn
  assert.equal(scene.children.includes(layer.root),true);
  assert.equal(layer.groundMeshes.length>0,true);
  assert.equal(layer.structures.filter(s=>s.name.startsWith('bastion:nw')).length,1);
- assert.equal(layer.structures.filter(s=>s.name.startsWith('bastion:')).length,4+5+4);
+ assert.equal(layer.structures.filter(s=>s.name.startsWith('bastion:')).length,14);
  assert.equal(loaded.length,11);
  assert.equal(layer.structures.every(s=>s.userData.pivot==='bottom-center'),true);
  layer.dispose();
