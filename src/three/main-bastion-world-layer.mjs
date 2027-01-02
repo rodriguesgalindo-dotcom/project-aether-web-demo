@@ -4,6 +4,13 @@ import { createBastionSpriteLayer } from './bastion-world-sprite-layer.mjs';
 
 const METERS_PER_RUNTIME_UNIT = 0.25;
 
+export function runtimeToBastionMeters(runtimePosition) {
+  const x = Number(runtimePosition?.x) * METERS_PER_RUNTIME_UNIT;
+  const z = Number(runtimePosition?.y) * METERS_PER_RUNTIME_UNIT;
+  if (!Number.isFinite(x) || !Number.isFinite(z)) throw new TypeError('Posição legada do jogador inválida.');
+  return Object.freeze({ x, z });
+}
+
 export async function createMainBastionWorldLayer({
   assetRoot = './assets/sprites/world/extracted/',
   viewHeight = 190,
@@ -97,11 +104,9 @@ export async function createMainBastionWorldLayer({
     get ready() { return !disposed && Boolean(spriteLayer); },
     update(runtimePosition, shake = null) {
       if (disposed || !spriteLayer) return null;
-      const position = {
-        x: Number(runtimePosition?.x) * METERS_PER_RUNTIME_UNIT,
-        z: Number(runtimePosition?.y) * METERS_PER_RUNTIME_UNIT
-      };
-      if (!Number.isFinite(position.x) || !Number.isFinite(position.z)) return null;
+      let position;
+      try { position = runtimeToBastionMeters(runtimePosition); }
+      catch { return null; }
       aimAt(position);
       renderer.render(scene, camera);
       const screen = project(position);
